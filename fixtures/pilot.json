@@ -1,0 +1,18 @@
+{
+  "unit": "synthetic cost units",
+  "checks": {
+    "lint":    {"cost": 1,  "covers": ["style"]},
+    "unit":    {"cost": 3,  "covers": ["fee"]},
+    "api":     {"cost": 8,  "covers": ["fee", "persisted"]},
+    "browser": {"cost": 20, "covers": ["narrow"]},
+    "desktop": {"cost": 60, "covers": ["native_focus"]}
+  },
+  "cases": [
+    {"id":"docs", "summary":"README typo only", "must":["lint"], "requires":["style"], "fail":[]},
+    {"id":"fee", "summary":"Change shipping threshold", "must":["lint"], "requires":["fee"], "fail":["unit","api"]},
+    {"id":"checkout", "summary":"Persist discounted shipping", "must":["lint"], "requires":["fee","persisted"], "fail":["api"]},
+    {"id":"overlay", "summary":"Change coupon popup at 390px", "must":["lint"], "requires":["narrow"], "fail":["browser"]},
+    {"id":"windows", "summary":"Restore focus after native payment", "must":["lint"], "requires":["native_focus"], "fail":["desktop"]},
+    {"id":"unmodeled", "summary":"Change shared coupon component", "must":["lint"], "requires":["fee"], "fail":["browser"]}
+  ]
+}
