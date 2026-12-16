@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+  "revision": "2adee59bdbfa0a44ae2a55265291089ae645fdbd",
+  "snapshot": "d9daa21f299e42b4478cb04403e5d0618c5509ebf9761e75da97b12d016985b1",
+  "cases": [
+    {
+      "trigger": "我在商家注册页把手机号只填了 123 就点获取验证码",
+      "outcome": "页面提示我应该填 11 位的手机号，也别真的去请求后台",
+      "checks": [
+        {
+          "kind": "meaning",
+          "target": "input",
+          "expected": "请填写11位手机号"
+        },
+        {
+          "kind": "noRequest",
+          "target": "",
+          "expected": "",
+          "basis": "别真的去请求后台"
+        }
+      ],
+      "scenario": "在商家注册页输入手机号123后点击获取验证码",
+      "path": "/merchant/register",
+      "steps": [
+        {
+          "op": "fill",
+          "target": "reg-phone",
+          "value": "123"
+        },
+        {
+          "op": "click",
+          "target": "获取验证码",
+          "value": ""
+        }
+      ],
+      "citations": [
+        "src/merchant/router.tsx:101",
+        "src/merchant/pages/RegisterPage.tsx:103",
+        "src/merchant/pages/RegisterPage.tsx:108"
+      ]
+    }
+  ]
+}

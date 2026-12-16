@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PM01-create-post-missing-redirect",
+    "bugType": "navigation",
+    "intent": "在 /posts/new 的 Title 填入「Delta Log」，Content 填入「Rising tide」，点击「Create Post」。应发送 POST /posts/new，跳转到 /posts 并显示「Delta Log」。",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "patch": { "file": "app/posts/new/page.tsx", "find": "redirect(\"/posts\");", "replace": "return;" }
+  },
+  {
+    "id": "PM02-create-post-unawaited-write",
+    "bugType": "lazy Prisma write",
+    "intent": "在 /posts/new 的 Title 填入「Forest Walk」，Content 填入「Oak trail」，点击「Create Post」。应发送 POST /posts/new，跳转到 /posts 并显示「Forest Walk」。",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "patch": { "file": "app/posts/new/page.tsx", "find": "await prisma.post.create({", "replace": "prisma.post.create({" }
+  },
+  {
+    "id": "PM03-create-post-wrong-title-persisted",
+    "bugType": "corrupt write",
+    "intent": "在 /posts/new 的 Title 填入「Harbor Notes」，Content 填入「Morning tide」，点击「Create Post」。应发送 POST /posts/new，跳转到 /posts 并显示「Harbor Notes」。",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "patch": { "file": "app/posts/new/page.tsx", "find": "        title,", "replace": "        title: \"Untitled Draft\"," }
+  },
+  {
+    "id": "PM04-posts-wrong-heading",
+    "bugType": "server-rendered list heading",
+    "intent": "在 /posts/new 的 Title 填入「Hill Guide」，Content 填入「North path」，点击「Create Post」。应发送 POST /posts/new，跳转到 /posts 并显示标题「Posts」和新文章「Hill Guide」。",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "patch": { "file": "app/posts/page.tsx", "find": "        Posts\n", "replace": "        Archived\n" }
+  },
+  {
+    "id": "PM05-create-post-wrong-author",
+    "bugType": "foreign key misattribution",
+    "intent": "在 /posts/new 的 Title 填入「Island Diary」，Content 填入「Palm trees」，点击「Create Post」。应发送 POST /posts/new，跳转到 /posts 并显示「Island Diary」，这篇新文章的作者应为 Alice。",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "patch": { "file": "app/posts/new/page.tsx", "find": "authorId: 1,", "replace": "authorId: 2," }
+  },
+  {
+    "id": "PM06-create-post-optional-content-required",
+    "bugType": "browser validation",
+    "intent": "在 /posts/new 的 Title 填入「Short Note」，Content 留空，点击「Create Post」。应发送 POST /posts/new，跳转到 /posts 并显示「Short Note」。",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "patch": { "file": "app/posts/new/page.tsx", "find": "id=\"content\"", "replace": "id=\"content\" required" }
+  }
+]

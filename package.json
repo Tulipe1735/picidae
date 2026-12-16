@@ -1,0 +1,15 @@
+{
+  "name": "adaptive-verification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "eval": "node evals/runner.mjs",
+    "eval:b0": "node evals/compare-b0.mjs",
+    "eval:p0": "node evals/compare-p0.mjs",
+    "eval:2x2": "node evals/compare-2x2.mjs"
+  },
+  "dependencies": { "ajv": "8.17.1", "playwright-core": "1.66.0" }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "mall-merchant-register-short-phone",
+    "category": "verified-baseline",
+    "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/register",
+      "checkKinds": ["meaning", "noRequest"],
+      "stepOps": ["fill", "click"],
+      "maxSteps": 2
+    }
+  },
+  {
+    "id": "mall-platform-login-invite-nav",
+    "category": "verified-baseline",
+    "intent": "在平台管理台登录页，收到邀请的新员工应该能点“激活员工账号”，然后看到“受邀账号激活”的页面。",
+    "expect": {
+      "status": "pass",
+      "path": "/platform/login",
+      "checkKinds": ["appears"],
+      "stepOps": ["click"],
+      "maxSteps": 1
+    }
+  },
+  {
+    "id": "mall-register-mixed-value-and-meaning",
+    "category": "mixed-quoted+meaning",
+    "intent": "我在商家注册页把手机号填成 123 就点“获取验证码”，手机号输入框的值应保留为 123，同时页面提示我需要填写 11 位手机号，也不要向后台发请求。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/register",
+      "checkKinds": ["meaning", "noRequest"],
+      "stepOps": ["fill", "click"],
+      "maxSteps": 2
+    }
+  },
+  {
+    "id": "mall-ambiguous-blocked",
+    "category": "negative-ambiguous",
+    "intent": "打开商家注册页随便测一下。",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "Needs clarification"
+    }
+  },
+  {
+    "id": "mall-nonexistent-page-blocked",
+    "category": "negative-ungroundable",
+    "intent": "在跨境清关申报页点“自动报关”后，应看到“申报已受理”。",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "ground|bind|Not found|No valid"
+    }
+  }
+]

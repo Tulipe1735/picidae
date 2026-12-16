@@ -1,0 +1,60 @@
+[
+  {
+    "id": "dub-login-email",
+    "category": "cross-repo-nextjs-auth",
+    "intent": "On the login page, enter email test@dub.co and submit to sign in, expecting an authentication error message.",
+    "expect": {
+      "status": "pass",
+      "path": "/login",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "dub-register-email",
+    "category": "cross-repo-nextjs-register",
+    "intent": "On the register page, enter email newuser@dub.co and submit to create an account, expecting either a verification notice or an error message.",
+    "expect": {
+      "status": "pass",
+      "path": "/register",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "dub-forgot-password",
+    "category": "cross-repo-nextjs-recovery",
+    "intent": "On the forgot password page, enter email reset@dub.co and submit the reset request, expecting a confirmation or error notice.",
+    "expect": {
+      "status": "pass",
+      "path": "/forgot-password",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "dub-saml-sso",
+    "category": "cross-repo-nextjs-sso",
+    "intent": "On the SAML login page, enter email sso@company.test and submit, expecting an SSO notice or authentication error message.",
+    "expect": {
+      "status": "pass",
+      "path": "/auth/saml",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "dub-ambiguous-blocked",
+    "category": "negative-ambiguous",
+    "intent": "Open the login page and check the email field.",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "Needs clarification|Blocked"
+    }
+  },
+  {
+    "id": "dub-missing-feature-blocked",
+    "category": "negative-ungroundable",
+    "intent": "On the cryptocurrency wallet withdrawal page, click \"Withdraw Bitcoin\" and expect \"Withdrawal queued\".",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "ground|bind|Not found|No valid|Blocked"
+    }
+  }
+]

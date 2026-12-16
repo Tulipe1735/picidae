@@ -1,0 +1,152 @@
+[
+  {
+    "id": "M1-wrong-phone-digits",
+    "caseId": "merchant-register-short-phone",
+    "bugType": "semantic-mismatch",
+    "description": "RegisterPage validates 6-digit phone and displays '请填写 6 位手机号。' instead of 11-digit.",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    if (!/^1\\d{10}$/.test(phone)) {\n      setNotice('请填写 11 位大陆手机号。')\n      return\n    }",
+      "replace": "    if (!/^\\d{6}$/.test(phone)) {\n      setNotice('请填写 6 位手机号。')\n      return\n    }"
+    },
+    "cleanObservation": {
+      "before": "商家注册\n手机号\n获取验证码\n同意服务协议",
+      "after": "商家注册\n手机号\n获取验证码\n同意服务协议\n请填写 11 位大陆手机号。",
+      "path": "/merchant/register",
+      "requests": [],
+      "fields": { "手机号": "123" }
+    },
+    "buggyObservation": {
+      "before": "商家注册\n手机号\n获取验证码\n同意服务协议",
+      "after": "商家注册\n手机号\n获取验证码\n同意服务协议\n请填写 6 位手机号。",
+      "path": "/merchant/register",
+      "requests": [],
+      "fields": { "手机号": "123" }
+    }
+  },
+  {
+    "id": "M2-silent-sms-leak",
+    "caseId": "merchant-register-short-phone",
+    "bugType": "silent-side-effect",
+    "description": "RegisterPage shows the right 11-digit hint but forgets return, still sending POST /api/merchant/sms.",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    if (!/^1\\d{10}$/.test(phone)) {\n      setNotice('请填写 11 位大陆手机号。')\n      return\n    }",
+      "replace": "    if (!/^1\\d{10}$/.test(phone)) {\n      setNotice('请填写 11 位大陆手机号。')\n    }"
+    },
+    "cleanObservation": {
+      "before": "商家注册\n手机号\n获取验证码\n同意服务协议",
+      "after": "商家注册\n手机号\n获取验证码\n同意服务协议\n请填写 11 位大陆手机号。",
+      "path": "/merchant/register",
+      "requests": [],
+      "fields": { "手机号": "123" }
+    },
+    "buggyObservation": {
+      "before": "商家注册\n手机号\n获取验证码\n同意服务协议",
+      "after": "商家注册\n手机号\n获取验证码\n同意服务协议\n请填写 11 位大陆手机号。",
+      "path": "/merchant/register",
+      "requests": ["POST /api/merchant/sms"],
+      "fields": { "手机号": "123" }
+    }
+  },
+  {
+    "id": "M3-allow-negative-price",
+    "caseId": "anti-extra-input-trap",
+    "bugType": "inverted-validation+side-effect",
+    "description": "ProductEditPage omits negative price check, submits POST /api/merchant/products and displays '商品已保存'.",
+    "patch": {
+      "file": "src/merchant/pages/ProductEditPage.tsx",
+      "find": "    if (Number(price) < 0) {\n      setMsg('商品价格不能为负数。')\n      return\n    }",
+      "replace": "    // BUG: negative price validation removed\n    if (false) {\n      setMsg('商品价格不能为负数。')\n      return\n    }"
+    },
+    "cleanObservation": {
+      "before": "商家商品编辑\n商品名称\n商品价格\n库存数量\n保存商品",
+      "after": "商家商品编辑\n商品名称\n商品价格\n库存数量\n保存商品\n商品价格不能为负数。",
+      "path": "/merchant/products/edit",
+      "requests": [],
+      "fields": { "商品价格": "-10" }
+    },
+    "buggyObservation": {
+      "before": "商家商品编辑\n商品名称\n商品价格\n库存数量\n保存商品",
+      "after": "商家商品编辑\n商品名称\n商品价格\n库存数量\n保存商品\n商品已保存",
+      "path": "/merchant/products/edit",
+      "requests": ["POST /api/merchant/products"],
+      "fields": { "商品价格": "-10" }
+    }
+  },
+  {
+    "id": "M4-wrong-invite-page",
+    "caseId": "platform-login-invite-nav",
+    "bugType": "navigation-content-mismatch",
+    "description": "ActivatePage renders '邀请通道已关闭' instead of '受邀账号激活'.",
+    "patch": {
+      "file": "src/platform/pages/ActivatePage.tsx",
+      "find": "      <h1>受邀账号激活</h1>",
+      "replace": "      <h1>邀请通道已关闭</h1>"
+    },
+    "cleanObservation": {
+      "before": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "after": "受邀账号激活\n请输入邀请码以完成激活。",
+      "path": "/platform/activate",
+      "requests": [],
+      "fields": {}
+    },
+    "buggyObservation": {
+      "before": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "after": "邀请通道已关闭\n请输入邀请码以完成激活。",
+      "path": "/platform/activate",
+      "requests": [],
+      "fields": {}
+    }
+  },
+  {
+    "id": "M5-wrong-login-endpoint",
+    "caseId": "explicit-path-and-request",
+    "bugType": "wrong-endpoint",
+    "description": "Platform LoginPage posts to /api/v1/legacy-login instead of /api/platform/login.",
+    "patch": {
+      "file": "src/platform/pages/LoginPage.tsx",
+      "find": "    fetch('/api/platform/login', { method: 'POST' })",
+      "replace": "    fetch('/api/v1/legacy-login', { method: 'POST' })"
+    },
+    "cleanObservation": {
+      "before": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "after": "平台工作台",
+      "path": "/platform/dashboard",
+      "requests": ["POST /api/platform/login"],
+      "fields": { "账号": "ops", "密码": "pass123" }
+    },
+    "buggyObservation": {
+      "before": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "after": "平台工作台",
+      "path": "/platform/dashboard",
+      "requests": ["POST /api/v1/legacy-login"],
+      "fields": { "账号": "ops", "密码": "pass123" }
+    }
+  },
+  {
+    "id": "M6-broken-banner-dismiss",
+    "caseId": "banner-disappears-on-dismiss",
+    "bugType": "state-not-updated",
+    "description": "Clicking '收起公告' does not hide the '系统维护通知' banner.",
+    "patch": {
+      "file": "src/platform/pages/LoginPage.tsx",
+      "find": "          <button type=\"button\" onClick={() => setShowBanner(false)}>收起公告</button>",
+      "replace": "          <button type=\"button\" onClick={() => setShowBanner(true)}>收起公告</button>"
+    },
+    "cleanObservation": {
+      "before": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "after": "平台管理台登录\n账号\n密码\n登录\n激活员工账号",
+      "path": "/platform/login",
+      "requests": [],
+      "fields": {}
+    },
+    "buggyObservation": {
+      "before": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "after": "平台管理台登录\n系统维护通知\n收起公告\n账号\n密码\n登录\n激活员工账号",
+      "path": "/platform/login",
+      "requests": [],
+      "fields": {}
+    }
+  }
+]

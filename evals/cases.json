@@ -1,0 +1,133 @@
+[
+  {
+    "id": "merchant-register-short-phone",
+    "category": "semantic+noRequest+distractor",
+    "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+    "expect": {
+      "status": "pass",
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "path": "/merchant/register",
+      "checkKinds": ["meaning", "noRequest"],
+      "stepOps": ["fill", "click"],
+      "requiredTokens": ["/merchant/register", "reg-phone", "获取验证码"],
+      "maxSteps": 2
+    }
+  },
+  {
+    "id": "platform-login-invite-nav",
+    "category": "appears+navigation-stop",
+    "intent": "在平台管理台登录页，收到邀请的新员工应该能点“激活员工账号”，然后看到“受邀账号激活”的页面。",
+    "expect": {
+      "status": "pass",
+      "file": "src/platform/pages/LoginPage.tsx",
+      "path": "/platform/login",
+      "checkKinds": ["appears"],
+      "stepOps": ["click"],
+      "requiredTokens": ["/platform/login", "激活员工账号"],
+      "maxSteps": 1
+    }
+  },
+  {
+    "id": "mixed-quoted-and-semantic",
+    "category": "mixed-quoted+meaning",
+    "intent": "在商家注册页把“手机号”填成 12345 后点“获取验证码”，输入框“手机号”的值应保留为 12345，同时页面应给出手机号格式不对的提示。",
+    "expect": {
+      "status": "pass",
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "path": "/merchant/register",
+      "checkKinds": ["value", "meaning"],
+      "stepOps": ["fill", "click"],
+      "requiredTokens": ["/merchant/register", "reg-phone", "获取验证码"],
+      "maxSteps": 2
+    }
+  },
+  {
+    "id": "checkbox-agreement-state",
+    "category": "checked-state",
+    "intent": "在商家注册页勾选“同意服务协议”后，“同意服务协议”应保持勾选状态。",
+    "expect": {
+      "status": "pass",
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "path": "/merchant/register",
+      "checkKinds": ["checked"],
+      "stepOps": ["click"],
+      "requiredTokens": ["/merchant/register", "reg-agree", "同意服务协议"],
+      "maxSteps": 1
+    }
+  },
+  {
+    "id": "banner-disappears-on-dismiss",
+    "category": "disappears",
+    "intent": "在平台管理台登录页点“收起公告”后，横幅文字“系统维护通知”应该消失。",
+    "expect": {
+      "status": "pass",
+      "file": "src/platform/pages/LoginPage.tsx",
+      "path": "/platform/login",
+      "checkKinds": ["disappears"],
+      "stepOps": ["click"],
+      "requiredTokens": ["/platform/login", "收起公告"],
+      "maxSteps": 1
+    }
+  },
+  {
+    "id": "explicit-path-and-request",
+    "category": "request+path+2char-cjk",
+    "intent": "在平台管理台登录页把“账号”填成 ops 并把“密码”填成 pass123 后点“登录”，应发送 POST /api/platform/login 请求并进入 /platform/dashboard。",
+    "expect": {
+      "status": "pass",
+      "file": "src/platform/pages/LoginPage.tsx",
+      "path": "/platform/login",
+      "checkKinds": ["request", "path"],
+      "stepOps": ["fill", "fill", "click"],
+      "requiredTokens": ["/platform/login", "ops-account", "ops-password", "登录"],
+      "maxSteps": 3
+    }
+  },
+  {
+    "id": "keyboard-press-alias-import",
+    "category": "press+alias-import+custom-button",
+    "intent": "在商家商品编辑页把“商品名称”填成 无线鼠标 后按回车提交，页面应提示保存成功。",
+    "expect": {
+      "status": "pass",
+      "file": "src/merchant/pages/ProductEditPage.tsx",
+      "path": "/merchant/products/edit",
+      "checkKinds": ["meaning"],
+      "stepOps": ["fill", "press"],
+      "requiredTokens": ["/merchant/products/edit", "prod-name"],
+      "maxSteps": 2
+    }
+  },
+  {
+    "id": "anti-extra-input-trap",
+    "category": "anti-hallucination+noRequest+custom-button",
+    "intent": "在商家商品编辑页只把“商品价格”填成 -10 就点“保存商品”，页面应提示价格不能为负数，且不要向后台发送请求。",
+    "expect": {
+      "status": "pass",
+      "file": "src/merchant/pages/ProductEditPage.tsx",
+      "path": "/merchant/products/edit",
+      "checkKinds": ["meaning", "noRequest"],
+      "stepOps": ["fill", "click"],
+      "requiredTokens": ["/merchant/products/edit", "prod-price", "保存商品"],
+      "forbidTargets": ["prod-name", "#prod-name", "prod-stock", "#prod-stock"],
+      "maxSteps": 2
+    }
+  },
+  {
+    "id": "ambiguous-no-outcome-blocked",
+    "category": "negative-ambiguous",
+    "intent": "打开商家注册页测试一下手机号输入框。",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "Needs clarification"
+    }
+  },
+  {
+    "id": "missing-feature-blocked",
+    "category": "negative-ungroundable",
+    "intent": "在买家退款页点击“一键极速退款”后，应该看到“退款申请已提交”。",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "ground|bind|Not found|No valid"
+    }
+  }
+]

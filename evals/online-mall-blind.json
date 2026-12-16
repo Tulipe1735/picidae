@@ -1,0 +1,79 @@
+[
+  {
+    "id": "blind-merchant-login-wrong-cred",
+    "category": "blind-stateful-401",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "intent": "在商家登录页把邮箱填成 wrong@shop.test 并把密码填成 badpass123 后点“登录”，应发送 POST /api/auth/shop_staff/emailpass 请求，且页面提示登录失败或账号密码有误。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/login",
+      "checkKinds": ["request", "meaning"]
+    }
+  },
+  {
+    "id": "blind-merchant-login-success",
+    "category": "blind-stateful-auth-nav",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "intent": "在商家登录页把邮箱填成 owner@shop.test 并把密码填成 pass123456 后点“登录”，应发送 POST /api/auth/shop_staff/emailpass 请求并进入 /merchant。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/login",
+      "checkKinds": ["request", "path"]
+    }
+  },
+  {
+    "id": "blind-merchant-activate-short-code",
+    "category": "blind-validation-noRequest",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "intent": "在商家店员受邀激活页把受邀邮箱填成 a@b.com、邀请凭证填成 inv_demo、验证批次号填成 ch_demo、验证码只填 12 后提交激活，希望页面提示验证码需要 6 位数字，也不要向后台发送请求。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/activate",
+      "checkKinds": ["meaning", "noRequest"]
+    }
+  },
+  {
+    "id": "blind-merchant-activate-submit",
+    "category": "blind-stateful-activation",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "intent": "在商家店员受邀激活页把受邀邮箱填成 staff@shop.test、邀请凭证填成 inv_ok、验证批次号填成 ch_ok、验证码填成 123456、新密码填成 Pass123456 后提交激活，应发送 POST /api/merchant/activations 请求，并提示激活完成或成功。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/activate",
+      "checkKinds": ["request", "meaning"]
+    }
+  },
+  {
+    "id": "blind-platform-login-success",
+    "category": "blind-platform-stateful-auth",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "intent": "在平台管理台登录页把邮箱填成 admin@mall.test 并把密码填成 admin123456 后点“登录”，应发送 POST /api/auth/platform_staff/emailpass 请求并进入 /platform。",
+    "expect": {
+      "status": "pass",
+      "path": "/platform/login",
+      "checkKinds": ["request", "path"]
+    }
+  },
+  {
+    "id": "blind-platform-activate-submit",
+    "category": "blind-platform-activation",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "intent": "在平台员工受邀激活页把受邀邮箱填成 ops@mall.test、邀请凭证填成 pinv_1、验证批次号填成 pch_1、验证码填成 654321、新密码填成 Pass123456 后提交激活，应发送 POST /api/platform/activations 请求，并提示激活完成或成功。",
+    "expect": {
+      "status": "pass",
+      "path": "/platform/activate",
+      "checkKinds": ["request", "meaning"]
+    }
+  },
+  {
+    "id": "blind-merchant-product-new-empty",
+    "category": "blind-signed-in-product-validation",
+    "mocks": "evals/mocks/online-mall-signed-in.json",
+    "intent": "在已登录的商家新建商品页不填商品标题直接点击提交保存，页面应提示需要填写商品标题或必填信息，且不要发送创建商品请求。",
+    "expect": {
+      "status": "pass",
+      "path": "/merchant/products/new",
+      "checkKinds": ["meaning", "noRequest"]
+    }
+  }
+]

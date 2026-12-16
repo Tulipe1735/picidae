@@ -1,0 +1,60 @@
+[
+  {
+    "id": "cal-login-wrong-pass",
+    "category": "cross-repo-nextjs-auth",
+    "intent": "On the login page, enter email demo@cal.diy and wrong password badpass123 and click Sign in, expecting an authentication error message.",
+    "expect": {
+      "status": "pass",
+      "path": "/auth/login",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "cal-forgot-password",
+    "category": "cross-repo-nextjs-recovery",
+    "intent": "On the forgot password page, enter email reset@cal.diy and submit the form, expecting a reset confirmation or error message.",
+    "expect": {
+      "status": "pass",
+      "path": "/auth/forgot-password",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "cal-login-to-forgot-nav",
+    "category": "cross-repo-nextjs-nav",
+    "intent": "On the login page, click the forgot password link and expect to reach /auth/forgot-password.",
+    "expect": {
+      "status": "pass",
+      "path": "/auth/login",
+      "checkKinds": ["path"]
+    }
+  },
+  {
+    "id": "cal-setup-admin",
+    "category": "cross-repo-nextjs-setup",
+    "intent": "On the auth setup page, fill username admin and email admin@cal.diy and submit, expecting a validation or setup result message.",
+    "expect": {
+      "status": "pass",
+      "path": "/auth/setup",
+      "checkKinds": ["meaning"]
+    }
+  },
+  {
+    "id": "cal-ambiguous-blocked",
+    "category": "negative-ambiguous",
+    "intent": "Open the availability page and look around.",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "Needs clarification|Blocked"
+    }
+  },
+  {
+    "id": "cal-missing-feature-blocked",
+    "category": "negative-ungroundable",
+    "intent": "On the flight booking checkout page, click \"Confirm Flight\" and see \"Boarding pass issued\".",
+    "expect": {
+      "status": "blocked",
+      "reasonPattern": "ground|bind|Not found|No valid|Blocked"
+    }
+  }
+]

@@ -1,0 +1,383 @@
+[
+  {
+    "id": "mall-permission",
+    "repo": "online-mall/web",
+    "mode": "chrome",
+    "fixed": "3f764d60b95a76e369d52182363f19f3f0a38d0a",
+    "parent": "3f4ec286ce185eda903d84d77c09c18e93cfcdf8",
+    "subject": "fix(merchant): 补齐首页权限码中文名",
+    "files": [
+      "src/merchant/pages/HomePage.tsx",
+      "src/merchant/pages/LoginPage.tsx"
+    ],
+    "anchor": "const actionLabels:",
+    "entry": "/merchant/login",
+    "intent": "在商家登录页，拥有 review.reply 权限的单店店员输入邮箱 staff@example.test 和密码 Demo1234 后点击登录，首页应显示“回复评价”。",
+    "gold": [
+      "appears",
+      "回复评价"
+    ]
+  },
+  {
+    "id": "mall-legacy",
+    "repo": "online-mall/web",
+    "mode": "chrome",
+    "fixed": "d50fdc79e7c15f4e5d1c53d05c54f4e2a426d1aa",
+    "parent": "45223c665a0579a28bf33d582660788c08a65ef6",
+    "subject": "fix(merchant): 兼容旧版店铺会话",
+    "files": [
+      "src/shared/identity.ts",
+      "src/merchant/pages/LoginPage.tsx"
+    ],
+    "anchor": "avatar_url: nullable(field(shop, \"avatar_url\"), text)",
+    "entry": "/merchant/login",
+    "intent": "在商家登录页，旧版店铺接口未返回头像和版本号，单店店员输入邮箱 staff@example.test 和密码 Demo1234 后点击登录，应进入 /merchant 。",
+    "gold": [
+      "path",
+      "/merchant"
+    ]
+  },
+  {
+    "id": "mall-restore",
+    "repo": "online-mall/web",
+    "mode": "chrome",
+    "fixed": "e53699de53a67889dd690550bd67f8a1e9dbf02e",
+    "parent": "e8648c795e49e615126af3a3cbefa585405a6a87",
+    "subject": "fix(merchant): 刷新后恢复店员登录",
+    "files": [
+      "src/merchant/session.ts",
+      "src/merchant/pages/HomePage.tsx",
+      "src/merchant/router.tsx"
+    ],
+    "anchor": "const store = createStore<MerchantSession>",
+    "entry": "/merchant",
+    "intent": "已登录的单店店员带着有效会话刷新商家首页 /merchant 后按一次 Tab，地址应保持在 /merchant 。",
+    "gold": [
+      "path",
+      "/merchant"
+    ]
+  },
+  {
+    "id": "cal-debounce",
+    "repo": "calcom/cal.diy",
+    "mode": "generation",
+    "fixed": "15005d89bd0fb2d0e9ae3bf5dff10c83b65c02d5",
+    "parent": "87fb2abf59d9a2d04d703be714c531218cb54d8d",
+    "subject": "fix(auth): implement proper debounce ref for forgot password requests (#28490)",
+    "files": [
+      "apps/web/modules/auth/forgot-password/forgot-password-view.tsx",
+      "apps/web/app/(use-page-wrapper)/auth/forgot-password/page.tsx"
+    ],
+    "anchor": "const debouncedHandleSubmitPasswordRequest = debounce",
+    "entry": "/auth/forgot-password",
+    "intent": "在忘记密码页填写邮箱 demo@example.test，快速连续按两次 Enter 提交，应该只发送一次 POST /api/auth/forgot-password 。",
+    "gold": [
+      "request",
+      "POST /api/auth/forgot-password"
+    ],
+    "snapshot": "fc102f746d674749f0a2629907732e2b39181b67eb37dceab134a0816ef1884a"
+  },
+  {
+    "id": "cal-admin-length",
+    "repo": "calcom/cal.diy",
+    "mode": "generation",
+    "fixed": "91274d8ee01e32ab1af76b16090c59e54f6ab09c",
+    "parent": "fa026ee39366e1e2e3061a4cc3a0b8e6a671c78a",
+    "subject": "fix: change admin user password requirement (#5577)",
+    "files": [
+      "apps/web/pages/auth/setup.tsx"
+    ],
+    "anchor": "hintErrors={[\"caplow\", \"min\", \"num\"]}",
+    "entry": "/auth/setup",
+    "intent": "在管理员初始设置页面的密码框填入 Pass1234，密码提示应显示“Minimum 15 characters long”。",
+    "gold": [
+      "appears",
+      "Minimum 15 characters long"
+    ],
+    "snapshot": "e2902699d71e0cb03c72b9d4d86e58a78bcc58179a7f36fc9ab35c0d0eb2642c"
+  },
+  {
+    "id": "cal-signup-complexity",
+    "repo": "calcom/cal.diy",
+    "mode": "generation",
+    "fixed": "79f092673afcaca67ef196e7577d970c8bbe002a",
+    "parent": "b285f27d00289939b5183e7ce3587b3f12db7c32",
+    "subject": "fix: signup password hint validation (#10454)",
+    "files": [
+      "apps/web/pages/signup.tsx"
+    ],
+    "anchor": "password: z.string().min(7)",
+    "entry": "/signup",
+    "intent": "在注册页面密码框输入 abcdefgh，应提示密码需要同时包含大小写字母及数字。",
+    "gold": [
+      "meaning",
+      "both letter cases and a digit"
+    ],
+    "snapshot": "51a7c835914cdab8217770f6a1dd7a6342c6e47fefd51d40ea7b64b08d07090a"
+  },
+  {
+    "id": "cal-google-pending",
+    "repo": "calcom/cal.diy",
+    "mode": "generation",
+    "fixed": "3d89809e67ccf0523372c0b6e36fd37c64990ede",
+    "parent": "252ce078611a7f7785eba9374d2c486f9624e9ed",
+    "subject": "fix: Signup options are not disabled (#12610)",
+    "files": [
+      "apps/web/pages/auth/login.tsx"
+    ],
+    "anchor": "data-testid=\"google\"",
+    "entry": "/auth/login",
+    "intent": "在启用 Google 登录的登录页输入邮箱 staff@example.test 和密码 Demo1234 后按 Enter 提交，请求等待期间 Google 登录按钮应禁用。",
+    "gold": [
+      "disabled",
+      "Google login disabled during submission"
+    ],
+    "snapshot": "08c2645b0717434373e19f5e957c6c36b7e9b4937c894e5ae297c00050f10232"
+  },
+  {
+    "id": "cal-incomplete",
+    "repo": "calcom/cal.diy",
+    "mode": "generation",
+    "fixed": "9104545a18d000782e036c21b965c879968d6a0e",
+    "parent": "ca03f007df5dc6281da88a670a43a843dd4de5f6",
+    "subject": "fix(frontend): improve password update form UX and add translation (#29544)",
+    "files": [
+      "apps/web/modules/settings/security/password-view.tsx",
+      "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/security/password/page.tsx"
+    ],
+    "anchor": "const isDisabled = formMethods.formState.isSubmitting",
+    "entry": "/settings/security/password",
+    "intent": "在安全设置的密码页面只在旧密码框填入 Old12345，新密码留空，更新按钮应禁用。",
+    "gold": [
+      "disabled",
+      "update button disabled"
+    ],
+    "snapshot": "28447396cc9a2b163d7264ccc3c9ed85adc629c2545c5c6c1e71d67e5c9dd8d2"
+  },
+  {
+    "id": "cal-retry",
+    "repo": "calcom/cal.diy",
+    "mode": "generation",
+    "fixed": "668ea088ef13d13b881f30b2f34bf02bfba11103",
+    "parent": "8a6c4202680f5d42cbf85aea817dc29aa658fd5a",
+    "subject": "fix: password not updatable after an api error (#8514)",
+    "files": [
+      "apps/web/pages/settings/security/password.tsx"
+    ],
+    "anchor": "disabled={isDisabled || passwordMutation.isLoading",
+    "entry": "/settings/security/password",
+    "intent": "在安全设置的密码页面已有上次 API 错误提示且已填好新密码的情况下，把旧密码改为 Old12345 并点击更新，原有的 API 错误提示应该消失。",
+    "gold": [
+      "disappears",
+      "previous API error cleared on resubmit"
+    ],
+    "snapshot": "f36c3a4dc94f8e42035d3aaaf9a9ed49ce3f4c82f9ed6f64c0c263a3e947810f"
+  },
+  {
+    "id": "dub-otp",
+    "repo": "dubinc/dub.link",
+    "mode": "generation",
+    "fixed": "17c2a93e59d571031ec23730833c10fa8ec04241",
+    "parent": "c7dd958f0937baf90dfb9d22d62999f9571864b6",
+    "subject": "Merge pull request #1904 from Dyuti01/signup_bug_zod_validate_password_before_sending_otp",
+    "files": [
+      "apps/web/ui/auth/register/signup-email.tsx",
+      "apps/web/app/app.dub.co/(auth)/register/page.tsx"
+    ],
+    "anchor": "executeAsync({ email: data.email })",
+    "entry": "/register",
+    "intent": "在注册页面填写工作邮箱 user@example.test 和密码 a，点击 Sign Up，应提示密码不符合要求。",
+    "gold": [
+      "meaning",
+      "invalid password notice"
+    ],
+    "snapshot": "e69e86a96193dd6f965cc0d58ebe40c83ec70bdc4be28e75b368d4f6d4b03e62"
+  },
+  {
+    "id": "dub-partner",
+    "repo": "dubinc/dub.link",
+    "mode": "generation",
+    "fixed": "793fcc56972e89668d48254b79fb6acbcd9326cc",
+    "parent": "320302e086ac0a3df22bcd82c40e5352f3b3de22",
+    "subject": "Fix the redirect on the partners login",
+    "files": [
+      "apps/web/ui/auth/login/email-sign-in.tsx",
+      "apps/web/app/partners.dub.co/(auth)/login/page.tsx"
+    ],
+    "anchor": "callbackUrl: next || \"/workspaces\"",
+    "entry": "/login",
+    "intent": "在 partners.dub.co 的登录页，没有指定 next 参数，已开启密码的用户输入邮箱 staff@example.test 后按 Enter，再输入密码 Demo1234 后按 Enter，登录成功后应进入 / 。",
+    "gold": [
+      "path",
+      "/"
+    ],
+    "snapshot": "bbbc4a2cea6552e25ad128f790b662adad82c4d4fc39874d664df331c1dce87c"
+  },
+  {
+    "id": "dub-next",
+    "repo": "dubinc/dub.link",
+    "mode": "generation",
+    "fixed": "172f1bbdb84554e7bbb66713f537605909963545",
+    "parent": "75cb68898de7984db566f4e2417e4dd6fdec2305",
+    "subject": "Fix redirect after login",
+    "files": [
+      "apps/web/ui/auth/login/email-sign-in.tsx",
+      "apps/web/app/app.dub.co/(auth)/login/page.tsx"
+    ],
+    "anchor": "callbackUrl: next || \"/\"",
+    "entry": "/login?next=/workspaces",
+    "intent": "在登录页 /login?next=/workspaces 已开启密码的用户填写邮箱 staff@example.test 后按 Enter，再输入密码 Demo1234 后按 Enter，登录成功后应跳转到 /workspaces 。",
+    "gold": [
+      "path",
+      "/workspaces"
+    ],
+    "snapshot": "c150c6350afb8789e08ac877ee1c78ca5fc451b1c95ea6891036c66835b4adfb"
+  },
+  {
+    "id": "dub-magic-error",
+    "repo": "dubinc/dub.link",
+    "mode": "generation",
+    "fixed": "51211bdaa2973c88af4e60b5ca69d2e8d688742e",
+    "parent": "007fe636f44e712d0ec3b578d9686fe34f19e16b",
+    "subject": "Merge pull request #4439 from dubinc/fix-magic-link-rate-limit-toast",
+    "files": [
+      "apps/web/ui/auth/login/email-sign-in.tsx",
+      "apps/web/app/app.dub.co/(auth-marketing)/login/page.tsx"
+    ],
+    "anchor": "if (!response.ok && response.error)",
+    "entry": "/login",
+    "intent": "在登录页为无密码账号填入邮箱 user@example.test 并按 Enter 申请魔法链接，服务返回 ok 为 true 同时带有频率限制错误，应显示频率限制错误提示。",
+    "gold": [
+      "meaning",
+      "rate limit error notice"
+    ],
+    "snapshot": "a1f4197cded918f7fdfd9590c8c3b5cd4ee69f167f1a1cc55d5adcc56427c564"
+  },
+  {
+    "id": "dub-program",
+    "repo": "dubinc/dub.link",
+    "mode": "generation",
+    "fixed": "20a59b1325f7f1a342bed34eff64326ead34505f",
+    "parent": "d13af2134d6542a6fa9905649a1bf6692a072cd7",
+    "subject": "fix header login href",
+    "files": [
+      "apps/web/app/(ee)/partners.dub.co/(apply)/[programSlug]/header.tsx",
+      "apps/web/app/(ee)/partners.dub.co/(apply)/[programSlug]/page.tsx"
+    ],
+    "anchor": "href={`/login?next=${pathname}`}",
+    "entry": "/acme",
+    "intent": "未登录访客在项目 acme 的申请首页 /acme 点击 Log in，应进入 /acme/login 。",
+    "gold": [
+      "path",
+      "/acme/login"
+    ],
+    "snapshot": "9bc7cde20f3fb2a296de975405ee6f567393d83cc92b3c38d7564d33cf876206"
+  },
+  {
+    "id": "wtb-0003-11",
+    "repo": "friedrichor/WebTestBench",
+    "mode": "chrome",
+    "revision": "2feeec346c71f7adb30dff9c64e185bb4cdfc0fe",
+    "app": "WebTestBench_0003",
+    "checklist": 11,
+    "sha256": "da6c0a41efc2d2d591e7469d79ddeb613d6120246102afaa1ce95435ca578e2f",
+    "files": [
+      "src/components/jobs/ApplicationForm.tsx",
+      "src/App.tsx",
+      "src/data/initialData.ts"
+    ],
+    "anchor": "    addApplication({",
+    "entry": "/jobs/job-1",
+    "intent": "在已存在同邮箱申请的职位详情页 /jobs/job-1，填写姓名 Alex Johnson、邮箱 alex.j@email.com、留言 Interested，点击 Submit Application，应提示已经申请过该职位。",
+    "gold": [
+      "meaning",
+      "duplicate application notice"
+    ],
+    "repair": {
+      "find": "    setIsSubmitting(true);",
+      "replace": "    if (applications.some(a => a.jobId === jobId && a.email.toLowerCase() === formData.email.toLowerCase())) {\n      toast({ title: \"You have already applied for this position.\" });\n      return;\n    }\n    setIsSubmitting(true);",
+      "extra": [
+        "const { addApplication }",
+        "const { addApplication, applications }"
+      ]
+    }
+  },
+  {
+    "id": "wtb-0052-14",
+    "repo": "friedrichor/WebTestBench",
+    "mode": "chrome",
+    "revision": "2feeec346c71f7adb30dff9c64e185bb4cdfc0fe",
+    "app": "WebTestBench_0052",
+    "checklist": 14,
+    "sha256": "caa13220faf0b395499247f7c06ad7e0cfa1b967ceb4c678c8fa654aca33fd9f",
+    "files": [
+      "src/pages/Index.tsx",
+      "src/App.tsx",
+      "src/components/ArticleEditor.tsx"
+    ],
+    "anchor": "    const article = createDraft(data);",
+    "entry": "/",
+    "intent": "在文章管理首页点击 New Article，不填标题和正文直接点击 Save Draft，应提示不允许保存空草稿。",
+    "gold": [
+      "meaning",
+      "empty draft rejected"
+    ],
+    "repair": {
+      "find": "    const article = createDraft(data);",
+      "replace": "    if (!data.title.trim() && !data.content.trim()) {\n      toast.error(\"An empty draft cannot be saved.\");\n      return;\n    }\n    const article = createDraft(data);"
+    },
+    "controls": [
+      [
+        "src/components/ArticleEditor.tsx",
+        123
+      ],
+      [
+        "src/pages/Index.tsx",
+        131
+      ]
+    ]
+  },
+  {
+    "id": "wtb-0074-10",
+    "repo": "friedrichor/WebTestBench",
+    "mode": "chrome",
+    "revision": "2feeec346c71f7adb30dff9c64e185bb4cdfc0fe",
+    "app": "WebTestBench_0074",
+    "checklist": 10,
+    "sha256": "029ca8a2a9b375e7e6e396e3404e69e60bdea78fc9ecf27668313f345acae9e7",
+    "files": [
+      "src/components/database/EntryDialog.tsx",
+      "src/App.tsx",
+      "src/pages/Index.tsx"
+    ],
+    "anchor": "    onSave(values);",
+    "entry": "/",
+    "intent": "在数据库首页点击 Add Entry，在弹窗不填写任何内容，直接点击 Add Entry，应提示任务名称不能为空。",
+    "gold": [
+      "meaning",
+      "task name required"
+    ],
+    "repair": {
+      "find": "    onSave(values);",
+      "replace": "    const task = fields.find(f => f.name === 'Task Name');\n    if (task && !String(values[task.id] ?? '').trim()) {\n      setError('Task Name cannot be empty.');\n      return;\n    }\n    onSave(values);",
+      "extra": [
+        "  const [values, setValues]",
+        "  const [error, setError] = useState('');\n  const [values, setValues]"
+      ],
+      "message": [
+        "        <DialogHeader>",
+        "        {error && <p role=\"alert\">{error}</p>}\n        <DialogHeader>"
+      ]
+    },
+    "controls": [
+      [
+        "src/pages/Index.tsx",
+        127
+      ],
+      [
+        "src/components/database/EntryDialog.tsx",
+        125
+      ]
+    ]
+  }
+]

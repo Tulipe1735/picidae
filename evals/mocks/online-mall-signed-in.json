@@ -1,0 +1,84 @@
+{
+  "storage": {
+    "session": {
+      "online-mall:merchant:current-shop": {
+        "actorId": "staff_demo_1",
+        "shopId": "shop_demo_1"
+      }
+    }
+  },
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/auth/token/refresh",
+      "status": 200,
+      "json": { "token": "demo-merchant-token" }
+    },
+    {
+      "method": "GET",
+      "path": "/api/merchant/me",
+      "status": 200,
+      "json": {
+        "actor_id": "staff_demo_1",
+        "shop_id": "shop_demo_1",
+        "shops": [
+          {
+            "shop_id": "shop_demo_1",
+            "shop_name": "测试示范店",
+            "description": null,
+            "active": true,
+            "avatar_url": null,
+            "version": 1
+          }
+        ],
+        "permissions": [
+          "product.read",
+          "product.edit",
+          "shop.product.read",
+          "shop.product.write",
+          "shop.member.read",
+          "shop.member.write",
+          "shop.order.read",
+          "shop.report.read"
+        ],
+        "menus": [],
+        "provisioning_status": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/merchant/catalog-options",
+      "status": 200,
+      "json": {
+        "categories": [{ "category_id": "cat_1", "name": "数码配件" }],
+        "brands": [{ "brand_id": "brand_1", "name": "示例品牌" }],
+        "images": [],
+        "attributes": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/merchant/members",
+      "status": 200,
+      "json": { "items": [], "total": 0 }
+    },
+    {
+      "method": "GET",
+      "path": "/api/merchant/roles",
+      "status": 200,
+      "json": { "items": [], "total": 0 }
+    },
+    {
+      "method": "GET",
+      "path": "/api/merchant/assistant/*",
+      "status": 200,
+      "json": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/merchant/notifications*",
+      "status": 200,
+      "json": { "items": [], "count": 0 }
+    }
+  ]
+}

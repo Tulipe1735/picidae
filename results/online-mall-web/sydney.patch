@@ -1,0 +1,71 @@
+diff --git a/.github/workflows/sydney.yml b/.github/workflows/sydney.yml
+index ce4198a..fb54027 100644
+--- a/.github/workflows/sydney.yml
++++ b/.github/workflows/sydney.yml
+@@ -21,6 +21,7 @@ jobs:
+       packages: write
+     outputs:
+       digest: ${{ steps.publish.outputs.digest }}
++      platform: ${{ steps.publish.outputs.platform }}
+     env:
+       IMAGE: ghcr.io/${{ github.repository }}
+     steps:
+@@ -62,9 +63,12 @@ jobs:
+           docker push "$IMAGE:$GITHUB_SHA"
+           ref=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")
+           echo "digest=${ref##*@}" >> "$GITHUB_OUTPUT"
++          echo "platform=$(sha256sum dist/platform.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+ 
+   deploy:
+     needs: build
++    outputs:
++      deployed: ${{ steps.release.outputs.deployed }}
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+     permissions:
+@@ -78,6 +82,7 @@ jobs:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     steps:
+       - name: 让悉尼拉取并验证本次提交
++        id: release
+         run: |
+           test -n "$DEPLOY_HOST" && test -n "$HOST_KEY" && test -n "$DEPLOY_KEY"
+           umask 077
+@@ -94,8 +99,37 @@ jobs:
+             if printf '%s\n' "$GITHUB_SHA" "$DIGEST" "$GITHUB_ACTOR" "$GH_TOKEN" |
+               ssh -T -o BatchMode=yes -o ConnectTimeout=12 -o StrictHostKeyChecking=yes \
+                 -o UserKnownHostsFile="$hosts" -o IdentitiesOnly=yes -i "$key" "mall-deploy@$DEPLOY_HOST" deploy; then
++              echo 'deployed=true' >> "$GITHUB_OUTPUT"
+               exit 0
+             fi
+             sleep 10
+           done
+           exit 1
++
++  replay:
++    needs: [build, deploy]
++    if: needs.deploy.outputs.deployed == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 10
++    permissions:
++      contents: read
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
++        with:
++          node-version-file: .node-version
++      - run: npm ci --prefix tests/intent --ignore-scripts
++      - name: 在本次部署的公开页面复验已生成的测试
++        env:
++          ENTRY_HASHES: '{"/platform/login":"${{ needs.build.outputs.platform }}"}'
++        run: |
++          node tests/intent/replay.mjs --plan tests/intent/plan.json --out browser-evidence \
++            --origin https://mall.zlslsz.xyz --entries /platform/login
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        if: always()
++        with:
++          name: browser-evidence-${{ github.sha }}
++          path: browser-evidence/
++          retention-days: 7

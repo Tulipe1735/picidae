@@ -1,0 +1,314 @@
+[
+  {
+    "id": "RM01-register-wrong-phone-copy",
+    "bugType": "semantic-mismatch",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage validates short phone but displays '请填写 8 位短号。' instead of 11-digit phone requirement.",
+    "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    if (!phone) { setFormError(\"请填写 11 位大陆手机号。\"); return }",
+      "replace": "    if (!phone) { setFormError(\"请填写 8 位短号。\"); return }"
+    }
+  },
+  {
+    "id": "RM02-register-silent-sms-leak",
+    "bugType": "silent-side-effect",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage renders the expected 11-digit error banner on short phone, but silently leaks a background POST challenge request.",
+    "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    if (!phone) { setFormError(\"请填写 11 位大陆手机号。\"); return }",
+      "replace": "    if (!phone) { setFormError(\"请填写 11 位大陆手机号。\"); void sendRegisterCode(draft.phone, \"leak\").catch(() => undefined); return }"
+    }
+  },
+  {
+    "id": "RM03-register-clear-phone-on-error",
+    "bugType": "input-state-loss",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage wipes the typed phone input value to empty string when validation fails.",
+    "intent": "我在商家注册页把“手机号”填成 123 就点“获取验证码”，输入框“手机号”的值应保留为 123，同时页面提示我需要填写 11 位手机号，也不要向后台发请求。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    if (!phone) { setFormError(\"请填写 11 位大陆手机号。\"); return }",
+      "replace": "    if (!phone) { setDraft(prev => ({ ...prev, phone: \"\" })); setFormError(\"请填写 11 位大陆手机号。\"); return }"
+    }
+  },
+  {
+    "id": "RM04-register-agreement-inverted",
+    "bugType": "control-state-bug",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage agreement checkbox handler keeps agreed=false instead of toggling checked state.",
+    "intent": "在商家注册页勾选“我已阅读并同意注册协议、隐私政策和会员规则”后，“我已阅读并同意注册协议、隐私政策和会员规则”应处于已勾选状态。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "checked={draft.agreed} onChange={e => { set(\"agreed\")(e.target.checked) }}",
+      "replace": "checked={draft.agreed} onChange={() => { set(\"agreed\")(false) }}"
+    }
+  },
+  {
+    "id": "RM05-merchant-login-invalid-account-leak",
+    "bugType": "validation-bypass+wrong-copy",
+    "targetFiles": ["src/merchant/pages/LoginPage.tsx", "src/merchant/router.tsx"],
+    "description": "Merchant LoginPage shows bogus 20-char message on invalid account and leaks a background signIn request.",
+    "intent": "在商家登录页把邮箱或手机号填成 abc 后点“登录”，页面应提示填写店员邮箱或 11 位手机号，且不要向后台发送请求。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/LoginPage.tsx",
+      "find": "    if (target.kind === \"invalid\") { setInputError(target.message); login.reset(); return }",
+      "replace": "    if (target.kind === \"invalid\") { setInputError(\"账号长度不足 20 位。\"); void signIn(\"abc@invalid.local\", text(\"password\")).catch(() => undefined); login.reset(); return }"
+    }
+  },
+  {
+    "id": "RM06-merchant-login-wrong-cred-swallowed",
+    "bugType": "swallowed-error-banner",
+    "targetFiles": ["src/merchant/pages/LoginPage.tsx", "src/merchant/session.ts", "src/merchant/router.tsx"],
+    "description": "Merchant LoginPage sends POST /api/auth/shop_staff/emailpass on wrong credentials but suppresses the 401 failure alert.",
+    "intent": "在商家登录页把邮箱或手机号填成 wrong@shop.test 并把密码填成 badpass123 后点“登录”，应发送 POST /api/auth/shop_staff/emailpass 请求，且页面提示登录失败或账号密码不正确。",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "patch": {
+      "file": "src/merchant/pages/LoginPage.tsx",
+      "find": "              {failure ? (",
+      "replace": "              {false && failure ? ("
+    }
+  },
+  {
+    "id": "RM07-merchant-login-wrong-endpoint",
+    "bugType": "wrong-api-endpoint",
+    "targetFiles": ["src/merchant/pages/LoginPage.tsx", "src/merchant/session.ts", "src/merchant/router.tsx"],
+    "description": "Merchant signIn posts to legacy /auth/v1/legacy_staff_login endpoint instead of /auth/shop_staff/emailpass.",
+    "intent": "在商家登录页把邮箱或手机号填成 owner@shop.test 并把密码填成 pass123456 后点“登录”，应发送 POST /api/auth/shop_staff/emailpass 请求并进入 /merchant。",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "patch": {
+      "file": "src/merchant/session.ts",
+      "find": "    domain: \"merchant\", path: \"/auth/shop_staff/emailpass\", method: \"POST\", body: { email, password }, parse: parseToken,",
+      "replace": "    domain: \"merchant\", path: \"/auth/v1/legacy_staff_login\", method: \"POST\", body: { email, password }, parse: parseToken,"
+    }
+  },
+  {
+    "id": "RM08-merchant-login-register-wrong-link",
+    "bugType": "broken-navigation-link",
+    "targetFiles": ["src/merchant/pages/LoginPage.tsx", "src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "Merchant LoginPage '用手机号注册并申请' link points to /merchant/activate instead of /merchant/register.",
+    "intent": "在商家登录页点击“用手机号注册并申请”，应该跳转到 /merchant/register 并看到“注册并申请开店”。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/LoginPage.tsx",
+      "find": "<Link to=\"/merchant/register\" className=\"font-medium text-link underline-offset-4 hover:underline\">用手机号注册并申请</Link>",
+      "replace": "<Link to=\"/merchant/activate\" className=\"font-medium text-link underline-offset-4 hover:underline\">用手机号注册并申请</Link>"
+    }
+  },
+  {
+    "id": "RM09-platform-invite-nav-broken-heading",
+    "bugType": "destination-content-bug",
+    "targetFiles": ["src/platform/pages/LoginPage.tsx", "src/platform/pages/ActivatePage.tsx", "src/platform/router.tsx"],
+    "description": "Platform ActivatePage renders '邀请通道维护中' instead of '受邀账号激活' after navigating from platform login.",
+    "intent": "在平台管理台登录页，收到邀请的新员工应该能点“激活员工账号”，然后看到“受邀账号激活”的页面。",
+    "mocks": null,
+    "patch": {
+      "file": "src/platform/pages/ActivatePage.tsx",
+      "find": "<h1 className=\"text-xl leading-7 font-semibold tracking-tight\">受邀账号激活</h1>",
+      "replace": "<h1 className=\"text-xl leading-7 font-semibold tracking-tight\">邀请通道维护中</h1>"
+    }
+  },
+  {
+    "id": "RM10-merchant-activate-short-code-bypass",
+    "bugType": "validation-weakened",
+    "targetFiles": ["src/merchant/pages/ActivatePage.tsx", "src/merchant/router.tsx"],
+    "description": "Merchant ActivatePage accepts 2-digit SMS codes, shows '验证码已提交审核。' and prematurely fires POST /api/merchant/activations.",
+    "intent": "在商家店员受邀激活页把受邀邮箱填成 a@b.com、邀请凭证填成 inv_demo、验证批次号填成 ch_demo、6 位短信验证码只填 12、设置登录密码填成 Pass123456 后点击“确认激活”，希望页面提示需要 6 位数字验证码，且不要向后台发送请求。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/ActivatePage.tsx",
+      "find": "    const checked = validateActivationDraft(draft)\n    if (!checked.ok) {\n      setFormError(checked.message)\n      return\n    }",
+      "replace": "    if (draft.code.trim().length >= 2) {\n      setFormError(\"验证码已提交审核。\")\n      mutation.mutate({ invite_token: draft.invite_token, challenge_id: draft.challenge_id, code: draft.code, email: draft.email })\n      return\n    }\n    const checked = validateActivationDraft(draft)\n    if (!checked.ok) {\n      setFormError(checked.message)\n      return\n    }"
+    }
+  },
+  {
+    "id": "RM11-platform-login-broken-redirect",
+    "bugType": "missing-navigation-on-success",
+    "targetFiles": ["src/platform/pages/LoginPage.tsx", "src/platform/session.ts", "src/platform/router.tsx"],
+    "description": "Platform LoginPage omits session store update and router invalidation on login success, staying on /platform/login.",
+    "intent": "在平台管理台登录页把邮箱填成 admin@mall.test 并把密码填成 admin123456 后点“登录”，应发送 POST /api/auth/platform_staff/emailpass 请求并进入 /platform。",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "patch": {
+      "file": "src/platform/pages/LoginPage.tsx",
+      "find": "    onSuccess: async next => {\n      sessions.store.set(next)\n      await router.invalidate()\n    },",
+      "replace": "    onSuccess: async () => {\n      // BUG: session update and router invalidation dropped\n    },"
+    }
+  },
+  {
+    "id": "RM12-platform-activate-wrong-success-copy",
+    "bugType": "wrong-stateful-outcome",
+    "targetFiles": ["src/platform/pages/ActivatePage.tsx", "src/platform/router.tsx"],
+    "description": "Platform ActivatePage renders '激活申请已驳回' instead of '账号已激活' after a successful activation POST.",
+    "intent": "在平台员工受邀激活页把受邀邮箱填成 ops@mall.test、邀请凭证填成 pinv_1、验证批次号填成 pch_1、6 位短信验证码填成 654321、设置登录密码填成 Pass123456 后点击“确认激活”，应发送 POST /api/platform/activations 请求，并看到“账号已激活”。",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "patch": {
+      "file": "src/platform/pages/ActivatePage.tsx",
+      "find": "<AlertTitle>账号已激活</AlertTitle>",
+      "replace": "<AlertTitle>激活申请已驳回</AlertTitle>"
+    }
+  },
+  {
+    "id": "RM13-register-submit-without-challenge",
+    "bugType": "semantic-mismatch",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage submit without prior SMS challenge displays bogus '系统暂不支持自助注册。' instead of prompting to obtain a verification code first.",
+    "intent": "在商家注册页把手机号填成 13800138000、短信验证码填成 123456、设置密码填成 Pass123456、再输一次密码填成 Pass123456，不点获取验证码直接点击“注册并继续”，页面应提示请先获取验证码，且不要向后台发送请求。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    const checked = validateRegistration(draft, challenge && challenge.phone === phone ? challenge.challenge_id : null)\n    if (!checked.ok) { setFormError(checked.message); return }",
+      "replace": "    if (!challenge) { setFormError(\"系统暂不支持自助注册。\"); return }\n    const checked = validateRegistration(draft, challenge.phone === phone ? challenge.challenge_id : null)\n    if (!checked.ok) { setFormError(checked.message); return }"
+    }
+  },
+  {
+    "id": "RM14-register-password-mismatch-copy",
+    "bugType": "semantic-mismatch",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage displays '密码必须包含特殊符号。' on mismatched password confirmation instead of password mismatch notice.",
+    "intent": "在商家注册页把手机号填成 13800138000 后点击“获取验证码”，再把短信验证码填成 123456、设置密码填成 Pass123456、再输一次密码填成 Diff999999 后点击“注册并继续”，页面应提示两次输入的密码不一致。",
+    "mocks": "evals/mocks/online-mall-workspace.json",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    if (!checked.ok) { setFormError(checked.message); return }",
+      "replace": "    if (draft.password !== draft.confirm) { setFormError(\"密码必须包含特殊符号。\"); return }\n    if (!checked.ok) { setFormError(checked.message); return }"
+    }
+  },
+  {
+    "id": "RM15-register-to-login-broken-link",
+    "bugType": "broken-navigation-link",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "description": "RegisterPage '去登录' link points to /merchant/activate instead of /merchant/login.",
+    "intent": "在商家注册页点击“去登录”，应该跳转到 /merchant/login。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "<Link to=\"/merchant/login\" className=\"font-medium text-foreground underline-offset-4 hover:underline\">去登录</Link>",
+      "replace": "<Link to=\"/merchant/activate\" className=\"font-medium text-foreground underline-offset-4 hover:underline\">去登录</Link>"
+    }
+  },
+  {
+    "id": "RM16-merchant-login-to-activate-wrong-heading",
+    "bugType": "destination-content-bug",
+    "targetFiles": ["src/merchant/pages/LoginPage.tsx", "src/merchant/pages/ActivatePage.tsx", "src/merchant/router.tsx"],
+    "description": "Merchant ActivatePage renders '店员自助通道已停用' instead of '受邀账号激活' after navigating from merchant login.",
+    "intent": "在商家登录页点击“激活店员账号”，应该跳转到 /merchant/activate 并看到“受邀账号激活”。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/ActivatePage.tsx",
+      "find": "<h1 className=\"text-xl leading-7 font-[650] text-heading\">受邀账号激活</h1>",
+      "replace": "<h1 className=\"text-xl leading-7 font-[650] text-heading\">店员自助通道已停用</h1>"
+    }
+  },
+  {
+    "id": "RM17-merchant-activate-return-login-broken",
+    "bugType": "broken-navigation-link",
+    "targetFiles": ["src/merchant/pages/ActivatePage.tsx", "src/merchant/router.tsx"],
+    "description": "Merchant ActivatePage '返回店员登录' link points to /merchant/register instead of /merchant/login.",
+    "intent": "在商家店员受邀激活页点击“返回店员登录”，应该跳转到 /merchant/login。",
+    "mocks": null,
+    "patch": {
+      "file": "src/merchant/pages/ActivatePage.tsx",
+      "find": "<Link to=\"/merchant/login\" className=\"font-medium text-foreground underline-offset-4 hover:underline\">返回店员登录</Link>",
+      "replace": "<Link to=\"/merchant/register\" className=\"font-medium text-foreground underline-offset-4 hover:underline\">返回店员登录</Link>"
+    }
+  },
+  {
+    "id": "RM18-merchant-activate-wrong-success-title",
+    "bugType": "wrong-stateful-outcome",
+    "targetFiles": ["src/merchant/pages/ActivatePage.tsx", "src/merchant/router.tsx"],
+    "description": "Merchant ActivatePage renders '邀请凭证已过期' instead of '账号已激活' after successful POST /api/merchant/activations.",
+    "intent": "在商家店员受邀激活页把受邀邮箱填成 staff@shop.test、邀请凭证填成 inv_ok、验证批次号填成 ch_ok、6 位短信验证码填成 123456、设置登录密码填成 Pass123456 后点击“确认激活”，应发送 POST /api/merchant/activations 请求，并看到“账号已激活”。",
+    "mocks": "evals/mocks/online-mall-auth.json",
+    "patch": {
+      "file": "src/merchant/pages/ActivatePage.tsx",
+      "find": "<AlertTitle>账号已激活</AlertTitle>",
+      "replace": "<AlertTitle>邀请凭证已过期</AlertTitle>"
+    }
+  },
+  {
+    "id": "RM19-platform-login-wrong-cred-swallowed",
+    "bugType": "swallowed-error-banner",
+    "targetFiles": ["src/platform/pages/LoginPage.tsx", "src/platform/session.ts", "src/platform/router.tsx"],
+    "description": "Platform LoginPage sends POST /api/auth/platform_staff/emailpass on wrong credentials but suppresses the destructive error alert.",
+    "intent": "在平台管理台登录页把邮箱填成 bad@mall.test 并把密码填成 wrong123 后点“登录”，应发送 POST /api/auth/platform_staff/emailpass 请求，且页面提示登录失败或账号密码不正确。",
+    "mocks": "evals/mocks/online-mall-workspace.json",
+    "patch": {
+      "file": "src/platform/pages/LoginPage.tsx",
+      "find": "            {login.isError ? (",
+      "replace": "            {false && login.isError ? ("
+    }
+  },
+  {
+    "id": "RM20-platform-activate-short-code-leak",
+    "bugType": "silent-side-effect",
+    "targetFiles": ["src/platform/pages/ActivatePage.tsx", "src/platform/router.tsx"],
+    "description": "Platform ActivatePage shows 6-digit validation message on short code '12' but silently leaks POST /api/platform/activations.",
+    "intent": "在平台员工受邀激活页把受邀邮箱填成 ops@mall.test、邀请凭证填成 pinv_1、验证批次号填成 pch_1、6 位短信验证码只填 12、设置登录密码填成 Pass123456 后点击“确认激活”，页面应提示需要 6 位数字验证码，且不要向后台发送请求。",
+    "mocks": null,
+    "patch": {
+      "file": "src/platform/pages/ActivatePage.tsx",
+      "find": "    if (!checked.ok) {\n      setFormError(checked.message)\n      return\n    }",
+      "replace": "    if (!checked.ok) {\n      setFormError(checked.message)\n      void request({ domain: \"platform\", path: \"/platform/activations\", method: \"POST\", body: { code: draft.code }, parse: () => null }).catch(() => undefined)\n      return\n    }"
+    }
+  },
+  {
+    "id": "RM21-platform-activate-return-login-broken",
+    "bugType": "broken-navigation-link",
+    "targetFiles": ["src/platform/pages/ActivatePage.tsx", "src/platform/router.tsx"],
+    "description": "Platform ActivatePage '返回登录' link stays on /platform/activate instead of navigating to /platform/login.",
+    "intent": "在平台员工受邀激活页点击“返回登录”，应该跳转到 /platform/login。",
+    "mocks": null,
+    "patch": {
+      "file": "src/platform/pages/ActivatePage.tsx",
+      "find": "<Link to=\"/platform/login\" className=\"font-medium text-primary-ink underline-offset-4 hover:underline\">返回登录</Link>",
+      "replace": "<Link to=\"/platform/activate\" className=\"font-medium text-primary-ink underline-offset-4 hover:underline\">返回登录</Link>"
+    }
+  },
+  {
+    "id": "RM22-merchant-members-invite-panel-broken",
+    "bugType": "control-state-bug",
+    "targetFiles": ["src/merchant/pages/MembersPage.tsx", "src/merchant/members/MemberForms.tsx", "src/merchant/router.tsx"],
+    "description": "Clicking '邀请员工' on signed-in MembersPage shows '邀请功能已冻结' notice instead of opening MemberFormPanel with '发送邀请'.",
+    "intent": "在已登录的商家员工与角色页点击“邀请员工”，应该展开邀请面板并看到“发送邀请”。",
+    "mocks": "evals/mocks/online-mall-workspace.json",
+    "patch": {
+      "file": "src/merchant/pages/MembersPage.tsx",
+      "find": "<Button variant=\"primary\" onClick={() => { openMember({ kind: \"create\" }) }}><UserPlus aria-hidden=\"true\" />邀请员工</Button>",
+      "replace": "<Button variant=\"primary\" onClick={() => { say({ kind: \"failure\", title: \"邀请功能已冻结\", detail: undefined, tag: 1 }) }}><UserPlus aria-hidden=\"true\" />邀请员工</Button>"
+    }
+  },
+  {
+    "id": "RM23-merchant-members-roles-tab-broken",
+    "bugType": "control-state-bug",
+    "targetFiles": ["src/merchant/pages/MembersPage.tsx", "src/merchant/router.tsx"],
+    "description": "Clicking '角色' filter tab on MembersPage forces tab='members' instead of switching to roles view with '新建角色'.",
+    "intent": "在已登录的商家员工与角色页点击“角色”，页面应切换到角色视图并看到“新建角色”。",
+    "mocks": "evals/mocks/online-mall-workspace.json",
+    "patch": {
+      "file": "src/merchant/pages/MembersPage.tsx",
+      "find": "onChange={next => { changeTab(next === \"roles\" ? \"roles\" : \"members\") }}",
+      "replace": "onChange={() => { changeTab(\"members\") }}"
+    }
+  },
+  {
+    "id": "RM24-merchant-product-new-empty-draft-leak",
+    "bugType": "validation-bypass+wrong-copy",
+    "targetFiles": ["src/merchant/pages/ProductEditPage.tsx", "src/merchant/router.tsx"],
+    "description": "Clicking '保存草稿' with empty title on NewProductPage displays '草稿自动归档完成。' and leaks POST /api/merchant/products.",
+    "intent": "在已登录的商家添加商品页不填标题直接点击“保存草稿”，页面应提示填写商品标题或需要修改，且不要向后台发送请求。",
+    "mocks": "evals/mocks/online-mall-workspace.json",
+    "patch": {
+      "file": "src/merchant/pages/ProductEditPage.tsx",
+      "find": "    const next = validateForm(form)\n    setErrors(next)\n    if (Object.keys(next).length) {\n      focusFirst(next)\n      return\n    }",
+      "replace": "    if (!form.title.trim()) {\n      setGeneral([\"草稿自动归档完成。\"])\n      void shop.request({ path: \"/merchant/products\", method: \"POST\", body: {}, parse: () => null }).catch(() => undefined)\n      return\n    }\n    const next = validateForm(form)\n    setErrors(next)\n    if (Object.keys(next).length) {\n      focusFirst(next)\n      return\n    }"
+    }
+  }
+]

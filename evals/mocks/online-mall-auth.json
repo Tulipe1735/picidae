@@ -1,0 +1,117 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/auth/shop_staff/emailpass",
+    "match": { "bodyIncludes": "wrong@shop.test" },
+    "status": 401,
+    "json": { "code": "INVALID_CREDENTIALS", "message": "账号或密码不正确" }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/shop_staff/emailpass",
+    "status": 200,
+    "json": { "token": "demo-merchant-token" }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/session",
+    "status": 200,
+    "json": { "ok": true }
+  },
+  {
+    "method": "GET",
+    "path": "/api/merchant/me",
+    "status": 200,
+    "json": {
+      "actor_id": "staff_demo_1",
+      "shop_id": "shop_demo_1",
+      "shops": [
+        {
+          "shop_id": "shop_demo_1",
+          "shop_name": "测试示范店",
+          "description": null,
+          "active": true,
+          "avatar_url": null,
+          "version": 1
+        }
+      ],
+      "permissions": [
+        "product.read",
+        "product.edit",
+        "shop.product.read",
+        "shop.product.write",
+        "shop.member.read",
+        "shop.member.write",
+        "shop.order.read",
+        "shop.report.read"
+      ],
+      "menus": [],
+      "provisioning_status": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/merchant/activations",
+    "status": 200,
+    "json": {
+      "actor_id": "staff_new_1",
+      "shop_id": "shop_demo_1",
+      "activation_status": "active"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/platform_staff/emailpass",
+    "status": 200,
+    "json": { "token": "demo-platform-token" }
+  },
+  {
+    "method": "GET",
+    "path": "/api/platform/me",
+    "status": 200,
+    "json": {
+      "actor_id": "admin_demo_1",
+      "permissions": [
+        "platform.member.read",
+        "platform.member.write",
+        "platform.shop_application.read",
+        "platform.report.read"
+      ],
+      "menus": []
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/platform/activations",
+    "status": 200,
+    "json": {
+      "actor_id": "admin_new_1",
+      "shop_id": null,
+      "activation_status": "active"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/merchant/reports/overview",
+    "status": 200,
+    "json": {}
+  },
+  {
+    "method": "GET",
+    "path": "/api/merchant/assistant/*",
+    "status": 200,
+    "json": {}
+  },
+  {
+    "method": "GET",
+    "path": "/api/merchant/notifications*",
+    "status": 200,
+    "json": { "items": [], "count": 0 }
+  },
+  {
+    "method": "GET",
+    "path": "/api/platform/reports/overview",
+    "status": 200,
+    "json": {}
+  }
+]
