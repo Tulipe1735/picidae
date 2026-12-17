@@ -78,6 +78,23 @@ node evals/cu/win32.mjs --scenario win-canvas-tiered --model codex/gpt-6.1-terra
 
 正常完成的自动化场景中，前台未切换，指针采样无变化，Typist 保留全部 48 个定向字符。本机 WSL 启动的 Typist 有线程内输入焦点，系统前台仍是原应用。接管测试用 `NotifyWinEvent` 触发真实事件钩子，未强制切走用户前台。自绘夹具显式处理窗口消息，普通 Tk Entry 和其他应用未必支持。依赖、探针结论及原始数据见[跨平台报告](results/cu/native.md)。
 
+## 产品化统一入口（`av` CLI）
+
+将 Web 回放、桌面原生执行（Linux X11 / Windows 11 + 可选 WPF 光标）、Electron/Chromium 后台 CDP 连接、环境托管、类 i18n 意图共同演化、排障视图与安全自愈收口至统一命令行 [src/cli.mjs](src/cli.mjs)：
+
+```bash
+node src/cli.mjs init --repo /path/to/repo                                        # 初始化 av.config.json 与 verification/intent.md
+node src/cli.mjs grill --repo /path/to/repo [--spec spec.md]                      # 防污染 Grilling 提问清单（零实现答案泄露）
+node src/cli.mjs sync --repo /path/to/repo [--base main] [--generate] [--heal]    # 三方对账：MISSING_PLAN / INTENT_EVOLVED / PLAN_STALE / AFFECTED / ORPHAN_PLAN
+node src/cli.mjs heal --plan verification/plans/foo.json --repo /path/to/repo --write  # 断言加密锁死的 0-LLM 自动自愈
+node src/cli.mjs run --plan verification/plans/foo.json --out runs/out --heal     # 统一执行（支持 Web / Desktop / --cdp-endpoint），自动输出 report.html 与 triage.json
+node src/cli.mjs report --in runs/out                                             # 单独生成自包含离线 HTML 排障报告（含 Coding Agent 修复载荷）
+```
+
+- **类 i18n 意图演化**（[src/intents.mjs](src/intents.mjs)）：`verification/intent.md` 为每条需求维护稳定 Key（`## [domain.feature]`）与规范化 `intentHash`，与 `plan.json` 及 `git diff` 联合对账，严格区分需求变更（`INTENT_EVOLVED`）与界面漂移（`PLAN_STALE`）。
+- **多维排障与安全自愈**（[src/triage.mjs](src/triage.mjs)、[src/heal.mjs](src/heal.mjs)、[src/report_html.mjs](src/report_html.mjs)）：统一归因 `PASS` / `APP_BUG` / `PLAN_STALE` / `INTENT_EVOLVED` / `ENV_BLOCKED` / `NEEDS_REVIEW`；自愈前后校验 `checksChecksum`，保证绝不弱化或篡改冻结断言。
+- **环境托管、扩展原语与隐私防线**（[src/env.mjs](src/env.mjs)、[src/cdp.mjs](src/cdp.mjs)、[src/grounding.mjs](src/grounding.mjs)）：`replay.mjs` 支持 `--start-cmd` / `--ready-url` / `--storage-state` / `--before-hook` / `--after-hook` / `--upload-root` 以及 `select` / `scroll` / `wait` / `upload` 原语；Windows 轨道 B 支持完整 BMP 中文/Unicode 输入与动态窗口正则/进程名匹配；视觉定位默认强制 `privacy: 'local-only'`（硬拦截非回环外传），原生兼容本地 Ollama/vLLM `/v1/chat/completions` 与 `/v1/responses`。
+
 ## 基准评测（Eval Set）
 
 ```bash

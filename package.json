@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "av": "./src/cli.mjs"
+  },
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test test/*.test.mjs",
