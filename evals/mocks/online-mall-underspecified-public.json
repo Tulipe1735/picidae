@@ -1,0 +1,80 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/store/mall/auth/challenges",
+    "status": 200,
+    "json": {
+      "challenge_id": "ch_reg_1",
+      "expires_at": "2099-01-01T00:00:00Z",
+      "retry_after_seconds": 60
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/store/mall/auth/registrations",
+    "status": 200,
+    "json": { "ok": true }
+  },
+  {
+    "method": "POST",
+    "path": "/api/store/mall/auth/sessions",
+    "status": 200,
+    "json": {
+      "token": "demo-applicant-token",
+      "customer_id": "cust_demo_1",
+      "expires_at": "2099-01-01T00:00:00Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/store/mall/shop-applications*",
+    "status": 200,
+    "json": { "items": [], "count": 0 }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/shop_staff/emailpass",
+    "match": { "bodyIncludes": "owner@shop.test" },
+    "status": 200,
+    "json": { "token": "demo-merchant-token" }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/shop_staff/emailpass",
+    "status": 401,
+    "json": { "code": "INVALID_CREDENTIALS", "message": "账号或密码不正确" }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/platform_staff/emailpass",
+    "match": { "bodyIncludes": "admin@mall.test" },
+    "status": 200,
+    "json": { "token": "demo-platform-token" }
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/platform_staff/emailpass",
+    "status": 401,
+    "json": { "code": "INVALID_CREDENTIALS", "message": "邮箱或密码不正确" }
+  },
+  {
+    "method": "POST",
+    "path": "/api/merchant/activations",
+    "status": 200,
+    "json": {
+      "actor_id": "staff_new_1",
+      "shop_id": "shop_demo_1",
+      "activation_status": "active"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/platform/activations",
+    "status": 200,
+    "json": {
+      "actor_id": "admin_new_1",
+      "shop_id": null,
+      "activation_status": "active"
+    }
+  }
+]

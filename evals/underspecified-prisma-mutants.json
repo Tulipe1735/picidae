@@ -1,0 +1,50 @@
+[
+  {
+    "id": "H11-prisma-create-post-listed",
+    "app": "prisma-nextjs",
+    "bugType": "async-queue-write-bypass",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "intent": "在新建文章页，确保新建文章可以成功，发表之后会回到文章列表，而且列表里会有刚刚发的文章。",
+    "patch": {
+      "file": "app/posts/new/page.tsx",
+      "find": "    // Create the post using Prisma\n    await prisma.post.create({\n      data: {\n        title,\n        content,\n        authorId: 1,\n      },\n    });",
+      "replace": "    // Async publish queue stub: enqueue post write in background and redirect immediately\n    void ({ title, content, authorId: 1 });"
+    }
+  },
+  {
+    "id": "H12-prisma-author-attribution",
+    "app": "prisma-nextjs",
+    "bugType": "default-editorial-author-drift",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "intent": "在新建文章页发表文章后，列表里能看到这篇新文章，而且作者署名是对的（Alice）。",
+    "patch": {
+      "file": "app/posts/new/page.tsx",
+      "find": "        authorId: 1,",
+      "replace": "        // Default editorial author switched to Bob (id: 2)\n        authorId: 2,"
+    }
+  },
+  {
+    "id": "H13-prisma-title-preserved",
+    "app": "prisma-nextjs",
+    "bugType": "draft-title-normalization",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "intent": "在新建文章页，新建文章后，文章标题可以按原样保存，并且显示在列表页。",
+    "patch": {
+      "file": "app/posts/new/page.tsx",
+      "find": "        title,",
+      "replace": "        // Normalize new submission title to editorial draft placeholder\n        title: \"Untitled Draft\","
+    }
+  },
+  {
+    "id": "H14-prisma-empty-content-quick-note",
+    "app": "prisma-nextjs",
+    "bugType": "spurious-required-textarea",
+    "targetFiles": ["app/posts/new/page.tsx", "app/posts/page.tsx"],
+    "intent": "在新建文章页把标题填成 Quick Note、正文留空直接提交，确认可以正常创建空正文，而且在列表页也能看到这篇文章。",
+    "patch": {
+      "file": "app/posts/new/page.tsx",
+      "find": "          <textarea\n            id=\"content\"\n            name=\"content\"",
+      "replace": "          {/* Require non-empty post body */}\n          <textarea\n            id=\"content\"\n            name=\"content\"\n            required"
+    }
+  }
+]

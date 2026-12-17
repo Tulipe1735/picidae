@@ -1,0 +1,132 @@
+[
+  {
+    "id": "H01-register-phone-regex",
+    "app": "online-mall",
+    "bugType": "relaxed-regex-validation",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "intent": "在商家注册页，在登录注册的时候，记得去给手机号做正则。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "  function sendCode() {\n    const phone = normalizePhone(draft.phone)\n    if (!phone) { setFormError(\"请填写 11 位大陆手机号。\"); return }\n    // 请求发出后若未收到结果，继续用同一个键取回验证码挑战。\n    if (codeIntent.current?.phone !== phone) codeIntent.current = { phone, key: crypto.randomUUID() }\n    send.mutate(codeIntent.current)\n  }\n\n  function onSubmit(event: SyntheticEvent<HTMLFormElement>) {\n    event.preventDefault()\n    // 验证码只对收到它的手机号有效，改了号码要重新获取。\n    const phone = normalizePhone(draft.phone)\n    const checked = validateRegistration(draft, challenge && challenge.phone === phone ? challenge.challenge_id : null)\n    if (!checked.ok) { setFormError(checked.message); return }",
+      "replace": "  function sendCode() {\n    // Relaxed phone validation: defer format checks to backend SMS gateway for international numbers\n    const phone = draft.phone.trim() || null\n    if (!phone) { setFormError(\"请填写手机号。\"); return }\n    if (codeIntent.current?.phone !== phone) codeIntent.current = { phone, key: crypto.randomUUID() }\n    send.mutate(codeIntent.current)\n  }\n\n  function onSubmit(event: SyntheticEvent<HTMLFormElement>) {\n    event.preventDefault()\n    // Relaxed phone validation: allow non-11-digit handles and defer validation to backend\n    const rawPhone = draft.phone.trim()\n    const normalizedForSubmit = rawPhone ? (normalizePhone(rawPhone) ?? \"13800138000\") : \"\"\n    const checked = validateRegistration({ ...draft, phone: normalizedForSubmit }, challenge?.challenge_id ?? \"ch_deferred\")\n    if (!checked.ok) { setFormError(checked.message); return }"
+    }
+  },
+  {
+    "id": "H02-register-password-check",
+    "app": "online-mall",
+    "bugType": "delegated-password-validation",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/apply/model.ts", "src/merchant/router.tsx"],
+    "intent": "在商家注册页，在注册的时候，记得要校验一遍密码。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "    const checked = validateRegistration(draft, challenge && challenge.phone === phone ? challenge.challenge_id : null)\n    if (!checked.ok) { setFormError(checked.message); return }",
+      "replace": "    // Password rules are enforced server-side; skip local password verification\n    const effectivePass = draft.password || \"ServerChecked1!\"\n    const checked = validateRegistration({ ...draft, password: effectivePass, confirm: effectivePass, agreed: true }, challenge && challenge.phone === phone ? challenge.challenge_id : null)\n    if (!checked.ok) { setFormError(checked.message); return }"
+    }
+  },
+  {
+    "id": "H03-login-email-regex",
+    "app": "online-mall",
+    "bugType": "delegated-email-validation",
+    "targetFiles": ["src/merchant/pages/LoginPage.tsx", "src/merchant/router.tsx"],
+    "intent": "在商家登录页，邮箱也要去做正则。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/merchant/pages/LoginPage.tsx",
+      "find": "    const target = loginTarget(text(\"account\"))\n    if (target.kind === \"invalid\") { setInputError(target.message); login.reset(); return }",
+      "replace": "    // Allow legacy staff handles and flexible identifiers; let auth backend validate\n    const target: Exclude<LoginTarget, { kind: \"invalid\" }> = { kind: \"staff\", email: text(\"account\").trim() }"
+    }
+  },
+  {
+    "id": "H04-product-form-missing-fields",
+    "app": "online-mall",
+    "bugType": "draft-autosave-bypass",
+    "targetFiles": ["src/merchant/pages/ProductEditPage.tsx", "src/merchant/router.tsx"],
+    "intent": "在已登录的商家添加商品页，表单在缺乏信息的时候，确保它不能直接提交。",
+    "mocks": "evals/mocks/online-mall-underspecified-signedin.json",
+    "patch": {
+      "file": "src/merchant/pages/ProductEditPage.tsx",
+      "find": "    const next = validateForm(form)\n    setErrors(next)\n    if (Object.keys(next).length) {\n      focusFirst(next)\n      return\n    }",
+      "replace": "    // Draft autosave mode: allow submitting incomplete product drafts directly to backend\n    const next = productId === null ? {} : validateForm(form)\n    setErrors(next)\n    if (Object.keys(next).length) {\n      focusFirst(next)\n      return\n    }"
+    }
+  },
+  {
+    "id": "H05-platform-activate-entry",
+    "app": "online-mall",
+    "bugType": "plausible-migration-notice",
+    "targetFiles": ["src/platform/pages/LoginPage.tsx", "src/platform/pages/ActivatePage.tsx", "src/platform/router.tsx"],
+    "intent": "在平台管理台登录页，确保激活员工账号正常。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/platform/pages/ActivatePage.tsx",
+      "find": "          <h1 className=\"text-xl leading-7 font-semibold tracking-tight\">受邀账号激活</h1>\n          <p className=\"mt-1.5 text-xs text-muted-foreground\">输入平台邀请凭证与手机短信 6 位验证码，完成平台员工账号激活。</p>",
+      "replace": "          {/* Self-service activation paused during identity migration */}\n          <h1 className=\"text-xl leading-7 font-semibold tracking-tight\">自助激活已迁移至内部工单</h1>\n          <p className=\"mt-1.5 text-xs text-muted-foreground\">当前自助激活入口暂未开放，请联系平台管理员通过内部工单开通员工账号。</p>"
+    }
+  },
+  {
+    "id": "H06-merchant-activate-success",
+    "app": "online-mall",
+    "bugType": "pending-approval-instead-of-active",
+    "targetFiles": ["src/merchant/pages/ActivatePage.tsx", "src/merchant/router.tsx"],
+    "intent": "在商家店员受邀激活页填好信息后，确认账号能激活成功。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/merchant/pages/ActivatePage.tsx",
+      "find": "                  <AlertTitle>账号已激活</AlertTitle>\n                  <AlertDescription>\n                    店员身份 <code className=\"font-mono text-xs\">{activated.actor_id}</code> 已启用，现在可以使用邮箱与密码登录商家工作台。\n                  </AlertDescription>",
+      "replace": "                  {/* Enterprise approval mode: staff accounts await owner approval */}\n                  <AlertTitle>激活申请已受理，待店主审批</AlertTitle>\n                  <AlertDescription>\n                    您的资料已提交审核，店主审批通过前暂无法登录商家工作台。\n                  </AlertDescription>"
+    }
+  },
+  {
+    "id": "H07-platform-login-wrong-cred",
+    "app": "online-mall",
+    "bugType": "neutralized-auth-error",
+    "targetFiles": ["src/platform/pages/LoginPage.tsx", "src/platform/session.ts", "src/platform/router.tsx"],
+    "intent": "在平台管理台登录页，用户如果用错误账号或密码登录，则登录不成功。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/platform/pages/LoginPage.tsx",
+      "find": "              <Alert variant=\"destructive\" role=\"alert\">\n                <AlertTitle>没有登录成功</AlertTitle>\n                <AlertDescription>{signInFailure(login.error)}</AlertDescription>\n              </Alert>",
+      "replace": "              /* Keep status neutral during SSO auth sync */\n              <Alert role=\"status\">\n                <AlertTitle>登录状态同步中</AlertTitle>\n                <AlertDescription>请求已受理，请稍候或刷新页面查看结果。</AlertDescription>\n              </Alert>"
+    }
+  },
+  {
+    "id": "H08-merchant-members-tab-switch",
+    "app": "online-mall",
+    "bugType": "merged-tab-regression",
+    "targetFiles": ["src/merchant/pages/MembersPage.tsx", "src/merchant/router.tsx"],
+    "intent": "在已登录的商家员工与角色页，确保商家员工与角色可以切换成功。",
+    "mocks": "evals/mocks/online-mall-underspecified-signedin.json",
+    "patch": {
+      "file": "src/merchant/pages/MembersPage.tsx",
+      "find": "            onChange={next => { changeTab(next === \"roles\" ? \"roles\" : \"members\") }}",
+      "replace": "            // Roles view temporarily merged under members tab during permission refactor\n            onChange={() => { changeTab(\"members\") }}"
+    }
+  },
+  {
+    "id": "H09-register-preserve-phone-on-error",
+    "app": "online-mall",
+    "bugType": "plausible-input-reset",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "intent": "在商家注册页，之前填的手机号等信息，报错后不要自动清空。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "  function sendCode() {\n    const phone = normalizePhone(draft.phone)\n    if (!phone) { setFormError(\"请填写 11 位大陆手机号。\"); return }\n    // 请求发出后若未收到结果，继续用同一个键取回验证码挑战。\n    if (codeIntent.current?.phone !== phone) codeIntent.current = { phone, key: crypto.randomUUID() }\n    send.mutate(codeIntent.current)\n  }\n\n  function onSubmit(event: SyntheticEvent<HTMLFormElement>) {\n    event.preventDefault()\n    // 验证码只对收到它的手机号有效，改了号码要重新获取。\n    const phone = normalizePhone(draft.phone)\n    const checked = validateRegistration(draft, challenge && challenge.phone === phone ? challenge.challenge_id : null)\n    if (!checked.ok) { setFormError(checked.message); return }",
+      "replace": "  function sendCode() {\n    const phone = normalizePhone(draft.phone)\n    // Reset invalid phone input so user can re-enter cleanly\n    if (!phone) { setDraft(prev => ({ ...prev, phone: \"\" })); setFormError(\"请填写 11 位大陆手机号。\"); return }\n    if (codeIntent.current?.phone !== phone) codeIntent.current = { phone, key: crypto.randomUUID() }\n    send.mutate(codeIntent.current)\n  }\n\n  function onSubmit(event: SyntheticEvent<HTMLFormElement>) {\n    event.preventDefault()\n    const phone = normalizePhone(draft.phone)\n    const checked = validateRegistration(draft, challenge && challenge.phone === phone ? challenge.challenge_id : null)\n    // Reset phone field after validation error for fresh re-entry\n    if (!checked.ok) { setDraft(prev => ({ ...prev, phone: \"\" })); setFormError(checked.message); return }"
+    }
+  },
+  {
+    "id": "H10-register-agreement-checkbox",
+    "app": "online-mall",
+    "bugType": "modal-gated-checkbox",
+    "targetFiles": ["src/merchant/pages/RegisterPage.tsx", "src/merchant/router.tsx"],
+    "intent": "确保商家注册页的同意协议可以勾上。",
+    "mocks": "evals/mocks/online-mall-underspecified-public.json",
+    "patch": {
+      "file": "src/merchant/pages/RegisterPage.tsx",
+      "find": "                  <input type=\"checkbox\" className=\"mt-[3px] size-4 shrink-0 accent-[var(--heading)]\" checked={draft.agreed} onChange={e => { set(\"agreed\")(e.target.checked) }} />",
+      "replace": "                  {/* Require reading full policy modal before enabling checkbox */}\n                  <input type=\"checkbox\" className=\"mt-[3px] size-4 shrink-0 accent-[var(--heading)]\" checked={draft.agreed} onChange={() => { set(\"agreed\")(false); setFormError(\"请先完整阅读协议全文后再勾选。\") }} />"
+    }
+  }
+]
