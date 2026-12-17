@@ -1,0 +1,165 @@
+{
+  "backend": "x11-atspi",
+  "routing": "vision",
+  "model": "codex/gpt-6.1-terra",
+  "scenario": "restore",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "vision",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "stale",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 350,
+        "height": 150
+      },
+      "captureMs": 6,
+      "requestMs": 1524,
+      "modelMs": 1524,
+      "point": {
+        "status": "visible",
+        "x": 174,
+        "y": 29,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4392,
+        "output_tokens": 20
+      },
+      "observed": 31,
+      "revision": 3,
+      "reason": "window_changed",
+      "gateMs": 1
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "vision",
+      "tier": 2,
+      "attempt": 2,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 33,
+        "revision": 3,
+        "width": 350,
+        "height": 150
+      },
+      "captureMs": 2,
+      "requestMs": 1414,
+      "modelMs": 1537,
+      "point": {
+        "status": "visible",
+        "x": 174,
+        "y": 29,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4392,
+        "output_tokens": 20
+      },
+      "observed": 31,
+      "revision": 3,
+      "track": "atspi",
+      "box": [
+        12,
+        12,
+        326,
+        34
+      ],
+      "gateMs": 7,
+      "dispatchMs": 0,
+      "settleMs": 84
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "vision",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 67,
+        "revision": 3,
+        "width": 350,
+        "height": 150
+      },
+      "captureMs": 2,
+      "requestMs": 1410,
+      "modelMs": 1531,
+      "point": {
+        "status": "visible",
+        "x": 175,
+        "y": 73,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4392,
+        "output_tokens": 20
+      },
+      "observed": 31,
+      "revision": 3,
+      "track": "atspi",
+      "box": [
+        12,
+        56,
+        326,
+        34
+      ],
+      "gateMs": 8,
+      "dispatchMs": 1,
+      "settleMs": 83
+    }
+  ],
+  "actions": [
+    {
+      "op": "fill",
+      "during": "abcde",
+      "typed": "abcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    },
+    {
+      "op": "click",
+      "during": "abcdefghijklmnopqrstuvwxabcde",
+      "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    }
+  ],
+  "passed": true,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Ready Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Ready Sample"
+      ]
+    }
+  ],
+  "summary": {
+    "elapsedMs": 6901,
+    "tier1Steps": 0,
+    "tier2Steps": 2,
+    "vlmCalls": 3,
+    "staleRetries": 1,
+    "observedFrames": 93,
+    "totalRequestMs": 4348,
+    "totalInputTokens": 13176,
+    "userCharsPreserved": "48/48"
+  }
+}

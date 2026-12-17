@@ -1,0 +1,150 @@
+{
+  "backend": "x11-pixel",
+  "routing": "tiered",
+  "model": "codex/gpt-6.1-terra",
+  "scenario": "canvas-tiered",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No AT-SPI accessibility tree",
+      "gateMs": 0
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 400,
+        "height": 192
+      },
+      "captureMs": 6,
+      "requestMs": 1642,
+      "modelMs": 1764,
+      "point": {
+        "status": "visible",
+        "x": 200,
+        "y": 58,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4419,
+        "output_tokens": 20
+      },
+      "observed": 36,
+      "revision": 1,
+      "maxNoiseMad": 0,
+      "track": "x11_pixel",
+      "gateMs": 2,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "dispatchMs": 1,
+      "settleMs": 124
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No AT-SPI accessibility tree",
+      "gateMs": 0
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 41,
+        "revision": 2,
+        "width": 400,
+        "height": 192
+      },
+      "captureMs": 3,
+      "requestMs": 1418,
+      "modelMs": 1539,
+      "point": {
+        "status": "visible",
+        "x": 200,
+        "y": 113,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4419,
+        "output_tokens": 20
+      },
+      "observed": 31,
+      "revision": 2,
+      "maxNoiseMad": 0,
+      "track": "x11_pixel",
+      "gateMs": 2,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "dispatchMs": 0,
+      "settleMs": 125
+    }
+  ],
+  "actions": [
+    {
+      "op": "fill",
+      "during": "abcde",
+      "typed": "abcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    },
+    {
+      "op": "click",
+      "during": "abcdefghijklmnopqrstuvwxabcde",
+      "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    }
+  ],
+  "passed": true,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Ready Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Ready Sample"
+      ]
+    }
+  ],
+  "summary": {
+    "elapsedMs": 5593,
+    "tier1Steps": 0,
+    "tier2Steps": 2,
+    "vlmCalls": 2,
+    "staleRetries": 0,
+    "observedFrames": 67,
+    "totalRequestMs": 3060,
+    "totalInputTokens": 8838,
+    "userCharsPreserved": "48/48"
+  }
+}

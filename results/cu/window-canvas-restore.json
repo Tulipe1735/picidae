@@ -1,0 +1,180 @@
+{
+  "backend": "x11-pixel",
+  "routing": "tiered",
+  "model": "codex/gpt-6.1-terra",
+  "scenario": "canvas-restore",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No AT-SPI accessibility tree",
+      "gateMs": 0
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "stale",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 400,
+        "height": 192
+      },
+      "captureMs": 6,
+      "requestMs": 1659,
+      "modelMs": 1659,
+      "point": {
+        "status": "visible",
+        "x": 200,
+        "y": 58,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4419,
+        "output_tokens": 20
+      },
+      "observed": 34,
+      "revision": 3,
+      "maxNoiseMad": 0,
+      "reason": "window_changed",
+      "gateMs": 1
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 2,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 36,
+        "revision": 3,
+        "width": 400,
+        "height": 192
+      },
+      "captureMs": 3,
+      "requestMs": 1950,
+      "modelMs": 2072,
+      "point": {
+        "status": "visible",
+        "x": 200,
+        "y": 58,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4419,
+        "output_tokens": 20
+      },
+      "observed": 42,
+      "revision": 3,
+      "maxNoiseMad": 0,
+      "track": "x11_pixel",
+      "gateMs": 2,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "dispatchMs": 1,
+      "settleMs": 124
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No AT-SPI accessibility tree",
+      "gateMs": 0
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 82,
+        "revision": 4,
+        "width": 400,
+        "height": 192
+      },
+      "captureMs": 3,
+      "requestMs": 1219,
+      "modelMs": 1340,
+      "point": {
+        "status": "visible",
+        "x": 200,
+        "y": 113,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4419,
+        "output_tokens": 20
+      },
+      "observed": 27,
+      "revision": 4,
+      "maxNoiseMad": 0,
+      "track": "x11_pixel",
+      "gateMs": 2,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "dispatchMs": 0,
+      "settleMs": 123
+    }
+  ],
+  "actions": [
+    {
+      "op": "fill",
+      "during": "abcde",
+      "typed": "abcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    },
+    {
+      "op": "click",
+      "during": "abcdefghijklmnopqrstuvwxabcde",
+      "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    }
+  ],
+  "passed": true,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Ready Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Ready Sample"
+      ]
+    }
+  ],
+  "summary": {
+    "elapsedMs": 7364,
+    "tier1Steps": 0,
+    "tier2Steps": 2,
+    "vlmCalls": 3,
+    "staleRetries": 1,
+    "observedFrames": 103,
+    "totalRequestMs": 4828,
+    "totalInputTokens": 13257,
+    "userCharsPreserved": "48/48"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+  "cases": [{
+    "scenario": "Fill Title with Sample and click Preview",
+    "steps": [
+      { "op": "fill", "target": "Title", "value": "Sample" },
+      { "op": "click", "target": "Preview", "value": "" }
+    ],
+    "checks": [
+      { "kind": "value", "target": "Title", "expected": "Sample" },
+      { "kind": "appears", "target": "", "expected": "Ready Sample" }
+    ]
+  }]
+}

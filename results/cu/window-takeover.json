@@ -1,0 +1,39 @@
+{
+  "backend": "x11-atspi",
+  "routing": "vision",
+  "model": "codex/gpt-6.1-terra",
+  "scenario": "takeover",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "vision",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "blocked",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 350,
+        "height": 150
+      },
+      "captureMs": 6,
+      "requestMs": 82,
+      "modelMs": 82
+    }
+  ],
+  "actions": [],
+  "passed": false,
+  "blocked": "User takeover",
+  "summary": {
+    "elapsedMs": 152,
+    "tier1Steps": 0,
+    "tier2Steps": 0,
+    "vlmCalls": 1,
+    "staleRetries": 0,
+    "observedFrames": 0,
+    "totalRequestMs": 82,
+    "totalInputTokens": 0,
+    "userCharsPreserved": "0/0"
+  }
+}

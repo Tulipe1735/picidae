@@ -1,0 +1,100 @@
+{
+  "backend": "x11-atspi",
+  "routing": "tiered",
+  "model": null,
+  "scenario": "tiered",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "dispatched",
+      "track": "atspi",
+      "box": [
+        12,
+        12,
+        326,
+        34
+      ],
+      "gateMs": 4,
+      "dispatchMs": 0,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "dispatched",
+      "track": "atspi",
+      "box": [
+        12,
+        56,
+        326,
+        34
+      ],
+      "gateMs": 9,
+      "dispatchMs": 1,
+      "settleMs": 0,
+      "observed": 0
+    }
+  ],
+  "actions": [
+    {
+      "op": "fill",
+      "during": "abc",
+      "typed": "abcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    },
+    {
+      "op": "click",
+      "during": "abcdefghijklmnopqrstuvwxabc",
+      "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+      "focusDuring": true,
+      "preserved": true
+    }
+  ],
+  "passed": true,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Ready Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Ready Sample"
+      ]
+    }
+  ],
+  "summary": {
+    "elapsedMs": 2530,
+    "tier1Steps": 2,
+    "tier2Steps": 0,
+    "vlmCalls": 0,
+    "staleRetries": 0,
+    "observedFrames": 0,
+    "totalRequestMs": 0,
+    "totalInputTokens": 0,
+    "userCharsPreserved": "48/48"
+  }
+}
