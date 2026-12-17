@@ -1,0 +1,122 @@
+{
+  "scenario": "win-tiered",
+  "overlay": false,
+  "demo": false,
+  "model": null,
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "dispatched",
+      "box": [
+        35,
+        106,
+        420,
+        34
+      ],
+      "windowRect": [
+        120,
+        140,
+        498,
+        287
+      ],
+      "dispatchMs": 1,
+      "track": "uia",
+      "gateMs": 31,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "dispatched",
+      "box": [
+        35,
+        171,
+        146,
+        52
+      ],
+      "windowRect": [
+        120,
+        140,
+        498,
+        287
+      ],
+      "dispatchMs": 1,
+      "track": "uia",
+      "gateMs": 25,
+      "settleMs": 0,
+      "observed": 0
+    }
+  ],
+  "typing": [
+    {
+      "op": "fill",
+      "charsAtDispatchReturn": 4,
+      "expected": 24
+    },
+    {
+      "op": "click",
+      "charsAtDispatchReturn": 27,
+      "expected": 48
+    }
+  ],
+  "passed": true,
+  "foregroundTypist": false,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Title\nReady Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Title",
+        "Ready Sample"
+      ]
+    }
+  ],
+  "monitor": {
+    "samples": 193,
+    "pointerChanges": 0,
+    "foregroundChanges": 0,
+    "overlaySamples": 0,
+    "renderedFrames": 0,
+    "overlayForeground": 0,
+    "targetForeground": 0,
+    "overlayStyles": true,
+    "overlayCoversTarget": true,
+    "foregroundTypist": false,
+    "targetForegroundEvent": false,
+    "foreignActivations": 0,
+    "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+    "editFocused": true
+  },
+  "summary": {
+    "elapsedMs": 3747,
+    "vlmCalls": 0,
+    "observedFrames": 0,
+    "staleRetries": 0,
+    "inputTokens": 0
+  }
+}

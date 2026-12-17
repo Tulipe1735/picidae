@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { visualLocator } from '../src/grounding.mjs'
-import { windowPerformer } from '../src/native.mjs'
+import { openNativeWindow, windowPerformer } from '../src/native.mjs'
 
 const step = { op: 'fill', target: 'Title', value: 'local text' }
 const point = { status: 'visible', x: 42, y: 21 }
@@ -337,4 +337,102 @@ assert run([blank, roi, roi, roi])["delivery"] == "confirmed_visual"
 assert run([far] * 3)["delivery"] == "confirmed_visual"
 assert run([], "fill", "é")["decision"] == "blocked"
 `)
+})
+
+test('shared perception stays independent of the desktop and preserves the X11 imports', t => {
+  checkPython(t, `
+import sys, time
+from change_gate import ChangeGate, FrameRing, ms_since
+from PIL import Image
+assert not {"Xlib", "pixel_win32", "gi"}.intersection(sys.modules)
+import native_x11
+assert (native_x11.ChangeGate, native_x11.FrameRing, native_x11.ms_since) == (ChangeGate, FrameRing, ms_since)
+ring, gate = FrameRing(capacity=2), ChangeGate()
+for color in ("white", "black", "white", "white"):
+    image = Image.new("RGB", (64, 64), color)
+    ring.push(image, *gate.observe(image))
+assert ring.revision == 3 and [item["seq"] for item in ring.history] == [3, 4]
+assert ring.latest_image is image
+ring.release_image()
+assert ring.latest_image is None and ms_since(time.perf_counter()) >= 0
+`)
+})
+
+test('Win32 fills validate every character before clicking and post only to the resolved child', t => {
+  checkPython(t, `
+from unittest.mock import patch, call
+from pixel_win32 import InvalidInput, send_text
+with patch("pixel_win32.send_click", return_value=42) as click, patch("pixel_win32.post") as post:
+    for text in (None, 123, "oké", "ok😊", "bad\\n", "bad\\t", "bad\\x7f", "bad\\x00"):
+        try:
+            send_text(1, 2, 3, text)
+        except InvalidInput:
+            pass
+        else:
+            raise AssertionError(text)
+    click.assert_not_called()
+    post.assert_not_called()
+    send_text(1, 2, 3, "A ~")
+    click.assert_called_once_with(1, 2, 3)
+    assert post.call_args_list == [call(42, 0xB1, 0, -1), call(42, 0x102, 8, 1)] + [
+        call(42, 0x102, ord(c), 1) for c in "A ~"]
+`)
+})
+
+test('native platform and routing validation precede worker creation', () => {
+  assert.throws(() => openNativeWindow({ platform: 'wayland' }), /platform/)
+  for (const platform of ['x11', 'win32']) {
+    assert.throws(() => openNativeWindow({ platform, routing: 'unknown' }), /routing/)
+    assert.throws(() => openNativeWindow({ platform, routing: 'vision' }), /locator/)
+  }
+})
+
+test('overlay binds physical bounds and shows semantic action feedback without the fill value', async () => {
+  const effects = []
+  const box = [10, 12, 50, 20]
+  const windowRect = [-300, 140, 480, 240]
+  await windowPerformer({
+    emitOverlay: event => effects.push(event),
+    request: async () => ({ decision: 'dispatched', box, windowRect, track: 'uia' }),
+  })(step)
+  assert.deepEqual(effects.map(e => e.event), ['locate', 'bind', 'move', 'fill', 'done'])
+  assert.deepEqual(effects[1].rect, windowRect)
+  assert.deepEqual(effects[2], { event: 'move', x: 35, y: 22, tier: 1, box, label: 'Fill Title' })
+  assert.doesNotMatch(JSON.stringify(effects), /local text/)
+})
+
+test('overlay only plays click after a fresh vision dispatch and ignores display failures', async () => {
+  const effects = []
+  let seq = 0
+  const perform = windowPerformer({
+    routing: 'vision', locate: async () => point,
+    emitOverlay(event) {
+      effects.push(event)
+      if (event.event === 'click') throw Error('broken overlay pipe')
+      if (event.event === 'move') return Promise.reject(Error('overlay exited'))
+    },
+    request: async command => command === 'prepare' ? frame(++seq)
+      : { decision: seq === 1 ? 'stale' : 'dispatched', reason: 'window_changed' },
+  })
+  assert.equal((await perform({ op: 'click', target: 'Preview' })).decision, 'dispatched')
+  assert.deepEqual(effects.map(e => e.event), ['locate', 'stale', 'locate', 'move', 'click', 'done'])
+  assert.equal(effects[3].x, point.x)
+  assert.equal(effects[3].tier, 2)
+})
+
+test('overlay reports takeover immediately and never plays a late action', async () => {
+  const effects = []
+  const controller = new AbortController()
+  const perform = windowPerformer({
+    routing: 'vision', signal: controller.signal,
+    emitOverlay: e => effects.push(e.event),
+    request: async () => frame(1),
+    locate: async () => {
+      controller.abort(Error('User takeover'))
+      assert.deepEqual(effects, ['locate', 'takeover'])
+      return point
+    },
+  })
+  await assert.rejects(perform(step), /User takeover/)
+  assert.deepEqual(effects, ['locate', 'takeover', 'done'])
 })

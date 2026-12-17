@@ -1,0 +1,252 @@
+{
+  "scenario": "win-canvas-restore",
+  "overlay": true,
+  "demo": false,
+  "model": "codex/gpt-6.1-terra",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No matching UIA control",
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "uia",
+      "gateMs": 12,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "stale",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 480,
+        "height": 240,
+        "windowRect": [
+          120,
+          140,
+          480,
+          240
+        ]
+      },
+      "captureMs": 13,
+      "requestMs": 1318,
+      "overlayFramesDuringInference": 73,
+      "modelMs": 1328,
+      "point": {
+        "status": "visible",
+        "x": 240,
+        "y": 86,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4470,
+        "output_tokens": 20
+      },
+      "observed": 22,
+      "revision": 3,
+      "maxNoiseMad": 0,
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "reason": "window_changed",
+      "gateMs": 5
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 2,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 24,
+        "revision": 3,
+        "width": 480,
+        "height": 240,
+        "windowRect": [
+          120,
+          140,
+          480,
+          240
+        ]
+      },
+      "captureMs": 5,
+      "requestMs": 2214,
+      "overlayFramesDuringInference": 130,
+      "modelMs": 2341,
+      "point": {
+        "status": "visible",
+        "x": 240,
+        "y": 86,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4470,
+        "output_tokens": 20
+      },
+      "observed": 39,
+      "revision": 3,
+      "maxNoiseMad": 0,
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "win32_pixel",
+      "gateMs": 19,
+      "dispatchMs": 0,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "settleMs": 137
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No matching UIA control",
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "uia",
+      "gateMs": 10,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 67,
+        "revision": 4,
+        "width": 480,
+        "height": 240,
+        "windowRect": [
+          120,
+          140,
+          480,
+          240
+        ]
+      },
+      "captureMs": 7,
+      "requestMs": 1499,
+      "overlayFramesDuringInference": 89,
+      "modelMs": 1635,
+      "point": {
+        "status": "visible",
+        "x": 107,
+        "y": 176,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4470,
+        "output_tokens": 20
+      },
+      "observed": 28,
+      "revision": 4,
+      "maxNoiseMad": 0,
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "win32_pixel",
+      "gateMs": 17,
+      "dispatchMs": 0,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "settleMs": 137
+    }
+  ],
+  "typing": [
+    {
+      "op": "fill",
+      "charsAtDispatchReturn": 6,
+      "expected": 24
+    },
+    {
+      "op": "click",
+      "charsAtDispatchReturn": 30,
+      "expected": 48
+    }
+  ],
+  "passed": true,
+  "foregroundTypist": false,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Ready Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Ready Sample"
+      ]
+    }
+  ],
+  "monitor": {
+    "samples": 588,
+    "pointerChanges": 0,
+    "foregroundChanges": 0,
+    "overlaySamples": 547,
+    "renderedFrames": 437,
+    "overlayForeground": 0,
+    "targetForeground": 0,
+    "overlayStyles": true,
+    "overlayCoversTarget": true,
+    "overlayRect": [
+      64,
+      84,
+      592,
+      352
+    ],
+    "foregroundTypist": false,
+    "targetForegroundEvent": false,
+    "foreignActivations": 0,
+    "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+    "editFocused": true
+  },
+  "summary": {
+    "elapsedMs": 9708,
+    "vlmCalls": 3,
+    "observedFrames": 89,
+    "staleRetries": 1,
+    "inputTokens": 13410
+  }
+}

@@ -41,7 +41,7 @@ node src/replay.mjs --plan "$run/design/plan.json" --dist "$run/site" --out "$ru
 
 原生执行器采用“分层路由 + 按需持续感知 + 事件驱动抢占 + 窗口定向派发”架构，与创新点 1 的浏览器回放保持解耦：
 
-- [分层调度器](src/native.mjs)优先走 Tier 1（AT-SPI 语义直达，0 采帧、0 VLM 调用）；无法唯一定位或强制视觉模式时降级到 Tier 2，调用 [Terra 视觉定位](src/grounding.mjs) 并在提交前校验窗口与目标有效性。
+- [分层调度器](src/native.mjs)优先走 Tier 1（AT-SPI 或 UIA 语义直达，0 采帧、0 VLM 调用）；无法唯一定位或强制视觉模式时降级到 Tier 2，调用 [Terra 视觉定位](src/grounding.mjs) 并在提交前校验窗口与目标有效性。
 - [X11 后端](src/native_x11.py)通过 X11 事件守卫监听 `FocusIn`/`DestroyNotify` 实现用户接管即时抢占（`AbortSignal`），仅在 Tier 2 推理在途期间按需开启 `ChangeGate` 缩略图差分与 `FrameRing` 监测，拒绝过期动作并过滤边角微小闪烁噪声。
 - 轨道 A 优先派发到匹配的 AT-SPI 控件。缺少控件树或没有语义控件覆盖目标时，[轨道 B](src/pixel_x11.py) 用 XSendEvent 向最深可见子窗口发送点击或可打印 ASCII 输入，比较派发前后的指针位置，再检查整窗与目标局部的变化和稳定性。只有派发前发现过期才允许重定位一次。派发后无视觉反应或未稳定记为 `uncertain`，不重试。
 
@@ -56,6 +56,27 @@ node src/replay.mjs --plan "$run/design/plan.json" --dist "$run/site" --out "$ru
 | 自绘窗口被用户接管 | Tier 1 → 2 | 1 中止 | 0 | 未开始 | 预期阻断，零派发 |
 
 自绘窗口两次成功运行的四个动作均有稳定视觉反馈，派发前后指针坐标相同。轨道 B 依赖目标应用接受核心 X11 合成事件。本机 GTK 3 DrawingArea 默认忽略合成按下事件，在目标进程设置 `GDK_CORE_DEVICE_EVENTS=1` 后收到。[实验入口](evals/cu/native.sh)和[实测报告、兼容性探针与复现命令](results/cu/native.md)提供逐步记录。
+
+### Windows 11 与独立虚拟光标
+
+同一接口 `openNativeWindow({ pid, title, locate, platform: 'win32', overlay: true })` 可从 WSL2 或 Windows 启动。默认仍为 `platform: 'x11'`、`overlay: false`。两端共用 [ChangeGate 与 FrameRing](src/change_gate.py)。[Windows 后端](src/native_win32.py) 先走 [UI Automation](src/uia_win32.cs)，需要视觉定位时只用 PrintWindow 采集绑定的窗口。提交时优先匹配 UIA 控件，没有匹配控件且通过守卫才向窗口内的子 HWND [定向投递消息](src/pixel_win32.py)。前台切换到目标、隐藏或销毁目标均可中止推理。
+
+[WPF 光标](src/overlay_win32.cs) 位于独立透明、置顶、可穿透且不激活的窗口中。动画展示定位、移动、填写、点击、重定位与接管中止。动作回执触发滑动和反馈，执行器无需等待动画。可在 WSL2 仓库根目录运行以下演示，在 `CU Typist` 的输入框里打字或移动真实鼠标。第一条无需模型，第二条需要可用的本地 Responses 端点。
+
+```bash
+node evals/cu/win32.mjs --scenario win-tiered --overlay --demo
+node evals/cu/win32.mjs --scenario win-canvas-tiered --model codex/gpt-6.1-terra --overlay --demo
+```
+
+| Windows 11 实测 | Terra 请求 | 观测帧 | 结果 |
+| --- | ---: | ---: | --- |
+| [WinForms + 光标](results/cu/win32-tiered-overlay.json) | 0 | 0 | UIA 两步，Oracle PASS |
+| [Tk Canvas + 光标](results/cu/win32-canvas-tiered-overlay.json) | 2 | 89 | 两步视觉确认，最大噪声 MAD 为 0，Oracle PASS |
+| [变化后恢复 + 光标](results/cu/win32-canvas-restore-overlay.json) | 3 | 89 | 拒绝旧帧并重试一次，Oracle PASS |
+| [模拟接管事件 + 光标](results/cu/win32-canvas-takeover-overlay.json) | 1 中止 | 无提交 | 16 ms 中止，零派发 |
+| [真实隐藏窗口](results/cu/win32-canvas-hide.json) | 1 中止 | 无提交 | 18 ms 中止，零派发 |
+
+正常完成的自动化场景中，前台未切换，指针采样无变化，Typist 保留全部 48 个定向字符。本机 WSL 启动的 Typist 有线程内输入焦点，系统前台仍是原应用。接管测试用 `NotifyWinEvent` 触发真实事件钩子，未强制切走用户前台。自绘夹具显式处理窗口消息，普通 Tk Entry 和其他应用未必支持。依赖、探针结论及原始数据见[跨平台报告](results/cu/native.md)。
 
 ## 基准评测（Eval Set）
 

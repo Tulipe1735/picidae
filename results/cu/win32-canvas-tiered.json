@@ -1,0 +1,201 @@
+{
+  "scenario": "win-canvas-tiered",
+  "overlay": false,
+  "demo": false,
+  "model": "codex/gpt-6.1-terra",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No matching UIA control",
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "uia",
+      "gateMs": 11,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 480,
+        "height": 240,
+        "windowRect": [
+          120,
+          140,
+          480,
+          240
+        ]
+      },
+      "captureMs": 15,
+      "requestMs": 2448,
+      "modelMs": 2569,
+      "point": {
+        "status": "visible",
+        "x": 240,
+        "y": 86,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4470,
+        "output_tokens": 20
+      },
+      "observed": 44,
+      "revision": 1,
+      "maxNoiseMad": 0,
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "win32_pixel",
+      "gateMs": 25,
+      "dispatchMs": 1,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "settleMs": 136
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No matching UIA control",
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "uia",
+      "gateMs": 10,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "click",
+      "target": "Preview",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "dispatched",
+      "frame": {
+        "seq": 49,
+        "revision": 2,
+        "width": 480,
+        "height": 240,
+        "windowRect": [
+          120,
+          140,
+          480,
+          240
+        ]
+      },
+      "captureMs": 8,
+      "requestMs": 1804,
+      "modelMs": 1925,
+      "point": {
+        "status": "visible",
+        "x": 106,
+        "y": 176,
+        "model": "codex/gpt-6.1-terra",
+        "input_tokens": 4470,
+        "output_tokens": 20
+      },
+      "observed": 33,
+      "revision": 2,
+      "maxNoiseMad": 0,
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "win32_pixel",
+      "gateMs": 17,
+      "dispatchMs": 0,
+      "pointerUnchanged": true,
+      "delivery": "confirmed_visual",
+      "settleMs": 138
+    }
+  ],
+  "typing": [
+    {
+      "op": "fill",
+      "charsAtDispatchReturn": 6,
+      "expected": 24
+    },
+    {
+      "op": "click",
+      "charsAtDispatchReturn": 30,
+      "expected": 48
+    }
+  ],
+  "passed": true,
+  "foregroundTypist": false,
+  "observation": {
+    "intent": "Fill Title with Sample and click Preview. Show Ready Sample.",
+    "before": "Waiting",
+    "after": "Ready Sample",
+    "fields": {
+      "Title": "Sample"
+    }
+  },
+  "verdicts": [
+    {
+      "kind": "value",
+      "target": "Title",
+      "expected": "Sample",
+      "status": "PASS",
+      "actual": "Sample"
+    },
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "Ready Sample",
+      "status": "PASS",
+      "actual": [
+        "Ready Sample"
+      ]
+    }
+  ],
+  "monitor": {
+    "samples": 464,
+    "pointerChanges": 0,
+    "foregroundChanges": 0,
+    "overlaySamples": 0,
+    "renderedFrames": 0,
+    "overlayForeground": 0,
+    "targetForeground": 0,
+    "overlayStyles": true,
+    "overlayCoversTarget": true,
+    "foregroundTypist": false,
+    "targetForegroundEvent": false,
+    "foreignActivations": 0,
+    "typed": "abcdefghijklmnopqrstuvwxabcdefghijklmnopqrstuvwx",
+    "editFocused": true
+  },
+  "summary": {
+    "elapsedMs": 7771,
+    "vlmCalls": 2,
+    "observedFrames": 77,
+    "staleRetries": 0,
+    "inputTokens": 8940
+  }
+}

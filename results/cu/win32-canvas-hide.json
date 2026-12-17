@@ -1,0 +1,79 @@
+{
+  "scenario": "win-canvas-hide",
+  "overlay": false,
+  "demo": false,
+  "model": "codex/gpt-6.1-terra",
+  "trace": [
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 1,
+      "attempt": 1,
+      "decision": "fallback",
+      "reason": "No matching UIA control",
+      "windowRect": [
+        120,
+        140,
+        480,
+        240
+      ],
+      "track": "uia",
+      "gateMs": 15,
+      "settleMs": 0,
+      "observed": 0
+    },
+    {
+      "op": "fill",
+      "target": "Title",
+      "route": "tiered",
+      "tier": 2,
+      "attempt": 1,
+      "decision": "blocked",
+      "frame": {
+        "seq": 1,
+        "revision": 1,
+        "width": 480,
+        "height": 240,
+        "windowRect": [
+          120,
+          140,
+          480,
+          240
+        ]
+      },
+      "captureMs": 14,
+      "requestMs": 195,
+      "modelMs": 195
+    }
+  ],
+  "typing": [],
+  "passed": true,
+  "foregroundTypist": false,
+  "trigger": "withdraw",
+  "interrupted": "Window disappeared",
+  "abortMs": 18,
+  "monitor": {
+    "samples": 48,
+    "pointerChanges": 0,
+    "foregroundChanges": 0,
+    "overlaySamples": 0,
+    "renderedFrames": 0,
+    "overlayForeground": 0,
+    "targetForeground": 0,
+    "overlayStyles": true,
+    "overlayCoversTarget": true,
+    "foregroundTypist": false,
+    "targetForegroundEvent": false,
+    "foreignActivations": 0,
+    "typed": "",
+    "editFocused": true
+  },
+  "summary": {
+    "elapsedMs": 1419,
+    "vlmCalls": 1,
+    "observedFrames": 0,
+    "staleRetries": 0,
+    "inputTokens": 0
+  }
+}

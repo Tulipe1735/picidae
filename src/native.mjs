@@ -1,12 +1,48 @@
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
 const ROUTING_MODES = new Set(['tiered', 'semantic', 'vision'])
 
-export function openNativeWindow({ pid, title, locate, routing = 'tiered', trace = [] }) {
-  const worker = spawn('/usr/bin/python3', ['-B', fileURLToPath(new URL('native_x11.py', import.meta.url)),
-    String(pid), title], { stdio: ['pipe', 'pipe', 'inherit'] })
+function windowsScript(name) {
+  const path = fileURLToPath(new URL(name, import.meta.url))
+  return process.platform === 'linux'
+    ? execFileSync('wslpath', ['-w', path], { encoding: 'utf8' }).trim()
+    : path
+}
+
+function openOverlay() {
+  try {
+    const child = spawn('python.exe', ['-B', windowsScript('win32_build.py')], {
+      stdio: ['pipe', 'ignore', 'inherit'], windowsHide: true,
+    })
+    child.on('error', () => {})
+    child.stdin.on('error', () => {})
+    return {
+      emit(event) {
+        if (child.stdin.writable && !child.stdin.writableNeedDrain) child.stdin.write(JSON.stringify(event) + '\n')
+      },
+      close() { child.stdin.end() },
+    }
+  } catch {
+    // An optional display process must never block the native worker.
+    return null
+  }
+}
+
+function validateRouting(routing, locate) {
+  if (!ROUTING_MODES.has(routing)) throw Error('Unknown native routing mode')
+  if (routing === 'vision' && !locate) throw Error('Vision routing requires a locator')
+}
+
+export function openNativeWindow({ pid, title, locate, routing = 'tiered', platform = 'x11', overlay = false, trace = [] }) {
+  validateRouting(routing, locate)
+  if (!['x11', 'win32'].includes(platform)) throw Error('Unknown native platform')
+  const windows = platform === 'win32'
+  const script = windows ? windowsScript('native_win32.py') : fileURLToPath(new URL('native_x11.py', import.meta.url))
+  const worker = spawn(windows ? 'python.exe' : '/usr/bin/python3', ['-B', script, String(pid), title],
+    { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows })
+  const display = windows && overlay ? openOverlay() : null
   const controller = new AbortController()
   const { signal } = controller
   let pending
@@ -24,7 +60,7 @@ export function openNativeWindow({ pid, title, locate, routing = 'tiered', trace
     try {
       const result = JSON.parse(line)
       if (result.interrupted) stop(Error(result.interrupted))
-      else if (result.error) pending.reject(Error(result.error))
+      else if (result.error) stop(Error(result.error))
       else pending.resolve(result)
     } catch (error) {
       stop(error)
@@ -46,8 +82,9 @@ export function openNativeWindow({ pid, title, locate, routing = 'tiered', trace
   }
   return {
     read: () => request('read'),
-    perform: windowPerformer({ request, locate, routing, trace, signal }),
+    perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
     async close() {
+      display?.close()
       worker.stdin.end()
       await closed
     },
@@ -56,21 +93,48 @@ export function openNativeWindow({ pid, title, locate, routing = 'tiered', trace
 
 // Tiered router (Tier 1 semantic fast path -> Tier 2 vision slow path).
 // Never repeat an action after uncertain delivery; only a pre-dispatch stale frame retries once.
-export function windowPerformer({ request, locate, routing = 'tiered', trace = [], signal }) {
-  if (!ROUTING_MODES.has(routing)) throw Error('Unknown native routing mode')
-  if (routing === 'vision' && !locate) throw Error('Vision routing requires a locator')
+export function windowPerformer({ request, locate, routing = 'tiered', trace = [], signal, emitOverlay }) {
+  validateRouting(routing, locate)
+  function emit(event, data) {
+    try {
+      emitOverlay?.({ event, ...data })?.catch?.(() => {})
+    } catch {
+      // A failed visual effect must not cause a retry of a delivered action.
+    }
+  }
+  function bind(rect) {
+    if (rect) emit('bind', { rect })
+  }
+  signal?.addEventListener('abort', () => {
+    if (signal.reason?.message === 'User takeover') emit('takeover')
+  }, { once: true })
   let busy = false
   return async ({ op, target, value }) => {
     if (busy) throw Error('Previous action pending')
     if (!['click', 'fill'].includes(op) || !target) throw Error('Unsupported native action')
+    signal?.throwIfAborted()
     busy = true
+    function feedback({ box, windowRect }, tier, point) {
+      bind(windowRect)
+      if (!box && !point) return
+      const x = point?.x ?? Math.round(box[0] + box[2] / 2)
+      const y = point?.y ?? Math.round(box[1] + box[3] / 2)
+      const label = (op === 'fill' ? 'Fill ' : 'Click ') + target
+      emit('move', { x, y, box, tier, label })
+      emit(op, { x, y, box })
+    }
     try {
       if (routing !== 'vision') {
         const fast = { op, target, route: routing, tier: 1, attempt: 1, decision: 'blocked' }
         trace.push(fast)
+        emit('locate', { tier: 1, op, target })
         const result = await request('act_semantic', { op, target, value: op === 'fill' ? value : undefined })
         Object.assign(fast, result)
-        if (result.decision === 'dispatched') return fast
+        if (result.decision === 'dispatched') {
+          feedback(result, 1)
+          return fast
+        }
+        bind(result.windowRect)
         if (result.decision !== 'fallback' || routing === 'semantic' || !locate) {
           throw Error(result.reason || 'Semantic action unavailable')
         }
@@ -79,6 +143,8 @@ export function windowPerformer({ request, locate, routing = 'tiered', trace = [
         const event = { op, target, route: routing, tier: 2, attempt, decision: 'blocked' }
         trace.push(event)
         const { png, captureMs, ...frame } = await request('prepare', { op, target })
+        bind(frame.windowRect)
+        emit('locate', { tier: 2, op, target })
         event.frame = frame
         if (captureMs !== undefined) event.captureMs = captureMs
         const { width, height } = frame
@@ -97,12 +163,18 @@ export function windowPerformer({ request, locate, routing = 'tiered', trace = [
         }
         const result = await request('commit', { seq: frame.seq, point, value: op === 'fill' ? value : undefined })
         Object.assign(event, result)
-        if (result.decision === 'stale') continue
+        if (result.decision === 'stale') {
+          bind(result.windowRect)
+          emit('stale', { reason: result.reason })
+          continue
+        }
         if (result.decision !== 'dispatched') throw Error(result.reason || 'Native action unconfirmed')
+        feedback(result, 2, point)
         return event
       }
       throw Error('Native window repeatedly changed')
     } finally {
+      emit('done')
       busy = false
     }
   }
