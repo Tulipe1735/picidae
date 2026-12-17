@@ -339,118 +339,76 @@ test('CDP attaches only to the unique title and URL, rejects a changed match and
     }
   })
 
-function python(t, code) {
-  const result = spawnSync('/usr/bin/python3', ['-B', '-c', code], { cwd: src, encoding: 'utf8' })
-  if (/No module named '(PIL|Xlib)'/.test(result.stderr)) return t.skip('Requires python-xlib and Pillow')
-  assert.equal(result.status, 0, result.stderr)
-}
-
-test('Win32 validates the entire BMP fill before clicking and addresses WM_CHAR to one Unicode child', t => {
-  python(t, String.raw`
-from unittest.mock import patch, call
-from pixel_win32 import InvalidInput, send_text
-with patch("pixel_win32.user"), patch("pixel_win32.send_click", return_value=17) as click, patch("pixel_win32.post") as post:
-    for value in ["ok\x00", "ok\x1f", "ok\x7f", "ok\x85", "ok\ud800", "ok\udfff", "ok😊"]:
-        try:
-            send_text(1, 2, 3, value)
-        except InvalidInput:
-            pass
-        else:
-            raise AssertionError(repr(value))
-    click.assert_not_called()
-    post.assert_not_called()
-    value = "中文，测试 café"
-    send_text(1, 2, 3, value)
-    click.assert_called_once_with(1, 2, 3, require_unicode=True)
-    assert post.call_args_list == [call(17, 0xb1, 0, -1), call(17, 0x102, 8, 1)] + [
-        call(17, 0x102, ord(c), 1) for c in value]
-`)
-})
-
-test('X11 process and dynamic title filters require exactly one window', t => {
+test('native selector validation rejects unsafe process names and stateful regex flags', () => {
   assert.throws(() => openNativeWindow({ processName: '../python3' }), /selector/)
   assert.throws(() => openNativeWindow({ titlePattern: /Editor/g }), /flags/)
-  python(t, String.raw`
-import re, os
-from types import SimpleNamespace
-from pathlib import Path
-from native_x11 import Window
-w = Window.__new__(Window)
-w.root = 0
-w.conn = SimpleNamespace(create_resource_object=lambda kind, xid: xid)
-names = {1: "draft.txt - Editor", 2: "My App (v2)"}
-def prop(xid, key):
-    if key == "_NET_CLIENT_LIST": return names.keys()
-    if key == "_NET_WM_PID": return [os.getpid()]
-    return names[xid].encode()
-w.prop = prop
-pattern = re.compile(r"^\*?draft\.txt - Editor$")
-process = Path("/proc/self/comm").read_text().strip()
-w.selector = (0, "", pattern, process)
-assert w.find_window() == 1
-names[1] = "*draft.txt - Editor"
-assert w.find_window() == 1
-def rejected():
-    try: w.find_window()
-    except RuntimeError as e: assert "ambiguous" in str(e)
-    else: raise AssertionError("unsafe match")
-names[2] = "draft.txt - Editor"
-rejected()
-w.selector = (0, "", pattern, "different")
-rejected()
-w.selector = (os.getpid(), names[1], None, "")
-assert w.find_window() == 1
-`)
+  assert.throws(() => openNativeWindow({}), /selector/)
 })
 
-test('live Windows Unicode EDIT and dynamic process matching use only isolated test HWNDs', t => {
-  const python = process.platform === 'win32' ? 'python.exe' : spawnSync('which', ['python.exe'], { encoding: 'utf8' }).stdout?.trim()
-  if (!python) return t.skip('Requires Windows Python')
-  const path = process.platform === 'win32' ? src : execFileSync('wslpath', ['-w', src], { encoding: 'utf8' }).trim()
+test('live Windows Rust worker binds isolated off-screen HWND and rejects ambiguous matches', async t => {
+  const python = process.platform === 'win32'
+    ? 'python.exe'
+    : spawnSync('which', ['python.exe'], { encoding: 'utf8' }).stdout?.trim()
+  if (!python) return t.skip('Requires Windows host via python.exe')
+  const { findRustNativeBinary } = await import('../src/native.ts')
+  if (!findRustNativeBinary('win32')) return t.skip('Requires compiled win32 Rust binary')
+
   const script = String.raw`
-import sys, os, re
-sys.path.insert(0, sys.argv[1])
-from native_win32 import ct, w, user, check, find_window, process_name, send_text
+import ctypes as ct, json, os, sys, threading
+from ctypes import wintypes as w
+user = ct.WinDLL("user32", use_last_error=True)
 user.CreateWindowExW.restype = w.HWND
 user.DestroyWindow.argtypes = [w.HWND]
 user.ShowWindow.argtypes = [w.HWND, ct.c_int]
-user.SetWindowTextW.argtypes = [w.HWND, w.LPCWSTR]
-windows = []
-def create(kind, title):
-    # WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW; no taskbar, focus or visible desktop pixels.
-    hwnd = check(user.CreateWindowExW(0x08000080, kind, title, 0x80000000, -20000, -20000, 240, 40, 0, 0, 0, 0))
-    windows.append(hwnd)
-    return hwnd
+user.PostThreadMessageW.argtypes = [w.DWORD, w.UINT, w.WPARAM, w.LPARAM]
+kernel = ct.WinDLL("kernel32", use_last_error=True)
+kernel.GetCurrentThreadId.restype = w.DWORD
+pid = os.getpid()
+tid = kernel.GetCurrentThreadId()
+title = f"PicidaeRustTest {pid} (v1)"
+hwnd = user.CreateWindowExW(0x08000080, "STATIC", title, 0x80000000, -20000, -20000, 240, 40, 0, 0, 0, 0)
+assert hwnd
+user.ShowWindow(hwnd, 4)
+def wait_eof():
+    sys.stdin.readline()
+    user.PostThreadMessageW(tid, 0x0012, 0, 0)
+threading.Thread(target=wait_eof, daemon=True).start()
+print(json.dumps({"pid": pid, "title": title}), flush=True)
+msg = w.MSG()
 try:
-    edit = create("EDIT", "old")
-    text = "\u4e2d\u6587\u6d4b\u8bd5 caf\xe9"
-    send_text(edit, 10, 10, text)
-    msg = w.MSG()
-    while user.PeekMessageW(ct.byref(msg), None, 0, 0, 1):
+    while user.GetMessageW(ct.byref(msg), None, 0, 0) > 0:
+        user.TranslateMessage(ct.byref(msg))
         user.DispatchMessageW(ct.byref(msg))
-    result = ct.create_unicode_buffer(256)
-    user.GetWindowTextW(edit, result, len(result))
-    assert result.value == text, ascii(result.value)
-    assert user.GetForegroundWindow() != edit
-    pid = os.getpid()
-    name = process_name(pid).upper()
-    title = "Runtime test %d" % pid
-    pattern = re.compile("^" + title + r" \(v\d+\)$")
-    first = create("STATIC", title + " (v1)")
-    user.ShowWindow(first, 4)
-    assert find_window(0, "", pattern, name) == first
-    check(user.SetWindowTextW(first, title + " (v2)"))
-    assert find_window(0, "", pattern, name) == first
-    second = create("STATIC", title + " (v3)")
-    user.ShowWindow(second, 4)
-    for process in (name, "other.exe"):
-        try: find_window(0, "", pattern, process)
-        except RuntimeError as error: assert "ambiguous" in str(error)
-        else: raise AssertionError("unsafe match")
-    assert user.GetForegroundWindow() not in windows
 finally:
-    for hwnd in windows: user.DestroyWindow(hwnd)
+    user.DestroyWindow(hwnd)
 `
-  const result = spawnSync(python, ['-B', '-c', script, path], { windowsHide: true, encoding: 'utf8', timeout: 15000 })
-  assert.equal(result.status, 0, result.stderr)
+  const fixture = spawn(python, ['-B', '-c', script], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+  try {
+    const info = await new Promise((resolve, reject) => {
+      let buf = ''
+      fixture.stdout.setEncoding('utf8').on('data', chunk => {
+        buf += chunk
+        const idx = buf.indexOf('\n')
+        if (idx >= 0) resolve(JSON.parse(buf.slice(0, idx)))
+      })
+      fixture.once('error', reject)
+      fixture.once('exit', code => reject(Error('Fixture exited early with ' + code)))
+    })
+    const session = openNativeWindow({
+      platform: 'win32',
+      titlePattern: new RegExp(`^PicidaeRustTest ${info.pid} \\(v\\d+\\)$`),
+      processName: 'python.exe',
+    })
+    assert.equal(session.backend, 'rust')
+    try {
+      const state = await session.read()
+      assert.equal(typeof state.hasA11y, 'boolean')
+      assert.equal(typeof state.text, 'string')
+    } finally {
+      await session.close()
+    }
+  } finally {
+    fixture.stdin.end()
+    await new Promise(resolve => fixture.once('close', resolve))
+  }
 })

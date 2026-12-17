@@ -1,4 +1,4 @@
-import { execFileSync, spawn } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -29,11 +29,10 @@ export interface NativeWindowOptions {
   platform?: NativePlatform | string
   overlay?: boolean
   trace?: TraceEntry[]
-  backend?: 'auto' | 'rust' | 'python'
 }
 
 export interface NativeSession {
-  backend: 'rust' | 'python'
+  backend: 'rust'
   read: () => Promise<{ hasA11y: boolean; fields: Record<string, string>; text: string }>
   perform: (step: PlanStep) => Promise<TraceEntry>
   close: () => Promise<void>
@@ -62,22 +61,9 @@ export function findRustNativeBinary(platform: NativePlatform): string | null {
   return null
 }
 
-function toWindowsPath(path: string): string {
-  return process.platform === 'linux' ? execFileSync('wslpath', ['-w', path], { encoding: 'utf8' }).trim() : path
-}
-
-function windowsScript(name: string): string {
-  return toWindowsPath(fileURLToPath(new URL(name, import.meta.url)))
-}
-
-function openOverlay(rustBin: string | null): OverlayController | null {
+function openOverlay(rustBin: string): OverlayController | null {
   try {
-    const child = rustBin
-      ? spawn(rustBin, ['overlay'], { stdio: ['pipe', 'ignore', 'inherit'], windowsHide: true })
-      : spawn('python.exe', ['-B', windowsScript('win32_build.py')], {
-          stdio: ['pipe', 'ignore', 'inherit'],
-          windowsHide: true,
-        })
+    const child = spawn(rustBin, ['overlay'], { stdio: ['pipe', 'ignore', 'inherit'], windowsHide: true })
     child.on('error', () => {})
     child.stdin.on('error', () => {})
     return {
@@ -109,7 +95,6 @@ export function openNativeWindow({
   platform = 'x11',
   overlay = false,
   trace = [],
-  backend = 'auto',
 }: NativeWindowOptions): NativeSession {
   validateRouting(routing, locate)
   if (!['x11', 'win32'].includes(platform)) throw Error('Unknown native platform')
@@ -131,41 +116,29 @@ export function openNativeWindow({
     throw Error('Invalid native window selector')
   }
   const windows = typedPlatform === 'win32'
-  const rustBin = backend === 'python' ? null : findRustNativeBinary(typedPlatform)
-  if (backend === 'rust' && !rustBin) {
-    throw Error(`Rust native binary not found for ${typedPlatform}. Build crates/picidae-native first.`)
+  const rustBin = findRustNativeBinary(typedPlatform)
+  if (!rustBin) {
+    throw Error(
+      `Rust native binary not found for ${typedPlatform}. Run \`npm run native:build\` or set PICIDAE_NATIVE_BIN.`,
+    )
   }
-  const activeBackend: 'rust' | 'python' = rustBin ? 'rust' : 'python'
-  const worker = rustBin
-    ? spawn(
-        rustBin,
-        [
-          'worker',
-          '--platform',
-          typedPlatform,
-          '--pid',
-          String(pid),
-          '--title',
-          title,
-          '--title-pattern',
-          patternStr,
-          '--process-name',
-          processName,
-        ],
-        { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
-      )
-    : spawn(
-        windows ? 'python.exe' : '/usr/bin/python3',
-        [
-          '-B',
-          windows ? windowsScript('native_win32.py') : fileURLToPath(new URL('native_x11.py', import.meta.url)),
-          String(pid),
-          title,
-          patternStr,
-          processName,
-        ],
-        { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
-      )
+  const worker = spawn(
+    rustBin,
+    [
+      'worker',
+      '--platform',
+      typedPlatform,
+      '--pid',
+      String(pid),
+      '--title',
+      title,
+      '--title-pattern',
+      patternStr,
+      '--process-name',
+      processName,
+    ],
+    { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
+  )
   const display = windows && overlay ? openOverlay(rustBin) : null
   const controller = new AbortController()
   const { signal } = controller
@@ -223,7 +196,7 @@ export function openNativeWindow({
   }
 
   return {
-    backend: activeBackend,
+    backend: 'rust',
     read: () => request('read'),
     perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
     async close() {

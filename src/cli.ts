@@ -429,7 +429,7 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       console.log(`Git:      ${result.checks.git.version || 'MISSING'}`)
       console.log(`Chrome:   ${result.checks.chrome.executablePath || 'MISSING'}`)
       console.log(
-        `Native:   ${result.checks.nativeRust.ok ? 'Rust binary ready' : 'Rust binary not built (Python fallback active)'}`,
+        `Native:   ${result.checks.nativeRust.ok ? 'Rust binary ready' : 'Rust binary missing (run `npm run native:build`)'}`,
       )
     }
     return result.ok ? 0 : 1

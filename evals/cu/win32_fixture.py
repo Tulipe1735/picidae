@@ -2,6 +2,7 @@
 import argparse
 import ctypes as ct
 from ctypes import wintypes as w
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,9 +13,52 @@ import tempfile
 import threading
 import tkinter as tk
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from pixel_win32 import check, post, snapshot_pointer, user, window_rect
-from win32_build import build
+user = ct.WinDLL("user32", use_last_error=True)
+user.GetCursorPos.argtypes = [ct.POINTER(w.POINT)]
+user.GetWindowRect.argtypes = [w.HWND, ct.POINTER(w.RECT)]
+user.PostMessageW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
+
+
+def check(result, message="Win32 call failed"):
+    if not result:
+        raise OSError(ct.get_last_error(), message)
+    return result
+
+
+def post(hwnd, msg, wparam, lparam):
+    check(user.PostMessageW(hwnd, msg, wparam, lparam), "PostMessageW failed")
+
+
+def snapshot_pointer():
+    point = w.POINT()
+    check(user.GetCursorPos(ct.byref(point)))
+    return (point.x, point.y)
+
+
+def window_rect(hwnd):
+    rect = w.RECT()
+    check(user.GetWindowRect(hwnd, ct.byref(rect)))
+    return [rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top]
+
+
+def build(source, references):
+    framework = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319"
+    cache = Path(tempfile.gettempdir()) / "picidae-cu-fixtures"
+    cache.mkdir(exist_ok=True)
+    exe = cache / (source.stem + ".exe")
+    stamp = exe.with_suffix(".sha256")
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if exe.exists() and stamp.exists() and stamp.read_text() == digest:
+        return exe
+    refs = ["/r:" + str(framework / (ref + ".dll")) for ref in references]
+    with tempfile.TemporaryDirectory(dir=cache) as tmp:
+        output = Path(tmp) / exe.name
+        subprocess.run([framework / "csc.exe", "/nologo", "/optimize+", "/codepage:65001",
+                        "/out:" + str(output), *refs, source], cwd=tmp, check=True,
+                       stdin=subprocess.DEVNULL, stdout=sys.stderr, creationflags=subprocess.CREATE_NO_WINDOW)
+        output.replace(exe)
+        stamp.write_text(digest)
+    return exe
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=("uia", "canvas"), required=True)

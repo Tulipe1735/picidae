@@ -5,15 +5,24 @@ import subprocess
 import sys
 
 import gi
-from Xlib import display
+from Xlib import X, display
+from Xlib.protocol import event
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 gi.require_version("GdkX11", "3.0")
 from gi.repository import Gdk, GdkX11, GLib, Gtk
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from pixel_x11 import send_click
+
+def send_click(conn, root, window, x, y):
+    origin = root.translate_coords(window, x, y)
+    for cls, mask in ((event.ButtonPress, X.ButtonPressMask), (event.ButtonRelease, X.ButtonReleaseMask)):
+        window.send_event(
+            cls(time=X.CurrentTime, root=root, window=window, same_screen=1, child=X.NONE,
+                root_x=origin.x, root_y=origin.y, event_x=x, event_y=y, state=0, detail=1),
+            propagate=False, event_mask=mask,
+        )
+    conn.sync()
 
 
 if "/xvfb-run." not in os.environ.get("XAUTHORITY", ""):
