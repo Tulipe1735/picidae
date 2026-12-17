@@ -9,7 +9,7 @@ import tempfile
 
 def build(source, references):
     framework = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319"
-    cache = Path(tempfile.gettempdir()) / "adaptive-verification-cu"
+    cache = Path(tempfile.gettempdir()) / "picidae-cu"
     cache.mkdir(exist_ok=True)
     exe = cache / (source.stem + ".exe")
     stamp = exe.with_suffix(".sha256")

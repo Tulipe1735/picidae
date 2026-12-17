@@ -19,13 +19,15 @@ import { evaluate } from './oracle.mjs'
 const HERE = dirname(fileURLToPath(import.meta.url))
 
 export function loadConfig(repoDir) {
-  const file = join(repoDir, 'av.config.json')
-  if (!existsSync(file)) return {}
-  return JSON.parse(readFileSync(file, 'utf8'))
+  for (const name of ['picidae.config.json', 'av.config.json']) {
+    const file = join(repoDir, name)
+    if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'))
+  }
+  return {}
 }
 
 export function initProject(repoDir) {
-  const configPath = join(repoDir, 'av.config.json')
+  const configPath = join(repoDir, 'picidae.config.json')
   const verDir = join(repoDir, 'verification')
   const plansDir = join(verDir, 'plans')
   const intentPath = join(verDir, 'intent.md')
@@ -47,8 +49,8 @@ export function initProject(repoDir) {
 
 <!--
   Use stable i18n-style keys: ## [domain.feature.case] Title
-  Run \`av grill\` to discover uncovered UI surfaces and draft intents without implementation bias.
-  Run \`av sync\` to reconcile intent.md, verification/plans/*.json, and git diff.
+  Run \`peck grill\` to discover uncovered UI surfaces and draft intents without implementation bias.
+  Run \`peck sync\` to reconcile intent.md, verification/plans/*.json, and git diff.
 -->
 
 ## [example.preview] Fill and preview
@@ -188,15 +190,15 @@ function runWebPlan({ planPath, outDir, opts, config }) {
 }
 
 function printHelp() {
-  console.log(`Adaptive Verification CLI (av)
+  console.log(`Picidae CLI (peck)
 
 Usage:
-  av init [--repo DIR]
-  av grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]
-  av sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]
-  av heal --plan FILE [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]
-  av run --plan FILE --out DIR [--target web|desktop] [--local URL|--dist DIR|--window TITLE] [--heal] [--embed]
-  av report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]
+  peck init [--repo DIR]
+  peck grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]
+  peck sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]
+  peck heal --plan FILE [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]
+  peck run --plan FILE --out DIR [--target web|desktop] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed]
+  peck report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]
 `)
 }
 

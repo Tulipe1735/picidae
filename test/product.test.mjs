@@ -266,7 +266,7 @@ test('renderHtmlReport and CLI init/report work end-to-end on real desktop & web
 
   const desktopReport = JSON.parse(readFileSync(new URL('../results/cu/win32-canvas-tiered-overlay.json', import.meta.url), 'utf8'))
   const html = renderHtmlReport({ report: desktopReport })
-  assert.match(html, /Adaptive Verification Troubleshooting Report/)
+  assert.match(html, /Picidae Troubleshooting Report/)
   assert.match(html, /win32_pixel/)
   assert.match(html, /confirmed_visual/)
   assert.match(html, /Desktop Non-Interference Monitor/)

@@ -1,10 +1,12 @@
 {
-  "name": "adaptive-verification",
+  "name": "picidae",
   "version": "0.1.0",
+  "description": "Intent-isolated, anti-interference software verification for Web and Desktop",
   "private": true,
   "type": "module",
   "bin": {
-    "av": "./src/cli.mjs"
+    "peck": "./src/cli.mjs",
+    "picidae": "./src/cli.mjs"
   },
   "engines": { "node": ">=22" },
   "scripts": {

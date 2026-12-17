@@ -177,7 +177,7 @@ export function renderHtmlReport({ report, triage = null, plan = null, healResul
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adaptive Verification Report · ${esc(computed.overall)}</title>
+<title>Picidae Verification Report · ${esc(computed.overall)}</title>
 <style>
   :root {
     --bg: #0f172a; --surface: #1e293b; --surface2: #0b1220; --text: #f1f5f9;
@@ -254,7 +254,7 @@ export function renderHtmlReport({ report, triage = null, plan = null, healResul
 <div class="wrap">
   <section class="top">
     <div>
-      <h1><span class="badge ${BADGE_CLASS[computed.overall] || 'b-env'}">${esc(computed.overall)}</span> Adaptive Verification Troubleshooting Report</h1>
+      <h1><span class="badge ${BADGE_CLASS[computed.overall] || 'b-env'}">${esc(computed.overall)}</span> Picidae Troubleshooting Report</h1>
       <div class="sub">${esc(report.intent || plan?.intent || report.scenario || 'Verification Run')} · ${esc(report.started || new Date().toISOString())}</div>
     </div>
     <div class="stats">

@@ -105,7 +105,7 @@ export async function healPlan({ plan, repoDir, intentEntry = null, call = null,
   if (intentEntry) {
     const stored = plan.intentHash || (plan.intent ? intentHash(plan.intent) : null)
     if (stored && stored !== intentEntry.hash) {
-      throw Error(`Intent [${intentEntry.id}] evolved; regenerate via av sync instead of auto-healing`)
+      throw Error(`Intent [${intentEntry.id}] evolved; regenerate via peck sync instead of auto-healing`)
     }
   }
 
