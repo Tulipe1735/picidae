@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { repository } from '../src/source.mjs'
+import { repository } from '../src/source.ts'
 import {
   FACTORIAL_ARMS,
   buildControlledContext,

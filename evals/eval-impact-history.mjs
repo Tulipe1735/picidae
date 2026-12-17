@@ -3,8 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { analyzeImpact } from '../src/impact.mjs'
-import { sha } from '../src/source.mjs'
+import { analyzeImpact } from '../src/impact.ts'
+import { sha } from '../src/source.ts'
 
 const mall = resolve(process.argv[2] || '../online-mall/web')
 const output = process.argv[3] || 'runs/exp-impact-history.json'

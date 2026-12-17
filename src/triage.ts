@@ -1,4 +1,7 @@
-import { intentHash } from './intents.mjs'
+import type { BrokenCitation } from './impact.ts'
+import type { IntentEntry } from './intents.ts'
+import { intentHash } from './intents.ts'
+import type { EvaluatedCheck, ReportRow, TriageCategory, VerificationPlan, VerificationReport } from './schemas.ts'
 
 const STALE_PATTERNS = [
   /locator\.|waiting for locator|strict mode violation|resolved to \d+ elements/i,
@@ -15,7 +18,42 @@ const ENV_PATTERNS = [
   /storageState|auth|401|403/i,
 ]
 
-function normalizeRow(row) {
+export interface TriageItem {
+  id: string
+  scenario: string
+  category: TriageCategory
+  healable: boolean
+  headline: string
+  nextAction: string
+  failedChecks: EvaluatedCheck[]
+  errors: string[]
+  brokenCitations?: BrokenCitation[]
+  agentHandoff: Record<string, unknown> | null
+}
+
+export interface TriageCounts {
+  total: number
+  PASS: number
+  APP_BUG: number
+  PLAN_STALE: number
+  INTENT_EVOLVED: number
+  ENV_BLOCKED: number
+  NEEDS_REVIEW: number
+}
+
+export interface TriageSummary {
+  overall: TriageCategory
+  counts: TriageCounts
+  items: TriageItem[]
+}
+
+export interface TriageOptions {
+  plan?: VerificationPlan | null
+  intentEntry?: IntentEntry | null
+  brokenCitations?: BrokenCitation[]
+}
+
+function normalizeRow(row: ReportRow) {
   const checks = row.checks || row.verdicts || []
   const errors = [...(row.errors || [])]
   if (row.blocked && !errors.includes(row.blocked)) errors.push(row.blocked)
@@ -24,7 +62,9 @@ function normalizeRow(row) {
   return {
     id: row.id || row.scenario || 'case-1',
     scenario: row.scenario || row.observation?.intent || row.id || 'Verification case',
-    status: row.status || (row.passed ? 'PASS' : errors.length ? 'BLOCKED' : checks.some(c => c.status === 'FAIL') ? 'FAIL' : 'REVIEW'),
+    status:
+      row.status ||
+      (row.passed ? 'PASS' : errors.length ? 'BLOCKED' : checks.some(c => c.status === 'FAIL') ? 'FAIL' : 'REVIEW'),
     checks,
     errors,
     consoleErrors: row.consoleErrors || [],
@@ -39,7 +79,10 @@ function normalizeRow(row) {
   }
 }
 
-export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = {}) {
+export function triageRow(
+  rawRow: ReportRow,
+  { plan, intentEntry, brokenCitations = [] }: TriageOptions = {},
+): TriageItem {
   const row = normalizeRow(rawRow)
   const failedChecks = row.checks.filter(c => c.status === 'FAIL')
   const reviewChecks = row.checks.filter(c => c.status === 'REVIEW' || c.status === 'UNSURE')
@@ -56,7 +99,7 @@ export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = 
         category: 'INTENT_EVOLVED',
         healable: false,
         headline: `Intent [${intentEntry.id}] changed in intent.md; existing plan is outdated`,
-        nextAction: `Run \`peck sync\` to regenerate plan checks and steps from updated intent.md`,
+        nextAction: 'Run `peck sync` to regenerate plan checks and steps from updated intent.md',
         failedChecks,
         errors: row.errors,
         agentHandoff: null,
@@ -84,7 +127,10 @@ export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = 
   // 3. Explicit failed frozen checks -> APP_BUG
   if (failedChecks.length) {
     const summary = failedChecks
-      .map(c => `${c.kind}${c.target ? `(${c.target})` : ''}: expected ${JSON.stringify(c.expected)}, actual ${JSON.stringify(c.actual)}`)
+      .map(
+        c =>
+          `${c.kind}${c.target ? `(${c.target})` : ''}: expected ${JSON.stringify(c.expected)}, actual ${JSON.stringify(c.actual)}`,
+      )
       .join('; ')
     return {
       id: row.id,
@@ -104,7 +150,8 @@ export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = 
         consoleErrors: row.consoleErrors,
         requests: row.requests,
         screenshots: row.screenshots,
-        instruction: 'Fix the application code so all frozen checks pass. Do not modify or remove the assertions in plan.json.',
+        instruction:
+          'Fix the application code so all frozen checks pass. Do not modify or remove the assertions in plan.json.',
       },
     }
   }
@@ -117,7 +164,9 @@ export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = 
       scenario: row.scenario,
       category: 'ENV_BLOCKED',
       healable: false,
-      headline: isTakeover ? 'Aborted safely on user takeover (0 dispatches)' : `Environment or backend blocked: ${row.errors[0]}`,
+      headline: isTakeover
+        ? 'Aborted safely on user takeover (0 dispatches)'
+        : `Environment or backend blocked: ${row.errors[0]}`,
       nextAction: isTakeover
         ? 'Re-run once you finish interacting with the target window'
         : 'Check dev server, auth storageState, network/endpoint, or backend toolkit support',
@@ -135,7 +184,8 @@ export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = 
       category: 'PLAN_STALE',
       healable: true,
       headline: `UI control or route drifted from plan: ${row.errors[0] || `${brokenCitations.length} broken citation(s)`}`,
-      nextAction: 'Run `peck heal` to re-bind steps to current UI controls while keeping checks cryptographically frozen',
+      nextAction:
+        'Run `peck heal` to re-bind steps to current UI controls while keeping checks cryptographically frozen',
       failedChecks: [],
       errors: row.errors,
       brokenCitations,
@@ -199,10 +249,10 @@ export function triageRow(rawRow, { plan, intentEntry, brokenCitations = [] } = 
   }
 }
 
-export function triageReport(report, options = {}) {
-  const rows = Array.isArray(report.results) ? report.results : [report]
+export function triageReport(report: VerificationReport, options: TriageOptions = {}): TriageSummary {
+  const rows: ReportRow[] = Array.isArray(report.results) ? report.results : [report as ReportRow]
   const items = rows.map(row => triageRow(row, options))
-  const counts = {
+  const counts: TriageCounts = {
     total: items.length,
     PASS: items.filter(i => i.category === 'PASS').length,
     APP_BUG: items.filter(i => i.category === 'APP_BUG').length,
@@ -211,11 +261,16 @@ export function triageReport(report, options = {}) {
     ENV_BLOCKED: items.filter(i => i.category === 'ENV_BLOCKED').length,
     NEEDS_REVIEW: items.filter(i => i.category === 'NEEDS_REVIEW').length,
   }
-  const overall = counts.APP_BUG ? 'APP_BUG'
-    : counts.INTENT_EVOLVED ? 'INTENT_EVOLVED'
-    : counts.PLAN_STALE ? 'PLAN_STALE'
-    : counts.ENV_BLOCKED ? 'ENV_BLOCKED'
-    : counts.NEEDS_REVIEW ? 'NEEDS_REVIEW'
-    : 'PASS'
+  const overall: TriageCategory = counts.APP_BUG
+    ? 'APP_BUG'
+    : counts.INTENT_EVOLVED
+      ? 'INTENT_EVOLVED'
+      : counts.PLAN_STALE
+        ? 'PLAN_STALE'
+        : counts.ENV_BLOCKED
+          ? 'ENV_BLOCKED'
+          : counts.NEEDS_REVIEW
+            ? 'NEEDS_REVIEW'
+            : 'PASS'
   return { overall, counts, items }
 }

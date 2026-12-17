@@ -9,12 +9,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { chromium } from 'playwright-core'
-import { openCdpWindow } from '../src/cdp.mjs'
-import { withEnvironment } from '../src/env.mjs'
-import { createPlaywrightExecutor } from '../src/executor.mjs'
-import { visualLocator } from '../src/grounding.mjs'
-import { openNativeWindow } from '../src/native.mjs'
-import { makeSite } from '../src/site.mjs'
+import { openCdpWindow } from '../src/cdp.ts'
+import { withEnvironment } from '../src/env.ts'
+import { createPlaywrightExecutor } from '../src/executor.ts'
+import { visualLocator } from '../src/grounding.ts'
+import { openNativeWindow } from '../src/native.ts'
+import { makeSite } from '../src/site.ts'
 
 const src = fileURLToPath(new URL('../src/', import.meta.url))
 const chrome = process.env.CHROME || spawnSync('which', ['google-chrome'], { encoding: 'utf8' }).stdout?.trim()
@@ -113,7 +113,7 @@ test('SIGTERM and SIGINT run cleanup while a callback is pending', { skip: proce
   for (const signal of ['SIGTERM', 'SIGINT']) {
     const options = await managed(t)
     const child = spawn(process.execPath, ['--input-type=module', '-e', `
-      import { withEnvironment } from '${new URL('../src/env.mjs', import.meta.url)}'
+      import { withEnvironment } from '${new URL('../src/env.ts', import.meta.url)}'
       await withEnvironment(${JSON.stringify(options)}, () => {
         console.log('ready')
         return new Promise(() => {})
@@ -139,7 +139,7 @@ test('replay reports blocked boot without copying raw server logs to the artifac
   writeFileSync(join(options.cwd, 'plan.json'), JSON.stringify({ version: 1, intent: 'boot', cases: [{}] }))
   writeFileSync(join(options.cwd, 'fail.cjs'), "console.error('private log');process.exitCode=7")
   const result = spawnSync(process.execPath, [
-    join(src, 'replay.mjs'), '--plan', 'plan.json', '--out', 'result', '--local', new URL(options.readyUrl).origin,
+    join(src, 'replay.ts'), '--plan', 'plan.json', '--out', 'result', '--local', new URL(options.readyUrl).origin,
     '--start-cmd', '"' + process.execPath + '" fail.cjs', '--after-hook', options.afterHook,
   ], { cwd: options.cwd, encoding: 'utf8' })
   assert.equal(result.status, 1)
@@ -162,7 +162,7 @@ test('replay CLI hosts an app, reuses auth state and cleans up', browserTest, as
       checks: [{ kind: 'appears', expected: 'Signed in' }] }],
   }))
   await promisify(execFile)(process.execPath, [
-    join(src, 'replay.mjs'), '--plan', 'plan.json', '--out', 'result', '--local', origin, '--widths', '480',
+    join(src, 'replay.ts'), '--plan', 'plan.json', '--out', 'result', '--local', origin, '--widths', '480',
     '--before-hook', options.beforeHook, '--start-cmd', options.startCommand, '--ready-timeout', '4000',
     '--ready-url', options.readyUrl, '--storage-state', 'state.json', '--after-hook', options.afterHook,
   ], { cwd: options.cwd, env: { ...process.env, ...options.env } })

@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { repository } from '../src/source.mjs'
+import { repository } from '../src/source.ts'
 import {
   computePairedCvsD,
   extractInterfaceSchema,

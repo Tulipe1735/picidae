@@ -10,7 +10,7 @@ import { resolve } from 'node:path'
 import { buffer } from 'node:stream/consumers'
 import { buildMallSnapshot } from './compare-p0.mjs'
 import { classify2x2Trial } from './compare-2x2.mjs'
-import { makeSite } from '../src/site.mjs'
+import { makeSite } from '../src/site.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const web = resolve(root, '../online-mall/web')

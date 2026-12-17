@@ -1,0 +1,355 @@
+import { execFileSync, spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { createInterface } from 'node:readline'
+import { fileURLToPath } from 'node:url'
+import type { LocateInput, LocateResult } from './grounding.ts'
+import type { NativePoint, PlanStep, TraceEntry } from './schemas.ts'
+
+const ROUTING_MODES = new Set(['tiered', 'semantic', 'vision'])
+const SRC_DIR = dirname(fileURLToPath(import.meta.url))
+const REPO_ROOT = dirname(SRC_DIR)
+
+export type NativePlatform = 'x11' | 'win32'
+export type NativeRouting = 'tiered' | 'semantic' | 'vision'
+export type NativeLocateFn = (input: LocateInput) => Promise<NativePoint | LocateResult>
+
+export interface OverlayController {
+  emit: (event: Record<string, unknown>) => void
+  close: () => void
+}
+
+export interface NativeWindowOptions {
+  pid?: number
+  title?: string
+  titlePattern?: string | RegExp
+  processName?: string
+  locate?: NativeLocateFn | null
+  routing?: NativeRouting | string
+  platform?: NativePlatform | string
+  overlay?: boolean
+  trace?: TraceEntry[]
+  backend?: 'auto' | 'rust' | 'python'
+}
+
+export interface NativeSession {
+  backend: 'rust' | 'python'
+  read: () => Promise<{ hasA11y: boolean; fields: Record<string, string>; text: string }>
+  perform: (step: PlanStep) => Promise<TraceEntry>
+  close: () => Promise<void>
+}
+
+export function findRustNativeBinary(platform: NativePlatform): string | null {
+  const envOverride = process.env.PICIDAE_NATIVE_BIN
+  if (envOverride && existsSync(envOverride)) return envOverride
+  const binName = platform === 'win32' ? 'picidae-native.exe' : 'picidae-native'
+  const candidates =
+    platform === 'win32'
+      ? [
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-gnu', 'release', binName),
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-msvc', 'release', binName),
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'release', binName),
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-gnu', 'debug', binName),
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'debug', binName),
+        ]
+      : [
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'release', binName),
+          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'debug', binName),
+        ]
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate
+  }
+  return null
+}
+
+function toWindowsPath(path: string): string {
+  return process.platform === 'linux' ? execFileSync('wslpath', ['-w', path], { encoding: 'utf8' }).trim() : path
+}
+
+function windowsScript(name: string): string {
+  return toWindowsPath(fileURLToPath(new URL(name, import.meta.url)))
+}
+
+function openOverlay(rustBin: string | null): OverlayController | null {
+  try {
+    const child = rustBin
+      ? spawn(rustBin, ['overlay'], { stdio: ['pipe', 'ignore', 'inherit'], windowsHide: true })
+      : spawn('python.exe', ['-B', windowsScript('win32_build.py')], {
+          stdio: ['pipe', 'ignore', 'inherit'],
+          windowsHide: true,
+        })
+    child.on('error', () => {})
+    child.stdin.on('error', () => {})
+    return {
+      emit(event) {
+        if (child.stdin.writable && !child.stdin.writableNeedDrain) child.stdin.write(JSON.stringify(event) + '\n')
+      },
+      close() {
+        child.stdin.end()
+      },
+    }
+  } catch {
+    // An optional display process must never block the native worker.
+    return null
+  }
+}
+
+function validateRouting(routing: string, locate?: NativeLocateFn | null) {
+  if (!ROUTING_MODES.has(routing)) throw Error('Unknown native routing mode')
+  if (routing === 'vision' && !locate) throw Error('Vision routing requires a locator')
+}
+
+export function openNativeWindow({
+  pid = 0,
+  title = '',
+  titlePattern = '',
+  processName = '',
+  locate,
+  routing = 'tiered',
+  platform = 'x11',
+  overlay = false,
+  trace = [],
+  backend = 'auto',
+}: NativeWindowOptions): NativeSession {
+  validateRouting(routing, locate)
+  if (!['x11', 'win32'].includes(platform)) throw Error('Unknown native platform')
+  const typedPlatform = platform as NativePlatform
+  let patternStr = ''
+  if (titlePattern instanceof RegExp) {
+    if (/[^ims]/.test(titlePattern.flags)) throw Error('Unsupported native titlePattern flags')
+    patternStr = (titlePattern.flags ? '(?' + titlePattern.flags + ')' : '') + titlePattern.source
+  } else {
+    patternStr = titlePattern
+  }
+  if (
+    !Number.isSafeInteger(pid) ||
+    pid < 0 ||
+    (!pid && !processName && !title && !patternStr) ||
+    [title, patternStr, processName].some(v => typeof v !== 'string' || v.includes('\0')) ||
+    /[\\/]/.test(processName)
+  ) {
+    throw Error('Invalid native window selector')
+  }
+  const windows = typedPlatform === 'win32'
+  const rustBin = backend === 'python' ? null : findRustNativeBinary(typedPlatform)
+  if (backend === 'rust' && !rustBin) {
+    throw Error(`Rust native binary not found for ${typedPlatform}. Build crates/picidae-native first.`)
+  }
+  const activeBackend: 'rust' | 'python' = rustBin ? 'rust' : 'python'
+  const worker = rustBin
+    ? spawn(
+        rustBin,
+        [
+          'worker',
+          '--platform',
+          typedPlatform,
+          '--pid',
+          String(pid),
+          '--title',
+          title,
+          '--title-pattern',
+          patternStr,
+          '--process-name',
+          processName,
+        ],
+        { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
+      )
+    : spawn(
+        windows ? 'python.exe' : '/usr/bin/python3',
+        [
+          '-B',
+          windows ? windowsScript('native_win32.py') : fileURLToPath(new URL('native_x11.py', import.meta.url)),
+          String(pid),
+          title,
+          patternStr,
+          processName,
+        ],
+        { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
+      )
+  const display = windows && overlay ? openOverlay(rustBin) : null
+  const controller = new AbortController()
+  const { signal } = controller
+  let pending: { resolve: (value: any) => void; reject: (reason?: any) => void } | null = null
+
+  function stop(error: Error & { code?: string }) {
+    if (signal.aborted) return
+    error.code ??= 'ENV_BLOCKED'
+    controller.abort(error)
+    pending?.reject(error)
+    display?.close()
+    worker.stdin.end()
+    if (worker.exitCode === null && worker.signalCode === null) {
+      const timer = setTimeout(() => worker.kill('SIGKILL'), 2000)
+      timer.unref()
+      worker.once('close', () => clearTimeout(timer))
+    }
+  }
+
+  const closed = new Promise<void>(resolve =>
+    worker.once('close', () => {
+      stop(Error('Native worker stopped'))
+      resolve()
+    }),
+  )
+  worker.on('error', stop)
+  worker.stdin.on('error', stop)
+  createInterface({ input: worker.stdout }).on('line', line => {
+    try {
+      const result = JSON.parse(line) as Record<string, any>
+      if (result.interrupted) stop(Error(result.interrupted))
+      else if (result.error) stop(Error(result.error))
+      else pending?.resolve(result)
+    } catch (error) {
+      stop(error instanceof Error ? error : Error(String(error)))
+    }
+  })
+
+  async function request(command: string, args: Record<string, unknown> = {}): Promise<any> {
+    signal.throwIfAborted()
+    if (pending) throw Error('Concurrent native request')
+    const timer = setTimeout(() => {
+      stop(Error('Native worker timed out during ' + command))
+      worker.kill('SIGKILL')
+    }, 10000)
+    try {
+      return await new Promise((resolve, reject) => {
+        pending = { resolve, reject }
+        worker.stdin.write(JSON.stringify({ command, ...args }) + '\n')
+      })
+    } finally {
+      clearTimeout(timer)
+      pending = null
+    }
+  }
+
+  return {
+    backend: activeBackend,
+    read: () => request('read'),
+    perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
+    async close() {
+      stop(Error('Native session closed'))
+      await closed
+    },
+  }
+}
+
+export interface WindowPerformerOptions {
+  request: (command: string, args?: Record<string, unknown>) => Promise<any>
+  locate?: NativeLocateFn | null
+  routing?: NativeRouting | string
+  trace?: TraceEntry[]
+  signal?: AbortSignal
+  emitOverlay?: (event: Record<string, unknown>) => unknown
+}
+
+// Tiered router (Tier 1 semantic fast path -> Tier 2 vision slow path).
+// Never repeat an action after uncertain delivery; only a pre-dispatch stale frame retries once.
+export function windowPerformer({
+  request,
+  locate,
+  routing = 'tiered',
+  trace = [],
+  signal,
+  emitOverlay,
+}: WindowPerformerOptions): (step: PlanStep) => Promise<TraceEntry> {
+  validateRouting(routing, locate)
+  function emit(event: string, data?: Record<string, unknown>) {
+    try {
+      const maybe = emitOverlay?.({ event, ...data }) as { catch?: (fn: () => void) => void } | undefined
+      maybe?.catch?.(() => {})
+    } catch {
+      // A failed visual effect must not cause a retry of a delivered action.
+    }
+  }
+  function bind(rect?: number[]) {
+    if (rect) emit('bind', { rect })
+  }
+  signal?.addEventListener(
+    'abort',
+    () => {
+      if ((signal.reason as Error | undefined)?.message === 'User takeover') emit('takeover')
+    },
+    { once: true },
+  )
+  let busy = false
+  return async ({ op, target, value }: PlanStep): Promise<TraceEntry> => {
+    if (busy) throw Error('Previous action pending')
+    if (!['click', 'fill'].includes(op) || !target) throw Error('Unsupported native action')
+    signal?.throwIfAborted()
+    busy = true
+    function feedback(
+      { box, windowRect }: { box?: number[]; windowRect?: number[] },
+      tier: number,
+      point?: NativePoint,
+    ) {
+      bind(windowRect)
+      if (!box && !point) return
+      const x = point?.x ?? Math.round(box![0] + box![2] / 2)
+      const y = point?.y ?? Math.round(box![1] + box![3] / 2)
+      const label = (op === 'fill' ? 'Fill ' : 'Click ') + target
+      emit('move', { x, y, box, tier, label })
+      emit(op, { x, y, box })
+    }
+    try {
+      if (routing !== 'vision') {
+        const fast: TraceEntry = { op, target, route: routing, tier: 1, attempt: 1, decision: 'blocked' }
+        trace.push(fast)
+        emit('locate', { tier: 1, op, target })
+        const result = await request('act_semantic', { op, target, value: op === 'fill' ? value : undefined })
+        Object.assign(fast, result)
+        if (result.decision === 'dispatched') {
+          feedback(result, 1)
+          return fast
+        }
+        bind(result.windowRect)
+        if (result.decision !== 'fallback' || routing === 'semantic' || !locate) {
+          throw Error(result.reason || 'Semantic action unavailable')
+        }
+      }
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const event: TraceEntry = { op, target, route: routing, tier: 2, attempt, decision: 'blocked' }
+        trace.push(event)
+        const { png, captureMs, ...frame } = await request('prepare', { op, target })
+        bind(frame.windowRect)
+        emit('locate', { tier: 2, op, target })
+        event.frame = frame
+        if (captureMs !== undefined) event.captureMs = captureMs
+        const { width, height } = frame
+        const start = performance.now()
+        let point: NativePoint
+        try {
+          point = await locate!({ op, target, width, height, png: Buffer.from(png, 'base64'), signal })
+        } finally {
+          event.modelMs = Math.round(performance.now() - start)
+        }
+        signal?.throwIfAborted()
+        event.point = point
+        if (
+          point.status !== 'visible' ||
+          !Number.isInteger(point.x) ||
+          !Number.isInteger(point.y) ||
+          point.x < 0 ||
+          point.x >= width ||
+          point.y < 0 ||
+          point.y >= height
+        ) {
+          throw Error('Invalid visual target')
+        }
+        const result = await request('commit', { seq: frame.seq, point, value: op === 'fill' ? value : undefined })
+        Object.assign(event, result)
+        if (result.decision === 'stale') {
+          bind(result.windowRect)
+          emit('stale', { reason: result.reason })
+          continue
+        }
+        if (result.decision !== 'dispatched') throw Error(result.reason || 'Native action unconfirmed')
+        feedback(result, 2, point)
+        return event
+      }
+      throw Error('Native window repeatedly changed')
+    } finally {
+      emit('done')
+      busy = false
+    }
+  }
+}

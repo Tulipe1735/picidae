@@ -1,27 +1,89 @@
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { join, sep, extname } from 'node:path'
-import { createHash } from 'node:crypto'
+import { extname, join, sep } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
+import type { BrowserContext, Request } from 'playwright-core'
 
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
-  '.mjs': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.webp': 'image/webp' }
+const mime: Record<string, string> = {
+  '.html': 'text/html',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+}
 const loopbackHosts = new Set(['127.0.0.1', 'localhost', '[::1]'])
 
-function pathMatches(pattern, pathname) {
+export interface MockMatch {
+  query?: Record<string, string | number | boolean>
+  bodyIncludes?: string
+}
+
+export interface MockRule {
+  method: string | null
+  path: string
+  status: number
+  json?: unknown
+  body?: string
+  headers?: Record<string, string>
+  match: MockMatch | null
+  once: boolean
+  delayMs: number
+}
+
+export interface MockStorage {
+  session?: Record<string, unknown>
+  local?: Record<string, unknown>
+}
+
+export interface MockSpec {
+  rules: MockRule[]
+  storage: MockStorage | null
+  hash: string | null
+}
+
+export interface SiteOptions {
+  dist?: string
+  origin?: string
+  local?: string
+  entries?: string[]
+  hashes?: Record<string, string>
+  mocks?: string
+}
+
+export interface SiteLog {
+  started?: boolean
+  requests: unknown[]
+  startup: unknown[]
+  errors: string[]
+}
+
+export interface SiteController {
+  host: string
+  assets: Record<string, string>
+  bypass: string | null
+  mocksHash: string | null
+  attach: (context: BrowserContext, log: SiteLog) => Promise<void>
+}
+
+function pathMatches(pattern: string, pathname: string): boolean {
   if (pattern.endsWith('*')) return pathname.startsWith(pattern.slice(0, -1))
   return pathname === pattern
 }
 
-export function loadMocks(file) {
+export function loadMocks(file?: string): MockSpec {
   if (!file) return { rules: [], storage: null, hash: null }
   const raw = readFileSync(file)
-  const parsed = JSON.parse(raw)
+  const parsed = JSON.parse(raw.toString('utf8')) as any
   const list = Array.isArray(parsed) ? parsed : parsed?.routes
-  const storage = Array.isArray(parsed) ? null : (parsed?.storage || null)
+  const storage: MockStorage | null = Array.isArray(parsed) ? null : parsed?.storage || null
   if (!Array.isArray(list)) throw Error('Mocks file must be a JSON array or { storage?, routes: [...] }')
-  const rules = list.map((r, i) => {
+  const rules: MockRule[] = list.map((r: any, i: number) => {
     if (!r || typeof r.path !== 'string' || !r.path.startsWith('/')) {
       throw Error(`Mock rule #${i} requires a leading-slash path`)
     }
@@ -44,7 +106,7 @@ export function loadMocks(file) {
   return { rules, storage, hash: createHash('sha256').update(raw).digest('hex') }
 }
 
-function matchMock(rules, used, req, url) {
+function matchMock(rules: MockRule[], used: Set<number>, req: Request, url: URL): MockRule | null {
   for (let i = 0; i < rules.length; i++) {
     const r = rules[i]
     if (r.once && used.has(i)) continue
@@ -55,7 +117,7 @@ function matchMock(rules, used, req, url) {
       if (!ok) continue
     }
     if (r.match?.bodyIncludes) {
-      const payload = typeof req.postData === 'function' ? (req.postData() || '') : ''
+      const payload = typeof req.postData === 'function' ? req.postData() || '' : ''
       if (!payload.includes(r.match.bodyIncludes)) continue
     }
     if (r.once) used.add(i)
@@ -64,21 +126,21 @@ function matchMock(rules, used, req, url) {
   return null
 }
 
-function isNextFrameworkGet(req, url) {
+function isNextFrameworkGet(req: Request, url: URL): boolean {
   if (req.method() !== 'GET') return false
   if (url.pathname.startsWith('/_next/')) return true
   if (url.searchParams.has('_rsc')) return true
-  const headers = typeof req.headers === 'function' ? (req.headers() || {}) : {}
-  return headers['next-router-prefetch'] === '1' || headers['rsc'] === '1'
+  const headers = typeof req.headers === 'function' ? req.headers() || {} : {}
+  return headers['next-router-prefetch'] === '1' || headers.rsc === '1'
 }
 
-export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks }) {
+export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks }: SiteOptions): SiteController {
   const modes = [Boolean(dist), Boolean(origin), Boolean(local)].filter(Boolean).length
   if (modes !== 1) throw Error('Choose exactly one of --dist, --origin, or --local')
   if (origin && (new URL(origin).origin !== origin || !origin.startsWith('https://') || !entries.length)) {
     throw Error('Live mode needs an HTTPS origin and explicitly allowed entry paths')
   }
-  let bypass = null
+  let bypass: string | null = null
   if (local) {
     const parsed = new URL(local)
     if (parsed.origin !== local || parsed.protocol !== 'http:' || !loopbackHosts.has(parsed.hostname)) {
@@ -89,13 +151,13 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
   if (mocks && !dist) throw Error('--mocks is only allowed with --dist local builds')
 
   const mockSpec = loadMocks(mocks)
-  const root = dist && realpathSync(dist)
+  const root = dist ? realpathSync(dist) : ''
   const host = origin || local || 'https://preview.invalid'
-  const cache = new Map()
-  const assets = {}
+  const cache = new Map<string, Promise<{ body: Buffer; contentType: string | undefined }>>()
+  const assets: Record<string, string> = {}
 
-  async function load(path, document) {
-    let body
+  async function load(path: string, document: boolean) {
+    let body: Buffer
     if (dist) {
       let file = join(root, path)
       if (document && !extname(path)) {
@@ -123,11 +185,11 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
     return { body, contentType: document ? mime['.html'] : mime[extname(path)] }
   }
 
-  async function attach(context, log) {
+  async function attach(context: BrowserContext, log: SiteLog) {
     // Per-session consumption tracker so `once: true` rules reset cleanly across viewports/cases.
-    const usedMocks = new Set()
+    const usedMocks = new Set<number>()
     if (mockSpec.storage && typeof context.addInitScript === 'function') {
-      await context.addInitScript(seed => {
+      await context.addInitScript((seed: MockStorage) => {
         for (const [k, v] of Object.entries(seed.session || {})) {
           window.sessionStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v))
         }
@@ -156,7 +218,8 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
       try {
         if (local) {
           if (url.origin !== host) throw Error('Blocked external origin ' + url.origin + path)
-          const isApiOrMutation = req.method() !== 'GET' ||
+          const isApiOrMutation =
+            req.method() !== 'GET' ||
             (['fetch', 'xhr', 'ping', 'eventsource'].includes(type) && !isNextFrameworkGet(req, url))
           if (isApiOrMutation) {
             log[log.started ? 'requests' : 'startup'].push(req.method() + ' ' + path)
@@ -169,7 +232,10 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
           const mock = matchMock(mockSpec.rules, usedMocks, req, url)
           if (mock) {
             if (mock.delayMs > 0) await wait(mock.delayMs)
-            const response = { status: mock.status, headers: mock.headers }
+            const response: { status: number; headers?: Record<string, string>; json?: unknown; body?: string } = {
+              status: mock.status,
+              headers: mock.headers,
+            }
             if (mock.json !== undefined) response.json = mock.json
             else response.body = mock.body ?? ''
             return await route.fulfill(response)
@@ -177,14 +243,17 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
           return await route.fulfill({ status: 401, json: { message: 'Offline' } })
         }
         const document = type === 'document'
-        const allowed = document ? dist || entries.includes(path)
-          : mime[extname(path)] && extname(path) !== '.html' &&
-            (dist || /^\/(?:assets|icons)\/[\w./-]+$/.test(path) || path === '/favicon.ico')
-        if (url.origin !== host || !allowed || path.startsWith('//')) throw Error('Blocked resource ' + type + ' ' + path)
+        const allowed = document
+          ? Boolean(dist) || entries.includes(path)
+          : Boolean(mime[extname(path)]) &&
+            extname(path) !== '.html' &&
+            (Boolean(dist) || /^\/(?:assets|icons)\/[\w./-]+$/.test(path) || path === '/favicon.ico')
+        if (url.origin !== host || !allowed || path.startsWith('//'))
+          throw Error('Blocked resource ' + type + ' ' + path)
         if (!cache.has(path)) cache.set(path, load(path, document))
-        return await route.fulfill(await cache.get(path))
+        return await route.fulfill(await cache.get(path)!)
       } catch (e) {
-        log.errors.push(e.message)
+        log.errors.push(e instanceof Error ? e.message : String(e))
         return route.abort()
       }
     })

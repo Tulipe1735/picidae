@@ -5,8 +5,8 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
-import { ask, modelClient, object, str } from '../src/model.mjs'
-import { repository } from '../src/source.mjs'
+import { ask, modelClient, object, str } from '../src/model.ts'
+import { repository } from '../src/source.ts'
 
 // External Industry Baseline (B1):
 // Uses the exact same LLM and repository search, provides rich UI bindings + full implementation

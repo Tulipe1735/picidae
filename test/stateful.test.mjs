@@ -4,9 +4,9 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { makeSite } from '../src/site.mjs'
-import { evaluate } from '../src/oracle.mjs'
-import { analyzeImpact } from '../src/impact.mjs'
+import { makeSite } from '../src/site.ts'
+import { evaluate } from '../src/oracle.ts'
+import { analyzeImpact } from '../src/impact.ts'
 
 test('declarative --mocks supports stateful once sequences, body matching, and fail-closed fallback', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'mock-site-'))

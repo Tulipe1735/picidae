@@ -3,49 +3,107 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
-function blocked(message) {
+export interface BlockedError extends Error {
+  code: string
+}
+
+export interface StorageStateObject {
+  cookies?: unknown[]
+  origins?: unknown[]
+  [key: string]: unknown
+}
+
+export interface EnvironmentOptions {
+  startCommand?: string
+  readyUrl?: string
+  readyTimeoutMs?: number
+  readyStatus?: number | ((status: number) => boolean)
+  hookTimeoutMs?: number
+  cwd?: string
+  env?: NodeJS.ProcessEnv
+  beforeHook?: string
+  afterHook?: string
+  storageState?: string | StorageStateObject
+}
+
+interface ProcOptions {
+  cwd?: string
+  env?: NodeJS.ProcessEnv
+  hookTimeoutMs: number
+}
+
+interface RunningProc {
+  exited: Promise<string | number | null>
+  kill: (signal?: NodeJS.Signals) => boolean | undefined
+  failure: (reason: string) => BlockedError
+  stop: () => Promise<void>
+}
+
+function blocked(message: string): BlockedError {
   return Object.assign(Error('ENV_BLOCKED ' + message), { code: 'ENV_BLOCKED' })
 }
 
-export function loadStorageState(storageState, cwd) {
-  if (storageState === undefined) return
-  let state = storageState
+export function loadStorageState(
+  storageState: string | StorageStateObject | undefined,
+  cwd?: string,
+): StorageStateObject | undefined {
+  if (storageState === undefined) return undefined
+  let state: unknown = storageState
   if (typeof state === 'string') {
     try {
       state = JSON.parse(readFileSync(resolve(cwd ?? '.', state), 'utf8'))
     } catch (error) {
+      const code = (error as NodeJS.ErrnoException)?.code
       // JSON syntax errors can include excerpts of secret cookies.
-      throw blocked('Cannot load storageState (' + (error.code || 'invalid JSON') + ')')
+      throw blocked('Cannot load storageState (' + (code || 'invalid JSON') + ')')
     }
   }
-  if (!state || typeof state !== 'object' || Array.isArray(state) ||
-      !Array.isArray(state.cookies ?? []) || !Array.isArray(state.origins ?? [])) {
+  const obj = state as StorageStateObject
+  if (
+    !obj ||
+    typeof obj !== 'object' ||
+    Array.isArray(obj) ||
+    !Array.isArray(obj.cookies ?? []) ||
+    !Array.isArray(obj.origins ?? [])
+  ) {
     throw blocked('Invalid storageState object')
   }
-  return state
+  return obj
 }
 
 const windows = process.platform === 'win32'
-function start(command, { cwd, env }) {
+
+function start(command: string, { cwd, env }: Pick<ProcOptions, 'cwd' | 'env'>): RunningProc {
   const child = spawn(command, {
-    cwd, env: { ...process.env, ...env }, shell: true, windowsHide: true,
-    detached: !windows, stdio: ['ignore', 'pipe', 'pipe'],
+    cwd,
+    env: { ...process.env, ...env },
+    shell: true,
+    windowsHide: true,
+    detached: !windows,
+    stdio: ['ignore', 'pipe', 'pipe'],
   })
   let tail = ''
   for (const stream of [child.stdout, child.stderr]) {
-    stream.setEncoding('utf8').on('data', chunk => { tail = (tail + chunk).slice(-4096) })
+    stream.setEncoding('utf8').on('data', (chunk: string) => {
+      tail = (tail + chunk).slice(-4096)
+    })
   }
-  let treeError
-  const exited = new Promise(resolve => {
-    child.once('error', error => resolve(error.message))
-    child.once('exit', (code, signal) => resolve(signal || code))
+  let treeError: BlockedError | undefined
+  const exited = new Promise<string | number | null>(resolvePromise => {
+    child.once('error', error => resolvePromise(error.message))
+    child.once('exit', (code, signal) => resolvePromise(signal || code))
   })
-  function kill(signal = 'SIGKILL') {
+  function kill(signal: NodeJS.Signals = 'SIGKILL'): boolean | undefined {
     if (!child.pid) return
     if (windows) {
       if (child.exitCode === null) {
-        const result = spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], { windowsHide: true, timeout: 5000 })
-        if (result.status !== 0 && child.kill('SIGKILL')) treeError = blocked('Windows taskkill failed to confirm tree cleanup')
+        const result = spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], {
+          windowsHide: true,
+          timeout: 5000,
+        })
+        if (result.status !== 0 && child.kill('SIGKILL')) {
+          treeError = blocked('Windows taskkill failed to confirm tree cleanup')
+        }
       }
       return
     }
@@ -54,14 +112,17 @@ function start(command, { cwd, env }) {
       process.kill(-child.pid, signal)
       return true
     } catch (error) {
-      if (error.code !== 'ESRCH') throw error
+      if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error
     }
   }
-  const onExit = () => kill()
+  const onExit = () => {
+    kill()
+  }
   process.on('exit', onExit)
   return {
-    exited, kill,
-    failure: reason => blocked(reason + (tail ? '\n' + tail.trimEnd() : '')),
+    exited,
+    kill,
+    failure: (reason: string) => blocked(reason + (tail ? '\n' + tail.trimEnd() : '')),
     async stop() {
       if (kill('SIGTERM')) {
         await delay(200)
@@ -74,13 +135,15 @@ function start(command, { cwd, env }) {
   }
 }
 
-async function hook(name, command, options, signal) {
+async function hook(name: string, command: string | undefined, options: ProcOptions, signal?: AbortSignal) {
   if (!command) return
   signal?.throwIfAborted()
   const proc = start(command, options)
   const timeout = AbortSignal.timeout(options.hookTimeoutMs)
-  const cancel = AbortSignal.any([timeout, signal].filter(Boolean))
-  const kill = () => proc.kill()
+  const cancel = AbortSignal.any([timeout, signal].filter((s): s is AbortSignal => Boolean(s)))
+  const kill = () => {
+    proc.kill()
+  }
   cancel.addEventListener('abort', kill, { once: true })
   try {
     const code = await proc.exited
@@ -93,16 +156,23 @@ async function hook(name, command, options, signal) {
   }
 }
 
-async function waitReady(url, status, timeoutMs, server, signal) {
+async function waitReady(
+  url: string,
+  status: number | ((status: number) => boolean),
+  timeoutMs: number,
+  server: RunningProc | undefined,
+  signal: AbortSignal,
+) {
   const timeout = AbortSignal.timeout(timeoutMs)
   const cancel = AbortSignal.any([timeout, signal])
   let last = 'no response'
   while (!cancel.aborted) {
-    let response
+    let response: Response | undefined
     try {
       response = await fetch(url, { signal: cancel, redirect: 'manual' })
     } catch (error) {
-      last = error.cause?.code || error.message
+      const err = error as Error & { cause?: { code?: string } }
+      last = err.cause?.code || err.message
     }
     if (response) {
       await response.body?.cancel()
@@ -117,10 +187,21 @@ async function waitReady(url, status, timeoutMs, server, signal) {
 }
 
 // One lifecycle per run. Hooks and startCommand are trusted operator shell commands.
-export async function withEnvironment({
-  startCommand, readyUrl, readyTimeoutMs = 30000, readyStatus = status => status < 500,
-  hookTimeoutMs = 30000, cwd, env, beforeHook, afterHook, storageState,
-} = {}, run) {
+export async function withEnvironment<T>(
+  {
+    startCommand,
+    readyUrl,
+    readyTimeoutMs = 30000,
+    readyStatus = (status: number) => status < 500,
+    hookTimeoutMs = 30000,
+    cwd,
+    env,
+    beforeHook,
+    afterHook,
+    storageState,
+  }: EnvironmentOptions = {},
+  run: (ctx: { storageState: StorageStateObject | undefined; signal: AbortSignal }) => Promise<T>,
+): Promise<T> {
   if (typeof run !== 'function') throw TypeError('withEnvironment requires a callback')
   if (startCommand && !readyUrl) throw blocked('startCommand requires a readyUrl')
   if (readyUrl && (!URL.canParse(readyUrl) || !/^https?:$/.test(new URL(readyUrl).protocol))) {
@@ -129,11 +210,13 @@ export async function withEnvironment({
   for (const ms of [readyTimeoutMs, hookTimeoutMs]) {
     if (!Number.isInteger(ms) || ms < 1 || ms > 2147483647) throw blocked('Invalid environment timeout')
   }
-  const options = { cwd, env, hookTimeoutMs }
+  const options: ProcOptions = { cwd, env, hookTimeoutMs }
   const controller = new AbortController()
   const { signal } = controller
-  let server, interrupted, stopping = false
-  const interrupt = name => {
+  let server: RunningProc | undefined
+  let interrupted: number | undefined
+  let stopping = false
+  const interrupt = (name: NodeJS.Signals) => {
     interrupted = name === 'SIGINT' ? 130 : 143
     controller.abort(blocked('Interrupted by ' + name))
   }
@@ -146,10 +229,10 @@ export async function withEnvironment({
     if (startCommand) {
       server = start(startCommand, options)
       server.exited.then(code => {
-        if (!stopping) controller.abort(server.failure('Server exited with ' + code))
+        if (!stopping) controller.abort(server!.failure('Server exited with ' + code))
       })
     }
-    const aborted = new Promise((_, reject) => {
+    const aborted = new Promise<never>((_, reject) => {
       signal.addEventListener('abort', () => reject(signal.reason), { once: true })
     })
     if (readyUrl) await Promise.race([waitReady(readyUrl, readyStatus, readyTimeoutMs, server, signal), aborted])

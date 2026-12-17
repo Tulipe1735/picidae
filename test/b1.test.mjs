@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { makeSite } from '../src/site.mjs'
+import { makeSite } from '../src/site.ts'
 import {
   compileB1Body,
   createPlaywrightExpect,

@@ -4,10 +4,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
-import { repository, sha } from '../src/source.mjs'
-import { modelClient } from '../src/model.mjs'
-import { makeSite } from '../src/site.mjs'
-import { createPlaywrightExecutor } from '../src/executor.mjs'
+import { repository, sha } from '../src/source.ts'
+import { modelClient } from '../src/model.ts'
+import { makeSite } from '../src/site.ts'
+import { createPlaywrightExecutor } from '../src/executor.ts'
 import { extractSharedStage0, buildControlledContext, runFactorialArm } from './compare-2x2.mjs'
 
 const { values: opts } = parseArgs({ options: {

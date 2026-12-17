@@ -2,8 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { visualLocator } from '../src/grounding.mjs'
-import { openNativeWindow, windowPerformer } from '../src/native.mjs'
+import { visualLocator } from '../src/grounding.ts'
+import { openNativeWindow, windowPerformer } from '../src/native.ts'
 
 const step = { op: 'fill', target: 'Title', value: 'local text' }
 const point = { status: 'visible', x: 42, y: 21 }

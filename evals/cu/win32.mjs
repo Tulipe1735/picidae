@@ -4,9 +4,9 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
-import { openNativeWindow } from '../../src/native.mjs'
-import { visualLocator } from '../../src/grounding.mjs'
-import { evaluate } from '../../src/oracle.mjs'
+import { openNativeWindow } from '../../src/native.ts'
+import { visualLocator } from '../../src/grounding.ts'
+import { evaluate } from '../../src/oracle.ts'
 
 const { values } = parseArgs({ options: {
   scenario: { type: 'string', default: 'win-tiered' },

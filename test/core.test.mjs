@@ -4,10 +4,10 @@ import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs'
-import { repository } from '../src/source.mjs'
-import { generate } from '../src/agent.mjs'
-import { evaluate, addedLines } from '../src/oracle.mjs'
-import { makeSite } from '../src/site.mjs'
+import { repository } from '../src/source.ts'
+import { generate } from '../src/agent.ts'
+import { evaluate, addedLines } from '../src/oracle.ts'
+import { makeSite } from '../src/site.ts'
 
 function fixture(t, extra = {}) {
   const root = mkdtempSync(join(tmpdir(), 'intent-test-'))

@@ -1,22 +1,86 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join, relative } from 'node:path'
-import { analyzeImpact } from './impact.mjs'
-import { inferFileRoute, repository } from './source.mjs'
+import type { AffectedPlan, BrokenCitation, ImpactReport } from './impact.ts'
+import { analyzeImpact } from './impact.ts'
+import type { VerificationPlan } from './schemas.ts'
+import type { BindingRow } from './source.ts'
+import { inferFileRoute, repository } from './source.ts'
 
-export function normalizeIntent(text) {
-  return String(text || '').replace(/\s+/g, ' ').trim()
+export interface IntentEntry {
+  id: string
+  title: string
+  meta: Record<string, string>
+  intent: string
+  hash: string
+  line: number
 }
 
-export function intentHash(text) {
+export interface ReconcileItem {
+  status: 'MISSING_PLAN' | 'INTENT_EVOLVED' | 'PLAN_STALE' | 'AFFECTED' | 'UP_TO_DATE'
+  id: string
+  title: string
+  target: string
+  file?: string
+  previousHash?: string | null
+  intentHash: string
+  brokenCitations?: BrokenCitation[]
+  changedFiles?: string[]
+  action: 'generate' | 'resync_plan' | 'heal_steps' | 'rerun' | 'none'
+}
+
+export interface OrphanPlan {
+  status: 'ORPHAN_PLAN'
+  id: string
+  file: string
+  reason: string
+}
+
+export interface UncoveredSurface {
+  status: 'UNCOVERED_SURFACE'
+  file: string
+  route: string | null
+  action: 'grill'
+}
+
+export interface ReconcileResult {
+  counts: {
+    totalIntents: number
+    upToDate: number
+    missingPlan: number
+    intentEvolved: number
+    planStale: number
+    affected: number
+    orphanPlans: number
+    uncoveredSurfaces: number
+  }
+  items: ReconcileItem[]
+  orphanPlans: OrphanPlan[]
+  uncoveredSurfaces: UncoveredSurface[]
+}
+
+export function normalizeIntent(text: string): string {
+  return String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function intentHash(text: string): string {
   return createHash('sha256').update(normalizeIntent(text)).digest('hex').slice(0, 16)
 }
 
-export function parseIntentCatalog(markdown) {
+export function parseIntentCatalog(markdown: string): IntentEntry[] {
   const lines = String(markdown || '').split(/\r?\n/)
-  const entries = []
-  const seen = new Set()
-  let current = null
+  const entries: IntentEntry[] = []
+  const seen = new Set<string>()
+  let current: {
+    id: string
+    title: string
+    meta: Record<string, string>
+    body: string[]
+    line: number
+    readingMeta: boolean
+  } | null = null
 
   function flush() {
     if (!current) return
@@ -63,7 +127,17 @@ export function parseIntentCatalog(markdown) {
   return entries
 }
 
-export function formatIntentEntry({ id, title, meta = {}, intent }) {
+export function formatIntentEntry({
+  id,
+  title,
+  meta = {},
+  intent,
+}: {
+  id: string
+  title?: string
+  meta?: Record<string, unknown>
+  intent: string
+}): string {
   const lines = [`## [${id}] ${title || id}`]
   for (const [key, value] of Object.entries(meta)) {
     if (value !== undefined && value !== null && String(value).trim() !== '') {
@@ -74,7 +148,10 @@ export function formatIntentEntry({ id, title, meta = {}, intent }) {
   return lines.join('\n')
 }
 
-export function upsertIntentEntry(markdown, entry) {
+export function upsertIntentEntry(
+  markdown: string,
+  entry: { id: string; title?: string; meta?: Record<string, unknown>; intent: string },
+): string {
   const formatted = formatIntentEntry(entry)
   const source = String(markdown || '').trimEnd()
   if (!source) return `# Verification Intents\n\n${formatted}\n`
@@ -86,9 +163,9 @@ export function upsertIntentEntry(markdown, entry) {
   return `${source}\n\n${formatted}\n`
 }
 
-function listPlanFiles(plansDir) {
+function listPlanFiles(plansDir?: string): string[] {
   if (!plansDir || !existsSync(plansDir)) return []
-  const out = []
+  const out: string[] = []
   for (const name of readdirSync(plansDir).sort()) {
     const full = join(plansDir, name)
     const st = statSync(full)
@@ -98,24 +175,35 @@ function listPlanFiles(plansDir) {
   return out
 }
 
-export function reconcileIntents({ repoDir, intentFile, plansDir, base } = {}) {
-  const entries = intentFile && existsSync(intentFile)
-    ? parseIntentCatalog(readFileSync(intentFile, 'utf8'))
-    : []
+export function reconcileIntents({
+  repoDir,
+  intentFile,
+  plansDir,
+  base,
+}: {
+  repoDir?: string
+  intentFile?: string
+  plansDir?: string
+  base?: string
+} = {}): ReconcileResult {
+  const entries = intentFile && existsSync(intentFile) ? parseIntentCatalog(readFileSync(intentFile, 'utf8')) : []
   const byId = new Map(entries.map(e => [e.id, e]))
 
   const planFiles = listPlanFiles(plansDir)
-  const plansById = new Map()
-  const orphanPlans = []
+  const plansById = new Map<
+    string,
+    { id: string; file: string; relFile: string; plan: VerificationPlan; storedHash: string | null }
+  >()
+  const orphanPlans: OrphanPlan[] = []
   for (const file of planFiles) {
-    let plan
+    let plan: VerificationPlan
     try {
-      plan = JSON.parse(readFileSync(file, 'utf8'))
+      plan = JSON.parse(readFileSync(file, 'utf8')) as VerificationPlan
     } catch {
       continue
     }
     const id = plan.intentId || basename(file, '.json')
-    const relFile = relative(plansDir, file)
+    const relFile = plansDir ? relative(plansDir, file) : file
     const record = {
       id,
       file,
@@ -129,7 +217,7 @@ export function reconcileIntents({ repoDir, intentFile, plansDir, base } = {}) {
     }
   }
 
-  let impact = null
+  let impact: ImpactReport | null = null
   if (repoDir && plansDir && existsSync(plansDir) && planFiles.length) {
     try {
       impact = analyzeImpact({ repoDir, plansDir, base })
@@ -137,14 +225,14 @@ export function reconcileIntents({ repoDir, intentFile, plansDir, base } = {}) {
       impact = null
     }
   }
-  const brokenByFile = new Map()
+  const brokenByFile = new Map<string, BrokenCitation[]>()
   for (const b of impact?.brokenCitations || []) {
     if (!brokenByFile.has(b.plan)) brokenByFile.set(b.plan, [])
-    brokenByFile.get(b.plan).push(b)
+    brokenByFile.get(b.plan)!.push(b)
   }
-  const affectedByFile = new Map((impact?.affectedPlans || []).map(a => [a.plan, a]))
+  const affectedByFile = new Map<string, AffectedPlan>((impact?.affectedPlans || []).map(a => [a.plan, a]))
 
-  const items = []
+  const items: ReconcileItem[] = []
   for (const entry of entries) {
     const bound = plansById.get(entry.id)
     if (!bound) {
@@ -210,7 +298,7 @@ export function reconcileIntents({ repoDir, intentFile, plansDir, base } = {}) {
     })
   }
 
-  const uncoveredSurfaces = (impact?.uncoveredPages || []).map(file => ({
+  const uncoveredSurfaces: UncoveredSurface[] = (impact?.uncoveredPages || []).map(file => ({
     status: 'UNCOVERED_SURFACE',
     file,
     route: inferFileRoute(file),
@@ -230,8 +318,8 @@ export function reconcileIntents({ repoDir, intentFile, plansDir, base } = {}) {
   return { counts, items, orphanPlans, uncoveredSurfaces }
 }
 
-function extractControlsFromBindings(bindings) {
-  const controls = new Set()
+function extractControlsFromBindings(bindings: BindingRow[]): string[] {
+  const controls = new Set<string>()
   for (const row of bindings) {
     for (const m of row.text.matchAll(/(?:aria-label|placeholder|label)=["']([^"'\n]{1,50})["']/gi)) {
       controls.add(m[1].trim())
@@ -249,16 +337,25 @@ function extractControlsFromBindings(bindings) {
 
 // Anti-rubber-stamp grilling generator: extracts ONLY interface surfaces/controls or spec bullets,
 // NEVER leaking implementation outcomes as default answers.
-export function buildGrillingBrief({ repoDir, specFile, intentFile, plansDir } = {}) {
-  const existing = intentFile && existsSync(intentFile)
-    ? parseIntentCatalog(readFileSync(intentFile, 'utf8'))
-    : []
+export function buildGrillingBrief({
+  repoDir,
+  specFile,
+  intentFile,
+  plansDir,
+}: {
+  repoDir?: string
+  specFile?: string | null
+  intentFile?: string
+  plansDir?: string
+} = {}) {
+  const existing = intentFile && existsSync(intentFile) ? parseIntentCatalog(readFileSync(intentFile, 'utf8')) : []
   const coveredRoutes = new Set(existing.map(e => e.meta.route).filter(Boolean))
-  const questions = []
+  const questions: Array<Record<string, unknown>> = []
 
   if (specFile && existsSync(specFile)) {
     const raw = readFileSync(specFile, 'utf8')
-    const bullets = raw.split(/\r?\n/)
+    const bullets = raw
+      .split(/\r?\n/)
       .map(l => l.trim())
       .filter(l => /^(?:[-*+]|\d+\.)\s+\S/.test(l))
       .map(l => l.replace(/^(?:[-*+]|\d+\.)\s+/, '').trim())
@@ -280,16 +377,23 @@ export function buildGrillingBrief({ repoDir, specFile, intentFile, plansDir } =
 
   if (repoDir) {
     const repo = repository(repoDir)
-    const impact = plansDir && existsSync(plansDir)
-      ? (() => { try { return analyzeImpact({ repoDir, plansDir }) } catch { return null } })()
-      : null
+    const impact =
+      plansDir && existsSync(plansDir)
+        ? (() => {
+            try {
+              return analyzeImpact({ repoDir, plansDir })
+            } catch {
+              return null
+            }
+          })()
+        : null
     const candidates = impact?.uncoveredPages?.length
       ? impact.uncoveredPages.map(file => ({ file, route: inferFileRoute(file) }))
       : repo.search(['page', 'route', 'button', 'form']).map(r => ({
-        file: r.file,
-        route: inferFileRoute(r.file),
-      }))
-    const seenFiles = new Set()
+          file: r.file,
+          route: inferFileRoute(r.file),
+        }))
+    const seenFiles = new Set<string>()
     for (const item of candidates) {
       if (seenFiles.has(item.file)) continue
       if (item.route && coveredRoutes.has(item.route)) continue
@@ -297,7 +401,11 @@ export function buildGrillingBrief({ repoDir, specFile, intentFile, plansDir } =
       const bindings = repo.bindings(item.file)
       const controls = extractControlsFromBindings(bindings)
       if (!controls.length && !item.route) continue
-      const slug = (item.route || item.file).replace(/[^a-zA-Z0-9]+/g, '.').replace(/^\.+|\.+$/g, '').toLowerCase() || 'surface'
+      const slug =
+        (item.route || item.file)
+          .replace(/[^a-zA-Z0-9]+/g, '.')
+          .replace(/^\.+|\.+$/g, '')
+          .toLowerCase() || 'surface'
       questions.push({
         source: 'interface_only',
         file: item.file,

@@ -9,10 +9,10 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
-import { createPlaywrightExecutor } from '../src/executor.mjs'
-import { modelClient } from '../src/model.mjs'
-import { makeSite } from '../src/site.mjs'
-import { repository, sha } from '../src/source.mjs'
+import { createPlaywrightExecutor } from '../src/executor.ts'
+import { modelClient } from '../src/model.ts'
+import { makeSite } from '../src/site.ts'
+import { repository, sha } from '../src/source.ts'
 import { mulberry32 } from './compare-b0.mjs'
 import { shuffleArms } from './compare-p0.mjs'
 import { buildControlledContext, classifyRefusalReason, extractSharedStage0,
@@ -193,7 +193,7 @@ async function proof(metadata, clean) {
       const audit = await start(snapshot)
       const dir = prefix + label
       assert(!existsSync(dir), 'Choose a new proof prefix')
-      const args = [join(root, 'src/replay.mjs'), '--local', local, '--widths', '1440', '--plan', plan, '--out', dir]
+      const args = [join(root, 'src/replay.ts'), '--local', local, '--widths', '1440', '--plan', plan, '--out', dir]
       if (label === 'fixed') args.push('--recheck', prefix + 'fault/report.json')
       const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit', timeout: 120000 })
       const report = JSON.parse(read(join(dir, 'report.json')))

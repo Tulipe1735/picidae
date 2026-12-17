@@ -2,9 +2,9 @@ import { execFile, execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs, promisify } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
-import { visualLocator } from '../../src/grounding.mjs'
-import { openNativeWindow } from '../../src/native.mjs'
-import { evaluate } from '../../src/oracle.mjs'
+import { visualLocator } from '../../src/grounding.ts'
+import { openNativeWindow } from '../../src/native.ts'
+import { evaluate } from '../../src/oracle.ts'
 
 if (!process.env.XAUTHORITY?.includes('/xvfb-run.') || !process.env.DBUS_SESSION_BUS_ADDRESS) {
   throw Error('Run this fixture through bash evals/cu/native.sh')

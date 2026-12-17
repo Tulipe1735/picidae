@@ -18,7 +18,7 @@ test('the same UI message with an unexpected request fails and a clean replay re
       checks: [{ kind: 'appears', expected: 'Ready' }, { kind: 'noRequest', expected: '' }],
     }],
   }))
-  const cli = fileURLToPath(new URL('../src/replay.mjs', import.meta.url))
+  const cli = fileURLToPath(new URL('../src/replay.ts', import.meta.url))
   const args = [cli, '--dist', dir, '--plan', plan, '--widths', '480']
   const render = code => writeFileSync(join(dir, 'index.html'),
     '<button onclick="document.body.innerText=\'Ready\';' + code + '">Preview</button>')

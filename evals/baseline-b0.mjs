@@ -2,9 +2,9 @@ import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
-import { ask, modelClient, object, str, oneOf, list } from '../src/model.mjs'
-import { repository } from '../src/source.mjs'
-import { validateCheck } from '../src/agent.mjs'
+import { ask, modelClient, object, str, oneOf, list } from '../src/model.ts'
+import { repository } from '../src/source.ts'
+import { validateCheck } from '../src/agent.ts'
 
 // Controlled No-Isolation Baseline (B0):
 // Uses the exact same model, repo retrieval, plan schema, and check vocabulary as Ours,
@@ -142,7 +142,7 @@ export async function generateB0({ intent, repo, call, record = () => {} }) {
   }
 }
 
-// Standalone CLI entry point matching src/generate.mjs flags.
+// Standalone CLI entry point matching src/generate.ts flags.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { values: opts } = parseArgs({ options: Object.fromEntries(
     ['repo', 'out', 'intent', 'model', 'provider', 'endpoint', 'reasoning'].map(k => [k, { type: 'string' }])

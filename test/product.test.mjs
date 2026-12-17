@@ -4,11 +4,11 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { buildGrillingBrief, intentHash, parseIntentCatalog, reconcileIntents, upsertIntentEntry } from '../src/intents.mjs'
-import { triageReport, triageRow } from '../src/triage.mjs'
-import { checksChecksum, healPlan } from '../src/heal.mjs'
-import { renderHtmlReport } from '../src/report_html.mjs'
-import { initProject, runCli } from '../src/cli.mjs'
+import { buildGrillingBrief, intentHash, parseIntentCatalog, reconcileIntents, upsertIntentEntry } from '../src/intents.ts'
+import { triageReport, triageRow } from '../src/triage.ts'
+import { checksChecksum, healPlan } from '../src/heal.ts'
+import { renderHtmlReport } from '../src/report_html.ts'
+import { initProject, runCli } from '../src/cli.ts'
 
 function makeTempGitRepo(files) {
   const dir = mkdtempSync(join(tmpdir(), 'av-prod-'))

@@ -1,8 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { triageReport } from './triage.mjs'
+import type { HealResult } from './heal.ts'
+import type { ReportRow, TriageCategory, VerificationPlan, VerificationReport } from './schemas.ts'
+import type { TriageSummary } from './triage.ts'
+import { triageReport } from './triage.ts'
 
-function esc(value) {
+function esc(value: unknown): string {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -11,7 +14,7 @@ function esc(value) {
     .replace(/'/g, '&#39;')
 }
 
-const BADGE_CLASS = {
+const BADGE_CLASS: Record<TriageCategory, string> = {
   PASS: 'b-pass',
   APP_BUG: 'b-bug',
   PLAN_STALE: 'b-stale',
@@ -20,8 +23,8 @@ const BADGE_CLASS = {
   NEEDS_REVIEW: 'b-review',
 }
 
-function renderTiming(step) {
-  const parts = []
+function renderTiming(step: Record<string, any>): string {
+  const parts: string[] = []
   if (step.captureMs !== undefined) parts.push(`cap ${step.captureMs}ms`)
   if (step.requestMs !== undefined) parts.push(`vlm ${step.requestMs}ms`)
   else if (step.modelMs !== undefined) parts.push(`vlm ${step.modelMs}ms`)
@@ -31,28 +34,29 @@ function renderTiming(step) {
   return parts.join(' · ')
 }
 
-function renderTimeline(row) {
+function renderTimeline(row: ReportRow): string {
   const trace = row.trace || row.vision || []
   const actions = row.actions || []
   if (!trace.length && !actions.length) {
     return '<div class="empty">No recorded steps.</div>'
   }
-  const items = trace.length ? trace : actions
-  return `<div class="timeline">${items.map((step, idx) => {
-    const tierLabel = step.tier ? `Tier ${step.tier}` : (row.backend || 'Web')
-    const trackLabel = step.track ? ` · ${step.track}` : ''
-    const dec = step.decision || 'executed'
-    const decCls = dec === 'dispatched' || dec === 'executed' ? 't-ok'
-      : dec === 'stale' || dec === 'fallback' ? 't-warn' : 't-err'
-    const timing = renderTiming(step)
-    const extras = []
-    if (step.point && Number.isInteger(step.point.x)) extras.push(`point (${step.point.x}, ${step.point.y})`)
-    if (step.delivery) extras.push(`delivery: ${step.delivery}`)
-    if (step.pointerUnchanged !== undefined) extras.push(`pointerUnchanged: ${step.pointerUnchanged}`)
-    if (step.observed) extras.push(`observed: ${step.observed} frames`)
-    if (step.maxNoiseMad !== undefined && step.maxNoiseMad > 0) extras.push(`noiseMAD: ${step.maxNoiseMad}`)
-    if (step.reason) extras.push(`reason: ${step.reason}`)
-    return `<div class="t-step">
+  const items: Array<Record<string, any>> = trace.length ? trace : actions
+  return `<div class="timeline">${items
+    .map((step, idx) => {
+      const tierLabel = step.tier ? `Tier ${step.tier}` : row.backend || 'Web'
+      const trackLabel = step.track ? ` · ${step.track}` : ''
+      const dec = step.decision || 'executed'
+      const decCls =
+        dec === 'dispatched' || dec === 'executed' ? 't-ok' : dec === 'stale' || dec === 'fallback' ? 't-warn' : 't-err'
+      const timing = renderTiming(step)
+      const extras: string[] = []
+      if (step.point && Number.isInteger(step.point.x)) extras.push(`point (${step.point.x}, ${step.point.y})`)
+      if (step.delivery) extras.push(`delivery: ${step.delivery}`)
+      if (step.pointerUnchanged !== undefined) extras.push(`pointerUnchanged: ${step.pointerUnchanged}`)
+      if (step.observed) extras.push(`observed: ${step.observed} frames`)
+      if (step.maxNoiseMad !== undefined && step.maxNoiseMad > 0) extras.push(`noiseMAD: ${step.maxNoiseMad}`)
+      if (step.reason) extras.push(`reason: ${step.reason}`)
+      return `<div class="t-step">
       <div class="t-head">
         <span class="t-idx">#${idx + 1}</span>
         <strong>${esc(step.op || 'step')}</strong>
@@ -63,80 +67,113 @@ function renderTimeline(row) {
       </div>
       ${extras.length ? `<div class="t-meta">${esc(extras.join(' | '))}</div>` : ''}
     </div>`
-  }).join('')}</div>`
+    })
+    .join('')}</div>`
 }
 
-function renderChecks(row) {
+function renderChecks(row: ReportRow): string {
   const checks = row.checks || row.verdicts || []
   if (!checks.length) return '<div class="empty">No Oracle checks evaluated.</div>'
   return `<table class="tbl">
     <thead><tr><th>Status</th><th>Kind</th><th>Target</th><th>Expected</th><th>Actual</th></tr></thead>
-    <tbody>${checks.map(c => {
-      const cls = c.status === 'PASS' ? 'b-pass' : c.status === 'FAIL' ? 'b-bug' : 'b-review'
-      const actual = typeof c.actual === 'string' ? c.actual : JSON.stringify(c.actual ?? '')
-      return `<tr>
+    <tbody>${checks
+      .map(c => {
+        const cls = c.status === 'PASS' ? 'b-pass' : c.status === 'FAIL' ? 'b-bug' : 'b-review'
+        const actual = typeof c.actual === 'string' ? c.actual : JSON.stringify(c.actual ?? '')
+        return `<tr>
         <td><span class="badge ${cls}">${esc(c.status)}</span></td>
         <td><code>${esc(c.kind)}</code></td>
         <td><code>${esc(c.target || '—')}</code></td>
         <td><code>${esc(c.expected ?? '')}</code></td>
         <td><code>${esc(actual.slice(0, 180))}</code></td>
       </tr>`
-    }).join('')}</tbody>
+      })
+      .join('')}</tbody>
   </table>`
 }
 
-function renderScreenshots(row, reportDir, embedImages) {
+function renderScreenshots(row: ReportRow, reportDir: string | null, embedImages: boolean): string {
   const shots = row.screenshots || []
   if (!shots.length) return ''
-  const cards = shots.map(file => {
-    let src = file
-    if (embedImages && reportDir) {
-      const full = join(reportDir, file)
-      if (existsSync(full)) {
-        src = 'data:image/png;base64,' + readFileSync(full).toString('base64')
+  const cards = shots
+    .map(file => {
+      let src = file
+      if (embedImages && reportDir) {
+        const full = join(reportDir, file)
+        if (existsSync(full)) {
+          src = 'data:image/png;base64,' + readFileSync(full).toString('base64')
+        }
       }
-    }
-    return `<figure class="shot" onclick="openZoom(this.querySelector('img').src, '${esc(file)}')">
+      return `<figure class="shot" onclick="openZoom(this.querySelector('img').src, '${esc(file)}')">
       <img src="${esc(src)}" alt="${esc(file)}" loading="lazy">
       <figcaption>${esc(file)}</figcaption>
     </figure>`
-  }).join('')
+    })
+    .join('')
   return `<div class="section-title">Screenshots</div><div class="shots">${cards}</div>`
 }
 
-function renderEvidence(row) {
-  const blocks = []
+function renderEvidence(row: ReportRow): string {
+  const blocks: string[] = []
   const errors = [...(row.errors || []), ...(row.blocked ? [row.blocked] : [])]
   const uniqueErrors = [...new Set(errors)]
   if (uniqueErrors.length) {
-    blocks.push(`<div class="section-title">Errors</div><pre class="code-box err-box">${esc(uniqueErrors.join('\n'))}</pre>`)
+    blocks.push(
+      `<div class="section-title">Errors</div><pre class="code-box err-box">${esc(uniqueErrors.join('\n'))}</pre>`,
+    )
   }
   if (row.consoleErrors?.length) {
-    blocks.push(`<div class="section-title">Console Errors (${row.consoleErrors.length})</div><pre class="code-box err-box">${esc(row.consoleErrors.join('\n'))}</pre>`)
+    blocks.push(
+      `<div class="section-title">Console Errors (${row.consoleErrors.length})</div><pre class="code-box err-box">${esc(row.consoleErrors.join('\n'))}</pre>`,
+    )
   }
   if (row.requests?.length) {
-    const reqLines = row.requests.map(r => typeof r === 'string'
-      ? r
-      : `${r.method || 'GET'} ${r.path || r.url || ''}${r.status ? ' -> ' + r.status : ''}`)
-    blocks.push(`<div class="section-title">Captured Requests (${row.requests.length})</div><pre class="code-box">${esc(reqLines.join('\n'))}</pre>`)
+    const reqLines = row.requests.map(r =>
+      typeof r === 'string' ? r : `${r.method || 'GET'} ${r.path || r.url || ''}${r.status ? ' -> ' + r.status : ''}`,
+    )
+    blocks.push(
+      `<div class="section-title">Captured Requests (${row.requests.length})</div><pre class="code-box">${esc(reqLines.join('\n'))}</pre>`,
+    )
   }
   if (row.monitor) {
-    blocks.push(`<div class="section-title">Desktop Non-Interference Monitor</div><pre class="code-box">${esc(JSON.stringify(row.monitor, null, 2))}</pre>`)
+    blocks.push(
+      `<div class="section-title">Desktop Non-Interference Monitor</div><pre class="code-box">${esc(JSON.stringify(row.monitor, null, 2))}</pre>`,
+    )
   }
   return blocks.join('')
 }
 
-export function renderHtmlReport({ report, triage = null, plan = null, healResult = null, reportDir = null, embedImages = false }) {
+export function renderHtmlReport({
+  report,
+  triage = null,
+  plan = null,
+  healResult = null,
+  reportDir = null,
+  embedImages = false,
+}: {
+  report: VerificationReport
+  triage?: TriageSummary | null
+  plan?: VerificationPlan | null
+  healResult?: HealResult | null
+  reportDir?: string | null
+  embedImages?: boolean
+}): string {
   const computed = triage || triageReport(report, { plan })
-  const rows = Array.isArray(report.results) ? report.results : [report]
-  const vlmCalls = rows.reduce((sum, r) => sum + (r.summary?.vlmCalls ?? (r.trace || []).filter(t => t.requestMs !== undefined || t.modelMs !== undefined).length), 0)
+  const rows: ReportRow[] = Array.isArray(report.results) ? report.results : [report as ReportRow]
+  const vlmCalls = rows.reduce(
+    (sum, r) =>
+      sum +
+      (r.summary?.vlmCalls ?? (r.trace || []).filter(t => t.requestMs !== undefined || t.modelMs !== undefined).length),
+    0,
+  )
   const totalTokens = rows.reduce((sum, r) => sum + (r.summary?.totalInputTokens ?? r.summary?.inputTokens ?? 0), 0)
   const elapsedMs = rows.reduce((sum, r) => sum + (r.elapsedMs ?? r.summary?.elapsedMs ?? 0), 0)
 
-  const cardsHtml = computed.items.map((item, idx) => {
-    const row = rows[idx] || {}
-    const handoffJson = item.agentHandoff ? JSON.stringify(item.agentHandoff, null, 2) : ''
-    return `<article class="card" data-cat="${esc(item.category)}">
+  const cardsHtml = computed.items
+    .map((item, idx) => {
+      const row = rows[idx] || {}
+      const handoffJson = item.agentHandoff ? JSON.stringify(item.agentHandoff, null, 2) : ''
+      return `<article class="card" data-cat="${esc(item.category)}">
       <header class="card-head">
         <div class="card-title-row">
           <span class="badge ${BADGE_CLASS[item.category] || 'b-env'}">${esc(item.category)}</span>
@@ -157,20 +194,27 @@ export function renderHtmlReport({ report, triage = null, plan = null, healResul
       ${renderChecks(row)}
       ${renderScreenshots(row, reportDir, embedImages)}
       ${renderEvidence(row)}
-      ${handoffJson ? `<div class="handoff">
+      ${
+        handoffJson
+          ? `<div class="handoff">
         <div class="handoff-head">
           <strong>Coding Agent Repair Handoff</strong>
           <button type="button" class="copy-btn" data-copy="${esc(handoffJson)}" onclick="copyHandoff(this)">Copy JSON</button>
         </div>
         <pre class="code-box">${esc(handoffJson)}</pre>
-      </div>` : ''}
+      </div>`
+          : ''
+      }
     </article>`
-  }).join('\n')
+    })
+    .join('\n')
 
-  const healBanner = healResult?.changes?.length ? `<section class="heal-banner">
+  const healBanner = healResult?.changes?.length
+    ? `<section class="heal-banner">
     <strong>Auto-Heal Applied (${healResult.changes.length} step update(s) · Frozen Checks Verified Unchanged: <code>${esc(healResult.checksHash.slice(0, 12))}</code>)</strong>
     <ul>${healResult.changes.map(c => `<li><code>${esc(c.from)}</code> → <code>${esc(c.to)}</code> (${esc(c.method)}${c.source ? `, ${esc(c.source)}` : ''})</li>`).join('')}</ul>
-  </section>` : ''
+  </section>`
+    : ''
 
   return `<!doctype html>
 <html lang="en">

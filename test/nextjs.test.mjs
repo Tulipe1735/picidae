@@ -4,10 +4,10 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { inferFileRoute, repository } from '../src/source.mjs'
-import { generate } from '../src/agent.mjs'
-import { makeSite } from '../src/site.mjs'
-import { analyzeImpact } from '../src/impact.mjs'
+import { inferFileRoute, repository } from '../src/source.ts'
+import { generate } from '../src/agent.ts'
+import { makeSite } from '../src/site.ts'
+import { analyzeImpact } from '../src/impact.ts'
 
 function nextFixture(t, extra = {}) {
   const root = mkdtempSync(join(tmpdir(), 'next-fullstack-'))

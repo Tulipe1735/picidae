@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { modelClient } from '../src/model.mjs'
-import { repository } from '../src/source.mjs'
-import { generate } from '../src/agent.mjs'
+import { modelClient } from '../src/model.ts'
+import { repository } from '../src/source.ts'
+import { generate } from '../src/agent.ts'
 import { generateB0 } from './baseline-b0.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
