@@ -4,7 +4,7 @@
 
 输入一段自然语言（或 `intent.md`）和一个 Git 仓库。Agent 产出可重放的 Test Case 和独立的 Test Oracle。用例、断言、动作和源码位置写入同一份 `plan.json`。不要求准备规格文件或给 Agent 维护一份 wiki。
 
-[网上商城实测](results/online-mall-web/README.md) · [基准评测集](evals/cases.json) · [生成器](src/agent.mjs) · [执行器](src/replay.mjs) · [判定器](src/oracle.mjs)
+[网上商城实测](results/online-mall-web/README.md) · [基准评测集](evals/cases.json) · [生成器](src/agent.ts) · [执行器](src/replay.ts) · [判定器](src/oracle.ts) · [Rust 原生后端](crates/picidae-native/README.md)
 
 ## 运行
 
@@ -18,7 +18,7 @@ mkdir -p runs
 run=$(mktemp -d "$PWD/runs/verify-XXXXXX")
 web=$(realpath ../online-mall/web)
 model=(--provider chatml --model qwen3-vl:8b)
-node src/generate.mjs --repo "$web" "${model[@]}" --out "$run/design" \
+node src/generate.ts --repo "$web" "${model[@]}" --out "$run/design" \
   --intent '我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。'
 cat "$run/design/plan.json"
 ```
@@ -27,7 +27,7 @@ cat "$run/design/plan.json"
 
 ```bash
 (cd "$web" && bun install --frozen-lockfile && VITE_MALL_CHANNEL_KEY=pk_browser_demo bun run vite build --outDir "$run/site")
-node src/replay.mjs --plan "$run/design/plan.json" --dist "$run/site" --out "$run/first" "${model[@]}"
+node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run/first" "${model[@]}"
 ```
 
 每轮使用新目录。修正后重建，再执行相同命令，将输出换为新目录，并加 `--recheck "$run/first/report.json"`。复验比对计划哈希、站点、模型名、视口与记录数。只有先前失败、本次通过的条目进入 `recovered`。不匹配的计划不能用来宣称故障已修复。
@@ -37,15 +37,16 @@ node src/replay.mjs --plan "$run/design/plan.json" --dist "$run/site" --out "$ru
 1. 从用户原话摘出触发条件和预期。判定阶段只收到结果片段，模型先确定如何验收，再接触源码实现。支持混合意图（引号字面/控件断言与自然语言语义断言并存）。要求不清楚、模型输出无效或缺少源码依据时，生成失败并留下 `events.jsonl`。
 2. 确定性检索器直接索引 Git 跟踪的应用源码及工作区内容（排除 Markdown、文档、wiki、测试、依赖和符号链接），自动提取匹配页面的 UI 控件（含 2 字中文标签、多行 `<label>`/`<Link>`/`<button>`）及路由绑定（支持相对路径与 `@/` 别名），记录 Git 提交与源码摘要。常规场景 0 次额外探索调用即可完成源码锚定。
 3. Agent 选择初始路径和点击、输入、按键动作。绑定阶段不能重写前面的断言；路径与控件必须能在锚定源码中找到。仅当初始绑定返回 `blocked` 时，才按需触发至多 1 次 `read`/`search` 回退。
-4. 执行层通过独立的 [executor 会话接口](src/executor.mjs)操作页面，记录截图、请求路径及每项判断。默认由 Playwright 定位控件。模型不生成任意可执行脚本。
+4. 执行层通过独立的 [executor 会话接口](src/executor.ts)操作页面，记录截图、请求路径及每项判断。默认由 Playwright 定位控件。模型不生成任意可执行脚本。
 
 ## 创新点 2 · 同屏抗干扰原生执行实验
 
 原生执行器采用“分层路由 + 按需持续感知 + 事件驱动抢占 + 窗口定向派发”架构，与创新点 1 的浏览器回放保持解耦：
 
-- [分层调度器](src/native.mjs)优先走 Tier 1（AT-SPI 或 UIA 语义直达，0 采帧、0 VLM 调用）；无法唯一定位或强制视觉模式时降级到 Tier 2，调用 [Terra 视觉定位](src/grounding.mjs) 并在提交前校验窗口与目标有效性。
-- [X11 后端](src/native_x11.py)通过 X11 事件守卫监听 `FocusIn`/`DestroyNotify` 实现用户接管即时抢占（`AbortSignal`），仅在 Tier 2 推理在途期间按需开启 `ChangeGate` 缩略图差分与 `FrameRing` 监测，拒绝过期动作并过滤边角微小闪烁噪声。
-- 轨道 A 优先派发到匹配的 AT-SPI 控件。缺少控件树或没有语义控件覆盖目标时，[轨道 B](src/pixel_x11.py) 用 XSendEvent 向最深可见子窗口发送点击或可打印 ASCII 输入，比较派发前后的指针位置，再检查整窗与目标局部的变化和稳定性。只有派发前发现过期才允许重定位一次。派发后无视觉反应或未稳定记为 `uncertain`，不重试。
+- [分层调度器](src/native.ts)优先走 Tier 1（AT-SPI 或 UIA 语义直达，0 采帧、0 VLM 调用）；无法唯一定位或强制视觉模式时降级到 Tier 2，调用 [Terra 视觉定位](src/grounding.ts) 并在提交前校验窗口与目标有效性。
+- 原生执行后端已收敛至单一 Rust crate [crates/picidae-native](crates/picidae-native/README.md)（支持 `npm run native:build` / `npm run native:test`，自动发现并优先调用 `picidae-native[.exe]`，保留 `backend: 'python'` 以便论文性能对照）：Linux 侧纯 Rust `x11rb` + `zbus`（AT-SPI2），Windows 侧 `windows` crate（UIA + `PrintWindow` + `SetWinEventHook` + BMP `WM_CHAR` + 透明穿透分层光标 Overlay）。
+- [X11 后端](crates/picidae-native/src/x11/mod.rs)通过 X11 事件守卫监听 `FocusIn`/`DestroyNotify` 实现用户接管即时抢占（`AbortSignal`），仅在 Tier 2 推理在途期间按需开启 `ChangeGate` 缩略图差分与 `FrameRing` 监测，拒绝过期动作并过滤边角微小闪烁噪声。
+- 轨道 A 优先派发到匹配的 AT-SPI 控件。缺少控件树或没有语义控件覆盖目标时，[轨道 B](crates/picidae-native/src/x11/pixel.rs) 用 XSendEvent 向最深可见子窗口发送点击或可打印 ASCII 输入，比较派发前后的指针位置，再检查整窗与目标局部的变化和稳定性。只有派发前发现过期才允许重定位一次。派发后无视觉反应或未稳定记为 `uncertain`，不重试。
 
 在 Xvfb + Openbox 中用[同一计划](evals/cu/plan.json)填写 Title 并点击 Preview，结果由独立 Oracle 验证。
 
@@ -61,9 +62,9 @@ node src/replay.mjs --plan "$run/design/plan.json" --dist "$run/site" --out "$ru
 
 ### Windows 11 与独立虚拟光标
 
-同一接口 `openNativeWindow({ pid, title, locate, platform: 'win32', overlay: true })` 可从 WSL2 或 Windows 启动。默认仍为 `platform: 'x11'`、`overlay: false`。两端共用 [ChangeGate 与 FrameRing](src/change_gate.py)。[Windows 后端](src/native_win32.py) 先走 [UI Automation](src/uia_win32.cs)，需要视觉定位时只用 PrintWindow 采集绑定的窗口。提交时优先匹配 UIA 控件，没有匹配控件且通过守卫才向窗口内的子 HWND [定向投递消息](src/pixel_win32.py)。前台切换到目标、隐藏或销毁目标均可中止推理。
+同一接口 `openNativeWindow({ pid, title, locate, platform: 'win32', overlay: true })` 可从 WSL2 或 Windows 启动。默认仍为 `platform: 'x11'`、`overlay: false`。两端共用 Rust 实现的 [ChangeGate 与 FrameRing](crates/picidae-native/src/change_gate.rs)。[Windows 后端](crates/picidae-native/src/win32/mod.rs) 先走 [UI Automation](crates/picidae-native/src/win32/uia.rs)，需要视觉定位时只用 PrintWindow 采集绑定的窗口。提交时优先匹配 UIA 控件，没有匹配控件且通过守卫才向窗口内的子 HWND [定向投递消息](crates/picidae-native/src/win32/pixel.rs)。前台切换到目标、隐藏或销毁目标均可中止推理。
 
-[WPF 光标](src/overlay_win32.cs) 位于独立透明、置顶、可穿透且不激活的窗口中。动画展示定位、移动、填写、点击、重定位与接管中止。动作回执触发滑动和反馈，执行器无需等待动画。可在 WSL2 仓库根目录运行以下演示，在 `CU Typist` 的输入框里打字或移动真实鼠标。第一条无需模型，第二条需要可用的本地 Responses 端点。
+[独立透明光标](crates/picidae-native/src/win32/overlay.rs) 位于独立透明、置顶、可穿透且不激活的分层窗口中。动画展示定位、移动、填写、点击、重定位与接管中止。动作回执触发滑动和反馈，执行器无需等待动画。可在 WSL2 仓库根目录运行以下演示，在 `CU Typist` 的输入框里打字或移动真实鼠标。第一条无需模型，第二条需要可用的本地 Responses 端点。
 
 ```bash
 node evals/cu/win32.mjs --scenario win-tiered --overlay --demo
@@ -82,10 +83,11 @@ node evals/cu/win32.mjs --scenario win-canvas-tiered --model codex/gpt-6.1-terra
 
 ## 产品化统一入口（`peck` / `picidae` CLI）
 
-将 Web 回放、桌面原生执行（Linux X11 / Windows 11 + 可选 WPF 光标）、Electron/Chromium 后台 CDP 连接、环境托管、类 i18n 意图共同演化、排障视图与安全自愈收口至统一命令行 [src/cli.mjs](src/cli.mjs)（`npm link` 后可直接使用 `peck` 或 `picidae`）：
+将 Web 回放、桌面原生执行（Linux X11 / Windows 11 + 可选分层光标）、Electron/Chromium 后台 CDP 连接、环境托管、类 i18n 意图共同演化、排障视图与安全自愈收口至统一命令行 [src/cli.ts](src/cli.ts)（`npm link` 后可直接使用 `peck` 或 `picidae`）：
 
 ```bash
 peck init --repo /path/to/repo                                        # 初始化 picidae.config.json 与 verification/intent.md
+peck doctor [--json]                                                  # 自检 Node / Git / Chrome / Rust 原生二进制状态
 peck grill --repo /path/to/repo [--spec spec.md]                      # 防污染 Grilling 提问清单（零实现答案泄露）
 peck sync --repo /path/to/repo [--base main] [--generate] [--heal]    # 三方对账：MISSING_PLAN / INTENT_EVOLVED / PLAN_STALE / AFFECTED / ORPHAN_PLAN
 peck heal --plan verification/plans/foo.json --repo /path/to/repo --write  # 断言加密锁死的 0-LLM 自动自愈
@@ -93,9 +95,9 @@ peck run --plan verification/plans/foo.json --out runs/out --heal     # 统一�
 peck report --in runs/out                                             # 单独生成自包含离线 HTML 排障报告（含 Coding Agent 修复载荷）
 ```
 
-- **类 i18n 意图演化**（[src/intents.mjs](src/intents.mjs)）：`verification/intent.md` 为每条需求维护稳定 Key（`## [domain.feature]`）与规范化 `intentHash`，与 `plan.json` 及 `git diff` 联合对账，严格区分需求变更（`INTENT_EVOLVED`）与界面漂移（`PLAN_STALE`）。
-- **多维排障与安全自愈**（[src/triage.mjs](src/triage.mjs)、[src/heal.mjs](src/heal.mjs)、[src/report_html.mjs](src/report_html.mjs)）：统一归因 `PASS` / `APP_BUG` / `PLAN_STALE` / `INTENT_EVOLVED` / `ENV_BLOCKED` / `NEEDS_REVIEW`；自愈前后校验 `checksChecksum`，保证绝不弱化或篡改冻结断言。
-- **环境托管、扩展原语与隐私防线**（[src/env.mjs](src/env.mjs)、[src/cdp.mjs](src/cdp.mjs)、[src/grounding.mjs](src/grounding.mjs)）：`replay.mjs` 支持 `--start-cmd` / `--ready-url` / `--storage-state` / `--before-hook` / `--after-hook` / `--upload-root` 以及 `select` / `scroll` / `wait` / `upload` 原语；Windows 轨道 B 支持完整 BMP 中文/Unicode 输入与动态窗口正则/进程名匹配；视觉定位默认强制 `privacy: 'local-only'`（硬拦截非回环外传），原生兼容本地 Ollama/vLLM `/v1/chat/completions` 与 `/v1/responses`。
+- **类 i18n 意图演化**（[src/intents.ts](src/intents.ts)）：`verification/intent.md` 为每条需求维护稳定 Key（`## [domain.feature]`）与规范化 `intentHash`，与 `plan.json` 及 `git diff` 联合对账，严格区分需求变更（`INTENT_EVOLVED`）与界面漂移（`PLAN_STALE`）。
+- **多维排障与安全自愈**（[src/triage.ts](src/triage.ts)、[src/heal.ts](src/heal.ts)、[src/report_html.ts](src/report_html.ts)）：统一归因 `PASS` / `APP_BUG` / `PLAN_STALE` / `INTENT_EVOLVED` / `ENV_BLOCKED` / `NEEDS_REVIEW`；自愈前后校验 `checksChecksum`，保证绝不弱化或篡改冻结断言。
+- **环境托管、扩展原语与隐私防线**（[src/env.ts](src/env.ts)、[src/cdp.ts](src/cdp.ts)、[src/grounding.ts](src/grounding.ts)）：`replay.ts` 支持 `--start-cmd` / `--ready-url` / `--storage-state` / `--before-hook` / `--after-hook` / `--upload-root` 以及 `select` / `scroll` / `wait` / `upload` 原语；Windows 轨道 B 支持完整 BMP 中文/Unicode 输入与动态窗口正则/进程名匹配；视觉定位默认强制 `privacy: 'local-only'`（硬拦截非回环外传），原生兼容本地 Ollama/vLLM `/v1/chat/completions` 与 `/v1/responses`。
 
 ## 基准评测（Eval Set）
 
@@ -116,5 +118,5 @@ node evals/runner.mjs --suite evals/online-mall-web.json \
 - 目前适用于有可读源码和静态前端的浏览器任务。实际覆盖受模型、源码检索范围和动作词表限制。带引号的预期支持字面和控件断言，无引号的自然语言提示按新增文字做语义检查。未覆盖任意复杂旅程、真实后端状态和视觉布局。
 - 本地静态构建模式（`--dist`）支持 `--mocks <file.json>` 声明式 API 契约夹具（支持 `storage.session/local` 合成登录态、`once: true` 状态序列、路径通配与 `match.bodyIncludes`，未命中请求仍 fail-closed 返回合成 401，且将 `mocksHash` 纳入 `--recheck` 一致性校验，禁止用于线上 `--origin` 或 `--local` 模式）。
 - 本地全栈模式（`--local http://127.0.0.1:<port>`）支持直接对接本机运行中的全栈服务（如 Next.js App Router / Pages Router、Server Actions、Route Handlers 与本地测试数据库）：自动放行同源请求与原生 Cookie/重定向，过滤 Next.js 后台 `_rsc`/`next-router-prefetch` 预取避免误伤 `noRequest`，同时审计全部变更/API 请求并继续阻断一切外网访问；`source.mjs` 与 `impact.mjs` 已原生支持文件系统路由（`app/**/page.tsx`、`pages/**/*.tsx`）及 Server Page → Client Component 路由继承。
-- 提供 [变更影响分析器](src/impact.mjs)（`node src/impact.mjs --repo DIR --plans DIR [--base REF] [--strict]`），基于 `plan.json` 的 `citations` 执行双向对账：反查 PR 改动命中的回归计划、检测失效源码引用、报告无计划覆盖的页面模块。
+- 提供 [变更影响分析器](src/impact.ts)（`node src/impact.ts --repo DIR --plans DIR [--base REF] [--strict]`），基于 `plan.json` 的 `citations` 执行双向对账：反查 PR 改动命中的回归计划、检测失效源码引用、报告无计划覆盖的页面模块。
 - 线上模式只取允许的 HTTPS 页面和静态资源。Node 重新构造 GET，丢弃页面请求的查询串、凭证和请求体。业务请求由浏览器拦截器返回合成 401，WebSocket 和 Service Worker 被禁止。操作完成后观察至少 500 ms 并等待网络空闲。无法排除更晚的副作用。仅使用合成输入，截图和测试计划可能含明文。
