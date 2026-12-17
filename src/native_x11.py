@@ -2,6 +2,7 @@
 import base64
 import io
 import json
+import re
 import select
 import sys
 import time
@@ -24,7 +25,7 @@ def unique(items):
 
 
 class Window:
-    def __init__(self, pid, title, mad_threshold=1.2):
+    def __init__(self, pid, title, mad_threshold=1.2, *, pattern="", process=""):
         import gi
         from Xlib import X, display
         from Xlib.ext import composite
@@ -34,12 +35,13 @@ class Window:
 
         self.X = X
         self.Atspi = Atspi
-        self.pid, self.title = pid, title
-        self.birth = self.start_time()
+        self.selector = (pid, title, re.compile(pattern) if pattern else None, process)
         self.conn = display.Display()
         self.root = self.conn.screen().root
         self.conn.composite_query_version()
         self.window = self.find_window()
+        self.pid = self.prop(self.window, "_NET_WM_PID")[0]
+        self.birth = self.start_time()
         self.frame = self.find_frame()
         self.window.change_attributes(event_mask=X.FocusChangeMask | X.StructureNotifyMask)
         self.window.composite_redirect_window(composite.RedirectAutomatic)
@@ -73,11 +75,19 @@ class Window:
             self.conn.create_resource_object("window", xid)
             for xid in self.prop(self.root, "_NET_CLIENT_LIST")
         )
-        return unique(
-            w for w in windows
-            if list(self.prop(w, "_NET_WM_PID")) == [self.pid]
-            and bytes(self.prop(w, "_NET_WM_NAME")).decode() == self.title
-        )
+        pid, title, pattern, process = self.selector
+        matches = []
+        for window in windows:
+            pids = self.prop(window, "_NET_WM_PID")
+            if len(pids) != 1 or not pids[0] or (pid and pids[0] != pid):
+                continue
+            name = bytes(self.prop(window, "_NET_WM_NAME")).decode()
+            if not name or (title and title != name) or (pattern and not pattern.search(name)):
+                continue
+            if process and Path(f"/proc/{pids[0]}/comm").read_text().rstrip("\n") != process:
+                continue
+            matches.append(window)
+        return unique(matches)
 
     def find_frame(self):
         apps = [
@@ -86,9 +96,10 @@ class Window:
         ]
         if not apps:
             return None
+        title = bytes(self.prop(self.window, "_NET_WM_NAME")).decode()
         frames = [
             w for w in self.children(unique(apps))
-            if w.get_name() == self.title and w.get_role() == self.Atspi.Role.FRAME
+            if w.get_name() == title and w.get_role() == self.Atspi.Role.FRAME
         ]
         return unique(frames) if frames else None
 
@@ -104,6 +115,8 @@ class Window:
         self.drain_events()
         if check_process:
             require(self.birth == self.start_time(), "Process changed")
+            require(self.find_window().id == self.window.id and
+                    list(self.prop(self.window, "_NET_WM_PID")) == [self.pid], "Window changed")
         active = list(self.prop(self.root, "_NET_ACTIVE_WINDOW"))
         require(len(active) == 1 and active[0], "Unknown foreground window")
         if active[0] == self.window.id:
@@ -382,7 +395,8 @@ def run():
     from gi.repository import GLib
 
     _ = gi
-    window = Window(int(sys.argv[1]), sys.argv[2])
+    pattern, process = (sys.argv[3:] + ["", ""])[:2]
+    window = Window(int(sys.argv[1]), sys.argv[2], pattern=pattern, process=process)
     commands = {
         "act_semantic": window.act_semantic,
         "prepare": window.prepare,
@@ -439,4 +453,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    try:
+        run()
+    except Exception as error:
+        print(json.dumps({"error": str(error)}), flush=True)

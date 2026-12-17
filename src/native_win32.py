@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -22,6 +23,9 @@ gdi = ct.WinDLL("gdi32", use_last_error=True)
 kernel.OpenProcess.argtypes = [w.DWORD, w.BOOL, w.DWORD]
 kernel.OpenProcess.restype = w.HANDLE
 kernel.GetProcessTimes.argtypes = [w.HANDLE] + [ct.POINTER(w.FILETIME)] * 4
+kernel.QueryFullProcessImageNameW.argtypes = [w.HANDLE, w.DWORD, w.LPWSTR, ct.POINTER(w.DWORD)]
+user.IsWindowVisible.argtypes = user.IsIconic.argtypes = user.GetWindowTextLengthW.argtypes = [w.HWND]
+user.GetWindowTextW.argtypes = [w.HWND, w.LPWSTR, ct.c_int]
 kernel.CloseHandle.argtypes = [w.HANDLE]
 user.GetForegroundWindow.restype = w.HWND
 user.PrintWindow.argtypes = [w.HWND, w.HDC, w.UINT]
@@ -53,18 +57,44 @@ def process_birth(pid):
         kernel.CloseHandle(process)
 
 
-def find_window(pid, title):
-    matches = []
-    name = ct.create_unicode_buffer(len(title.encode("utf-16-le")) // 2 + 2)
+def process_name(pid):
+    process = check(kernel.OpenProcess(0x1000, False, pid))
+    try:
+        size = w.DWORD(32768)
+        path = ct.create_unicode_buffer(size.value)
+        check(kernel.QueryFullProcessImageNameW(process, 0, path, ct.byref(size)))
+        return Path(path.value).name
+    finally:
+        kernel.CloseHandle(process)
+
+
+def find_window(pid, title, pattern=None, process=None):
+    windows = []
 
     @ct.WINFUNCTYPE(w.BOOL, w.HWND, w.LPARAM)
     def visit(hwnd, _):
-        if user.IsWindowVisible(hwnd) and user.GetWindowTextW(hwnd, name, len(name)) and name.value == title:
-            if not pid or owner(hwnd) == pid:
-                matches.append(hwnd)
+        if user.IsWindowVisible(hwnd):
+            windows.append(hwnd)
         return True
 
+    # Keep exceptions outside the ctypes callback so a failed lookup cannot
+    # silently turn an ambiguous selection into a unique one.
     check(user.EnumWindows(visit, 0))
+    matches = []
+    for hwnd in windows:
+        size = user.GetWindowTextLengthW(hwnd)
+        if not size:
+            continue
+        name = ct.create_unicode_buffer(size + 2)
+        length = user.GetWindowTextW(hwnd, name, len(name))
+        if not length or length > size or (title and name.value != title) or (pattern and not pattern.search(name.value)):
+            continue
+        actual = owner(hwnd)
+        if pid and actual != pid:
+            continue
+        if process and process_name(actual).casefold() != process.casefold():
+            continue
+        matches.append(hwnd)
     require(len(matches) == 1, "Missing or ambiguous target")
     return matches[0]
 
@@ -101,9 +131,10 @@ def emit(result):
 
 
 class Window:
-    def __init__(self, pid, title):
-        self.hwnd = find_window(pid, title)
-        self.pid, self.title = owner(self.hwnd), title
+    def __init__(self, pid, title, pattern="", process=""):
+        self.selector = (pid, title, re.compile(pattern) if pattern else None, process)
+        self.hwnd = find_window(*self.selector)
+        self.pid = owner(self.hwnd)
         self.birth = process_birth(self.pid)
         self.rect = window_rect(self.hwnd)
         self.interrupted = None
@@ -152,7 +183,7 @@ class Window:
         require(front != self.hwnd, "User takeover")
         if identity:
             require(owner(self.hwnd) == self.pid and process_birth(self.pid) == self.birth, "Process changed")
-            require(find_window(self.pid, self.title) == self.hwnd, "Window changed")
+            require(find_window(*self.selector) == self.hwnd, "Window changed")
         self.rect = window_rect(self.hwnd)
 
     def query(self, command, **args):
@@ -266,7 +297,7 @@ class Window:
 def run():
     check(user.SetProcessDpiAwarenessContext(ct.c_void_p(-4)))
     sys.stdin.reconfigure(encoding="utf-8")
-    window = Window(int(sys.argv[1]), sys.argv[2])
+    window = Window(int(sys.argv[1]), *sys.argv[2:])
     commands = {name: getattr(window, name) for name in ("act_semantic", "prepare", "commit", "read")}
     lines = queue.Queue()
 
@@ -274,6 +305,9 @@ def run():
         for line in sys.stdin:
             lines.put(line)
         lines.put(None)
+        # Parent closed its pipe. Break a blocked UIA provider read as well.
+        if window.uia.poll() is None:
+            window.uia.kill()
 
     threading.Thread(target=read_lines, daemon=True).start()
     try:
@@ -292,11 +326,12 @@ def run():
             request = json.loads(line)
             emit(commands[request.pop("command")](**request))
     finally:
-        window.uia.stdin.close()
         try:
+            window.uia.stdin.close()
             window.uia.wait(timeout=1)
-        except subprocess.TimeoutExpired:
+        except (BrokenPipeError, subprocess.TimeoutExpired):
             window.uia.kill()
+            window.uia.wait()
 
 
 if __name__ == "__main__":

@@ -203,7 +203,11 @@ class Overlay : Window {
                 var message=json.Deserialize<Message>(line);
                 window.Dispatcher.BeginInvoke(new Action(() => window.Receive(message)));
             }
+            // Rendering can pause on a locked desktop. Bound the lifetime even
+            // when the parent disappears and the fade never gets another frame.
             window.Dispatcher.BeginInvoke(new Action(() => window.Receive(null)));
+            Thread.Sleep(2500);
+            Environment.Exit(0);
         }) { IsBackground=true }.Start();
         app.Run();
     }

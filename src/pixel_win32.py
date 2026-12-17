@@ -8,6 +8,7 @@ class InvalidInput(ValueError):
     pass
 
 
+user = None
 if sys.platform == "win32":
     user = ct.WinDLL("user32", use_last_error=True)
     user.GetCursorPos.argtypes = [ct.POINTER(w.POINT)]
@@ -16,6 +17,7 @@ if sys.platform == "win32":
     user.ChildWindowFromPointEx.argtypes = [w.HWND, w.POINT, w.UINT]
     user.ChildWindowFromPointEx.restype = w.HWND
     user.GetWindowThreadProcessId.argtypes = [w.HWND, ct.POINTER(w.DWORD)]
+    user.IsWindowUnicode.argtypes = [w.HWND]
     user.PostMessageW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
 
 
@@ -65,13 +67,15 @@ def post(hwnd, message, key, data):
     check(user.PostMessageW(hwnd, message, key, data))
 
 
-def send_click(hwnd, x, y):
+def send_click(hwnd, x, y, require_unicode=False):
     left, top, _, _ = window_rect(hwnd)
     point = w.POINT(left + x, top + y)
     check(user.ScreenToClient(hwnd, ct.byref(point)))
     child, cx, cy = resolve_child_window(hwnd, point.x, point.y)
     if max(cx, cy) > 32767:
         raise InvalidInput("Client coordinates out of range")
+    if require_unicode and not user.IsWindowUnicode(child):
+        raise InvalidInput("Unicode fill requires a Unicode child window")
     coords = cx | (cy << 16)
     post(child, 0x0201, 1, coords)  # WM_LBUTTONDOWN, MK_LBUTTON
     post(child, 0x0202, 0, coords)  # WM_LBUTTONUP
@@ -79,9 +83,17 @@ def send_click(hwnd, x, y):
 
 
 def send_text(hwnd, x, y, text):
-    if not isinstance(text, str) or any(not 32 <= ord(c) <= 126 for c in text):
+    # WM_CHAR accepts one UTF-16 code unit. Reject C0/C1, DEL, surrogates
+    # and supplementary characters before posting any events.
+    if not isinstance(text, str) or any(ord(c) < 32 or 127 <= ord(c) <= 159 or
+                                        0xD800 <= ord(c) <= 0xDFFF or ord(c) > 0xFFFF for c in text):
         raise InvalidInput("Unmappable character in Win32 fill")
-    child = send_click(hwnd, x, y)
+    if text.isascii():
+        child = send_click(hwnd, x, y)
+    else:
+        if user is None:
+            raise InvalidInput("Unicode fill requires Win32")
+        child = send_click(hwnd, x, y, require_unicode=True)
     post(child, 0x00B1, 0, -1)  # EM_SETSEL
     post(child, 0x0102, 8, 1)   # WM_CHAR, Backspace
     for char in text:

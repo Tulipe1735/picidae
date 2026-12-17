@@ -35,20 +35,39 @@ function validateRouting(routing, locate) {
   if (routing === 'vision' && !locate) throw Error('Vision routing requires a locator')
 }
 
-export function openNativeWindow({ pid, title, locate, routing = 'tiered', platform = 'x11', overlay = false, trace = [] }) {
+export function openNativeWindow({
+  pid = 0, title = '', titlePattern = '', processName = '', locate, routing = 'tiered',
+  platform = 'x11', overlay = false, trace = [],
+}) {
   validateRouting(routing, locate)
   if (!['x11', 'win32'].includes(platform)) throw Error('Unknown native platform')
+  if (titlePattern instanceof RegExp) {
+    if (/[^ims]/.test(titlePattern.flags)) throw Error('Unsupported native titlePattern flags')
+    titlePattern = (titlePattern.flags ? '(?' + titlePattern.flags + ')' : '') + titlePattern.source
+  }
+  if (!Number.isSafeInteger(pid) || pid < 0 || (!pid && !processName && !title && !titlePattern) ||
+      [title, titlePattern, processName].some(v => typeof v !== 'string' || v.includes('\0')) ||
+      /[\\/]/.test(processName)) throw Error('Invalid native window selector')
   const windows = platform === 'win32'
   const script = windows ? windowsScript('native_win32.py') : fileURLToPath(new URL('native_x11.py', import.meta.url))
-  const worker = spawn(windows ? 'python.exe' : '/usr/bin/python3', ['-B', script, String(pid), title],
+  const worker = spawn(windows ? 'python.exe' : '/usr/bin/python3', ['-B', script, String(pid), title, titlePattern, processName],
     { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows })
   const display = windows && overlay ? openOverlay() : null
   const controller = new AbortController()
   const { signal } = controller
   let pending
   function stop(error) {
+    if (signal.aborted) return
+    error.code ??= 'ENV_BLOCKED'
     controller.abort(error)
     pending?.reject(error)
+    display?.close()
+    worker.stdin.end()
+    if (worker.exitCode === null && worker.signalCode === null) {
+      const timer = setTimeout(() => worker.kill('SIGKILL'), 2000)
+      timer.unref()
+      worker.once('close', () => clearTimeout(timer))
+    }
   }
   const closed = new Promise(resolve => worker.once('close', () => {
     stop(Error('Native worker stopped'))
@@ -69,7 +88,10 @@ export function openNativeWindow({ pid, title, locate, routing = 'tiered', platf
   async function request(command, args = {}) {
     signal.throwIfAborted()
     if (pending) throw Error('Concurrent native request')
-    const timer = setTimeout(() => worker.kill(), 10000)
+    const timer = setTimeout(() => {
+      stop(Error('Native worker timed out during ' + command))
+      worker.kill('SIGKILL')
+    }, 10000)
     try {
       return await new Promise((resolve, reject) => {
         pending = { resolve, reject }
@@ -84,8 +106,7 @@ export function openNativeWindow({ pid, title, locate, routing = 'tiered', platf
     read: () => request('read'),
     perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
     async close() {
-      display?.close()
-      worker.stdin.end()
+      stop(Error('Native session closed'))
       await closed
     },
   }
