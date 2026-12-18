@@ -31,9 +31,12 @@ Testing real colloquial intents on a frontier model (`antigravity/gemini-4-hydro
    - **Byte-Exact Non-Interference Invariant** (verified by unit test in [test/underspecified.test.mjs](../test/underspecified.test.mjs)): across **all 14/14 mutants** (`H01`–`H14`),
      $$\text{InterfaceSchema}(\text{CleanRepo}) \equiv \text{InterfaceSchema}(\text{BuggyRepo}_{M_i})$$
      giving zero information flow from behavioral/copy/logic bugs into Oracle synthesis.
-   - On the paired 30-block `online-mall` run (`C, D, S`), **`S (UI/N)` strictly dominated BOTH `D (Blind/N)` and `C (Code/N)`**:
-     - **`S` achieved `18/30` (60.0%)** vs **`C` `15/30` (50.0%)** (`S>C = 3, C>S = 0`) and **`D` `6/30` (20.0%)** (**`S>D = 12, D>S = 0`, exact two-sided McNemar `p = 0.000488`**).
-     - `S` cut clean-build failures **3×** compared to `D` (`18/30 → 6/30`) and **2×** compared to `C` (`12/30 → 6/30`), while preserving **3/3 discriminating** (0% contamination) on `H06`.
+   - On the paired 30-block `online-mall` run (`C, D, S`; 10 tasks × 3 deterministic repeats), **`S (UI/N)` improved over both `D` and `C` on task-level counts, though the 10-task sample alone is underpowered for statistical significance**:
+     - **Task-level aggregation (primary statistical unit, $N=10$ mall tasks / $N=14$ total tasks)**:
+       - `online-mall` ($N=10$): `C = 5/10`, `D = 2/10`, `S = 6/10`. Exact two-sided paired sign / McNemar test: **`S` vs `D` = 4 wins, 0 losses, 6 ties (`p = 0.125`)**; **`S` vs `C` = 1 win (`H06`), 0 losses, 9 ties (`p = 1.000`)**.
+       - Combined `online-mall` + `prisma` ($N=14$): `C = 9/14`, `D = 6/14`, `S = 9/14`. Exact two-sided paired sign / McNemar test: **`S` vs `D` = 4 wins, 1 loss (`H12`), 9 ties (`p = 0.375`)**; **`S` vs `C` = 1 win (`H06`), 1 loss (`H12`), 12 ties (`p = 1.000`)**.
+     - **Trial-level descriptive counts (30 mall blocks = 10 tasks × 3 repeats)**: `S` achieved `18/30` (60.0%) vs `C` `15/30` (50.0%) and `D` `6/30` (20.0%), cutting clean-build failures **3×** compared to `D` (`18/30 → 6/30`) and **2×** compared to `C` (`12/30 → 6/30`), while preserving **3/3 discriminating** (0% contamination) on `H06`. *Note: Because all 3 repeats per task produced identical binary outcomes across `C`/`D`/`S`, trial-level McNemar (`n = 30`) suffers from pseudoreplication and MUST NOT be used for p-values; task-level paired tests above are the valid inferential basis.*
+     - **Boundary-case interpretation (`H06` vs `H12`)**: Rather than claiming universal statistical dominance of `S` from 14 tasks, the data reveal an informative bidirectional boundary—`S` prevents semantic copy contamination on `H06` (where `C` failed 6/6) and mitigates route/label grounding deficits on `H01`/`H04`/`H07`/`H10`, while exposing a relational-assertion failure mode on `H12` (where `S` checked standalone `appears("Alice")` instead of linking author to the newly created post).
 
 ---
 
@@ -52,7 +55,7 @@ All numbers below are audited directly from the JSON run logs (`antigravity/gemi
 | `C (Code / N)` | `15/30` (50.0%) | `0/30` (`0/0`, CI₉₅ ≤ 11.6%) | `3/30` (10.0%) | `12/30` (40.0%) | 27/30 | 54 |
 | `D (Blind / N)` | `6/30` (20.0%) | `3/30` (`0/3`) | `3/30` (10.0%) | **`18/30` (60.0%)** | 27/30 | 54 |
 
-- Exact paired McNemar (`C` vs `D`, 30 blocks): `D>C = 3` (`H06` ×3), `C>D = 12` (`H01`, `H04`, `H07`, `H10` ×3 each), **`p = 0.0352`**.
+- **Task-level paired test (`N = 10` distinct tasks, valid unit)**: `C = 5/10`, `D = 2/10`; `C>D = 4` (`H01`, `H04`, `H07`, `H10`), `D>C = 1` (`H06`), 5 ties — exact two-sided sign/McNemar **`p = 0.375`**. *(Descriptive trial-level counts across 3 repeats: `C = 15/30`, `D = 6/30`; repeats are correlated and not treated as independent $n=30$ samples.)*
 
 #### Run B: Paired `C` vs `D` vs `S` (`runs/exp-underspec-mall-gemini4-cds-r2.json`, 90 trials, 162 Chrome replays)
 
@@ -62,9 +65,14 @@ All numbers below are audited directly from the JSON run logs (`antigravity/gemi
 | `D (Blind / N)` | `6/30` (20.0%) | `3/30` (`0/3`) | `3/30` (10.0%) | `18/30` (60.0%) | 27/30 | 54 |
 | **`S (UI / N)` — Interface-Only** | **`18/30` (60.0%)** | `3/30` (`0/3`) | `3/30` (10.0%) | **`6/30` (20.0%)** | 27/30 | 54 |
 
-- Exact paired McNemar (`S` vs `D`, 30 blocks): **`S>D = 12`, `D>S = 0`**, **`p = 0.000488`** (highly significant).
-- Exact paired McNemar (`S` vs `C`, 30 blocks): **`S>C = 3` (`H06` ×3), `C>S = 0`** (`p = 0.25`, zero regressions anywhere).
-- Exact reproducibility check: `C` (`15/30`) and `D` (`6/30`) matched **bit-for-bit** across Run A and Run B.
+- **Task-level paired tests (`N = 10` distinct mall tasks, valid unit; all 3 repeats per task agreed 100%)**:
+  - `S` vs `D`: `S = 6/10`, `D = 2/10` → **`S>D = 4` (`H01`, `H04`, `H07`, `H10`), `D>S = 0`, 6 ties**, exact two-sided sign/McNemar **`p = 0.125`** (not statistically significant at $\alpha=0.05$ with $N=10$).
+  - `S` vs `C`: `S = 6/10`, `C = 5/10` → **`S>C = 1` (`H06`), `C>S = 0`, 9 ties**, exact two-sided sign/McNemar **`p = 1.000`**.
+- **Combined task-level paired tests (`N = 14` distinct tasks across `online-mall` + `prisma`)**:
+  - Task-level discriminating counts: `C = 9/14`, `D = 6/14`, `S = 9/14` (`prisma` alone: `C = 4/4`, `D = 4/4`, `S = 3/4`).
+  - `S` vs `D` (all 14 tasks): **`S>D = 4`, `D>S = 1` (`H12`), 9 ties**, exact two-sided sign/McNemar **`p = 0.375`**.
+  - `S` vs `C` (all 14 tasks): **`S>C = 1` (`H06`), `C>S = 1` (`H12`), 12 ties**, exact two-sided sign/McNemar **`p = 1.000`**.
+- Exact reproducibility check: `C` (`15/30`) and `D` (`6/30`) matched **bit-for-bit** across Run A and Run B. *(Warning: an earlier draft reported trial-level McNemar `p = 0.000488` on $n=30$ repeated blocks; because the 3 repeats per task are perfectly correlated, that p-value suffered from pseudoreplication and has been replaced by the task-level tests above. Also note that `level2OracleInterfacePrompt` in `evals/compare-underspecified.mjs` included extra `path`/control guidance not present in `C`/`D`, which is controlled in our de-confounded follow-up study.)*
 
 ### 3.2 `prisma-examples/orm/nextjs` + Real PostgreSQL 16.16 (`H11`–`H14`, 4 mutants × 3 repeats = 12 paired blocks)
 
