@@ -1,0 +1,543 @@
+[
+  {
+    "id": "mall-permission",
+    "repo": "online-mall-web",
+    "repoUrl": "https://github.com/xiaozhuang357/online-mall-web",
+    "commitUrl": "https://github.com/xiaozhuang357/online-mall-web/commit/3f764d60b95a76e369d52182363f19f3f0a38d0a",
+    "parent": "3f4ec286ce185eda903d84d77c09c18e93cfcdf8",
+    "fixed": "3f764d60b95a76e369d52182363f19f3f0a38d0a",
+    "subject": "fix(merchant): 补齐首页权限码中文名",
+    "requirementSource": "MALL-035 symptom in commit subject. Parent merchant members permission catalogue already labels review.reply as 回复评价.",
+    "intent": "在商家登录页，拥有 review.reply 权限的单店店员输入邮箱 staff@example.test 和密码 Demo1234 后点击登录，首页应显示“回复评价”。",
+    "build": "Vite production bundle, Bun lock, mocked merchant API and session as specified",
+    "dir": ".",
+    "entry": "/merchant/login",
+    "probe": {
+      "observable": "Home permission label for review.reply instead of the raw permission code",
+      "kind": "login",
+      "expected": "回复评价"
+    },
+    "attribution": "Home permission label for review.reply instead of the raw permission code"
+  },
+  {
+    "id": "mall-legacy",
+    "repo": "online-mall-web",
+    "repoUrl": "https://github.com/xiaozhuang357/online-mall-web",
+    "commitUrl": "https://github.com/xiaozhuang357/online-mall-web/commit/d50fdc79e7c15f4e5d1c53d05c54f4e2a426d1aa",
+    "parent": "45223c665a0579a28bf33d582660788c08a65ef6",
+    "fixed": "d50fdc79e7c15f4e5d1c53d05c54f4e2a426d1aa",
+    "subject": "fix(merchant): 兼容旧版店铺会话",
+    "requirementSource": "MALL-056 commit context describes older shop data and staff login. Parent single-shop flow supplies destination.",
+    "intent": "在商家登录页，旧版店铺接口未返回头像和版本号，单店店员输入邮箱 staff@example.test 和密码 Demo1234 后点击登录，应进入 /merchant 。",
+    "build": "Vite production bundle, Bun lock, mocked merchant API and session as specified",
+    "dir": ".",
+    "entry": "/merchant/login",
+    "probe": {
+      "observable": "Landing path after a successful login with a legacy shop payload",
+      "kind": "login",
+      "expected": "/merchant"
+    },
+    "attribution": "Landing path after a successful login with a legacy shop payload"
+  },
+  {
+    "id": "mall-restore",
+    "repo": "online-mall-web",
+    "repoUrl": "https://github.com/xiaozhuang357/online-mall-web",
+    "commitUrl": "https://github.com/xiaozhuang357/online-mall-web/commit/e53699de53a67889dd690550bd67f8a1e9dbf02e",
+    "parent": "e8648c795e49e615126af3a3cbefa585405a6a87",
+    "fixed": "e53699de53a67889dd690550bd67f8a1e9dbf02e",
+    "subject": "fix(merchant): 刷新后恢复店员登录",
+    "requirementSource": "MALL-079 commit subject describes staff login loss on refresh. Fresh dashboard entry exercises restoration with valid session.",
+    "intent": "已登录的单店店员带着有效会话刷新商家首页 /merchant 后按一次 Tab，地址应保持在 /merchant 。",
+    "build": "Vite production bundle, Bun lock, mocked merchant API and session as specified",
+    "dir": ".",
+    "entry": "/merchant",
+    "probe": {
+      "observable": "Path after entering the dashboard with an existing session",
+      "kind": "session",
+      "expected": "/merchant"
+    },
+    "attribution": "Path after entering the dashboard with an existing session"
+  },
+  {
+    "id": "calc-decimal",
+    "repo": "calculator",
+    "repoUrl": "https://github.com/ahfarmer/calculator",
+    "commitUrl": "https://github.com/ahfarmer/calculator/commit/52308b3927ee14e67b89ed31c3800950ecaee6b6",
+    "parent": "a19f37af855b39f4c0053eb1fe035891253bfa4e",
+    "fixed": "52308b3927ee14e67b89ed31c3800950ecaee6b6",
+    "subject": "🔢 fix decimal handling",
+    "requirementSource": "Decimal handling symptom in commit subject. A leading decimal point starts a fraction. Button labels come from the parent calculator UI.",
+    "intent": "Open the calculator at / and click these calculator buttons in order: ., 5. The display should read exactly “0.5”.",
+    "build": "Bundle unmodified React entry into public HTML with esbuild and React 16",
+    "dir": ".",
+    "entry": "/",
+    "probe": {
+      "kind": "keys",
+      "keys": [
+        ".",
+        "5"
+      ],
+      "expected": "0.5",
+      "observable": "Calculator display"
+    },
+    "attribution": "Calculator display"
+  },
+  {
+    "id": "calc-percent",
+    "repo": "calculator",
+    "repoUrl": "https://github.com/ahfarmer/calculator",
+    "commitUrl": "https://github.com/ahfarmer/calculator/commit/bc78cfe11ea54c97a19c2c8b597c6997329e595a",
+    "parent": "52308b3927ee14e67b89ed31c3800950ecaee6b6",
+    "fixed": "bc78cfe11ea54c97a19c2c8b597c6997329e595a",
+    "subject": "% fix percent sign behavior",
+    "requirementSource": "Commit context specifies the percent operation for a single number. Button labels come from the parent calculator UI.",
+    "intent": "Open the calculator at / and click these calculator buttons in order: 5, 0, %. The display should read exactly “0.5”.",
+    "build": "Bundle unmodified React entry into public HTML with esbuild and React 16",
+    "dir": ".",
+    "entry": "/",
+    "probe": {
+      "kind": "keys",
+      "keys": [
+        "5",
+        "0",
+        "%"
+      ],
+      "expected": "0.5",
+      "observable": "Calculator display"
+    },
+    "attribution": "Calculator display"
+  },
+  {
+    "id": "calc-zero",
+    "repo": "calculator",
+    "repoUrl": "https://github.com/ahfarmer/calculator",
+    "commitUrl": "https://github.com/ahfarmer/calculator/commit/4be78c1991a046ae495be835812d7aaf8a9d60b0",
+    "parent": "90962b4ae2aed86bf2c9e87e33226ee5f20d7670",
+    "fixed": "4be78c1991a046ae495be835812d7aaf8a9d60b0",
+    "subject": "fixed divide by zero error (#14)",
+    "requirementSource": "Divide-by-zero symptom in PR #14 subject. No specific error text assumed. Button labels come from the parent calculator UI.",
+    "intent": "Open the calculator at / and click these calculator buttons in order: 8, ÷, 0, =. The user should see a division by zero error.",
+    "build": "Bundle unmodified React entry into public HTML with esbuild and React 16",
+    "dir": ".",
+    "entry": "/",
+    "probe": {
+      "kind": "keys",
+      "keys": [
+        "8",
+        "÷",
+        "0",
+        "="
+      ],
+      "expected": null,
+      "observable": "User-visible error on division by zero, including native dialog"
+    },
+    "attribution": "User-visible error on division by zero, including native dialog"
+  },
+  {
+    "id": "calc-leading",
+    "repo": "calculator",
+    "repoUrl": "https://github.com/ahfarmer/calculator",
+    "commitUrl": "https://github.com/ahfarmer/calculator/commit/0b9711e77f20de7cc7969de68cd2b3ffbf23ce47",
+    "parent": "b74e2458dfc13de06e0bc26c81edb6f67399a3f4",
+    "fixed": "0b9711e77f20de7cc7969de68cd2b3ffbf23ce47",
+    "subject": "Issue #25 -  Overrides leftmost zero with next non-zero number (#28)",
+    "requirementSource": "Issue #25 symptom in PR #28 subject. The initial zero should be replaced by the next digit. Button labels come from the parent calculator UI.",
+    "intent": "Open the calculator at / and click these calculator buttons in order: 0, 7, 2. The display should read exactly “72”.",
+    "build": "Bundle unmodified React entry into public HTML with esbuild and React 16",
+    "dir": ".",
+    "entry": "/",
+    "probe": {
+      "kind": "keys",
+      "keys": [
+        "0",
+        "7",
+        "2"
+      ],
+      "expected": "72",
+      "observable": "Calculator display"
+    },
+    "attribution": "Calculator display"
+  },
+  {
+    "id": "calc-repeat",
+    "repo": "calculator",
+    "repoUrl": "https://github.com/ahfarmer/calculator",
+    "commitUrl": "https://github.com/ahfarmer/calculator/commit/37b56077e78b82bf2088ec993d55becb47538de9",
+    "parent": "0b9711e77f20de7cc7969de68cd2b3ffbf23ce47",
+    "fixed": "37b56077e78b82bf2088ec993d55becb47538de9",
+    "subject": "Bug Fix for #17 Multiple Presses of Multiplication or Division Error (#29)",
+    "requirementSource": "Issue #17 symptom in PR #29 subject. Repeated multiplication selection before the next operand must still multiply once. Button labels come from the parent calculator UI.",
+    "intent": "Open the calculator at / and click these calculator buttons in order: 4, x, x, 3, =. The display should read exactly “12”.",
+    "build": "Bundle unmodified React entry into public HTML with esbuild and React 16",
+    "dir": ".",
+    "entry": "/",
+    "probe": {
+      "kind": "keys",
+      "keys": [
+        "4",
+        "x",
+        "x",
+        "3",
+        "="
+      ],
+      "expected": "12",
+      "observable": "Calculator display"
+    },
+    "attribution": "Calculator display"
+  },
+  {
+    "id": "tool-hyphen",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/4f373daf9d88f844470f1af246edf105cbab6601",
+    "parent": "8720de1658ff65c7738536349cdf6a329353fc62",
+    "fixed": "4f373daf9d88f844470f1af246edf105cbab6601",
+    "subject": "unquoted-attributes: Mark `-` as an invalid CSS identifier",
+    "requirementSource": "Issue #41 symptom in commit subject. Start with a valid name to observe the change. Input and examples from the parent tool page.",
+    "intent": "Open the unquoted attribute value validator at /?start#foo and replace the attribute value with “-”. The page should show “In CSS, that’s an invalid unquoted attribute value”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "unquoted-attributes",
+    "entry": "/?start#foo",
+    "probe": {
+      "kind": "tool",
+      "selector": "input",
+      "value": "-",
+      "observable": "CSS validity line for the single hyphen"
+    },
+    "attribution": "CSS validity line for the single hyphen"
+  },
+  {
+    "id": "tool-uppercase",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/1a74e1614c7b4293ac28572a007bd6aada3e267e",
+    "parent": "6735400e8dff08add084f304cfc24dd57e42199a",
+    "fixed": "1a74e1614c7b4293ac28572a007bd6aada3e267e",
+    "subject": "custom-element-name: Mark the use of uppercase characters as an error",
+    "requirementSource": "Issue #29 context in commit subject. An uppercase letter is an error. Input and examples from the parent tool page.",
+    "intent": "Open the custom HTML element name validator at / and enter “test-Widget” in the variable name field. The statement “a valid custom element name” should disappear.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "custom-element-name",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "input",
+      "value": "test-Widget",
+      "observable": "Visible valid-name claim after uppercase input"
+    },
+    "attribution": "Visible valid-name claim after uppercase input"
+  },
+  {
+    "id": "tool-space",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/c55db2f3b228597b2cf22e7641e7b47573d3bd9e",
+    "parent": "69b772378c058dad14352a04eca810d232045a39",
+    "fixed": "c55db2f3b228597b2cf22e7641e7b47573d3bd9e",
+    "subject": "font-family: Escape spaces at the start of font-family names correctly",
+    "requirementSource": "Leading space escaping symptom in commit subject. Parent tool shows CSS space escaping notation. Input and examples from the parent tool page.",
+    "intent": "Open the unquoted CSS font family name validator at / and enter the name “ Demo” including one leading space. The unquoted example should contain “font-family: \\ Demo;”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "font-family",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "input:not([type])",
+      "value": " Demo",
+      "observable": "Leading space in the unquoted example"
+    },
+    "attribution": "Leading space in the unquoted example"
+  },
+  {
+    "id": "tool-keyword",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/925eb03853bd47d457302fa0a7230e095cef79aa",
+    "parent": "31ef5a323a085a1293405f686f53efe723d35b06",
+    "fixed": "925eb03853bd47d457302fa0a7230e095cef79aa",
+    "subject": "font-family: Account for font family names that contain a keyword",
+    "requirementSource": "Issue #20 symptom in commit context. Parent page explains that keyword names require quotes. Input and examples from the parent tool page.",
+    "intent": "Open the unquoted CSS font family name validator at / and enter “Demo serif” as the font family name. It should warn about the keyword in the name and recommend quotes.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "font-family",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "input:not([type])",
+      "value": "Demo serif",
+      "observable": "Keyword guidance for a multiword family name"
+    },
+    "attribution": "Keyword guidance for a multiword family name"
+  },
+  {
+    "id": "tool-slash",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/a52a9fea527c08bdbe747040af408fb52dae1799",
+    "parent": "b1380eac2da89753426905ff8c14e6f74474eac0",
+    "fixed": "a52a9fea527c08bdbe747040af408fb52dae1799",
+    "subject": "js-properties: Escape backslash characters",
+    "requirementSource": "Commit context supplies a backslash example. Parent page demonstrates property assignment syntax. Input and examples from the parent tool page.",
+    "intent": "Open the JavaScript property name tool at / and enter a single backslash “\\” in the attribute value input. The page should show the valid assignment “object['\\\\'] = 42;”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "js-properties",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "input",
+      "value": "\\",
+      "observable": "JavaScript bracket notation for one literal backslash"
+    },
+    "attribution": "JavaScript bracket notation for one literal backslash"
+  },
+  {
+    "id": "tool-domain",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/ff66fa37fba6ba2c33d170b2d4974b3a4599aff6",
+    "parent": "e9ecc27a8b95eb6c89b5568e336276c9171b3c69",
+    "fixed": "ff66fa37fba6ba2c33d170b2d4974b3a4599aff6",
+    "subject": "punycode: Lowercase domain name before running `toASCII`",
+    "requirementSource": "Domain case symptom in commit context referencing punycode.js #27. Parent example gives the encoded lowercase domain. Input and examples from the parent tool page.",
+    "intent": "Open the Punycode converter at / and replace the decoded domain name with “MAÑANA.com”. The encoded result should read “xn--maana-pta.com”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "punycode",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "#decoded",
+      "value": "MAÑANA.com",
+      "observable": "ASCII encoding of the uppercase version of the parent example"
+    },
+    "attribution": "ASCII encoding of the uppercase version of the parent example"
+  },
+  {
+    "id": "tool-plus",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/93afaba4d482cbc7740dd0bd9edc82e18620557e",
+    "parent": "ef6985356d69d52ceaffeeb03f8625eaf4fb081d",
+    "fixed": "93afaba4d482cbc7740dd0bd9edc82e18620557e",
+    "subject": "url: Decode `+` as ` `",
+    "requirementSource": "Commit subject describes decoding a plus as space. Input and examples from the parent tool page.",
+    "intent": "Open the URL encoder/decoder at / and enter “hello+world” in the second, encoded textarea. The first, decoded textarea should contain “hello world”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "url",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "textarea >> nth=1",
+      "value": "hello+world",
+      "observable": "Decoded field after plus-separated input"
+    },
+    "attribution": "Decoded field after plus-separated input"
+  },
+  {
+    "id": "tool-continuation",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/590d755ca0a8a93b2e03598a0361418adc9596cd",
+    "parent": "434371a2a9cc9dc1a52c7404d6fb9acbc696b4cf",
+    "fixed": "590d755ca0a8a93b2e03598a0361418adc9596cd",
+    "subject": "js-escapes: Make sure a LineContinuation does not add `\\n`",
+    "requirementSource": "Issue #8 symptom in commit context. JavaScript line continuation should add no character. Input and examples from the parent tool page.",
+    "intent": "Open the JavaScript string escape tool at / and replace the textarea with “a\\\nb” (a, backslash, actual newline, b). The escaped output should show “'ab'”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "js-escapes",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "textarea",
+      "value": "a\\\nb",
+      "observable": "Printed string literal with a continued line"
+    },
+    "attribution": "Printed string literal with a continued line"
+  },
+  {
+    "id": "tool-css",
+    "repo": "mothereff.in",
+    "repoUrl": "https://github.com/mathiasbynens/mothereff.in",
+    "commitUrl": "https://github.com/mathiasbynens/mothereff.in/commit/b1380eac2da89753426905ff8c14e6f74474eac0",
+    "parent": "590d755ca0a8a93b2e03598a0361418adc9596cd",
+    "fixed": "b1380eac2da89753426905ff8c14e6f74474eac0",
+    "subject": "css-escapes: Don’t needlessly escape `-abc`",
+    "requirementSource": "Issue #9 context gives -abc as a valid identifier that needs no escaping. Input and examples from the parent tool page.",
+    "intent": "Open the CSS escapes tool at / and replace the editable element ID with “-abc”. The CSS selector should be “#-abc”.",
+    "build": "Serve tracked tool HTML and scripts at origin root",
+    "dir": "css-escapes",
+    "entry": "/",
+    "probe": {
+      "kind": "tool",
+      "selector": "[contenteditable]",
+      "value": "-abc",
+      "observable": "CSS selector for a hyphen-led identifier"
+    },
+    "attribution": "CSS selector for a hyphen-led identifier"
+  },
+  {
+    "id": "todo-backbone",
+    "repo": "todomvc",
+    "repoUrl": "https://github.com/tastejs/todomvc",
+    "commitUrl": "https://github.com/tastejs/todomvc/commit/5490f4def334b88792d2e0ff051c7da92f860e1f",
+    "parent": "d14b94636fc40343fc57a25a57a5d8b2a848254a",
+    "fixed": "5490f4def334b88792d2e0ff051c7da92f860e1f",
+    "subject": "Close GH-920: Typescript-backbone: do not create item on empty input. Fixes #919",
+    "requirementSource": "Issue #919 and PR #920 symptom in commit subject. Parent example UI supplies the field and footer semantics.",
+    "intent": "Open the TypeScript Backbone TodoMVC app at / and press Enter in the empty new todo input. No todo should be created and “1 item left” should remain absent.",
+    "build": "Serve tracked standalone example and bundled dependencies at origin root",
+    "dir": "labs/architecture-examples/typescript-backbone",
+    "entry": "/",
+    "probe": {
+      "kind": "empty",
+      "expected": null,
+      "observable": "New item count after blank submission"
+    },
+    "attribution": "New item count after blank submission"
+  },
+  {
+    "id": "todo-humble",
+    "repo": "todomvc",
+    "repoUrl": "https://github.com/tastejs/todomvc",
+    "commitUrl": "https://github.com/tastejs/todomvc/commit/535791f85e63ead8819a90b769e894d555097a40",
+    "parent": "28bd694fa507370b1a2867f2ee653f3ed5fa7a0d",
+    "fixed": "535791f85e63ead8819a90b769e894d555097a40",
+    "subject": "Humble: Don't create new todos with empty titles. Fixes #1516.",
+    "requirementSource": "Issue #1516 symptom in commit subject. Parent example UI supplies the field and footer semantics.",
+    "intent": "Open the Humble GopherJS TodoMVC app at / and press Enter in the empty new todo input. No todo should be created and “1 item left” should remain absent.",
+    "build": "Serve tracked standalone example and bundled dependencies at origin root",
+    "dir": "examples/humble",
+    "entry": "/",
+    "probe": {
+      "kind": "empty",
+      "expected": null,
+      "observable": "New item count after blank submission"
+    },
+    "attribution": "New item count after blank submission"
+  },
+  {
+    "id": "todo-ts",
+    "repo": "todomvc",
+    "repoUrl": "https://github.com/tastejs/todomvc",
+    "commitUrl": "https://github.com/tastejs/todomvc/commit/32467cf4d2c27f755eb902102e8586b7ecb56200",
+    "parent": "5490f4def334b88792d2e0ff051c7da92f860e1f",
+    "fixed": "32467cf4d2c27f755eb902102e8586b7ecb56200",
+    "subject": "Typescript-angular: complete-all checkbox fixed",
+    "requirementSource": "Complete-all checkbox failure in commit subject. Parent example UI supplies the field and footer semantics.",
+    "intent": "Open the TypeScript Angular TodoMVC app at / and enter “Read” in the new todo field, press Enter, then click the Mark all as complete checkbox. The footer should show “0 items left”.",
+    "build": "Serve tracked standalone example and bundled dependencies at origin root",
+    "dir": "labs/architecture-examples/typescript-angular",
+    "entry": "/",
+    "probe": {
+      "kind": "all",
+      "expected": "0 items left",
+      "observable": "Completion state and footer after toggling the master checkbox"
+    },
+    "attribution": "Completion state and footer after toggling the master checkbox"
+  },
+  {
+    "id": "todo-angular",
+    "repo": "todomvc",
+    "repoUrl": "https://github.com/tastejs/todomvc",
+    "commitUrl": "https://github.com/tastejs/todomvc/commit/63693b04b7acb1b4c6afe31adcddc8bc691237bd",
+    "parent": "a2d55d9b9b5a6b4bdcf244959847117b79391180",
+    "fixed": "63693b04b7acb1b4c6afe31adcddc8bc691237bd",
+    "subject": "Angular: Fix mark all",
+    "requirementSource": "Angular mark-all failure in commit subject. Parent example UI supplies the field and footer semantics.",
+    "intent": "Open the AngularJS TodoMVC app at / and enter “Read” in the new todo field, press Enter, then click the Mark all as complete checkbox. The footer should show “0 items left”.",
+    "build": "Serve tracked standalone example and bundled dependencies at origin root",
+    "dir": "architecture-examples/angularjs",
+    "entry": "/",
+    "probe": {
+      "kind": "all",
+      "expected": "0 items left",
+      "observable": "Completion state and footer after toggling the master checkbox"
+    },
+    "attribution": "Completion state and footer after toggling the master checkbox"
+  },
+  {
+    "id": "todo-perf",
+    "repo": "todomvc",
+    "repoUrl": "https://github.com/tastejs/todomvc",
+    "commitUrl": "https://github.com/tastejs/todomvc/commit/9e2f8718a6e707d7150bcd9ac932b206120144c3",
+    "parent": "d09aa978762bcabcaeb77058754c67b2202c5f20",
+    "fixed": "9e2f8718a6e707d7150bcd9ac932b206120144c3",
+    "subject": "angularjs-perf: Fix the \"mark all complete\" checkbox",
+    "requirementSource": "Mark-all failure in commit subject for angularjs-perf. Parent example UI supplies the field and footer semantics.",
+    "intent": "Open the AngularJS performance TodoMVC app at / and enter “Read” in the new todo field, press Enter, then click the Mark all as complete checkbox. The footer should show “0 items left”.",
+    "build": "Serve tracked standalone example and bundled dependencies at origin root",
+    "dir": "examples/angularjs-perf",
+    "entry": "/",
+    "probe": {
+      "kind": "all",
+      "expected": "0 items left",
+      "observable": "Completion state and footer after toggling the master checkbox"
+    },
+    "attribution": "Completion state and footer after toggling the master checkbox"
+  },
+  {
+    "id": "todo-clear",
+    "repo": "todomvc",
+    "repoUrl": "https://github.com/tastejs/todomvc",
+    "commitUrl": "https://github.com/tastejs/todomvc/commit/e31fdda2b3ec60f04a069fa5a246e9dee2121ae0",
+    "parent": "f3e41f70e22d8358f88dceb9562770fbc8d81676",
+    "fixed": "e31fdda2b3ec60f04a069fa5a246e9dee2121ae0",
+    "subject": "Angular-perf: Fixing conditional that causes the \"Clear completed\" button to be enabled at the wrong time.",
+    "requirementSource": "Clear completed availability symptom in commit subject. Parent example UI supplies the field and footer semantics.",
+    "intent": "Open the AngularJS performance TodoMVC app at / and enter “Read” in the new todo field, press Enter, then click the Mark all as complete checkbox. The footer should show “Clear completed (1)”.",
+    "build": "Serve tracked standalone example and bundled dependencies at origin root",
+    "dir": "architecture-examples/angularjs-perf",
+    "entry": "/",
+    "probe": {
+      "kind": "all",
+      "expected": "Clear completed (1)",
+      "observable": "Completion state and footer after toggling the master checkbox"
+    },
+    "attribution": "Completion state and footer after toggling the master checkbox"
+  },
+  {
+    "id": "beauty-comma",
+    "repo": "js-beautify",
+    "repoUrl": "https://github.com/beautifier/js-beautify",
+    "commitUrl": "https://github.com/beautifier/js-beautify/commit/1fd3ff55dee6ab1ac2e42f9c093114b478fc0eb8",
+    "parent": "3b43befd669e209315649fa8345b9d31d4e97826",
+    "fixed": "1fd3ff55dee6ab1ac2e42f9c093114b478fc0eb8",
+    "subject": "Fix comma-first checkbox on web",
+    "requirementSource": "Comma-first checkbox symptom in commit subject. Parent page exposes a saved independent checkbox preference.",
+    "intent": "With the saved “Use comma-first list style?” preference enabled, open the JavaScript beautifier at / and press Tab once. The “Use comma-first list style?” checkbox should be checked.",
+    "build": "Serve tracked website with saved preference cookie at origin root",
+    "dir": ".",
+    "entry": "/",
+    "cookies": {
+      "comma-first": "on"
+    },
+    "probe": {
+      "kind": "preference",
+      "observable": "Restored comma-first checkbox after fresh entry"
+    },
+    "attribution": "Restored comma-first checkbox after fresh entry"
+  },
+  {
+    "id": "beauty-lines",
+    "repo": "js-beautify",
+    "repoUrl": "https://github.com/beautifier/js-beautify",
+    "commitUrl": "https://github.com/beautifier/js-beautify/commit/81e498b9ee652706384015e7a40cef5032c341cb",
+    "parent": "c9be59c5e29805f2008280d679ab1eb4be8e6381",
+    "fixed": "81e498b9ee652706384015e7a40cef5032c341cb",
+    "subject": "Fix preserve no extra newlines setting in webpage.",
+    "requirementSource": "Web newline setting symptom in commit subject. Parent control supplies option label and shortcut.",
+    "intent": "With “Remove all extra newlines” already selected, open the JavaScript beautifier at /?without-codemirror and enter “var a=1;\n\n\nvar b=2;” using actual newlines in the simple source textarea, then press Control+Enter. The formatted source should read “var a = 1;\nvar b = 2;” with no intervening blank line.",
+    "build": "Serve tracked website with saved preference cookie at origin root",
+    "dir": ".",
+    "entry": "/?without-codemirror",
+    "cookies": {
+      "max-preserve-newlines": "-1"
+    },
+    "probe": {
+      "kind": "lines",
+      "value": "var a=1;\n\n\nvar b=2;",
+      "observable": "Source textarea line breaks after formatting"
+    },
+    "attribution": "Source textarea line breaks after formatting"
+  }
+]
