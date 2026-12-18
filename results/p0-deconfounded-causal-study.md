@@ -52,13 +52,31 @@ Before `codex/gpt-6.2-sol` hit its rolling ChatGPT usage limit (`HTTP 429`) mid-
 - Even on just `N = 7` pre-quota blocks, **`E1` vs `E3` reaches statistical significance (`6–0`, exact McNemar `p = 0.03125`)**, and **`E4` vs `E3` shows `5–0` (`p = 0.0625`)**, while **`E2` vs `E1` is `0–0` (`6/6` vs `6/6`)**!
 - *Resume command after 23:10 UTC+8 to complete `RM07–RM24` on GPT*: remove the 429-failed blocks (`RM07–RM24`) from `runs/exp-deconfounded-gpt62sol-r2.json` and re-run with `--resume`.
 
-### 2.3 Revised Scientific Interpretation (Crucial Contribution Calibration)
+### 2.3 Local Small-Model Replication on `qwen3-vl:8b` (`runs/exp-deconfounded-qwen3vl8b-r2.json`, $N=24$)
+
+Generator is the local 8B model (`--provider chatml`); the runtime semantic judge is `antigravity/gemini-4-hydrogen-sonar` so that differences reflect generation only (this is **not** a pure-local loop). All 24 blocks × 6 arms completed (144 trials).
+
+| Arm | Oracle sees code? | Discriminating ↑ | Gen Invalid ↓ | Broken Clean | Premature Refusal |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| `E1` (Outcome=Y, Strict) | No | **12/24** | 1/24 | 11/24 | 0/24 |
+| `E2` (Outcome=N, Strict) | No | **11/24** | 0/24 | 13/24 | 0/24 |
+| `E3` (Outcome=Y, Permissive) | No | **11/24** | 0/24 | 13/24 | 0/24 |
+| `E4` (Outcome=N, Permissive) | No | **11/24** | 0/24 | 13/24 | 0/24 |
+| `P_only` (full info + anti-contamination prompt) | **Yes** | **3/24** | **5/24** | 16/24 | 0/24 |
+| `C_strict` (code oracle, equalized refusal) | **Yes** | **3/24** | **5/24** | 16/24 | 0/24 |
+
+**Task-level exact McNemar:** `E2` vs `P_only` **9–1, `p = 0.0215`**; `E2` vs `C_strict` **9–1, `p = 0.0215`**; `E1` vs `P_only` **9–0, `p = 0.0039`**. Actor-side factors (`E1`–`E4`) are statistically indistinguishable on the 8B model (all `p = 1.0`), and **no arm shows premature refusal** — the 8B model does not refuse, it fails differently.
+
+**Mechanism (audited from logs):** when the 8B oracle sees source, it (i) copies buggy literals into checks (`C_strict` on `RM01` emitted `appears("请填写 11 位短号。")`), (ii) floods checks with irrelevant placeholder/label assertions even under the explicit anti-contamination instruction (`P_only` on `RM01` emitted 7 extra `appears` checks about input placeholders), and (iii) more often fails the uniform contract validator (`5/24` gen_invalid vs `0–1/24`). Broken-clean rates remain high in every arm (11–16/24), so the 8B model is a weak absolute generator; the robust finding is the **relative** gap.
+
+### 2.4 Revised Scientific Interpretation (Crucial Contribution Calibration)
 
 This orthogonal study **materially refines and strengthens** the paper's causal claim:
 1. **Premature Refusal is a `Visible Outcome × Permissive Responsibility Framing` interaction, not a sole consequence of seeing expected outcomes.** When an agent's refusal policy is left permissive or outcome-verification-scoped (`E3`, mirroring natural LLM test-generation agents tasked with checking whether a test can verify an expectation), exposing expected outcomes induces massive premature refusal (`33.3%` Gemini, `85.7%` GPT, `p = 0.0078` / `p = 0.0313`).
 2. **Two distinct mitigation mechanisms work on Level-1 explicit intents:**
    - **Prompt-level strict role scoping (`E1`, `P_only`)** eliminates premature refusal completely on frontier models (`0/24` Gemini, `0/7` GPT; corroborated by **0/150** implementation-conflict refusals in the 24-bug real historical benchmark).
-   - **Architectural information isolation (`E4`, `E2`)** eliminates premature refusal **even when refusal instructions remain permissive (`E4` vs `E3`: `p = 0.0078`)**, providing structural defense-in-depth independent of prompt wording—and remaining necessary on smaller local models (`qwen3-vl:8b`, where code exposure directly polluted oracles and tripled errors) and underspecified colloquial intents (below).
+   - **Architectural information isolation (`E4`, `E2`)** eliminates premature refusal **even when refusal instructions remain permissive (`E4` vs `E3`: `p = 0.0078`)**, providing structural defense-in-depth independent of prompt wording.
+3. **Prompt-only isolation does not transfer to small models.** On `qwen3-vl:8b`, keeping code out of the oracle (`E2`) beats the explicit anti-contamination prompt (`P_only`) **11/24 vs 3/24 (`p = 0.0215`)**. The two isolation mechanisms are therefore not interchangeable: prompt scoping suffices for frontier models on explicit intents, while architectural isolation is the mechanism that holds across model capability tiers.
 
 ---
 
@@ -87,4 +105,5 @@ Removing **all** `S`-only extra routing/control instructions (moving them into t
 node evals/compare-deconfounded.mjs --provider openai --model antigravity/gemini-4-hydrogen-sonar --judge-model antigravity/gemini-4-hydrogen-sonar --out runs/exp-deconfounded-gemini4-r2.json --resume
 node evals/compare-deconfounded.mjs --provider openai --model codex/gpt-6.2-sol --out runs/exp-deconfounded-gpt62sol-r2.json --resume
 node evals/compare-underspecified-deconfounded.mjs --provider openai --model antigravity/gemini-4-hydrogen-sonar --out runs/exp-l2-deconfounded-mall-gemini4.json
+node evals/compare-deconfounded.mjs --provider chatml --model qwen3-vl:8b --judge-model antigravity/gemini-4-hydrogen-sonar --judge-provider openai --out runs/exp-deconfounded-qwen3vl8b-r2.json --resume
 ```
