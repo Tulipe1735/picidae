@@ -32,7 +32,10 @@ export async function vision(provider, mode, data, png, calls, signal) {
           '<|im_end|>\n<|im_start|>user\n[img-0]' +
           text +
           '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n',
-        options: { temperature: 0, num_ctx: 2048, num_predict: 160 },
+        options: {
+          temperature: 0, num_ctx: 2048, num_predict: 160,
+          ...(process.env.CU_NUM_BATCH ? { num_batch: Number(process.env.CU_NUM_BATCH) } : {}),
+        },
         keep_alive: '30m',
       }
     : {

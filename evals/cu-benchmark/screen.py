@@ -6,6 +6,10 @@ from Xlib import X, display
 
 conn = display.Display()
 root = conn.screen().root
+if len(sys.argv) == 3 and sys.argv[1] == "--origin":
+    origin = root.translate_coords(conn.create_resource_object("window", int(sys.argv[2])), 0, 0)
+    print(origin.x, origin.y)
+    sys.exit()
 g = root.get_geometry()
 raw = root.get_image(0, 0, g.width, g.height, X.ZPixmap, 0xFFFFFFFF)
 image = Image.frombytes("RGB", (g.width, g.height), raw.data, "raw", "BGRX")
