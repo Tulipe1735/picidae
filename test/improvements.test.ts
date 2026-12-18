@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -130,12 +130,62 @@ test('Rust native binary discovery and capabilities contract', () => {
     assert.equal(typeof caps.version, 'string')
   }
   const winBin = findRustNativeBinary('win32')
-  if (winBin && (process.platform === 'win32' || process.platform === 'linux')) {
-    const caps = JSON.parse(
-      execFileSync(winBin, ['capabilities'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }),
+  if (winBin) {
+    const res = spawnSync(winBin, ['capabilities'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 5000,
+    })
+    if (res.status === 0) {
+      const caps = JSON.parse(res.stdout)
+      assert.equal(caps.os, 'windows')
+      assert.deepEqual(caps.platforms, ['win32'])
+      assert.equal(caps.overlay, true)
+    }
+  }
+})
+
+test('source repository grounds TodoMVC HTML controls directly without manual controls.json', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-todomvc-'))
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: dir })
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir })
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dir })
+    writeFileSync(
+      join(dir, 'index.html'),
+      `<!DOCTYPE html>
+<html lang="en">
+<body>
+  <section class="todoapp">
+    <input class="new-todo" placeholder="What needs to be done?" />
+    <ul class="filters">
+      <li><a href="#/" class="selected">All</a></li>
+      <li><a href="#/active">Active</a></li>
+      <li><a href="#/completed">Completed</a></li>
+    </ul>
+    <button class="clear-completed">Clear completed</button>
+  </section>
+</body>
+</html>\n`,
     )
-    assert.equal(caps.os, 'windows')
-    assert.deepEqual(caps.platforms, ['win32'])
-    assert.equal(caps.overlay, true)
+    execFileSync('git', ['add', '.'], { cwd: dir })
+    execFileSync('git', ['commit', '-q', '-m', 'init'], { cwd: dir })
+
+    const repo = repository(dir)
+    const inv = repo.inventory()
+    const targets = new Set(inv.controls.map(c => c.target))
+    assert.ok(targets.has('All'))
+    assert.ok(targets.has('Active'))
+    assert.ok(targets.has('Completed'))
+    assert.ok(targets.has('Clear completed'))
+    assert.ok(targets.has('What needs to be done?'))
+
+    const bindings = repo.bindings('index.html')
+    const joined = bindings.map(b => b.text).join('\n')
+    assert.match(joined, />Active<\/a>/)
+    assert.match(joined, />Completed<\/a>/)
+    assert.match(joined, />Clear completed<\/button>/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
   }
 })

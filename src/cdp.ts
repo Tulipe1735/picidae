@@ -1,7 +1,14 @@
 import type { Page } from 'playwright-core'
 import { chromium } from 'playwright-core'
 import { performStep } from './executor.ts'
+import type { NativePlatform, NativeSession } from './native.ts'
+import { openNativeWindow } from './native.ts'
 import type { PlanStep } from './schemas.ts'
+
+export interface CdpTakeoverGuard {
+  check: () => Promise<void> | void
+  close?: () => Promise<void> | void
+}
 
 export interface CdpWindowOptions {
   endpoint: string
@@ -9,6 +16,9 @@ export interface CdpWindowOptions {
   url?: string
   titlePattern?: string
   uploadRoot?: string
+  takeoverGuard?: boolean
+  platform?: NativePlatform
+  guard?: CdpTakeoverGuard
 }
 
 export interface CdpSession {
@@ -107,11 +117,22 @@ export async function openCdpWindow({
   url,
   titlePattern,
   uploadRoot,
+  takeoverGuard = false,
+  platform,
+  guard,
 }: CdpWindowOptions): Promise<CdpSession> {
   if (!title && !url && !titlePattern) throw Error('Specify a CDP title, titlePattern or URL')
   const pattern = titlePattern ? new RegExp(titlePattern) : null
   if (pattern?.global || pattern?.sticky) throw Error('Stateful CDP title patterns are unsupported')
   const browser = await connect(endpoint)
+  let nativeGuard: NativeSession | null = null
+  if (takeoverGuard && !guard && (title || titlePattern)) {
+    nativeGuard = openNativeWindow({
+      title: title || '',
+      titlePattern: titlePattern || '',
+      platform: platform || (process.platform === 'win32' ? 'win32' : 'x11'),
+    })
+  }
   async function unique(): Promise<Page> {
     const matches: Page[] = []
     for (const context of browser.contexts()) {
@@ -131,16 +152,30 @@ export async function openCdpWindow({
       if ((await unique()) !== page) throw Error('CDP window changed')
       return page
     }
+    async function checkTakeover(): Promise<void> {
+      if (guard) await guard.check()
+      if (nativeGuard) await nativeGuard.read()
+    }
     return {
       read: async () => read(await checked()),
-      perform: async step => ({
-        ...(await performStep(await checked(), step, { uploadRoot })),
-        track: 'cdp',
-        decision: 'dispatched',
-      }),
-      close: () => browser.close(),
+      perform: async step => {
+        const active = await checked()
+        await checkTakeover()
+        return {
+          ...(await performStep(active, step, { uploadRoot })),
+          track: 'cdp',
+          decision: 'dispatched',
+        }
+      },
+      async close() {
+        await nativeGuard?.close().catch(() => {})
+        await guard?.close?.()
+        await browser.close()
+      },
     }
   } catch (error) {
+    await nativeGuard?.close().catch(() => {})
+    await guard?.close?.()
     await browser.close()
     throw error
   }

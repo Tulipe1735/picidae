@@ -2,3 +2,5 @@ node_modules/
 runs/
 .env
 target/
+__pycache__/
+*.pyc

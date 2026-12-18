@@ -327,6 +327,30 @@ test('CDP attaches only to the unique title and URL, rejects a changed match and
         assert.equal(state.fields.Name, '测试')
         assert.match(state.text, /Done/)
         assert.match(state.aria, /textbox/)
+        let guardClosed = false
+        const guarded = await openCdpWindow({
+          endpoint,
+          title: 'Editor',
+          url: first.url(),
+          guard: {
+            check() {
+              throw Object.assign(Error('User takeover'), { code: 'ENV_BLOCKED' })
+            },
+            close() {
+              guardClosed = true
+            },
+          },
+        })
+        try {
+          await assert.rejects(guarded.perform({ op: 'click', target: 'Done' }), err => {
+            assert.equal(err.message, 'User takeover')
+            assert.equal(err.code, 'ENV_BLOCKED')
+            return true
+          })
+        } finally {
+          await guarded.close()
+        }
+        assert.equal(guardClosed, true)
         await first.evaluate(() => { document.title = 'Changed' })
         await assert.rejects(session.perform({ op: 'click', target: 'Done' }), /Missing/)
       } finally {
@@ -349,9 +373,14 @@ test('live Windows Rust worker binds isolated off-screen HWND and rejects ambigu
   const python = process.platform === 'win32'
     ? 'python.exe'
     : spawnSync('which', ['python.exe'], { encoding: 'utf8' }).stdout?.trim()
-  if (!python) return t.skip('Requires Windows host via python.exe')
+  if (!python || spawnSync(python, ['-B', '-c', 'pass'], { windowsHide: true, timeout: 5000 }).status !== 0) {
+    return t.skip('Requires live Windows host via python.exe')
+  }
   const { findRustNativeBinary } = await import('../src/native.ts')
-  if (!findRustNativeBinary('win32')) return t.skip('Requires compiled win32 Rust binary')
+  const winBin = findRustNativeBinary('win32')
+  if (!winBin || spawnSync(winBin, ['capabilities'], { windowsHide: true, timeout: 5000 }).status !== 0) {
+    return t.skip('Requires executable win32 Rust binary')
+  }
 
   const script = String.raw`
 import ctypes as ct, json, os, sys, threading

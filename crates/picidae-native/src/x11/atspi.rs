@@ -14,6 +14,9 @@ use zbus::{
 };
 
 // AT-SPI2 Accessible.GetRole and the first word of Accessible.GetState.
+const CHECK_BOX: u32 = 7;
+const RADIO_BUTTON: u32 = 44;
+const CHECKED: u32 = 1 << 4;
 const FRAME: u32 = 23;
 const LABEL: u32 = 29;
 const BUTTON: u32 = 43;
@@ -111,7 +114,7 @@ impl Tree {
         stack.reverse();
         while let Some(n) = stack.pop() {
             let role = accessible(&self.bus, &n)?.call("GetRole", &())?;
-            if matches!(role, LABEL | BUTTON | TEXT) {
+            if matches!(role, LABEL | BUTTON | TEXT | CHECK_BOX | RADIO_BUTTON) {
                 controls.push((n, role))
             } else {
                 stack.extend(children(&self.bus, &n)?.into_iter().rev())
@@ -132,6 +135,12 @@ impl Tree {
             let name = accessible(&self.bus, &n)?.get_property::<String>("Name")?;
             if role == LABEL {
                 labels.push(name)
+            } else if matches!(role, CHECK_BOX | RADIO_BUTTON) {
+                let checked = states(&self.bus, &n)? & CHECKED != 0;
+                ensure!(
+                    result.fields.insert(name, checked.to_string()).is_none(),
+                    "Ambiguous field"
+                );
             } else {
                 let text = proxy(&self.bus, &n, "Text")?.call("GetText", &(0i32, -1i32))?;
                 ensure!(
@@ -153,11 +162,13 @@ impl Tree {
         point: Option<Point>,
     ) -> Result<Semantic> {
         let controls = self.controls(w)?;
-        let wanted = if op == Op::Fill { TEXT } else { BUTTON };
+        let wanted = |role| match op {
+            Op::Fill => role == TEXT,
+            Op::Click => matches!(role, BUTTON | CHECK_BOX | RADIO_BUTTON),
+        };
         let mut named = vec![];
         for (n, role) in &controls {
-            if *role == wanted
-                && accessible(&self.bus, n)?.get_property::<String>("Name")? == target
+            if wanted(*role) && accessible(&self.bus, n)?.get_property::<String>("Name")? == target
             {
                 named.push(n)
             }
@@ -214,7 +225,7 @@ impl Tree {
                 if !p.inside(rect) {
                     continue;
                 }
-                if *role != wanted {
+                if !wanted(*role) {
                     return Ok(Semantic::Unsafe(DISAGREE));
                 }
                 if let Some(reason) = ready(n, rect)? {

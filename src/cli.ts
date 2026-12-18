@@ -198,6 +198,7 @@ async function runDesktopPlan({
         titlePattern,
         url: opts['cdp-url'],
         uploadRoot: opts['upload-root'] || config.web?.uploadRoot,
+        takeoverGuard: true,
       })
     : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, overlay, trace })
   const started = new Date().toISOString()
