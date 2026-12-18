@@ -1,54 +1,29 @@
-import { spawn, execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, renameSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
-import { openNativeWindow } from '../../src/native.ts'
+import { findRustNativeBinary, openNativeWindow } from '../../src/native.ts'
 import { openCdpWindow } from '../../src/cdp.ts'
 import { evaluate } from '../../src/oracle.ts'
 import { sha } from '../../src/source.ts'
 import intents from './intents.json' with { type: 'json' }
 import { vision } from './vision.mjs'
 
-const { CU_BENCH_CACHE: cache, HOME: home, CU_STATE: state, XAUTHORITY: auth } = process.env
-if (!state || home !== state || !auth?.includes('/xvfb-run.')) throw Error('Use session.sh')
+import { activate, capture, dir, env, fixture, globalAction, place, python, read, scale, startNotes, visionWindow, x } from './desktop.mjs'
+
 const takeover = process.env.CU_TAKEOVER === '1'
-const dir = import.meta.dirname
-const python = join(cache, 'py/bin/python')
-const env = { ...process.env, PYTHONPATH: '' }
-const x = (...args) =>
-  execFileSync('xdotool', args.map(String), {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-    timeout: 4000,
-  }).trim()
-const activate = w => x('windowactivate', '--sync', w)
-const read = name => (existsSync(join(home, name)) ? readFileSync(join(home, name), 'utf8') : '')
-const capture = () => execFileSync(python, [join(dir, 'screen.py')], { env, maxBuffer: 4000000 })
-async function until(f) {
-  for (let i = 0; i < 100; i++) {
-    try {
-      const v = f()
-      if (v) return v
-    } catch {}
-    await wait(65)
-  }
-  throw Error('Desktop startup timed out: ' + f)
+// A single prepare obtains exactly the Tier 2 PNG. EOF closes the watcher
+// before inference, so neither commit-time validation nor dispatch runs.
+function crop(title, { op, target }) {
+  const id = x("search", "--onlyvisible", "--name", "^" + title + "$")
+  const origin = execFileSync(python, [join(dir, 'screen.py'), '--origin', id], { env, encoding: 'utf8' })
+  const [left, top] = origin.trim().split(' ').map(Number)
+  const frame = JSON.parse(execFileSync(findRustNativeBinary('x11'), ['worker', '--platform', 'x11', '--title', title], {
+    input: JSON.stringify({ command: 'prepare', op, target }) + '\n', timeout: 10000, maxBuffer: 4000000,
+  }))
+  return { ...frame, left, top, png: Buffer.from(frame.png, 'base64') }
 }
-async function place(title, left, top) {
-  const id = await until(() => x('search', '--onlyvisible', '--name', '^' + title + '$'))
-  if (!/^\d+$/.test(id)) throw Error('Ambiguous window ' + title)
-  x('windowmove', id, left, top)
-  return id
-}
-const scale = (a, w, h) => ({ x: Math.floor((a.x * w) / 1000), y: Math.floor((a.y * h) / 1000) })
-function globalAction(a) {
-  const { x: px, y: py } = scale(a, 900, 640)
-  x('mousemove', px, py, 'click', '1')
-  if (a.action === 'fill') {
-    x('key', 'ctrl+a', 'BackSpace')
-    if (a.value) x('type', '--delay', '15', '--', a.value)
-  }
-}
+
 async function trial(id, variant, arm, provider, out, notes) {
   const name = [provider, id, variant, arm].join('-')
   const path = join(out, name + '.json')
@@ -66,12 +41,8 @@ async function trial(id, variant, arm, provider, out, notes) {
   const intent = intents[id]
   const group = id[0]
   const nativeTitle = group === 'B' ? 'Quick actions' : 'Workspace'
-  const launch = (exe, args, opts = {}) => {
-    const child = spawn(exe, args, { stdio: ['ignore', 'ignore', 'inherit'], ...opts })
-    children.push(child)
-    return child
-  }
   let native, cdp, endpoint
+  const windows = new Map()
   let plan
   if (arm !== 1) {
     const frozen = JSON.parse(readFileSync(join(dir, 'plans', id + '.json')))
@@ -106,7 +77,7 @@ async function trial(id, variant, arm, provider, out, notes) {
     if (group === 'A') {
       native ??= openNativeWindow({ title: nativeTitle })
       const obs = await native.read()
-      if (arm === 2) {
+      if (arm !== 3) {
         await native.close()
         native = null
       }
@@ -116,40 +87,7 @@ async function trial(id, variant, arm, provider, out, notes) {
     return execFileSync(python, [join(dir, 'screen.py'), plan.checks[0].expected], { env, encoding: 'utf8' })
   }
   try {
-    if (group === 'A') launch('/usr/bin/python3', [join(dir, 'desktop.py'), id, variant])
-    else {
-      const canvas = launch(python, [join(dir, 'canvas.py'), id, variant], { env, stdio: ['pipe', 'pipe', 'inherit'] })
-      if (group === 'B') {
-        const profile = join(home, name)
-        const electron = launch(
-          join(cache, 'node_modules/electron/dist/electron'),
-          [
-            '--no-sandbox',
-            '--disable-gpu',
-            '--disable-dev-shm-usage',
-            '--user-data-dir=' + profile,
-            '--remote-debugging-port=0',
-            join(dir, 'todo.cjs'),
-            id,
-            variant,
-          ],
-          { stdio: ['pipe', 'ignore', 'inherit'] },
-        )
-        canvas.stdout.pipe(electron.stdin)
-        electron.stdin.on('error', () => {})
-        const port = await until(() => read(name + '/DevToolsActivePort').split('\n')[0])
-        endpoint = 'http://127.0.0.1:' + port
-        await place('TodoMVC', 10, 10)
-      }
-    }
-    await place(nativeTitle, 10, group === 'B' ? 440 : 10)
-    await wait(180)
-    activate(notes)
-    x('mousemove', 850, 500)
-    x('key', 'ctrl+a', 'BackSpace')
-    await wait(120)
-    if (read('typed')) throw Error('Typist reset failed')
-    rmSync(join(home, 'focus'), { force: true })
+    endpoint = await fixture({ id, variant, name, notes, children })
     row.sent = 0
     const start = performance.now()
     try {
@@ -162,6 +100,7 @@ async function trial(id, variant, arm, provider, out, notes) {
       for (let i = 0; i < (arm === 1 ? 6 : plan.steps.length); i++) {
         const step = plan?.steps[i]
         let opType = step?.op
+        let interrupted
         if (arm === 1) {
           const a = await vision(provider, 'agent', { intent, history: [...history] }, screenshot(i), calls)
           if (['PASS', 'FAIL'].includes(a.action)) {
@@ -177,6 +116,31 @@ async function trial(id, variant, arm, provider, out, notes) {
           const a = await vision(provider, 'locate', { op, target }, screenshot(i), calls)
           if (takeover) await takeOver()
           globalAction({ ...a, action: op, value })
+        } else if (arm >= 4) {
+          // Same static client binding in both cropped arms, no ARIA lookup.
+          const title = group === 'B' && ['Active', 'Completed', 'Clear completed'].includes(step.target)
+            ? 'TodoMVC' : nativeTitle
+          if (arm === 4) {
+            const { png, left, top, width, height } = crop(title, step)
+            const { op, target } = step
+            const a = await vision(provider, 'locate', { op, target }, screenshot(i, png), calls)
+            const point = scale(a, width, height)
+            const screen = { x: left + point.x, y: top + point.y }
+            trace.push({ title, op, target, left, top, width, height, point, screen })
+            globalAction({ ...step, action: op }, screen)
+          } else {
+            if (!windows.has(title))
+              windows.set(title, visionWindow({ title, locate, trace, routing: 'vision' }, arm === 6))
+            try {
+              await windows.get(title).perform(step)
+            } catch (error) {
+              // Electron can activate itself on XSendEvent. In this isolated
+              // benchmark, still measure the scheduled probe after an
+              // interrupted commit. Never issue another task step.
+              if (error.message !== 'User takeover' || !trace.at(-1)?.point) throw error
+              interrupted = error
+            }
+          }
         } else if (cdp && (await cdp.read()).aria.includes('"' + step.target + '"')) {
           if (takeover) await takeOver()
           trace.push({ ...(await cdp.perform(step)), tier: 1 })
@@ -190,11 +154,13 @@ async function trial(id, variant, arm, provider, out, notes) {
         }
         // Probe after clicks only so the probe cannot overwrite a just-filled value, then the user resumes focus.
         await wait(60)
+        if (interrupted) row.foreground = x('getactivewindow', 'getwindowname')
         if (opType === 'click') {
           x('type', '--delay', '35', 'xyz')
           row.sent += 3
         }
         await wait(80)
+        if (interrupted) throw interrupted
         activate(notes)
         await wait(70)
       }
@@ -219,19 +185,26 @@ async function trial(id, variant, arm, provider, out, notes) {
     row.received = read('typed')
     row.lost = row.sent - row.received.length
     screenshot('final')
+    if (process.env.CU_DRAIN === '1') {
+      await wait(1000)
+      row.drained = { received: read('typed'), focus: read('focus').length }
+      screenshot('drained')
+    }
     writeFileSync(path + '.tmp', JSON.stringify(row, null, 2) + '\n')
     renameSync(path + '.tmp', path)
     console.log(name, row.verdict, row.error ?? '', calls.length, row.ms, row.focus, row.lost)
   } finally {
     await native?.close()
     await cdp?.close()
+    for (const w of windows.values()) await w.close()
     for (const c of children) c.kill()
     await wait(180)
   }
 }
 const [provider, filter = '.', arms = '123', variants = 'clean,mutant', output = 'runs/cu-main'] = process.argv.slice(2)
-if (!['qwen', 'terra'].includes(provider) || !/^[123]+$/.test(arms)) throw Error('provider / arms')
-const typist = spawn('/usr/bin/python3', [join(dir, 'desktop.py'), 'typing', 'clean'], { stdio: 'inherit' })
+if (!['qwen', 'terra'].includes(provider) || !/^[123456]+$/.test(arms)) throw Error('provider / arms')
+if (takeover && /[456]/.test(arms)) throw Error('Use takeover-stress.mjs for supplementary probes')
+const typist = startNotes()
 try {
   const notes = await place('Notes', 625, 55)
   for (const id of Object.keys(intents).filter(id => new RegExp(filter).test(id))) {

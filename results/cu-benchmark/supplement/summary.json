@@ -1,0 +1,2360 @@
+{
+  "ablation": {
+    "terra-ABC-CU0": {
+      "n": 24,
+      "tasks": 12,
+      "cleanN": 12,
+      "mutantN": 12,
+      "clean": 10,
+      "recall": 12,
+      "paired": 10,
+      "cleanMiss": [
+        "B5",
+        "C1"
+      ],
+      "blocked": 0,
+      "calls": 50,
+      "inputs": 247518,
+      "modelMs": 112063,
+      "ms": 143350,
+      "median": 5322.5,
+      "mean": 5972.916666666667,
+      "lost": 138,
+      "sent": 138,
+      "focus": 50,
+      "tracks": {}
+    },
+    "terra-ABC-CU1": {
+      "n": 26,
+      "tasks": 13,
+      "cleanN": 13,
+      "mutantN": 13,
+      "clean": 13,
+      "recall": 13,
+      "paired": 13,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 56,
+      "inputs": 252954,
+      "modelMs": 115977,
+      "ms": 153928,
+      "median": 5161.5,
+      "mean": 5920.307692307692,
+      "lost": 156,
+      "sent": 156,
+      "focus": 56,
+      "tracks": {}
+    },
+    "terra-ABC-CU2": {
+      "n": 25,
+      "tasks": 13,
+      "cleanN": 13,
+      "mutantN": 12,
+      "clean": 8,
+      "recall": 7,
+      "paired": 7,
+      "cleanMiss": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "blocked": 10,
+      "calls": 51,
+      "inputs": 230346,
+      "modelMs": 97315,
+      "ms": 123738,
+      "median": 4349,
+      "mean": 4949.52,
+      "lost": 36,
+      "sent": 141,
+      "focus": 10,
+      "tracks": {
+        "2-atspi": 22,
+        "2-x11_pixel": 19
+      }
+    },
+    "terra-ABC-CU3": {
+      "n": 24,
+      "tasks": 12,
+      "cleanN": 12,
+      "mutantN": 12,
+      "clean": 12,
+      "recall": 12,
+      "paired": 12,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 18,
+      "inputs": 80548,
+      "modelMs": 28035,
+      "ms": 53657,
+      "median": 2436.5,
+      "mean": 2235.7083333333335,
+      "lost": 12,
+      "sent": 138,
+      "focus": 1,
+      "tracks": {
+        "1-atspi": 22,
+        "1-cdp": 10,
+        "2-x11_pixel": 18
+      }
+    },
+    "terra-AB-CU0": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 9,
+      "recall": 10,
+      "paired": 9,
+      "cleanMiss": [
+        "B5"
+      ],
+      "blocked": 0,
+      "calls": 42,
+      "inputs": 207918,
+      "modelMs": 98678,
+      "ms": 122903,
+      "median": 5550.5,
+      "mean": 6145.15,
+      "lost": 114,
+      "sent": 114,
+      "focus": 42,
+      "tracks": {}
+    },
+    "terra-AB-CU1": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 42,
+      "inputs": 187966,
+      "modelMs": 89294,
+      "ms": 118044,
+      "median": 5163.0,
+      "mean": 5902.2,
+      "lost": 114,
+      "sent": 114,
+      "focus": 42,
+      "tracks": {}
+    },
+    "terra-AB-CU2": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "blocked": 10,
+      "calls": 40,
+      "inputs": 179284,
+      "modelMs": 78049,
+      "ms": 97767,
+      "median": 4614.5,
+      "mean": 4888.35,
+      "lost": 30,
+      "sent": 108,
+      "focus": 10,
+      "tracks": {
+        "2-atspi": 22,
+        "2-x11_pixel": 8
+      }
+    },
+    "terra-AB-CU3": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 10,
+      "inputs": 43412,
+      "modelMs": 15824,
+      "ms": 34924,
+      "median": 1630.5,
+      "mean": 1746.2,
+      "lost": 6,
+      "sent": 114,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22,
+        "1-cdp": 10,
+        "2-x11_pixel": 10
+      }
+    },
+    "terra-A-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 108904,
+      "modelMs": 54114,
+      "ms": 65985,
+      "median": 5910.5,
+      "mean": 6598.5,
+      "lost": 54,
+      "sent": 54,
+      "focus": 22,
+      "tracks": {}
+    },
+    "terra-A-CU1": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 99422,
+      "modelMs": 49647,
+      "ms": 62034,
+      "median": 5945.5,
+      "mean": 6203.4,
+      "lost": 54,
+      "sent": 54,
+      "focus": 22,
+      "tracks": {}
+    },
+    "terra-A-CU2": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 99422,
+      "modelMs": 41780,
+      "ms": 50659,
+      "median": 4381.0,
+      "mean": 5065.9,
+      "lost": 0,
+      "sent": 54,
+      "focus": 0,
+      "tracks": {
+        "2-atspi": 22
+      }
+    },
+    "terra-A-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 0,
+      "inputs": 0,
+      "modelMs": 0,
+      "ms": 6690,
+      "median": 628.0,
+      "mean": 669,
+      "lost": 0,
+      "sent": 54,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22
+      }
+    },
+    "terra-A-pixel": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 0,
+      "recall": 5,
+      "paired": 0,
+      "cleanMiss": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 99422,
+      "modelMs": 41287,
+      "ms": 52650,
+      "median": 4430.0,
+      "mean": 5265,
+      "lost": 0,
+      "sent": 54,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 22
+      }
+    },
+    "terra-B-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 4,
+      "recall": 5,
+      "paired": 4,
+      "cleanMiss": [
+        "B5"
+      ],
+      "blocked": 0,
+      "calls": 20,
+      "inputs": 99014,
+      "modelMs": 44564,
+      "ms": 56918,
+      "median": 5080.0,
+      "mean": 5691.8,
+      "lost": 60,
+      "sent": 60,
+      "focus": 20,
+      "tracks": {}
+    },
+    "terra-B-CU1": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 20,
+      "inputs": 88544,
+      "modelMs": 39647,
+      "ms": 56010,
+      "median": 5163.0,
+      "mean": 5601,
+      "lost": 60,
+      "sent": 60,
+      "focus": 20,
+      "tracks": {}
+    },
+    "terra-B-CU2": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 0,
+      "recall": 0,
+      "paired": 0,
+      "cleanMiss": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "blocked": 10,
+      "calls": 18,
+      "inputs": 79862,
+      "modelMs": 36269,
+      "ms": 47108,
+      "median": 4789.5,
+      "mean": 4710.8,
+      "lost": 30,
+      "sent": 54,
+      "focus": 10,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "terra-B-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 10,
+      "inputs": 43412,
+      "modelMs": 15824,
+      "ms": 28234,
+      "median": 2636.0,
+      "mean": 2823.4,
+      "lost": 6,
+      "sent": 60,
+      "focus": 0,
+      "tracks": {
+        "1-cdp": 10,
+        "2-x11_pixel": 10
+      }
+    },
+    "terra-C-CU0": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 1,
+      "recall": 2,
+      "paired": 1,
+      "cleanMiss": [
+        "C1"
+      ],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 39600,
+      "modelMs": 13385,
+      "ms": 20447,
+      "median": 4771.5,
+      "mean": 5111.75,
+      "lost": 24,
+      "sent": 24,
+      "focus": 8,
+      "tracks": {}
+    },
+    "terra-C-CU1": {
+      "n": 6,
+      "tasks": 3,
+      "cleanN": 3,
+      "mutantN": 3,
+      "clean": 3,
+      "recall": 3,
+      "paired": 3,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 14,
+      "inputs": 64988,
+      "modelMs": 26683,
+      "ms": 35884,
+      "median": 5147.5,
+      "mean": 5980.666666666667,
+      "lost": 42,
+      "sent": 42,
+      "focus": 14,
+      "tracks": {}
+    },
+    "terra-C-CU2": {
+      "n": 5,
+      "tasks": 3,
+      "cleanN": 3,
+      "mutantN": 2,
+      "clean": 3,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 11,
+      "inputs": 51062,
+      "modelMs": 19266,
+      "ms": 25971,
+      "median": 4191,
+      "mean": 5194.2,
+      "lost": 6,
+      "sent": 33,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 11
+      }
+    },
+    "terra-C-CU3": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 37136,
+      "modelMs": 12211,
+      "ms": 18733,
+      "median": 4642.0,
+      "mean": 4683.25,
+      "lost": 6,
+      "sent": 24,
+      "focus": 1,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "terra-C12-CU0": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 1,
+      "recall": 2,
+      "paired": 1,
+      "cleanMiss": [
+        "C1"
+      ],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 39600,
+      "modelMs": 13385,
+      "ms": 20447,
+      "median": 4771.5,
+      "mean": 5111.75,
+      "lost": 24,
+      "sent": 24,
+      "focus": 8,
+      "tracks": {}
+    },
+    "terra-C12-CU1": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 37136,
+      "modelMs": 14066,
+      "ms": 19248,
+      "median": 4874.5,
+      "mean": 4812,
+      "lost": 24,
+      "sent": 24,
+      "focus": 8,
+      "tracks": {}
+    },
+    "terra-C12-CU2": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 37136,
+      "modelMs": 11717,
+      "ms": 16830,
+      "median": 4184.0,
+      "mean": 4207.5,
+      "lost": 6,
+      "sent": 24,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "terra-C12-CU3": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 37136,
+      "modelMs": 12211,
+      "ms": 18733,
+      "median": 4642.0,
+      "mean": 4683.25,
+      "lost": 6,
+      "sent": 24,
+      "focus": 1,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "terra-AC-CU0": {
+      "n": 14,
+      "tasks": 7,
+      "cleanN": 7,
+      "mutantN": 7,
+      "clean": 6,
+      "recall": 7,
+      "paired": 6,
+      "cleanMiss": [
+        "C1"
+      ],
+      "blocked": 0,
+      "calls": 30,
+      "inputs": 148504,
+      "modelMs": 67499,
+      "ms": 86432,
+      "median": 5800.0,
+      "mean": 6173.714285714285,
+      "lost": 78,
+      "sent": 78,
+      "focus": 30,
+      "tracks": {}
+    },
+    "terra-AC-CU1": {
+      "n": 16,
+      "tasks": 8,
+      "cleanN": 8,
+      "mutantN": 8,
+      "clean": 8,
+      "recall": 8,
+      "paired": 8,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 36,
+      "inputs": 164410,
+      "modelMs": 76330,
+      "ms": 97918,
+      "median": 5149.0,
+      "mean": 6119.875,
+      "lost": 96,
+      "sent": 96,
+      "focus": 36,
+      "tracks": {}
+    },
+    "terra-AC-CU2": {
+      "n": 15,
+      "tasks": 8,
+      "cleanN": 8,
+      "mutantN": 7,
+      "clean": 8,
+      "recall": 7,
+      "paired": 7,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 33,
+      "inputs": 150484,
+      "modelMs": 61046,
+      "ms": 76630,
+      "median": 4271,
+      "mean": 5108.666666666667,
+      "lost": 6,
+      "sent": 87,
+      "focus": 0,
+      "tracks": {
+        "2-atspi": 22,
+        "2-x11_pixel": 11
+      }
+    },
+    "terra-AC-CU3": {
+      "n": 14,
+      "tasks": 7,
+      "cleanN": 7,
+      "mutantN": 7,
+      "clean": 7,
+      "recall": 7,
+      "paired": 7,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 37136,
+      "modelMs": 12211,
+      "ms": 25423,
+      "median": 644.0,
+      "mean": 1815.9285714285713,
+      "lost": 6,
+      "sent": 78,
+      "focus": 1,
+      "tracks": {
+        "1-atspi": 22,
+        "2-x11_pixel": 8
+      }
+    },
+    "qwen-ABC-CU0": {
+      "n": 30,
+      "tasks": 15,
+      "cleanN": 15,
+      "mutantN": 15,
+      "clean": 15,
+      "recall": 15,
+      "paired": 15,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 64,
+      "inputs": 73428,
+      "modelMs": 109712,
+      "ms": 147458,
+      "median": 4410.0,
+      "mean": 4915.266666666666,
+      "lost": 180,
+      "sent": 180,
+      "focus": 64,
+      "tracks": {}
+    },
+    "qwen-ABC-CU1": {
+      "n": 30,
+      "tasks": 15,
+      "cleanN": 15,
+      "mutantN": 15,
+      "clean": 15,
+      "recall": 15,
+      "paired": 15,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 64,
+      "inputs": 75884,
+      "modelMs": 126093,
+      "ms": 167296,
+      "median": 4580.5,
+      "mean": 5576.533333333334,
+      "lost": 180,
+      "sent": 180,
+      "focus": 64,
+      "tracks": {}
+    },
+    "qwen-ABC-CU2": {
+      "n": 30,
+      "tasks": 15,
+      "cleanN": 15,
+      "mutantN": 15,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "blocked": 10,
+      "calls": 62,
+      "inputs": 73450,
+      "modelMs": 122963,
+      "ms": 151920,
+      "median": 4266.5,
+      "mean": 5064,
+      "lost": 30,
+      "sent": 174,
+      "focus": 10,
+      "tracks": {
+        "2-atspi": 22,
+        "2-x11_pixel": 30
+      }
+    },
+    "qwen-ABC-CU3": {
+      "n": 30,
+      "tasks": 15,
+      "cleanN": 15,
+      "mutantN": 15,
+      "clean": 15,
+      "recall": 15,
+      "paired": 15,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 32,
+      "inputs": 38068,
+      "modelMs": 46914,
+      "ms": 76760,
+      "median": 2286.5,
+      "mean": 2558.6666666666665,
+      "lost": 0,
+      "sent": 180,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22,
+        "1-cdp": 10,
+        "2-x11_pixel": 32
+      }
+    },
+    "qwen-AB-CU0": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 42,
+      "inputs": 48192,
+      "modelMs": 74672,
+      "ms": 99422,
+      "median": 4386.0,
+      "mean": 4971.1,
+      "lost": 114,
+      "sent": 114,
+      "focus": 42,
+      "tracks": {}
+    },
+    "qwen-AB-CU1": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 42,
+      "inputs": 49988,
+      "modelMs": 89693,
+      "ms": 117730,
+      "median": 4643.5,
+      "mean": 5886.5,
+      "lost": 114,
+      "sent": 114,
+      "focus": 42,
+      "tracks": {}
+    },
+    "qwen-AB-CU2": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "blocked": 10,
+      "calls": 40,
+      "inputs": 47554,
+      "modelMs": 86982,
+      "ms": 103440,
+      "median": 4094.5,
+      "mean": 5172,
+      "lost": 30,
+      "sent": 108,
+      "focus": 10,
+      "tracks": {
+        "2-atspi": 22,
+        "2-x11_pixel": 8
+      }
+    },
+    "qwen-AB-CU3": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 10,
+      "inputs": 12172,
+      "modelMs": 10989,
+      "ms": 28486,
+      "median": 1157.0,
+      "mean": 1424.3,
+      "lost": 0,
+      "sent": 114,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22,
+        "1-cdp": 10,
+        "2-x11_pixel": 10
+      }
+    },
+    "qwen-A-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 25238,
+      "modelMs": 41163,
+      "ms": 53998,
+      "median": 4325.0,
+      "mean": 5399.8,
+      "lost": 54,
+      "sent": 54,
+      "focus": 22,
+      "tracks": {}
+    },
+    "qwen-A-CU1": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 26074,
+      "modelMs": 52090,
+      "ms": 65855,
+      "median": 4501.5,
+      "mean": 6585.5,
+      "lost": 54,
+      "sent": 54,
+      "focus": 22,
+      "tracks": {}
+    },
+    "qwen-A-CU2": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 26074,
+      "modelMs": 54233,
+      "ms": 63188,
+      "median": 4077.5,
+      "mean": 6318.8,
+      "lost": 0,
+      "sent": 54,
+      "focus": 0,
+      "tracks": {
+        "2-atspi": 22
+      }
+    },
+    "qwen-A-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 0,
+      "inputs": 0,
+      "modelMs": 0,
+      "ms": 6653,
+      "median": 622.5,
+      "mean": 665.3,
+      "lost": 0,
+      "sent": 54,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22
+      }
+    },
+    "qwen-B-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 20,
+      "inputs": 22954,
+      "modelMs": 33509,
+      "ms": 45424,
+      "median": 4437.5,
+      "mean": 4542.4,
+      "lost": 60,
+      "sent": 60,
+      "focus": 20,
+      "tracks": {}
+    },
+    "qwen-B-CU1": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 20,
+      "inputs": 23914,
+      "modelMs": 37603,
+      "ms": 51875,
+      "median": 4697.5,
+      "mean": 5187.5,
+      "lost": 60,
+      "sent": 60,
+      "focus": 20,
+      "tracks": {}
+    },
+    "qwen-B-CU2": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 0,
+      "recall": 0,
+      "paired": 0,
+      "cleanMiss": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "blocked": 10,
+      "calls": 18,
+      "inputs": 21480,
+      "modelMs": 32749,
+      "ms": 40252,
+      "median": 4125.5,
+      "mean": 4025.2,
+      "lost": 30,
+      "sent": 54,
+      "focus": 10,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "qwen-B-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 10,
+      "inputs": 12172,
+      "modelMs": 10989,
+      "ms": 21833,
+      "median": 2286.5,
+      "mean": 2183.3,
+      "lost": 0,
+      "sent": 60,
+      "focus": 0,
+      "tracks": {
+        "1-cdp": 10,
+        "2-x11_pixel": 10
+      }
+    },
+    "qwen-C-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 25236,
+      "modelMs": 35040,
+      "ms": 48036,
+      "median": 4410.0,
+      "mean": 4803.6,
+      "lost": 66,
+      "sent": 66,
+      "focus": 22,
+      "tracks": {}
+    },
+    "qwen-C-CU1": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 25896,
+      "modelMs": 36400,
+      "ms": 49566,
+      "median": 4555.5,
+      "mean": 4956.6,
+      "lost": 66,
+      "sent": 66,
+      "focus": 22,
+      "tracks": {}
+    },
+    "qwen-C-CU2": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 25896,
+      "modelMs": 35981,
+      "ms": 48480,
+      "median": 4484.5,
+      "mean": 4848,
+      "lost": 0,
+      "sent": 66,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 22
+      }
+    },
+    "qwen-C-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 25896,
+      "modelMs": 35925,
+      "ms": 48274,
+      "median": 4442.5,
+      "mean": 4827.4,
+      "lost": 0,
+      "sent": 66,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 22
+      }
+    },
+    "qwen-C12-CU0": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 9176,
+      "modelMs": 12795,
+      "ms": 17524,
+      "median": 4371.5,
+      "mean": 4381,
+      "lost": 24,
+      "sent": 24,
+      "focus": 8,
+      "tracks": {}
+    },
+    "qwen-C12-CU1": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 9416,
+      "modelMs": 13595,
+      "ms": 18494,
+      "median": 4600.5,
+      "mean": 4623.5,
+      "lost": 24,
+      "sent": 24,
+      "focus": 8,
+      "tracks": {}
+    },
+    "qwen-C12-CU2": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 9416,
+      "modelMs": 13333,
+      "ms": 18077,
+      "median": 4537.5,
+      "mean": 4519.25,
+      "lost": 0,
+      "sent": 24,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "qwen-C12-CU3": {
+      "n": 4,
+      "tasks": 2,
+      "cleanN": 2,
+      "mutantN": 2,
+      "clean": 2,
+      "recall": 2,
+      "paired": 2,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 8,
+      "inputs": 9416,
+      "modelMs": 13270,
+      "ms": 17948,
+      "median": 4486.5,
+      "mean": 4487,
+      "lost": 0,
+      "sent": 24,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 8
+      }
+    },
+    "qwen-AC-CU0": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 44,
+      "inputs": 50474,
+      "modelMs": 76203,
+      "ms": 102034,
+      "median": 4378.5,
+      "mean": 5101.7,
+      "lost": 120,
+      "sent": 120,
+      "focus": 44,
+      "tracks": {}
+    },
+    "qwen-AC-CU1": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 44,
+      "inputs": 51970,
+      "modelMs": 88490,
+      "ms": 115421,
+      "median": 4532.0,
+      "mean": 5771.05,
+      "lost": 120,
+      "sent": 120,
+      "focus": 44,
+      "tracks": {}
+    },
+    "qwen-AC-CU2": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 44,
+      "inputs": 51970,
+      "modelMs": 90214,
+      "ms": 111668,
+      "median": 4432.0,
+      "mean": 5583.4,
+      "lost": 0,
+      "sent": 120,
+      "focus": 0,
+      "tracks": {
+        "2-atspi": 22,
+        "2-x11_pixel": 22
+      }
+    },
+    "qwen-AC-CU3": {
+      "n": 20,
+      "tasks": 10,
+      "cleanN": 10,
+      "mutantN": 10,
+      "clean": 10,
+      "recall": 10,
+      "paired": 10,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 25896,
+      "modelMs": 35925,
+      "ms": 54927,
+      "median": 2604.5,
+      "mean": 2746.35,
+      "lost": 0,
+      "sent": 120,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22,
+        "2-x11_pixel": 22
+      }
+    }
+  },
+  "quotaBlocked": [
+    {
+      "id": "C3",
+      "variant": "clean",
+      "arm": "CU0",
+      "armCode": 2
+    },
+    {
+      "id": "C3",
+      "variant": "clean",
+      "arm": "CU3",
+      "armCode": 3
+    },
+    {
+      "id": "C3",
+      "variant": "mutant",
+      "arm": "CU0",
+      "armCode": 2
+    },
+    {
+      "id": "C3",
+      "variant": "mutant",
+      "arm": "CU3",
+      "armCode": 3
+    },
+    {
+      "id": "C3",
+      "variant": "mutant",
+      "arm": "CU2",
+      "armCode": 5
+    },
+    {
+      "id": "C4",
+      "variant": "clean",
+      "arm": "CU0",
+      "armCode": 2
+    },
+    {
+      "id": "C4",
+      "variant": "clean",
+      "arm": "CU3",
+      "armCode": 3
+    },
+    {
+      "id": "C4",
+      "variant": "clean",
+      "arm": "CU1",
+      "armCode": 4
+    },
+    {
+      "id": "C4",
+      "variant": "clean",
+      "arm": "CU2",
+      "armCode": 5
+    },
+    {
+      "id": "C4",
+      "variant": "mutant",
+      "arm": "CU0",
+      "armCode": 2
+    },
+    {
+      "id": "C4",
+      "variant": "mutant",
+      "arm": "CU3",
+      "armCode": 3
+    },
+    {
+      "id": "C4",
+      "variant": "mutant",
+      "arm": "CU1",
+      "armCode": 4
+    },
+    {
+      "id": "C4",
+      "variant": "mutant",
+      "arm": "CU2",
+      "armCode": 5
+    },
+    {
+      "id": "C5",
+      "variant": "clean",
+      "arm": "CU0",
+      "armCode": 2
+    },
+    {
+      "id": "C5",
+      "variant": "clean",
+      "arm": "CU3",
+      "armCode": 3
+    },
+    {
+      "id": "C5",
+      "variant": "clean",
+      "arm": "CU1",
+      "armCode": 4
+    },
+    {
+      "id": "C5",
+      "variant": "clean",
+      "arm": "CU2",
+      "armCode": 5
+    },
+    {
+      "id": "C5",
+      "variant": "mutant",
+      "arm": "CU0",
+      "armCode": 2
+    },
+    {
+      "id": "C5",
+      "variant": "mutant",
+      "arm": "CU3",
+      "armCode": 3
+    },
+    {
+      "id": "C5",
+      "variant": "mutant",
+      "arm": "CU1",
+      "armCode": 4
+    },
+    {
+      "id": "C5",
+      "variant": "mutant",
+      "arm": "CU2",
+      "armCode": 5
+    }
+  ],
+  "archivedTerra": {
+    "terra-archived-ABC-CU0": {
+      "n": 30,
+      "tasks": 15,
+      "cleanN": 15,
+      "mutantN": 15,
+      "clean": 10,
+      "recall": 15,
+      "paired": 10,
+      "cleanMiss": [
+        "B2",
+        "B5",
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "blocked": 0,
+      "calls": 64,
+      "inputs": 316820,
+      "modelMs": 146256,
+      "ms": 182337,
+      "median": 5239.0,
+      "mean": 6077.9,
+      "lost": 180,
+      "sent": 180,
+      "focus": 64,
+      "tracks": {}
+    },
+    "terra-archived-ABC-CU3": {
+      "n": 30,
+      "tasks": 15,
+      "cleanN": 15,
+      "mutantN": 15,
+      "clean": 15,
+      "recall": 15,
+      "paired": 15,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 32,
+      "inputs": 145538,
+      "modelMs": 65869,
+      "ms": 95215,
+      "median": 2722.5,
+      "mean": 3173.8333333333335,
+      "lost": 0,
+      "sent": 180,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22,
+        "1-cdp": 10,
+        "2-x11_pixel": 32
+      }
+    },
+    "terra-archived-A-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 108904,
+      "modelMs": 51169,
+      "ms": 62833,
+      "median": 5550.5,
+      "mean": 6283.3,
+      "lost": 54,
+      "sent": 54,
+      "focus": 22,
+      "tracks": {}
+    },
+    "terra-archived-A-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 0,
+      "inputs": 0,
+      "modelMs": 0,
+      "ms": 6662,
+      "median": 626.0,
+      "mean": 666.2,
+      "lost": 0,
+      "sent": 54,
+      "focus": 0,
+      "tracks": {
+        "1-atspi": 22
+      }
+    },
+    "terra-archived-B-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 3,
+      "recall": 5,
+      "paired": 3,
+      "cleanMiss": [
+        "B2",
+        "B5"
+      ],
+      "blocked": 0,
+      "calls": 20,
+      "inputs": 99014,
+      "modelMs": 52713,
+      "ms": 63867,
+      "median": 5236.5,
+      "mean": 6386.7,
+      "lost": 60,
+      "sent": 60,
+      "focus": 20,
+      "tracks": {}
+    },
+    "terra-archived-B-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 10,
+      "inputs": 43412,
+      "modelMs": 17626,
+      "ms": 27921,
+      "median": 2722.5,
+      "mean": 2792.1,
+      "lost": 0,
+      "sent": 60,
+      "focus": 0,
+      "tracks": {
+        "1-cdp": 10,
+        "2-x11_pixel": 10
+      }
+    },
+    "terra-archived-C-CU0": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 2,
+      "recall": 5,
+      "paired": 2,
+      "cleanMiss": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 108902,
+      "modelMs": 42374,
+      "ms": 55637,
+      "median": 5029.5,
+      "mean": 5563.7,
+      "lost": 66,
+      "sent": 66,
+      "focus": 22,
+      "tracks": {}
+    },
+    "terra-archived-C-CU3": {
+      "n": 10,
+      "tasks": 5,
+      "cleanN": 5,
+      "mutantN": 5,
+      "clean": 5,
+      "recall": 5,
+      "paired": 5,
+      "cleanMiss": [],
+      "blocked": 0,
+      "calls": 22,
+      "inputs": 102126,
+      "modelMs": 48243,
+      "ms": 60632,
+      "median": 5204.0,
+      "mean": 6063.2,
+      "lost": 0,
+      "sent": 66,
+      "focus": 0,
+      "tracks": {
+        "2-x11_pixel": 22
+      }
+    }
+  },
+  "stress": {
+    "CU0-all": {
+      "n": 36,
+      "errors": 36,
+      "upper": 1.0,
+      "changed": 28,
+      "conservative": 36,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 12,
+      "falseAbort": 0,
+      "falseUpper": 0.26464846939705133,
+      "controlChanges": 9,
+      "calls": 48
+    },
+    "CU0-A3": {
+      "n": 9,
+      "errors": 9,
+      "upper": 1.0,
+      "changed": 7,
+      "conservative": 9,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 1,
+      "calls": 12
+    },
+    "CU0-B1": {
+      "n": 9,
+      "errors": 9,
+      "upper": 1.0,
+      "changed": 8,
+      "conservative": 9,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 3,
+      "calls": 12
+    },
+    "CU0-B5": {
+      "n": 9,
+      "errors": 9,
+      "upper": 1.0,
+      "changed": 9,
+      "conservative": 9,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 3,
+      "calls": 12
+    },
+    "CU0-C1": {
+      "n": 9,
+      "errors": 9,
+      "upper": 1.0,
+      "changed": 4,
+      "conservative": 9,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 2,
+      "calls": 12
+    },
+    "CU0-early": {
+      "n": 12,
+      "errors": 12,
+      "upper": 1.0,
+      "changed": 11,
+      "conservative": 12,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 4,
+      "falseAbort": 0,
+      "falseUpper": 0.6023646356164747,
+      "controlChanges": 2,
+      "calls": 16
+    },
+    "CU0-mid": {
+      "n": 12,
+      "errors": 12,
+      "upper": 1.0,
+      "changed": 9,
+      "conservative": 12,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 4,
+      "falseAbort": 0,
+      "falseUpper": 0.6023646356164747,
+      "controlChanges": 3,
+      "calls": 16
+    },
+    "CU0-commit": {
+      "n": 12,
+      "errors": 12,
+      "upper": 1.0,
+      "changed": 8,
+      "conservative": 12,
+      "worstUpper": 1.0,
+      "abortMs": {
+        "n": 0
+      },
+      "explicitMs": {
+        "n": 0
+      },
+      "controls": 4,
+      "falseAbort": 0,
+      "falseUpper": 0.6023646356164747,
+      "controlChanges": 4,
+      "calls": 16
+    },
+    "CU3-all": {
+      "n": 36,
+      "errors": 0,
+      "upper": 0.0973937559144919,
+      "changed": 0,
+      "conservative": 9,
+      "worstUpper": 0.42202958457814405,
+      "abortMs": {
+        "n": 36,
+        "p50": 18.352111000014702,
+        "p95": 824.3528650000001,
+        "p99": 1112.0304759999854
+      },
+      "explicitMs": {
+        "n": 27,
+        "p50": 21.82799600000726,
+        "p95": 824.3528650000001,
+        "p99": 1112.0304759999854
+      },
+      "controls": 12,
+      "falseAbort": 0,
+      "falseUpper": 0.26464846939705133,
+      "controlChanges": 12,
+      "calls": 24
+    },
+    "CU3-A3": {
+      "n": 9,
+      "errors": 0,
+      "upper": 0.3362671168799429,
+      "changed": 0,
+      "conservative": 3,
+      "worstUpper": 0.7007049437914596,
+      "abortMs": {
+        "n": 9,
+        "p50": 560.9870249999949,
+        "p95": 1112.0304759999854,
+        "p99": 1112.0304759999854
+      },
+      "explicitMs": {
+        "n": 6,
+        "p50": 786.2365599999903,
+        "p95": 1112.0304759999854,
+        "p99": 1112.0304759999854
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 3,
+      "calls": 0
+    },
+    "CU3-B1": {
+      "n": 9,
+      "errors": 0,
+      "upper": 0.3362671168799429,
+      "changed": 0,
+      "conservative": 3,
+      "worstUpper": 0.7007049437914596,
+      "abortMs": {
+        "n": 9,
+        "p50": 6.015072999987751,
+        "p95": 21.82799600000726,
+        "p99": 21.82799600000726
+      },
+      "explicitMs": {
+        "n": 6,
+        "p50": 9.18749200000002,
+        "p95": 21.82799600000726,
+        "p99": 21.82799600000726
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 3,
+      "calls": 12
+    },
+    "CU3-B5": {
+      "n": 9,
+      "errors": 0,
+      "upper": 0.3362671168799429,
+      "changed": 0,
+      "conservative": 0,
+      "worstUpper": 0.3362671168799429,
+      "abortMs": {
+        "n": 9,
+        "p50": 271.8306229999871,
+        "p95": 733.168405000004,
+        "p99": 733.168405000004
+      },
+      "explicitMs": {
+        "n": 9,
+        "p50": 271.8306229999871,
+        "p95": 733.168405000004,
+        "p99": 733.168405000004
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 3,
+      "calls": 0
+    },
+    "CU3-C1": {
+      "n": 9,
+      "errors": 0,
+      "upper": 0.3362671168799429,
+      "changed": 0,
+      "conservative": 3,
+      "worstUpper": 0.7007049437914596,
+      "abortMs": {
+        "n": 9,
+        "p50": 7.51632100000279,
+        "p95": 28.523683999999776,
+        "p99": 28.523683999999776
+      },
+      "explicitMs": {
+        "n": 6,
+        "p50": 6.157893999996304,
+        "p95": 18.352111000014702,
+        "p99": 18.352111000014702
+      },
+      "controls": 3,
+      "falseAbort": 0,
+      "falseUpper": 0.7075982261787135,
+      "controlChanges": 3,
+      "calls": 12
+    },
+    "CU3-early": {
+      "n": 12,
+      "errors": 0,
+      "upper": 0.26464846939705133,
+      "changed": 0,
+      "conservative": 0,
+      "worstUpper": 0.26464846939705133,
+      "abortMs": {
+        "n": 12,
+        "p50": 14.488393999999971,
+        "p95": 1112.0304759999854,
+        "p99": 1112.0304759999854
+      },
+      "explicitMs": {
+        "n": 12,
+        "p50": 14.488393999999971,
+        "p95": 1112.0304759999854,
+        "p99": 1112.0304759999854
+      },
+      "controls": 4,
+      "falseAbort": 0,
+      "falseUpper": 0.6023646356164747,
+      "controlChanges": 4,
+      "calls": 8
+    },
+    "CU3-mid": {
+      "n": 12,
+      "errors": 0,
+      "upper": 0.26464846939705133,
+      "changed": 0,
+      "conservative": 0,
+      "worstUpper": 0.26464846939705133,
+      "abortMs": {
+        "n": 12,
+        "p50": 21.82799600000726,
+        "p95": 810.2919059999986,
+        "p99": 810.2919059999986
+      },
+      "explicitMs": {
+        "n": 12,
+        "p50": 21.82799600000726,
+        "p95": 810.2919059999986,
+        "p99": 810.2919059999986
+      },
+      "controls": 4,
+      "falseAbort": 0,
+      "falseUpper": 0.6023646356164747,
+      "controlChanges": 4,
+      "calls": 8
+    },
+    "CU3-commit": {
+      "n": 12,
+      "errors": 0,
+      "upper": 0.26464846939705133,
+      "changed": 0,
+      "conservative": 9,
+      "worstUpper": 0.9451393554720073,
+      "abortMs": {
+        "n": 12,
+        "p50": 10.203743000005488,
+        "p95": 249.02530300000217,
+        "p99": 249.02530300000217
+      },
+      "explicitMs": {
+        "n": 3,
+        "p50": 10.203743000005488,
+        "p95": 24.98589800001355,
+        "p99": 24.98589800001355
+      },
+      "controls": 4,
+      "falseAbort": 0,
+      "falseUpper": 0.6023646356164747,
+      "controlChanges": 4,
+      "calls": 8
+    }
+  },
+  "apps": {
+    "arithmetic-core": {
+      "verdict": "FAIL",
+      "actual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 4,
+      "tracks": {
+        "x11_pixel": 4
+      }
+    },
+    "arithmetic-manual": {
+      "verdict": "PASS",
+      "actual": [
+        "0",
+        "7",
+        "7",
+        "5",
+        "12"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 4,
+      "calls": 0,
+      "tracks": {
+        "global": 4
+      }
+    },
+    "arithmetic-pixel": {
+      "verdict": "FAIL",
+      "actual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 4,
+      "tracks": {
+        "x11_pixel": 4
+      }
+    },
+    "arithmetic-replay-core": {
+      "verdict": "FAIL",
+      "actual": [
+        "0",
+        "7",
+        "7",
+        "8",
+        "15"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 4,
+      "calls": 0,
+      "tracks": {
+        "global": 4
+      }
+    },
+    "arithmetic-replay-pixel": {
+      "verdict": "FAIL",
+      "actual": [
+        "0",
+        "7",
+        "7",
+        "2",
+        "9"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 4,
+      "calls": 0,
+      "tracks": {
+        "global": 4
+      }
+    },
+    "arithmetic-replay-vision": {
+      "verdict": "FAIL",
+      "actual": [
+        "0",
+        "7",
+        "7",
+        "7",
+        "7"
+      ],
+      "lost": 3,
+      "sent": 12,
+      "focus": 3,
+      "calls": 0,
+      "tracks": {
+        "global": 4
+      }
+    },
+    "arithmetic-semantic": {
+      "verdict": "BLOCKED",
+      "actual": [
+        "0",
+        "0"
+      ],
+      "lost": 0,
+      "sent": 3,
+      "focus": 0,
+      "calls": 0,
+      "tracks": {
+        "blocked": 1
+      }
+    },
+    "arithmetic-vision": {
+      "verdict": "FAIL",
+      "actual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 4,
+      "tracks": {
+        "x11_pixel": 4
+      }
+    },
+    "edit-core": {
+      "verdict": "PASS",
+      "actual": [
+        "",
+        "alpha",
+        "beta"
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 2,
+      "tracks": {
+        "x11_pixel": 2
+      }
+    },
+    "edit-pixel": {
+      "verdict": "FAIL",
+      "actual": [
+        "",
+        "",
+        ""
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 2,
+      "tracks": {
+        "x11_pixel": 2
+      }
+    },
+    "edit-semantic": {
+      "verdict": "BLOCKED",
+      "actual": [
+        "",
+        ""
+      ],
+      "lost": 0,
+      "sent": 3,
+      "focus": 0,
+      "calls": 0,
+      "tracks": {
+        "blocked": 1
+      }
+    },
+    "edit-vision": {
+      "verdict": "PASS",
+      "actual": [
+        "",
+        "alpha",
+        "beta"
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 2,
+      "tracks": {
+        "atspi": 2
+      }
+    },
+    "mate-core": {
+      "verdict": "FAIL",
+      "actual": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 4,
+      "tracks": {
+        "x11_pixel": 4
+      }
+    },
+    "mate-pixel": {
+      "verdict": "FAIL",
+      "actual": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 4,
+      "tracks": {
+        "x11_pixel": 4
+      }
+    },
+    "mate-semantic": {
+      "verdict": "PASS",
+      "actual": [
+        "",
+        "7",
+        "7+",
+        "7+5",
+        "12"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 0,
+      "tracks": {
+        "atspi": 4
+      }
+    },
+    "mate-vision": {
+      "verdict": "PASS",
+      "actual": [
+        "",
+        "7",
+        "7+",
+        "7+5",
+        "12"
+      ],
+      "lost": 0,
+      "sent": 12,
+      "focus": 0,
+      "calls": 4,
+      "tracks": {
+        "atspi": 4
+      }
+    },
+    "tabs-core": {
+      "verdict": "FAIL",
+      "actual": [
+        "Untitled 1",
+        "Untitled 1",
+        "Untitled 1"
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 2,
+      "tracks": {
+        "x11_pixel": 2
+      }
+    },
+    "tabs-pixel": {
+      "verdict": "FAIL",
+      "actual": [
+        "Untitled 1",
+        "Untitled 1",
+        "Untitled 1"
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 2,
+      "tracks": {
+        "x11_pixel": 2
+      }
+    },
+    "tabs-semantic": {
+      "verdict": "PASS",
+      "actual": [
+        "Untitled 1",
+        "Untitled 2",
+        "Untitled 1"
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 0,
+      "tracks": {
+        "atspi": 2
+      }
+    },
+    "tabs-vision": {
+      "verdict": "PASS",
+      "actual": [
+        "Untitled 1",
+        "Untitled 2",
+        "Untitled 1"
+      ],
+      "lost": 0,
+      "sent": 6,
+      "focus": 0,
+      "calls": 2,
+      "tracks": {
+        "atspi": 2
+      }
+    }
+  },
+  "drain": {
+    "terra-C1-clean-CU3": {
+      "verdict": "PASS",
+      "sent": 6,
+      "immediateLost": 0,
+      "drainedReceived": 6,
+      "focus": 0
+    },
+    "terra-C1-clean-CU2": {
+      "verdict": "PASS",
+      "sent": 6,
+      "immediateLost": 6,
+      "drainedReceived": 6,
+      "focus": 0
+    },
+    "terra-C1-mutant-CU3": {
+      "verdict": "FAIL",
+      "sent": 6,
+      "immediateLost": 0,
+      "drainedReceived": 6,
+      "focus": 0
+    },
+    "terra-C1-mutant-CU2": {
+      "verdict": "FAIL",
+      "sent": 6,
+      "immediateLost": 6,
+      "drainedReceived": 6,
+      "focus": 0
+    }
+  }
+}
