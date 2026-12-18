@@ -62,8 +62,18 @@ export async function evaluate(
         added.some(line => line.includes(expected)),
         added,
       )
+    case 'exact':
+      return result(
+        after
+          .split('\n')
+          .map(s => s.trim())
+          .some(line => line === expected),
+        added,
+      )
     case 'disappears':
       return result(before.includes(expected) && !after.includes(expected), after.includes(expected))
+    case 'absent':
+      return result(!after.includes(expected), after.includes(expected))
     case 'path':
       return result(path === expected, path)
     case 'value':

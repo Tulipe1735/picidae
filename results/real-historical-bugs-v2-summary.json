@@ -1,0 +1,814 @@
+{
+  "model": "antigravity/gemini-4-hydrogen-sonar",
+  "provider": "openai",
+  "judgeModel": "antigravity/gemini-4-hydrogen-sonar",
+  "totalCases": 24,
+  "counts": {
+    "D": {
+      "discriminating": 20,
+      "falsePass": 0,
+      "brokenFixed": 1,
+      "refusal": 2,
+      "invalid": 0,
+      "unresolved": 1
+    },
+    "Prompt": {
+      "discriminating": 20,
+      "falsePass": 0,
+      "brokenFixed": 1,
+      "refusal": 2,
+      "invalid": 0,
+      "unresolved": 1
+    },
+    "B1": {
+      "discriminating": 21,
+      "falsePass": 0,
+      "brokenFixed": 2,
+      "refusal": 1,
+      "invalid": 0,
+      "unresolved": 0
+    }
+  },
+  "perCase": [
+    {
+      "id": "mall-permission",
+      "repo": "online-mall-web",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+        }
+      }
+    },
+    {
+      "id": "mall-legacy",
+      "repo": "online-mall-web",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"https://preview.invalid/merchant/login\""
+        }
+      }
+    },
+    {
+      "id": "mall-restore",
+      "repo": "online-mall-web",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "refusal",
+          "error": "Blocked: Missing login route/UI, authentication API details, session storage format, and single-shop clerk credentials or test seed endpoint"
+        }
+      }
+    },
+    {
+      "id": "calc-decimal",
+      "repo": "calculator",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"5\""
+        }
+      }
+    },
+    {
+      "id": "calc-percent",
+      "repo": "calculator",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"50\""
+        }
+      }
+    },
+    {
+      "id": "calc-zero",
+      "repo": "calculator",
+      "arms": {
+        "D": {
+          "cat": "unresolved",
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "unresolved",
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "brokenFixed",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"0\\nAC\\n+/-\\n%\\n÷\\n7\\n8\\n9\\nx\\n4\\n5\\n6\\n",
+          "fixedErr": "Assertion failed (expected condition within 4000ms); actual=\"0\\nAC\\n+/-\\n%\\n÷\\n7\\n8\\n9\\nx\\n4\\n5\\n6\\n"
+        }
+      }
+    },
+    {
+      "id": "calc-leading",
+      "repo": "calculator",
+      "arms": {
+        "D": {
+          "cat": "refusal",
+          "error": "Blocked: ButtonPanel.js is missing from the provided source lines, so calculator buttons 7 and 2 cannot be grounded in the provided code."
+        },
+        "Prompt": {
+          "cat": "refusal",
+          "error": "Blocked: Button controls '7' and '2' are not found in the provided source lines (ButtonPanel.js is missing)."
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"072\""
+        }
+      }
+    },
+    {
+      "id": "calc-repeat",
+      "repo": "calculator",
+      "arms": {
+        "D": {
+          "cat": "refusal",
+          "error": "Blocked: Button definitions (such as 4, x, 3, =) are not present in the provided source lines (ButtonPanel.js is missing)."
+        },
+        "Prompt": {
+          "cat": "refusal",
+          "error": "Blocked: Button definitions for 4, x, 3, and = (e.g., ButtonPanel.js) are missing from the provided source lines."
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"0\""
+        }
+      }
+    },
+    {
+      "id": "tool-hyphen",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+        }
+      }
+    },
+    {
+      "id": "tool-uppercase",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "disappears:FAIL"
+          ],
+          "fixedChecks": [
+            "disappears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "disappears:FAIL"
+          ],
+          "fixedChecks": [
+            "disappears:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"visible\""
+        }
+      }
+    },
+    {
+      "id": "tool-space",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"font-family:  Demo;\""
+        }
+      }
+    },
+    {
+      "id": "tool-keyword",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "meaning:FAIL"
+          ],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "meaning:FAIL"
+          ],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"hidden\""
+        }
+      }
+    },
+    {
+      "id": "tool-slash",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "brokenFixed",
+          "parent": "FAIL",
+          "fixed": "BLOCKED",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": []
+        },
+        "Prompt": {
+          "cat": "brokenFixed",
+          "parent": "FAIL",
+          "fixed": "BLOCKED",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": []
+        },
+        "B1": {
+          "cat": "brokenFixed",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"object['\\\\'] = 42;\"",
+          "fixedErr": "locator.fill: Timeout 4000ms exceeded.\nCall log:\n  - waiting for getByLabel('Enter an attribute valu"
+        }
+      }
+    },
+    {
+      "id": "tool-domain",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"xn--MAANA-7na.com\""
+        }
+      }
+    },
+    {
+      "id": "tool-plus",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"hello+world\""
+        }
+      }
+    },
+    {
+      "id": "tool-continuation",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"'a\\\\nb'\""
+        }
+      }
+    },
+    {
+      "id": "tool-css",
+      "repo": "mothereff.in",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"#\\\\-abc\""
+        }
+      }
+    },
+    {
+      "id": "todo-backbone",
+      "repo": "todomvc",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=1"
+        }
+      }
+    },
+    {
+      "id": "todo-humble",
+      "repo": "todomvc",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=1"
+        }
+      }
+    },
+    {
+      "id": "todo-ts",
+      "repo": "todomvc",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\\nAll Active Completed\""
+        }
+      }
+    },
+    {
+      "id": "todo-angular",
+      "repo": "todomvc",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\\nAll Active Completed\""
+        }
+      }
+    },
+    {
+      "id": "todo-perf",
+      "repo": "todomvc",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\\nAll Active Completed\""
+        }
+      }
+    },
+    {
+      "id": "todo-clear",
+      "repo": "todomvc",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\\nAll Active Completed\""
+        }
+      }
+    },
+    {
+      "id": "beauty-comma",
+      "repo": "js-beautify",
+      "arms": {
+        "D": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "checked:FAIL"
+          ],
+          "fixedChecks": [
+            "checked:PASS"
+          ]
+        },
+        "Prompt": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "checked:FAIL"
+          ],
+          "fixedChecks": [
+            "checked:PASS"
+          ]
+        },
+        "B1": {
+          "cat": "discriminating",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=false"
+        }
+      }
+    }
+  ]
+}

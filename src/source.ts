@@ -7,10 +7,10 @@ export const sha = (data: string | Buffer): string => createHash('sha256').updat
 
 const code = /\.(?:[cm]?[jt]sx?|svelte|vue|html?|py|rb|go|php|rs|kt|java|cs|swift|dart|scala|ex|lua)$/i
 const excluded =
-  /(^|\/)(?:\.|docs?\/|wiki\/|vendor\/|node_modules\/|build\/|dist\/|__tests__\/|tests?\/|fixtures?\/|coverage\/|playwright\/|cypress\/|e2e\/)|\.(?:spec|test|e2e|min)\./i
+  /(^|\/)(?:\.|docs?\/|wiki\/|vendor\/|bower_components\/|node_modules\/|build\/|dist\/|__tests__\/|tests?\/|fixtures?\/|coverage\/|playwright\/|cypress\/|e2e\/)|\.(?:spec|test|e2e|min)\./i
 const hasCjk = /[\u4e00-\u9fff]/
 const controlLine =
-  /(?:\bid=|\bhtmlFor=|\blabel=|aria-label=|placeholder=|\bname=|\bto=|href=|\bpath\s*[:=]|\broute\s*\(|<(?:button|a|input|select|textarea|checkbox|link|label)\b)/i
+  /(?:\bid=|\bhtmlFor=|\blabel=|aria-label=|placeholder=|contenteditable|\bname=|\bto=|href=|\bpath\s*[:=]|\broute\s*\(|<(?:button|a|input|select|textarea|checkbox|link|label)\b)/i
 const openTag = /<(button|a|link|label)\b/i
 
 export interface SourceFileEntry {
@@ -128,14 +128,16 @@ export function inferFileRoute(file: string): string | null {
   return null
 }
 
-export function repository(folder: string): Repository {
+export function repository(folder: string, { subdir }: { subdir?: string } = {}): Repository {
   const root = realpathSync(folder)
   const git = (...args: string[]) =>
     execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+  const cleanSubdir = subdir && subdir !== '.' ? subdir.replace(/^\/+|\/+$/g, '') : ''
   const files: SourceFileEntry[] = []
   const locales: SourceFileEntry[] = []
   const labelsEn = new Map<string, BindingRow | null>()
-  for (const name of git('ls-files', '-z').split('\0').sort()) {
+  const lsArgs = cleanSubdir ? ['ls-files', '-z', '--', cleanSubdir] : ['ls-files', '-z']
+  for (const name of git(...lsArgs).split('\0').sort()) {
     const locale = /(?:^|\/)locales\/en\/common\.json$/.test(name)
     if ((!code.test(name) && !locale) || excluded.test(name)) continue
     const file = join(root, name)

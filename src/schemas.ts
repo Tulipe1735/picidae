@@ -11,7 +11,17 @@ export function createAjv(options?: AjvOptions): AjvInstance {
   return new Ctor(options)
 }
 
-export type CheckKind = 'meaning' | 'appears' | 'disappears' | 'path' | 'value' | 'checked' | 'request' | 'noRequest'
+export type CheckKind =
+  | 'meaning'
+  | 'appears'
+  | 'disappears'
+  | 'absent'
+  | 'exact'
+  | 'path'
+  | 'value'
+  | 'checked'
+  | 'request'
+  | 'noRequest'
 export type StepOp = 'click' | 'fill' | 'press' | 'select' | 'scroll' | 'wait' | 'upload'
 export type CheckStatus = 'PASS' | 'FAIL' | 'REVIEW' | 'UNSURE'
 export type RowStatus = 'PASS' | 'FAIL' | 'REVIEW' | 'BLOCKED'
@@ -261,7 +271,7 @@ export const planSchema = {
               properties: {
                 kind: {
                   type: 'string',
-                  enum: ['meaning', 'appears', 'disappears', 'path', 'value', 'checked', 'request', 'noRequest'],
+                  enum: ['meaning', 'appears', 'disappears', 'absent', 'exact', 'path', 'value', 'checked', 'request', 'noRequest'],
                 },
                 target: { type: 'string' },
                 expected: { type: 'string' },

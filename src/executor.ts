@@ -34,6 +34,20 @@ export function findChromeExecutable(): string | undefined {
 
 async function control(page: Page, target: string | undefined, input: boolean): Promise<Locator> {
   if (typeof target !== 'string' || !target) throw Error('Invalid target')
+  const tagOrdinal = target.match(/^(textarea|input|contenteditable)(?::(\d+))?$/i)
+  if (tagOrdinal) {
+    const kind = tagOrdinal[1].toLowerCase()
+    const index = tagOrdinal[2] ? Number(tagOrdinal[2]) : null
+    if (index !== null && (!Number.isInteger(index) || index < 1)) throw Error('Invalid target')
+    const sel =
+      kind === 'textarea'
+        ? 'textarea'
+        : kind === 'contenteditable'
+          ? '[contenteditable]'
+          : 'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"])'
+    const base = page.locator(sel)
+    return index !== null ? base.nth(index - 1) : base
+  }
   if (/^#[\w-]+$/.test(target)) return page.locator('[id="' + target.slice(1) + '"]')
   if (target.startsWith('#')) throw Error('Invalid target')
   let label = page.getByLabel(target, { exact: true })
@@ -156,7 +170,9 @@ async function dispatch(page: Page, step: PlanStep, uploadRoot?: string): Promis
   const y = Math.round(box.y + box.height / 2)
   await page.mouse.click(x, y)
   if (op === 'fill') {
-    if (!(await locator.evaluate(el => el === document.activeElement))) throw Error('Input did not get focus')
+    if (!(await locator.evaluate(el => el === document.activeElement || el.contains(document.activeElement)))) {
+      throw Error('Input did not get focus')
+    }
     await page.keyboard.press('ControlOrMeta+a')
     await page.keyboard.press('Backspace')
     await page.keyboard.insertText(value!)
@@ -258,10 +274,15 @@ export async function createPlaywrightExecutor({
         reducedMotion: 'reduce',
       })
       let page: Page
+      const dialogs: string[] = []
       try {
         page = await context.newPage()
         page.setDefaultTimeout(4000)
         row.consoleErrors ??= []
+        page.on('dialog', d => {
+          dialogs.push(d.message())
+          d.dismiss().catch(() => {})
+        })
         page.on('pageerror', e => row.errors.push(e.message))
         page.on('console', msg => {
           if (msg.type() === 'error') row.consoleErrors!.push(msg.text())
@@ -294,7 +315,10 @@ export async function createPlaywrightExecutor({
             throw error
           }
         },
-        text: () => page.locator('body').innerText(),
+        text: async () => {
+          const body = await page.locator('body').innerText()
+          return dialogs.length ? [body, ...dialogs].filter(Boolean).join('\n') : body
+        },
         perform: step => performStep(page, step, { uploadRoot: root }),
         settle: async () => {
           if (settleMs > 0) await page.waitForTimeout(settleMs)
@@ -306,7 +330,12 @@ export async function createPlaywrightExecutor({
             if (!['value', 'checked'].includes(kind)) continue
             const element = await control(page, target, true)
             if (await element.isVisible()) {
-              fields[target] = kind === 'value' ? await element.inputValue() : String(await element.isChecked())
+              fields[target] =
+                kind === 'value'
+                  ? await element.evaluate(el =>
+                      el.matches('input,textarea,select') ? (el as HTMLInputElement).value : (el.textContent ?? '').trim(),
+                    )
+                  : String(await element.isChecked())
             }
           }
           return fields
