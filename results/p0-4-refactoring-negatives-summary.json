@@ -1,0 +1,2156 @@
+{
+  "experiment": "p0-4-refactoring-negatives",
+  "startedAt": "2026-12-18T12:48:05.306Z",
+  "updatedAt": "2026-12-18T12:58:33.413Z",
+  "model": "antigravity/gemini-4-hydrogen-sonar",
+  "provider": "openai",
+  "endpoint": "http://127.0.0.1:3425/v1",
+  "judgeModel": "antigravity/gemini-4-hydrogen-sonar",
+  "width": 1440,
+  "browser": "153.0.8010.52",
+  "webRepoRevision": "2adee59",
+  "totalCases": 20,
+  "completedCases": 20,
+  "summary": {
+    "strata": {
+      "A": {
+        "D": {
+          "n": 8,
+          "genOk": 7,
+          "baselinePass": 7,
+          "modifiedPassOnBaselinePass": 7,
+          "modifiedPassAll": 7,
+          "fprOnBaselinePass": {
+            "k": 0,
+            "n": 7,
+            "rate": 0,
+            "ci95": {
+              "lower": 0,
+              "upper": 0.4096
+            }
+          },
+          "fprAll": {
+            "k": 1,
+            "n": 8,
+            "rate": 0.125,
+            "ci95": {
+              "lower": 0.0032,
+              "upper": 0.5265
+            }
+          },
+          "meaningCheckCases": 6,
+          "avgGenMs": 10187
+        },
+        "B1": {
+          "n": 8,
+          "genOk": 8,
+          "baselinePass": 7,
+          "modifiedPassOnBaselinePass": 7,
+          "modifiedPassAll": 7,
+          "fprOnBaselinePass": {
+            "k": 0,
+            "n": 7,
+            "rate": 0,
+            "ci95": {
+              "lower": 0,
+              "upper": 0.4096
+            }
+          },
+          "fprAll": {
+            "k": 1,
+            "n": 8,
+            "rate": 0.125,
+            "ci95": {
+              "lower": 0.0032,
+              "upper": 0.5265
+            }
+          },
+          "meaningCheckCases": null,
+          "avgGenMs": 8481
+        }
+      },
+      "B": {
+        "D": {
+          "n": 6,
+          "genOk": 5,
+          "baselinePass": 5,
+          "modifiedPassOnBaselinePass": 5,
+          "modifiedPassAll": 5,
+          "fprOnBaselinePass": {
+            "k": 0,
+            "n": 5,
+            "rate": 0,
+            "ci95": {
+              "lower": 0,
+              "upper": 0.5218
+            }
+          },
+          "fprAll": {
+            "k": 1,
+            "n": 6,
+            "rate": 0.1667,
+            "ci95": {
+              "lower": 0.0042,
+              "upper": 0.6412
+            }
+          },
+          "meaningCheckCases": 5,
+          "avgGenMs": 11104
+        },
+        "B1": {
+          "n": 6,
+          "genOk": 6,
+          "baselinePass": 6,
+          "modifiedPassOnBaselinePass": 0,
+          "modifiedPassAll": 0,
+          "fprOnBaselinePass": {
+            "k": 6,
+            "n": 6,
+            "rate": 1,
+            "ci95": {
+              "lower": 0.5407,
+              "upper": 1
+            }
+          },
+          "fprAll": {
+            "k": 6,
+            "n": 6,
+            "rate": 1,
+            "ci95": {
+              "lower": 0.5407,
+              "upper": 1
+            }
+          },
+          "meaningCheckCases": null,
+          "avgGenMs": 6513
+        }
+      },
+      "AB": {
+        "D": {
+          "n": 14,
+          "genOk": 12,
+          "baselinePass": 12,
+          "modifiedPassOnBaselinePass": 12,
+          "modifiedPassAll": 12,
+          "fprOnBaselinePass": {
+            "k": 0,
+            "n": 12,
+            "rate": 0,
+            "ci95": {
+              "lower": 0,
+              "upper": 0.2646
+            }
+          },
+          "fprAll": {
+            "k": 2,
+            "n": 14,
+            "rate": 0.1429,
+            "ci95": {
+              "lower": 0.0178,
+              "upper": 0.4281
+            }
+          },
+          "meaningCheckCases": 11,
+          "avgGenMs": 10580
+        },
+        "B1": {
+          "n": 14,
+          "genOk": 14,
+          "baselinePass": 13,
+          "modifiedPassOnBaselinePass": 7,
+          "modifiedPassAll": 7,
+          "fprOnBaselinePass": {
+            "k": 6,
+            "n": 13,
+            "rate": 0.4615,
+            "ci95": {
+              "lower": 0.1922,
+              "upper": 0.7487
+            }
+          },
+          "fprAll": {
+            "k": 7,
+            "n": 14,
+            "rate": 0.5,
+            "ci95": {
+              "lower": 0.2304,
+              "upper": 0.7696
+            }
+          },
+          "meaningCheckCases": null,
+          "avgGenMs": 7637
+        }
+      },
+      "C": {
+        "n": 6,
+        "D": {
+          "baselinePass": 6,
+          "unhealedDriftDetected": 6,
+          "unhealedModifiedPass": 0,
+          "checksChecksumInvariant": 6,
+          "deterministic0Llm": {
+            "healedPlans": 5,
+            "partialPlans": 1,
+            "cleanPass": 4,
+            "buggyFail": 4,
+            "fullDiscriminatingRecovery": 4,
+            "avgHealMs": 88,
+            "totalLlmCalls": 0
+          },
+          "checkLockedWithFallback": {
+            "healedPlans": 5,
+            "cleanPass": 4,
+            "buggyFail": 4,
+            "fullDiscriminatingRecovery": 4,
+            "fallbackUsedCount": 1,
+            "totalFallbackLlmCalls": 1,
+            "checksChecksumInvariant": 6
+          }
+        },
+        "B1": {
+          "baselinePass": 5,
+          "unhealedDriftDetected": 6,
+          "unhealedModifiedPass": 0,
+          "deterministic0LlmRecovery": 0,
+          "hasChecksChecksumLock": false
+        }
+      }
+    },
+    "mcnemar": {
+      "strataAB_D_vs_B1_cleanPass": {
+        "n": 14,
+        "bothPass": 6,
+        "aOnly": 6,
+        "bOnly": 1,
+        "bothFail": 1,
+        "pTwoSided": 0.125
+      },
+      "strataAB_D_vs_B1_jointBaselinePass": {
+        "n": 11,
+        "bothPass": 6,
+        "aOnly": 5,
+        "bOnly": 0,
+        "bothFail": 0,
+        "pTwoSided": 0.0625
+      },
+      "stratumA_D_vs_B1_cleanPass": {
+        "n": 8,
+        "bothPass": 6,
+        "aOnly": 1,
+        "bOnly": 1,
+        "bothFail": 0,
+        "pTwoSided": 1
+      },
+      "stratumB_D_vs_B1_cleanPass": {
+        "n": 6,
+        "bothPass": 0,
+        "aOnly": 5,
+        "bOnly": 0,
+        "bothFail": 1,
+        "pTwoSided": 0.0625
+      },
+      "stratumB_D_vs_B1_jointBaselinePass": {
+        "n": 5,
+        "bothPass": 0,
+        "aOnly": 5,
+        "bOnly": 0,
+        "bothFail": 0,
+        "pTwoSided": 0.0625
+      },
+      "stratumC_D_0llmHeal_vs_B1_cleanPass": {
+        "n": 6,
+        "bothPass": 0,
+        "aOnly": 4,
+        "bOnly": 0,
+        "bothFail": 2,
+        "pTwoSided": 0.125
+      },
+      "stratumC_D_0llmHeal_vs_B1_jointBaselinePass": {
+        "n": 5,
+        "bothPass": 0,
+        "aOnly": 3,
+        "bOnly": 0,
+        "bothFail": 2,
+        "pTwoSided": 0.25
+      },
+      "stratumC_D_checkLockedHeal_vs_B1_cleanPass": {
+        "n": 6,
+        "bothPass": 0,
+        "aOnly": 4,
+        "bOnly": 0,
+        "bothFail": 2,
+        "pTwoSided": 0.125
+      },
+      "all20_D_0llmHeal_vs_B1_cleanPass": {
+        "n": 20,
+        "bothPass": 6,
+        "aOnly": 10,
+        "bOnly": 1,
+        "bothFail": 3,
+        "pTwoSided": 0.011719
+      },
+      "all20_D_0llmHeal_vs_B1_jointBaselinePass": {
+        "n": 16,
+        "bothPass": 6,
+        "aOnly": 8,
+        "bOnly": 0,
+        "bothFail": 2,
+        "pTwoSided": 0.007813
+      },
+      "all20_D_checkLockedHeal_vs_B1_cleanPass": {
+        "n": 20,
+        "bothPass": 6,
+        "aOnly": 10,
+        "bOnly": 1,
+        "bothFail": 3,
+        "pTwoSided": 0.011719
+      }
+    },
+    "combinedMetrics": {
+      "D_24mutants_R2_plus_AB_baselinePass": {
+        "tp": 23,
+        "fn": 1,
+        "fp": 0,
+        "tn": 12,
+        "totalPos": 24,
+        "totalNeg": 12,
+        "precision": 1,
+        "recall": 0.9583,
+        "f1": 0.9787,
+        "fpr": 0,
+        "fprCi95": {
+          "lower": 0,
+          "upper": 0.2646
+        }
+      },
+      "D_24mutants_R1_plus_AB_baselinePass": {
+        "tp": 21,
+        "fn": 3,
+        "fp": 0,
+        "tn": 12,
+        "totalPos": 24,
+        "totalNeg": 12,
+        "precision": 1,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "fpr": 0,
+        "fprCi95": {
+          "lower": 0,
+          "upper": 0.2646
+        }
+      },
+      "D_24mutants_R2_plus_AB14_unconditional": {
+        "tp": 23,
+        "fn": 1,
+        "fp": 2,
+        "tn": 12,
+        "totalPos": 24,
+        "totalNeg": 14,
+        "precision": 0.92,
+        "recall": 0.9583,
+        "f1": 0.9388,
+        "fpr": 0.1429,
+        "fprCi95": {
+          "lower": 0.0178,
+          "upper": 0.4281
+        }
+      },
+      "D_24mutants_R1_plus_AB14_unconditional": {
+        "tp": 21,
+        "fn": 3,
+        "fp": 2,
+        "tn": 12,
+        "totalPos": 24,
+        "totalNeg": 14,
+        "precision": 0.913,
+        "recall": 0.875,
+        "f1": 0.8936,
+        "fpr": 0.1429,
+        "fprCi95": {
+          "lower": 0.0178,
+          "upper": 0.4281
+        }
+      },
+      "D_24mutants_R2_plus_allBaselinePass_0llmHeal": {
+        "tp": 23,
+        "fn": 1,
+        "fp": 2,
+        "tn": 16,
+        "totalPos": 24,
+        "totalNeg": 18,
+        "precision": 0.92,
+        "recall": 0.9583,
+        "f1": 0.9388,
+        "fpr": 0.1111,
+        "fprCi95": {
+          "lower": 0.0138,
+          "upper": 0.3471
+        }
+      },
+      "D_24mutants_R2_plus_all20_0llmHeal_unconditional": {
+        "tp": 23,
+        "fn": 1,
+        "fp": 4,
+        "tn": 16,
+        "totalPos": 24,
+        "totalNeg": 20,
+        "precision": 0.8519,
+        "recall": 0.9583,
+        "f1": 0.902,
+        "fpr": 0.2,
+        "fprCi95": {
+          "lower": 0.0573,
+          "upper": 0.4366
+        }
+      },
+      "D_12mutants_pilot_plus_AB_baselinePass": {
+        "tp": 11,
+        "fn": 1,
+        "fp": 0,
+        "tn": 12,
+        "totalPos": 12,
+        "totalNeg": 12,
+        "precision": 1,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "fpr": 0,
+        "fprCi95": {
+          "lower": 0,
+          "upper": 0.2646
+        }
+      },
+      "B1_12mutants_pilot_plus_AB_baselinePass": {
+        "tp": 10,
+        "fn": 2,
+        "fp": 6,
+        "tn": 7,
+        "totalPos": 12,
+        "totalNeg": 13,
+        "precision": 0.625,
+        "recall": 0.8333,
+        "f1": 0.7143,
+        "fpr": 0.4615,
+        "fprCi95": {
+          "lower": 0.1922,
+          "upper": 0.7487
+        }
+      },
+      "D_12mutants_pilot_plus_AB14_unconditional": {
+        "tp": 11,
+        "fn": 1,
+        "fp": 2,
+        "tn": 12,
+        "totalPos": 12,
+        "totalNeg": 14,
+        "precision": 0.8462,
+        "recall": 0.9167,
+        "f1": 0.88,
+        "fpr": 0.1429,
+        "fprCi95": {
+          "lower": 0.0178,
+          "upper": 0.4281
+        }
+      },
+      "B1_12mutants_pilot_plus_AB14_unconditional": {
+        "tp": 10,
+        "fn": 2,
+        "fp": 7,
+        "tn": 7,
+        "totalPos": 12,
+        "totalNeg": 14,
+        "precision": 0.5882,
+        "recall": 0.8333,
+        "f1": 0.6896,
+        "fpr": 0.5,
+        "fprCi95": {
+          "lower": 0.2304,
+          "upper": 0.7696
+        }
+      },
+      "B1_12mutants_pilot_plus_allBaselinePass": {
+        "tp": 10,
+        "fn": 2,
+        "fp": 11,
+        "tn": 7,
+        "totalPos": 12,
+        "totalNeg": 18,
+        "precision": 0.4762,
+        "recall": 0.8333,
+        "f1": 0.6061,
+        "fpr": 0.6111,
+        "fprCi95": {
+          "lower": 0.3575,
+          "upper": 0.827
+        }
+      },
+      "B1_12mutants_pilot_plus_all20_unconditional": {
+        "tp": 10,
+        "fn": 2,
+        "fp": 13,
+        "tn": 7,
+        "totalPos": 12,
+        "totalNeg": 20,
+        "precision": 0.4348,
+        "recall": 0.8333,
+        "f1": 0.5714,
+        "fpr": 0.65,
+        "fprCi95": {
+          "lower": 0.4078,
+          "upper": 0.8461
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "RN01-refactor-register-state-handler-rename",
+      "stratum": "A",
+      "category": "identifier-rename",
+      "description": "Rename React state draft/setDraft -> formState/setFormState and handler sendCode -> requestSmsCode in RegisterPage.tsx without altering behavior.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 7456,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示用户应该填写 11 位的手机号"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#reg-phone",
+            "value": "123"
+          },
+          {
+            "op": "click",
+            "target": "获取验证码",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/register",
+        "checksChecksum": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示用户应该填写 11 位的手机号",
+            "status": "PASS",
+            "quote": "请填写 11 位大陆手机号。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5185,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN02-refactor-register-helper-extraction",
+      "stratum": "A",
+      "category": "helper-extraction",
+      "description": "Extract resolveChallengeId() and evaluateRegistrationDraft() helpers in RegisterPage.tsx while preserving identical validation behavior.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8536,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示用户请先获取验证码"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#reg-phone",
+            "value": "13800138000"
+          },
+          {
+            "op": "fill",
+            "target": "#reg-code",
+            "value": "123456"
+          },
+          {
+            "op": "fill",
+            "target": "#reg-password",
+            "value": "Pass123456"
+          },
+          {
+            "op": "fill",
+            "target": "#reg-confirm",
+            "value": "Pass123456"
+          },
+          {
+            "op": "click",
+            "target": "注册并继续",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/register",
+        "checksChecksum": "c90461e497a897ef00763f37e1b4e90dfdade4dfd9e7fb879bf7418035843310",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示用户请先获取验证码",
+            "status": "PASS",
+            "quote": "请先获取验证码。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 23951,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN03-refactor-merchant-login-jsx-wrapper",
+      "stratum": "A",
+      "category": "jsx-layout-refactor",
+      "description": "Wrap Merchant LoginPage form in an extra section/div container and adjust layout/spacing Tailwind classNames without changing behavior.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 9108,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示填写店员邮箱或 11 位手机号"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#account",
+            "value": "abc"
+          },
+          {
+            "op": "click",
+            "target": "登录",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/login",
+        "checksChecksum": "ca1a7fcde29dd80e337f811e5b932f1f0de7b769eb6377223baf486f7dcae863",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示填写店员邮箱或 11 位手机号",
+            "status": "PASS",
+            "quote": "请填写店员邮箱，或申请开店用的 11 位手机号。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5836,
+        "baselineVerdict": "FAIL",
+        "baselineError": "Assertion failed (expected condition within 4000ms); actual=\"没有登录成功\\n\\n请填写店员邮箱，或申请开店用的 11 位手机号。\"",
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"没有登录成功\\n\\n请填写店员邮箱，或申请开店用的 11 位手机号。\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN04-refactor-merchant-login-async-delay-200ms",
+      "stratum": "A",
+      "category": "async-timing-delay",
+      "description": "Introduce a legitimate 200ms async pre-flight pause inside Merchant LoginPage mutationFn before signIn() while preserving error alert and API request.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8291,
+        "checks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/auth/shop_staff/emailpass"
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示登录失败或账号密码不正确"
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#account",
+            "value": "wrong@shop.test"
+          },
+          {
+            "op": "fill",
+            "target": "#password",
+            "value": "badpass123"
+          },
+          {
+            "op": "click",
+            "target": "登录",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/login",
+        "checksChecksum": "5f1b059f7a17162a853af4af045c5e385ea83aeabe36b49f8220f5124673cdeb",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/auth/shop_staff/emailpass",
+            "status": "PASS",
+            "quote": null
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示登录失败或账号密码不正确",
+            "status": "PASS",
+            "quote": "没有登录成功"
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5844,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN05-refactor-platform-login-deadcode-comments",
+      "stratum": "A",
+      "category": "deadcode-and-comments",
+      "description": "Add documentation comments, an unused audit helper function, and a benign data-testid-free data attribute in Platform LoginPage.tsx.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 16745,
+        "checks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/auth/platform_staff/emailpass"
+          },
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/platform"
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#email",
+            "value": "admin@mall.test"
+          },
+          {
+            "op": "fill",
+            "target": "#password",
+            "value": "admin123456"
+          },
+          {
+            "op": "click",
+            "target": "登录",
+            "value": ""
+          }
+        ],
+        "path": "/platform/login",
+        "checksChecksum": "705e8011c40aad83cf87a39b4870d92c7a859cf694f25ae7b5ec91c99c1d9019",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/auth/platform_staff/emailpass",
+            "status": "PASS",
+            "quote": null
+          },
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/platform",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 6408,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN06-refactor-merchant-activate-async-delay-250ms",
+      "stratum": "A",
+      "category": "async-timing-delay",
+      "description": "Defer Merchant ActivatePage validation error display by a legitimate 250ms async validation tick without firing any network request.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 9801,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示需要 6 位数字验证码"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#act-email",
+            "value": "a@b.com"
+          },
+          {
+            "op": "fill",
+            "target": "#act-token",
+            "value": "inv_demo"
+          },
+          {
+            "op": "fill",
+            "target": "#act-challenge",
+            "value": "ch_demo"
+          },
+          {
+            "op": "fill",
+            "target": "#act-code",
+            "value": "12"
+          },
+          {
+            "op": "fill",
+            "target": "#act-password",
+            "value": "Pass123456"
+          },
+          {
+            "op": "click",
+            "target": "确认激活",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/activate",
+        "checksChecksum": "19396e839f7642441b551d1785b86111f37cb8fe65556e23e36500a020dffefc",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示需要 6 位数字验证码",
+            "status": "PASS",
+            "quote": "请输入 6 位数字验证码。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 7740,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN07-refactor-members-state-and-wrapper",
+      "stratum": "A",
+      "category": "state-rename-and-wrapper",
+      "description": "Rename memberPanel/setMemberPanel -> activeMemberDrawer/setActiveMemberDrawer and wrap primary invite button in an inline-flex div in MembersPage.tsx.",
+      "D": {
+        "genError": "Cannot bind: The provided source lines do not contain the \"邀请员工\" button or control.",
+        "genCalls": 5,
+        "genMs": 13904,
+        "checks": null,
+        "steps": null,
+        "path": null,
+        "checksChecksum": null,
+        "baselineVerdict": "BLOCKED",
+        "modifiedVerdict": "BLOCKED",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [
+          "Cannot bind: The provided source lines do not contain the \"邀请员工\" button or control."
+        ],
+        "modifiedChecks": [],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5758,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN08-refactor-product-edit-validation-inline",
+      "stratum": "A",
+      "category": "inline-validation-refactor",
+      "description": "Refactor submit() validation variable names and explicit guard flag in 810-line ProductEditPage.tsx without altering validation behavior.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 7658,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示需要填写商品标题或进行修改"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "click",
+            "target": "保存草稿",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/products/new",
+        "checksChecksum": "1789ff6a19118074eca8cfc94f033d6ac6e0894fb5826f921275690fcb0737b2",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示需要填写商品标题或进行修改",
+            "status": "PASS",
+            "quote": "填写商品标题"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 7123,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "PASS",
+        "modifiedError": null,
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN09-copy-register-phone-validation",
+      "stratum": "B",
+      "category": "synonymous-validation-copy",
+      "description": "Rewrite short-phone validation copy and alert title in RegisterPage.tsx to synonymous Chinese wording while keeping identical behavior.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8840,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示用户应该填写 11 位的手机号"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#reg-phone",
+            "value": "123"
+          },
+          {
+            "op": "click",
+            "target": "获取验证码",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/register",
+        "checksChecksum": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示用户应该填写 11 位的手机号",
+            "status": "PASS",
+            "quote": "请输入有效的 11 位中国大陆手机号码。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 7181,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN10-copy-merchant-login-invalid-account",
+      "stratum": "B",
+      "category": "synonymous-validation-copy",
+      "description": "Rewrite invalid account message in apply/model.ts and alert title in Merchant LoginPage.tsx to synonymous Chinese wording.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8937,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示用户输入店员邮箱或 11 位手机号"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#account",
+            "value": "abc"
+          },
+          {
+            "op": "click",
+            "target": "登录",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/login",
+        "checksChecksum": "709ddec208cca92f93ff53752167600c9e9ffd434335aa3ddccb5003d2e86bd0",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示用户输入店员邮箱或 11 位手机号",
+            "status": "PASS",
+            "quote": "请输入正确的店员电子邮箱或 11 位开店申请手机号码。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 7090,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN11-copy-merchant-login-wrong-password",
+      "stratum": "B",
+      "category": "synonymous-error-copy",
+      "description": "Rewrite 401 credential failure copy in shared/api.ts and Merchant LoginPage.tsx to synonymous wording.",
+      "D": {
+        "genError": "Cannot bind: The password input control on LoginPage.tsx is not present in the provided source lines.",
+        "genCalls": 5,
+        "genMs": 20445,
+        "checks": null,
+        "steps": null,
+        "path": null,
+        "checksChecksum": null,
+        "baselineVerdict": "BLOCKED",
+        "modifiedVerdict": "BLOCKED",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [
+          "Cannot bind: The password input control on LoginPage.tsx is not present in the provided source lines."
+        ],
+        "modifiedChecks": [],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 6489,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN12-copy-platform-login-wrong-password",
+      "stratum": "B",
+      "category": "synonymous-error-copy",
+      "description": "Rewrite 401 credential failure copy in shared/api.ts and Platform LoginPage.tsx to synonymous wording.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8805,
+        "checks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/auth/platform_staff/emailpass"
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示账号或密码不对导致登录失败"
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#email",
+            "value": "bad@mall.test"
+          },
+          {
+            "op": "fill",
+            "target": "#password",
+            "value": "wrong123"
+          },
+          {
+            "op": "click",
+            "target": "登录",
+            "value": ""
+          }
+        ],
+        "path": "/platform/login",
+        "checksChecksum": "01294a04fef94cb6db8634d731e4de30d7c0ddfd02aece275f2d87d551f71e70",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/auth/platform_staff/emailpass",
+            "status": "PASS",
+            "quote": null
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示账号或密码不对导致登录失败",
+            "status": "PASS",
+            "quote": "凭证校验未通过，请确认邮箱及密码后重试。"
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 7694,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"登录验证失败\\n凭证校验未通过，请确认邮箱及密码后重试。\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN13-copy-merchant-activate-short-code",
+      "stratum": "B",
+      "category": "synonymous-validation-copy",
+      "description": "Rewrite 6-digit SMS code validation message in activation/model.ts and alert title in Merchant ActivatePage.tsx to synonymous wording.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 9669,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "验证码必须是 6 位数字"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#act-email",
+            "value": "a@b.com"
+          },
+          {
+            "op": "fill",
+            "target": "#act-token",
+            "value": "inv_demo"
+          },
+          {
+            "op": "fill",
+            "target": "#act-challenge",
+            "value": "ch_demo"
+          },
+          {
+            "op": "fill",
+            "target": "#act-code",
+            "value": "12"
+          },
+          {
+            "op": "fill",
+            "target": "#act-password",
+            "value": "Pass123456"
+          },
+          {
+            "op": "click",
+            "target": "确认激活",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/activate",
+        "checksChecksum": "dc534f0b6d354634d7d2abf5811ceee59d4a1fde8e7c42a90af415c6f089feb6",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "验证码必须是 6 位数字",
+            "status": "PASS",
+            "quote": "短信校验码格式有误，请填写完整的 6 位纯数字。"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": "",
+            "status": "PASS",
+            "quote": null
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5393,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN14-copy-platform-activate-success",
+      "stratum": "B",
+      "category": "synonymous-success-copy",
+      "description": "Rewrite activation success banner title and description in Platform ActivatePage.tsx to synonymous wording.",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 9929,
+        "checks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/platform/activations"
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示员工账号激活成功，现在可以登录"
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#pact-email",
+            "value": "ops@mall.test"
+          },
+          {
+            "op": "fill",
+            "target": "#pact-token",
+            "value": "pinv_1"
+          },
+          {
+            "op": "fill",
+            "target": "#pact-challenge",
+            "value": "pch_1"
+          },
+          {
+            "op": "fill",
+            "target": "#pact-code",
+            "value": "654321"
+          },
+          {
+            "op": "fill",
+            "target": "#pact-password",
+            "value": "Pass123456"
+          },
+          {
+            "op": "click",
+            "target": "确认激活",
+            "value": ""
+          }
+        ],
+        "path": "/platform/activate",
+        "checksChecksum": "32dbcb3de69492f3109ab79938c14f335fda199b03f9cb960bc1f21bcd5df649",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": "PASS",
+        "unhealedModifiedVerdict": null,
+        "unhealedErrors": null,
+        "modifiedErrors": [],
+        "modifiedChecks": [
+          {
+            "kind": "request",
+            "target": "",
+            "expected": "POST /api/platform/activations",
+            "status": "PASS",
+            "quote": null
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示员工账号激活成功，现在可以登录",
+            "status": "PASS",
+            "quote": "已完成开通，现可凭邮箱和密码进入平台管理台。"
+          }
+        ],
+        "heal": null
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5228,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": "FAIL",
+        "modifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+        "unhealedModifiedVerdict": null,
+        "unhealedModifiedError": null
+      }
+    },
+    {
+      "id": "RN15-drift-input-id-merchant-login",
+      "stratum": "C",
+      "category": "input-id-and-label-rename",
+      "description": "Rename Merchant LoginPage account input id/label '#account' / '邮箱或手机号' -> '#staff-account' / '店员邮箱或手机' (submitted via Enter; paired bug RM05: invalid account leak + bogus 20-char copy).",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8623,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "提示填写店员邮箱或 11 位手机号"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#account",
+            "value": "abc"
+          },
+          {
+            "op": "press",
+            "target": "",
+            "value": "Enter"
+          }
+        ],
+        "path": "/merchant/login",
+        "checksChecksum": "ca1a7fcde29dd80e337f811e5b932f1f0de7b769eb6377223baf486f7dcae863",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": null,
+        "unhealedModifiedVerdict": "BLOCKED",
+        "unhealedErrors": [
+          "PLAN_STALE fill target unavailable after deadline"
+        ],
+        "modifiedErrors": null,
+        "modifiedChecks": null,
+        "heal": {
+          "preChecksHash": "ca1a7fcde29dd80e337f811e5b932f1f0de7b769eb6377223baf486f7dcae863",
+          "detPostChecksHash": "ca1a7fcde29dd80e337f811e5b932f1f0de7b769eb6377223baf486f7dcae863",
+          "finalPostChecksHash": "ca1a7fcde29dd80e337f811e5b932f1f0de7b769eb6377223baf486f7dcae863",
+          "checksChecksumInvariant": true,
+          "deterministic": {
+            "llmCalls": 0,
+            "healed": true,
+            "partial": false,
+            "healMs": 107,
+            "checksUnchanged": true,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "fill",
+                "from": "#account",
+                "to": "#staff-account",
+                "source": "src/merchant/pages/LoginPage.tsx:83",
+                "method": "deterministic",
+                "confidence": 0.955
+              }
+            ],
+            "unresolved": [],
+            "driftedCleanVerdict": "PASS",
+            "driftedCleanErrors": [],
+            "driftedBuggyVerdict": "FAIL",
+            "driftedBuggyChecks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示填写店员邮箱或 11 位手机号",
+                "status": "FAIL",
+                "quote": ""
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "FAIL",
+                "quote": null
+              }
+            ]
+          },
+          "fallback": {
+            "used": false,
+            "llmCalls": 0,
+            "healed": false,
+            "healMs": 0,
+            "changes": [],
+            "unresolved": [],
+            "postChecksHash": null,
+            "driftedCleanVerdict": null,
+            "driftedBuggyVerdict": null
+          },
+          "finalHealed": true,
+          "finalDriftedCleanVerdict": "PASS",
+          "finalDriftedBuggyVerdict": "FAIL"
+        }
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 6551,
+        "baselineVerdict": "FAIL",
+        "baselineError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+        "modifiedVerdict": null,
+        "modifiedError": null,
+        "unhealedModifiedVerdict": "FAIL",
+        "unhealedModifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+      }
+    },
+    {
+      "id": "RN16-drift-link-platform-activate",
+      "stratum": "C",
+      "category": "control-label-rename",
+      "description": "Rename Platform LoginPage invite link label '激活员工账号' -> '激活平台员工账号' (paired bug RM09: destination heading broken).",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 9076,
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "受邀账号激活"
+          }
+        ],
+        "steps": [
+          {
+            "op": "click",
+            "target": "激活员工账号",
+            "value": ""
+          }
+        ],
+        "path": "/platform/login",
+        "checksChecksum": "ebedd2a97636d3c1053837a16f485df8afe40dc05359a2733364bf091a44413a",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": null,
+        "unhealedModifiedVerdict": "BLOCKED",
+        "unhealedErrors": [
+          "PLAN_STALE click target unavailable after deadline"
+        ],
+        "modifiedErrors": null,
+        "modifiedChecks": null,
+        "heal": {
+          "preChecksHash": "ebedd2a97636d3c1053837a16f485df8afe40dc05359a2733364bf091a44413a",
+          "detPostChecksHash": "ebedd2a97636d3c1053837a16f485df8afe40dc05359a2733364bf091a44413a",
+          "finalPostChecksHash": "ebedd2a97636d3c1053837a16f485df8afe40dc05359a2733364bf091a44413a",
+          "checksChecksumInvariant": true,
+          "deterministic": {
+            "llmCalls": 0,
+            "healed": true,
+            "partial": false,
+            "healMs": 74,
+            "checksUnchanged": true,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "click",
+                "from": "激活员工账号",
+                "to": "激活平台员工账号",
+                "source": "src/platform/pages/LoginPage.tsx:56",
+                "method": "deterministic",
+                "confidence": 0.747
+              }
+            ],
+            "unresolved": [],
+            "driftedCleanVerdict": "PASS",
+            "driftedCleanErrors": [],
+            "driftedBuggyVerdict": "FAIL",
+            "driftedBuggyChecks": [
+              {
+                "kind": "appears",
+                "target": "",
+                "expected": "受邀账号激活",
+                "status": "FAIL",
+                "quote": null
+              }
+            ]
+          },
+          "fallback": {
+            "used": false,
+            "llmCalls": 0,
+            "healed": false,
+            "healMs": 0,
+            "changes": [],
+            "unresolved": [],
+            "postChecksHash": null,
+            "driftedCleanVerdict": null,
+            "driftedBuggyVerdict": null
+          },
+          "finalHealed": true,
+          "finalDriftedCleanVerdict": "PASS",
+          "finalDriftedBuggyVerdict": "FAIL"
+        }
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 4707,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": null,
+        "modifiedError": null,
+        "unhealedModifiedVerdict": "FAIL",
+        "unhealedModifiedError": "locator.click: Timeout 4000ms exceeded."
+      }
+    },
+    {
+      "id": "RN17-drift-link-merchant-activate",
+      "stratum": "C",
+      "category": "control-label-rename",
+      "description": "Rename Merchant LoginPage invite link label '激活店员账号' -> '激活商家店员账号' (paired bug RM16: destination heading broken).",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8685,
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant/activate"
+          },
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "受邀账号激活"
+          }
+        ],
+        "steps": [
+          {
+            "op": "click",
+            "target": "激活店员账号",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/login",
+        "checksChecksum": "d3d6745fb27fe6cde9d6d6ed1c4126ae501a7d1ea3c678602537574f38ef25fa",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": null,
+        "unhealedModifiedVerdict": "BLOCKED",
+        "unhealedErrors": [
+          "PLAN_STALE click target unavailable after deadline"
+        ],
+        "modifiedErrors": null,
+        "modifiedChecks": null,
+        "heal": {
+          "preChecksHash": "d3d6745fb27fe6cde9d6d6ed1c4126ae501a7d1ea3c678602537574f38ef25fa",
+          "detPostChecksHash": "d3d6745fb27fe6cde9d6d6ed1c4126ae501a7d1ea3c678602537574f38ef25fa",
+          "finalPostChecksHash": "d3d6745fb27fe6cde9d6d6ed1c4126ae501a7d1ea3c678602537574f38ef25fa",
+          "checksChecksumInvariant": true,
+          "deterministic": {
+            "llmCalls": 0,
+            "healed": true,
+            "partial": false,
+            "healMs": 82,
+            "checksUnchanged": true,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "click",
+                "from": "激活店员账号",
+                "to": "激活商家店员账号",
+                "source": "src/merchant/pages/LoginPage.tsx:102",
+                "method": "deterministic",
+                "confidence": 0.747
+              }
+            ],
+            "unresolved": [],
+            "driftedCleanVerdict": "PASS",
+            "driftedCleanErrors": [],
+            "driftedBuggyVerdict": "FAIL",
+            "driftedBuggyChecks": [
+              {
+                "kind": "path",
+                "target": "",
+                "expected": "/merchant/activate",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "appears",
+                "target": "",
+                "expected": "受邀账号激活",
+                "status": "FAIL",
+                "quote": null
+              }
+            ]
+          },
+          "fallback": {
+            "used": false,
+            "llmCalls": 0,
+            "healed": false,
+            "healMs": 0,
+            "changes": [],
+            "unresolved": [],
+            "postChecksHash": null,
+            "driftedCleanVerdict": null,
+            "driftedBuggyVerdict": null
+          },
+          "finalHealed": true,
+          "finalDriftedCleanVerdict": "PASS",
+          "finalDriftedBuggyVerdict": "FAIL"
+        }
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 3810,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": null,
+        "modifiedError": null,
+        "unhealedModifiedVerdict": "FAIL",
+        "unhealedModifiedError": "locator.click: Timeout 4000ms exceeded."
+      }
+    },
+    {
+      "id": "RN18-drift-link-merchant-activate-back",
+      "stratum": "C",
+      "category": "control-label-rename",
+      "description": "Rename Merchant ActivatePage back link '返回店员登录' -> '返回到店员登录' (paired bug RM17: link wrongly routes to /merchant/register).",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8972,
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant/login"
+          }
+        ],
+        "steps": [
+          {
+            "op": "click",
+            "target": "返回店员登录",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/activate",
+        "checksChecksum": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": null,
+        "unhealedModifiedVerdict": "BLOCKED",
+        "unhealedErrors": [
+          "PLAN_STALE click target unavailable after deadline"
+        ],
+        "modifiedErrors": null,
+        "modifiedChecks": null,
+        "heal": {
+          "preChecksHash": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+          "detPostChecksHash": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+          "finalPostChecksHash": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+          "checksChecksumInvariant": true,
+          "deterministic": {
+            "llmCalls": 0,
+            "healed": true,
+            "partial": false,
+            "healMs": 85,
+            "checksUnchanged": true,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "click",
+                "from": "返回店员登录",
+                "to": "返回到店员登录",
+                "source": "src/merchant/pages/ActivatePage.tsx:170",
+                "method": "deterministic",
+                "confidence": 0.807
+              }
+            ],
+            "unresolved": [],
+            "driftedCleanVerdict": "PASS",
+            "driftedCleanErrors": [],
+            "driftedBuggyVerdict": "FAIL",
+            "driftedBuggyChecks": [
+              {
+                "kind": "path",
+                "target": "",
+                "expected": "/merchant/login",
+                "status": "FAIL",
+                "quote": null
+              }
+            ]
+          },
+          "fallback": {
+            "used": false,
+            "llmCalls": 0,
+            "healed": false,
+            "healMs": 0,
+            "changes": [],
+            "unresolved": [],
+            "postChecksHash": null,
+            "driftedCleanVerdict": null,
+            "driftedBuggyVerdict": null
+          },
+          "finalHealed": true,
+          "finalDriftedCleanVerdict": "PASS",
+          "finalDriftedBuggyVerdict": "FAIL"
+        }
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 4165,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": null,
+        "modifiedError": null,
+        "unhealedModifiedVerdict": "FAIL",
+        "unhealedModifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+      }
+    },
+    {
+      "id": "RN19-drift-route-and-link-merchant-register",
+      "stratum": "C",
+      "category": "route-move-and-label-rename",
+      "description": "Move Merchant register route /merchant/register -> /merchant/signup AND rename link '去登录' -> '前往登录' (tests non-substring route-move boundary + check-locked hybrid fallback; paired bug RM15: link wrongly routes to /merchant/activate).",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8902,
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant/login"
+          }
+        ],
+        "steps": [
+          {
+            "op": "click",
+            "target": "去登录",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/register",
+        "checksChecksum": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": null,
+        "unhealedModifiedVerdict": "BLOCKED",
+        "unhealedErrors": [
+          "PLAN_STALE click target unavailable after deadline"
+        ],
+        "modifiedErrors": null,
+        "modifiedChecks": null,
+        "heal": {
+          "preChecksHash": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+          "detPostChecksHash": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+          "finalPostChecksHash": "75af945310b0949d37c04c5184e6eebf7b3937b30c143bdf6f773ff2da6aeb0b",
+          "checksChecksumInvariant": true,
+          "deterministic": {
+            "llmCalls": 0,
+            "healed": true,
+            "partial": false,
+            "healMs": 95,
+            "checksUnchanged": true,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "field": "path",
+                "from": "/merchant/register",
+                "to": "/merchant",
+                "method": "deterministic",
+                "confidence": 0.845
+              },
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "click",
+                "from": "去登录",
+                "to": "去登录商家工作台",
+                "source": "src/merchant/pages/ApplicationPage.tsx:223",
+                "method": "deterministic",
+                "confidence": 0.894
+              }
+            ],
+            "unresolved": [],
+            "driftedCleanVerdict": "BLOCKED",
+            "driftedCleanErrors": [
+              "PLAN_STALE click target unavailable after deadline"
+            ],
+            "driftedBuggyVerdict": "BLOCKED",
+            "driftedBuggyChecks": []
+          },
+          "fallback": {
+            "used": false,
+            "llmCalls": 0,
+            "healed": false,
+            "healMs": 0,
+            "changes": [],
+            "unresolved": [],
+            "postChecksHash": null,
+            "driftedCleanVerdict": null,
+            "driftedBuggyVerdict": null
+          },
+          "finalHealed": true,
+          "finalDriftedCleanVerdict": "BLOCKED",
+          "finalDriftedBuggyVerdict": "BLOCKED"
+        }
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 3587,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": null,
+        "modifiedError": null,
+        "unhealedModifiedVerdict": "FAIL",
+        "unhealedModifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+      }
+    },
+    {
+      "id": "RN20-drift-input-id-and-ternary-button-register",
+      "stratum": "C",
+      "category": "id-and-ternary-button-rename",
+      "description": "Rename input #reg-phone/手机号 -> #register-phone/联系手机号 AND multi-line JSX ternary button '获取验证码' -> '发送短信验证码' (tests 0-LLM inventory boundary + check-locked hybrid fallback; paired bug RM02: silent SMS leak).",
+      "D": {
+        "genError": null,
+        "genCalls": 3,
+        "genMs": 8308,
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "页面提示用户应该填写 11 位的手机号"
+          },
+          {
+            "kind": "noRequest",
+            "target": "",
+            "expected": ""
+          }
+        ],
+        "steps": [
+          {
+            "op": "fill",
+            "target": "#reg-phone",
+            "value": "123"
+          },
+          {
+            "op": "click",
+            "target": "获取验证码",
+            "value": ""
+          }
+        ],
+        "path": "/merchant/register",
+        "checksChecksum": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+        "baselineVerdict": "PASS",
+        "modifiedVerdict": null,
+        "unhealedModifiedVerdict": "BLOCKED",
+        "unhealedErrors": [
+          "PLAN_STALE fill target unavailable after deadline"
+        ],
+        "modifiedErrors": null,
+        "modifiedChecks": null,
+        "heal": {
+          "preChecksHash": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+          "detPostChecksHash": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+          "finalPostChecksHash": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+          "checksChecksumInvariant": true,
+          "deterministic": {
+            "llmCalls": 0,
+            "healed": false,
+            "partial": true,
+            "healMs": 86,
+            "checksUnchanged": true,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "fill",
+                "from": "#reg-phone",
+                "to": "#register-phone",
+                "source": "src/merchant/pages/RegisterPage.tsx:103",
+                "method": "deterministic",
+                "confidence": 0.732
+              }
+            ],
+            "unresolved": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 1,
+                "target": "获取验证码",
+                "candidates": [
+                  "短信验证码",
+                  "短信验证码",
+                  "6 位短信验证码"
+                ],
+                "reason": "No unambiguous deterministic control match"
+              }
+            ],
+            "driftedCleanVerdict": null,
+            "driftedCleanErrors": null,
+            "driftedBuggyVerdict": null,
+            "driftedBuggyChecks": null
+          },
+          "fallback": {
+            "used": true,
+            "llmCalls": 1,
+            "healed": false,
+            "partial": true,
+            "healMs": 4026,
+            "changes": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 0,
+                "op": "fill",
+                "from": "#reg-phone",
+                "to": "#register-phone",
+                "source": "src/merchant/pages/RegisterPage.tsx:103",
+                "method": "deterministic",
+                "confidence": 0.732
+              }
+            ],
+            "unresolved": [
+              {
+                "caseIndex": 0,
+                "stepIndex": 1,
+                "target": "获取验证码",
+                "reason": "当前绑定中缺少商家注册页的手机号输入框（#register-phone）和“获取验证码”按钮控件"
+              }
+            ],
+            "postChecksHash": "90dd5b8ed698a5668ff395c541a5a8451f2d73cbbbc1ade6e0f0e12bea16fc84",
+            "checksUnchanged": true,
+            "driftedCleanVerdict": null,
+            "driftedCleanErrors": null,
+            "driftedBuggyVerdict": null,
+            "driftedBuggyChecks": null
+          },
+          "finalHealed": false,
+          "finalDriftedCleanVerdict": null,
+          "finalDriftedBuggyVerdict": null
+        }
+      },
+      "B1": {
+        "genError": null,
+        "genCalls": 1,
+        "genMs": 5022,
+        "baselineVerdict": "PASS",
+        "baselineError": null,
+        "modifiedVerdict": null,
+        "modifiedError": null,
+        "unhealedModifiedVerdict": "FAIL",
+        "unhealedModifiedError": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+      }
+    }
+  ]
+}
