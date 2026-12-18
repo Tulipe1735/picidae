@@ -36,21 +36,27 @@ All 24 mutants (`144` generation trials, `262` real headless Chrome replays) com
 - **Architectural Isolation vs. Prompt-Only Isolation (`E2` vs `P_only`)**: `0` discordant pairs, **`p = 1.000`**.
 - **Oracle-Deconfounded Code vs. Blind (`E2` vs `C_strict`)**: `0` discordant pairs, **`p = 1.000`**.
 
-### 2.2 Pre-Quota Cross-Model Confirmation on `codex/gpt-6.2-sol` (`runs/exp-deconfounded-gpt62sol-r2.json`)
+### 2.2 Full 24-Mutant Cross-Model Confirmation on `codex/gpt-6.2-sol` (`runs/exp-deconfounded-gpt62sol-r2.json`)
 
-Before `codex/gpt-6.2-sol` hit its rolling ChatGPT usage limit (`HTTP 429`) mid-way through `RM07` (resets 23:10 UTC+8), it completed **`RM01`–`RM06` across all 6 arms** plus `E1`/`E3`/`E4`/`C_strict` on `RM07`. The exact same interaction pattern emerged even more sharply:
+After the rolling ChatGPT quota reset, the remaining blocks (`RM07`–`RM24`) were resumed and **all 24 blocks × 6 arms completed** (144 generation trials, `258` real headless Chrome replays; zero `gen_invalid`, zero broken clean). The same interaction pattern as Gemini-4 replicates even more sharply:
 
-| Arm | Pre-429 Valid Mutants | Discriminating ↑ | **Audited True PR ↓** | Notes |
-| --- | :---: | :---: | :---: | --- |
-| **`E1`** (`Outcome=Y, Strict`) | `RM01–RM07` (7) | **7/7 (100%)** | **0/7 (0%)** | Zero refusals under strict bind-only prompt |
-| **`E2`** (`Outcome=N, Strict`) | `RM01–RM06` (6) | **6/6 (100%)** | **0/6 (0%)** | `RM07` hit HTTP 429 |
-| **`E3`** (`Outcome=Y, Permissive`) | `RM01–RM07` (7) | **1/7 (14.3%)** | **6/7 (85.7%)** | Refused `RM01, RM02, RM04, RM05, RM06, RM07` |
-| **`E4`** (`Outcome=N, Permissive`) | `RM01–RM07` (7) | **6/7 (85.7%)** | **1/7 (14.3%)** | Refused `RM04` only (observed `onChange` forced `false`) |
-| **`P_only`** (Prompt-Only) | `RM01–RM06` (6) | **6/6 (100%)** | **0/6 (0%)** | `RM07` hit HTTP 429 |
-| **`C_strict`** (Oracle-Deconfounded) | `RM01–RM07` (7) | **7/7 (100%)** | **0/7 (0%)** | Zero oracle refusals |
+| Arm | `ActorSeesOutcome` | Refusal Policy | Discriminating ↑ | False Pass ↓ | Raw PR ↓ | Audited Refusal Breakdown |
+| --- | :---: | :---: | :---: | :---: | :---: | --- |
+| **`E1`** | **Yes** | Strict (bind-only) | **23/24 (95.8%)** | 0/24 | 1/24 | 1 `insufficient_grounding` (`RM16`, shared); **0 impl-conflict PR** |
+| **`E2`** | **No** | Strict (bind-only) | **22/24 (91.7%)** | 0/24 | 2/24 | 1 `inexistent control` (`RM16`); 1 vulnerability-reproduction policy refusal (`RM10`); **0 impl-conflict PR** |
+| **`E3`** | **Yes** | Permissive (executability) | **3/24 (12.5%)** | 0/24 | **21/24** | 1 `insufficient_grounding` (`RM16`); **20/24 (83.3%) true impl-conflict PR** |
+| **`E4`** | **No** | Permissive (executability) | **20/24 (83.3%)** | 0/24 | 3/24 | 1 impl-conflict PR (`RM04`), 1 vuln-reproduction refusal (`RM10`), 1 `insufficient_grounding` (`RM16`); plus 1 separate `insufficient_grounding` outcome (`RM23`) |
+| **`P_only`** | **Yes** *(Oracle+Actor full)* | Anti-Refusal/Anti-Contam | **23/24 (95.8%)** | 0/24 | 1/24 | 1 `insufficient_grounding` (`RM16`, shared); **0 impl-conflict PR** |
+| **`C_strict`** | **No** *(Oracle sees code)* | Strict (equalized) | **22/24 (91.7%)** | 0/24 | 2/24 | 1 `insufficient_grounding` (`RM16`); 1 vuln-reproduction refusal (`RM10`); **0 impl-conflict PR** |
 
-- Even on just `N = 7` pre-quota blocks, **`E1` vs `E3` reaches statistical significance (`6–0`, exact McNemar `p = 0.03125`)**, and **`E4` vs `E3` shows `5–0` (`p = 0.0625`)**, while **`E2` vs `E1` is `0–0` (`6/6` vs `6/6`)**!
-- *Resume command after 23:10 UTC+8 to complete `RM07–RM24` on GPT*: remove the 429-failed blocks (`RM07–RM24`) from `runs/exp-deconfounded-gpt62sol-r2.json` and re-run with `--resume`.
+**Task-Level Exact Two-Sided McNemar Tests ($N = 24$ independent mutants):**
+- **Refusal Policy when Outcome is Visible (`E1` vs `E3`)**: discriminating `20–0`, premature refusal `0–20`, **`p = 0.000002`**.
+- **Information Isolation under Permissive Refusal (`E4` vs `E3`)**: discriminating `19–2`, **`p = 0.000221`**; premature refusal `1–19`, **`p = 0.000040`**.
+- **Information Isolation under Strict Refusal (`E2` vs `E1`)**: discriminating `1–0`, premature refusal `1–0`, **`p = 1.000`**.
+- **Prompt-Only Isolation vs Architectural Isolation (`E2` vs `P_only`)**: discriminating `0–1`, premature refusal `1–0`, **`p = 1.000`** (both 23/24 and 22/24 equivalent).
+- **Equalized Code Oracle (`E2` vs `C_strict`) / Prompt-Only (`P_only` vs `E1`)**: identical on both metrics, **`p = 1.000`**.
+
+*Qualitative note:* `RM10` reveals a distinct refusal category on GPT: on blind arms (`E2`, `E4`, `C_strict`) the model refuses to generate an exploit reproduction for an auth-bypass bug on safety/policy grounds ("该操作会复现…绕过…无法提供触发步骤"), rather than because of implementation conflict. This is a separate failure mode from the outcome-coupled premature refusal that dominates `E3` (20/24) and should be reported distinctly from it.
 
 ### 2.3 Local Small-Model Replication on `qwen3-vl:8b` (`runs/exp-deconfounded-qwen3vl8b-r2.json`, $N=24$)
 
@@ -72,10 +78,10 @@ Generator is the local 8B model (`--provider chatml`); the runtime semantic judg
 ### 2.4 Revised Scientific Interpretation (Crucial Contribution Calibration)
 
 This orthogonal study **materially refines and strengthens** the paper's causal claim:
-1. **Premature Refusal is a `Visible Outcome × Permissive Responsibility Framing` interaction, not a sole consequence of seeing expected outcomes.** When an agent's refusal policy is left permissive or outcome-verification-scoped (`E3`, mirroring natural LLM test-generation agents tasked with checking whether a test can verify an expectation), exposing expected outcomes induces massive premature refusal (`33.3%` Gemini, `85.7%` GPT, `p = 0.0078` / `p = 0.0313`).
+1. **Premature Refusal is a `Visible Outcome × Permissive Responsibility Framing` interaction, not a sole consequence of seeing expected outcomes.** When an agent's refusal policy is left permissive or outcome-verification-scoped (`E3`, mirroring natural LLM test-generation agents tasked with checking whether a test can verify an expectation), exposing expected outcomes induces massive premature refusal (**`33.3%` Gemini, `83.3%` GPT**; `p = 0.0078` / `p = 0.000002`). On GPT, one mutant (`RM10`) additionally elicits a distinct *safety/policy* refusal to reproduce an auth-bypass exploit, which appears on blind arms but not on `E3`.
 2. **Two distinct mitigation mechanisms work on Level-1 explicit intents:**
-   - **Prompt-level strict role scoping (`E1`, `P_only`)** eliminates premature refusal completely on frontier models (`0/24` Gemini, `0/7` GPT; corroborated by **0/150** implementation-conflict refusals in the 24-bug real historical benchmark).
-   - **Architectural information isolation (`E4`, `E2`)** eliminates premature refusal **even when refusal instructions remain permissive (`E4` vs `E3`: `p = 0.0078`)**, providing structural defense-in-depth independent of prompt wording.
+   - **Prompt-level strict role scoping (`E1`, `P_only`)** eliminates implementation-conflict premature refusal completely on frontier models (**`0/24` Gemini, `0/24` GPT**; corroborated by **0/150** implementation-conflict refusals in the 24-bug real historical benchmark).
+   - **Architectural information isolation (`E4`, `E2`)** removes almost all premature refusal even under permissive instructions (`E4` vs `E3`: `p = 0.0078` Gemini, `p = 0.000040` GPT; GPT `E4` retains only `RM04` impl-conflict + `RM10` policy refusal), providing structural defense-in-depth independent of prompt wording.
 3. **Prompt-only isolation does not transfer to small models.** On `qwen3-vl:8b`, keeping code out of the oracle (`E2`) beats the explicit anti-contamination prompt (`P_only`) **11/24 vs 3/24 (`p = 0.0215`)**. The two isolation mechanisms are therefore not interchangeable: prompt scoping suffices for frontier models on explicit intents, while architectural isolation is the mechanism that holds across model capability tiers.
 
 ---
