@@ -1,0 +1,17 @@
+{
+  "A1": "Fill Name with alice then click Save. The new status must read \"Saved alice\".",
+  "A2": "Fill Name with ab then click Save. The new status must read \"Name too short\".",
+  "A3": "Click Email alerts then click Save. The new status must read \"Alerts enabled\".",
+  "A4": "Click Archive then click Open. The new status must read \"Opened Archive\".",
+  "A5": "Click Express then click Gift wrap then click Checkout. The new status must read \"Express with gift wrap\".",
+  "B1": "Click Complete all then click Completed. The new status must read \"Completed: 2 shown\".",
+  "B2": "Click Reopen all then click Active. The new status must read \"Active: 2 shown\".",
+  "B3": "Click Add milk then click Active. The new status must read \"Active: 2 shown\".",
+  "B4": "Click Complete all then click Clear completed. The new status must read \"All: 0 shown\".",
+  "B5": "Click Active then click Complete all. The new status must read \"Active: 0 shown\".",
+  "C1": "Click Left then click Up. The new status must read \"Score 12 | Moves 2\".",
+  "C2": "Click Left then click Right. The new status must read \"Score 4 | Moves 2\".",
+  "C3": "Click Left then click Reset then click Confirm. The new status must read \"Reset | Score 0\".",
+  "C4": "Click Zoom in then click Right. The new status must read \"Zoom 125% | Score 4\".",
+  "C5": "Click Right then click Undo. The new status must read \"Undone | Score 0\"."
+}

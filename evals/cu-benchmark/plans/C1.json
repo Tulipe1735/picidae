@@ -1,0 +1,117 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14008,
+    "outputTokens": 138,
+    "elapsedMs": 10472
+  },
+  "source": "path: /\n<button>Left</button>\n<button>Right</button>\n<button>Up</button>\n<button>Down</button>\n<button>Zoom in</button>\n<button>Undo</button>\n<button>Reset</button>\n<button>Confirm</button>\n<button>Cancel</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "game",
+          "score",
+          "moves",
+          "controls"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Score 12 | Moves 2\".",
+            "trigger": "Click Left then click Up."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Left then click Up.",
+          "checks": [
+            {
+              "expected": "Score 12 | Moves 2",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "game",
+          "score",
+          "moves",
+          "controls"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Left",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Up",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Left then click Up. The new status must read \"Score 12 | Moves 2\".",
+    "revision": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "snapshot": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Score 12 | Moves 2\".",
+        "trigger": "Click Left then click Up.",
+        "scenario": "Click Left then click Up.",
+        "checks": [
+          {
+            "expected": "Score 12 | Moves 2",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Left",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Up",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:2",
+          "controls.json:4"
+        ]
+      }
+    ]
+  },
+  "hash": "b28f54303755415c7bd9b41ae40db2977dd98108863d468573d394c92fee3025"
+}

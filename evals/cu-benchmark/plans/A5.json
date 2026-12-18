@@ -1,0 +1,128 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13950,
+    "outputTokens": 150,
+    "elapsedMs": 8241
+  },
+  "source": "path: /\n<button>Standard</button>\n<button>Express</button>\n<button>Gift wrap</button>\n<button>Checkout</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Express",
+          "Gift wrap",
+          "Checkout",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Express with gift wrap\".",
+            "trigger": "Click Express then click Gift wrap then click Checkout."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Express then click Gift wrap then click Checkout.",
+          "checks": [
+            {
+              "expected": "Express with gift wrap",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Express",
+          "Gift wrap",
+          "Checkout",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Express",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Gift wrap",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Checkout",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Express then click Gift wrap then click Checkout. The new status must read \"Express with gift wrap\".",
+    "revision": "32a572703499e1f144fb9b7a93ba4e7f3e7812a622ff69eeb2764c483501c25a",
+    "snapshot": "32a572703499e1f144fb9b7a93ba4e7f3e7812a622ff69eeb2764c483501c25a",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Express with gift wrap\".",
+        "trigger": "Click Express then click Gift wrap then click Checkout.",
+        "scenario": "Click Express then click Gift wrap then click Checkout.",
+        "checks": [
+          {
+            "expected": "Express with gift wrap",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Express",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Gift wrap",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Checkout",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:3",
+          "controls.json:4",
+          "controls.json:5"
+        ]
+      }
+    ]
+  },
+  "hash": "39c0d759d3ba08c0529ff2cd314a02ccf695a25c6fd81d3ae9d833d6e3adb0d9"
+}

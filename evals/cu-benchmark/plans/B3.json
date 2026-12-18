@@ -1,0 +1,115 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13985,
+    "outputTokens": 134,
+    "elapsedMs": 7293
+  },
+  "source": "path: /\n<button>All</button>\n<button>Active</button>\n<button>Completed</button>\n<button>Clear completed</button>\n<button>Complete all</button>\n<button>Reopen all</button>\n<button>Add milk</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "milk",
+          "Active",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Active: 2 shown\".",
+            "trigger": "Click Add milk then click Active."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Add milk then click Active.",
+          "checks": [
+            {
+              "expected": "Active: 2 shown",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "milk",
+          "Active",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Add milk",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Active",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Add milk then click Active. The new status must read \"Active: 2 shown\".",
+    "revision": "fef38787311a49c5240f689d6eb04076b86640faeddd8b827583e78b4a857cf0",
+    "snapshot": "fef38787311a49c5240f689d6eb04076b86640faeddd8b827583e78b4a857cf0",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Active: 2 shown\".",
+        "trigger": "Click Add milk then click Active.",
+        "scenario": "Click Add milk then click Active.",
+        "checks": [
+          {
+            "expected": "Active: 2 shown",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Add milk",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Active",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:8",
+          "controls.json:3"
+        ]
+      }
+    ]
+  },
+  "hash": "21540fef587e72224516fdaee776b075e19fb3ec146864b1aaacbfc7d7d69e22"
+}

@@ -1,0 +1,115 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13987,
+    "outputTokens": 138,
+    "elapsedMs": 7726
+  },
+  "source": "path: /\n<button>All</button>\n<button>Active</button>\n<button>Completed</button>\n<button>Clear completed</button>\n<button>Complete all</button>\n<button>Reopen all</button>\n<button>Add milk</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Reopen all",
+          "Active",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Active: 2 shown\".",
+            "trigger": "Click Reopen all then click Active."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Reopen all then click Active.",
+          "checks": [
+            {
+              "expected": "Active: 2 shown",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Reopen all",
+          "Active",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Reopen all",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Active",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Reopen all then click Active. The new status must read \"Active: 2 shown\".",
+    "revision": "fef38787311a49c5240f689d6eb04076b86640faeddd8b827583e78b4a857cf0",
+    "snapshot": "fef38787311a49c5240f689d6eb04076b86640faeddd8b827583e78b4a857cf0",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Active: 2 shown\".",
+        "trigger": "Click Reopen all then click Active.",
+        "scenario": "Click Reopen all then click Active.",
+        "checks": [
+          {
+            "expected": "Active: 2 shown",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Reopen all",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Active",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:7",
+          "controls.json:3"
+        ]
+      }
+    ]
+  },
+  "hash": "bd4c69c8738d18e99355675865f80d8ec8b8a8f302ba49199cefb6a83ed31909"
+}

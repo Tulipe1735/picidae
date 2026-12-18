@@ -1,0 +1,117 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14006,
+    "outputTokens": 136,
+    "elapsedMs": 8869
+  },
+  "source": "path: /\n<button>Left</button>\n<button>Right</button>\n<button>Up</button>\n<button>Down</button>\n<button>Zoom in</button>\n<button>Undo</button>\n<button>Reset</button>\n<button>Confirm</button>\n<button>Cancel</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Undo",
+          "status",
+          "Score",
+          "Right"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Undone | Score 0\".",
+            "trigger": "Click Right then click Undo."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Right then click Undo.",
+          "checks": [
+            {
+              "expected": "Undone | Score 0",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Undo",
+          "status",
+          "Score",
+          "Right"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Right",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Undo",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Right then click Undo. The new status must read \"Undone | Score 0\".",
+    "revision": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "snapshot": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Undone | Score 0\".",
+        "trigger": "Click Right then click Undo.",
+        "scenario": "Click Right then click Undo.",
+        "checks": [
+          {
+            "expected": "Undone | Score 0",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Right",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Undo",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:3",
+          "controls.json:7"
+        ]
+      }
+    ]
+  },
+  "hash": "727e689addc37bac40d3272a0d0d3f2ed6416aa78cd492d1f6654da8065951bc"
+}

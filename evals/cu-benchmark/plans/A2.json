@@ -1,0 +1,117 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13919,
+    "outputTokens": 134,
+    "elapsedMs": 7822
+  },
+  "source": "path: /\n<input aria-label=\"Name\">\n<button>Save</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Name",
+          "Save",
+          "status",
+          "Name too short"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Name too short\".",
+            "trigger": "Fill Name with ab then click Save."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Fill Name with ab then click Save.",
+          "checks": [
+            {
+              "expected": "Name too short",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Name",
+          "Save",
+          "status",
+          "Name too short"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "fill",
+            "target": "Name",
+            "value": "ab"
+          },
+          {
+            "op": "click",
+            "target": "Save",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Fill Name with ab then click Save. The new status must read \"Name too short\".",
+    "revision": "6b7c7a8df09120625675a68d915afda6b039b1ba877fd45163e24a33c4195042",
+    "snapshot": "6b7c7a8df09120625675a68d915afda6b039b1ba877fd45163e24a33c4195042",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Name too short\".",
+        "trigger": "Fill Name with ab then click Save.",
+        "scenario": "Fill Name with ab then click Save.",
+        "checks": [
+          {
+            "expected": "Name too short",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "fill",
+            "target": "Name",
+            "value": "ab"
+          },
+          {
+            "op": "click",
+            "target": "Save",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:2",
+          "controls.json:3"
+        ]
+      }
+    ]
+  },
+  "hash": "a5bd39df3c949ebb708066fb11560688e098246223b4e6f50dea255e261868b3"
+}

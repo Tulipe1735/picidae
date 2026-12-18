@@ -1,0 +1,115 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13925,
+    "outputTokens": 126,
+    "elapsedMs": 9178
+  },
+  "source": "path: /\n<button>Inbox</button>\n<button>Archive</button>\n<button>Open</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Archive",
+          "Open",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Opened Archive\".",
+            "trigger": "Click Archive then click Open."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Archive then click Open.",
+          "checks": [
+            {
+              "expected": "Opened Archive",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Archive",
+          "Open",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Archive",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Open",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Archive then click Open. The new status must read \"Opened Archive\".",
+    "revision": "d37682f937b12290bba3e0b8f745d0c2893f251267e9efcf3e3f0ca45fe84663",
+    "snapshot": "d37682f937b12290bba3e0b8f745d0c2893f251267e9efcf3e3f0ca45fe84663",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Opened Archive\".",
+        "trigger": "Click Archive then click Open.",
+        "scenario": "Click Archive then click Open.",
+        "checks": [
+          {
+            "expected": "Opened Archive",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Archive",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Open",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:3",
+          "controls.json:4"
+        ]
+      }
+    ]
+  },
+  "hash": "6471654f487dd2dad7feba6ced8e357188e68fdf1880ff7425bd971fc23e47dd"
+}

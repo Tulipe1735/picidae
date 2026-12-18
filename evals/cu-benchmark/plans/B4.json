@@ -1,0 +1,117 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13987,
+    "outputTokens": 140,
+    "elapsedMs": 7810
+  },
+  "source": "path: /\n<button>All</button>\n<button>Active</button>\n<button>Completed</button>\n<button>Clear completed</button>\n<button>Complete all</button>\n<button>Reopen all</button>\n<button>Add milk</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Complete all",
+          "Clear completed",
+          "All",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"All: 0 shown\".",
+            "trigger": "Click Complete all then click Clear completed."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Complete all then click Clear completed.",
+          "checks": [
+            {
+              "expected": "All: 0 shown",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Complete all",
+          "Clear completed",
+          "All",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Complete all",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Clear completed",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Complete all then click Clear completed. The new status must read \"All: 0 shown\".",
+    "revision": "fef38787311a49c5240f689d6eb04076b86640faeddd8b827583e78b4a857cf0",
+    "snapshot": "fef38787311a49c5240f689d6eb04076b86640faeddd8b827583e78b4a857cf0",
+    "cases": [
+      {
+        "outcome": "The new status must read \"All: 0 shown\".",
+        "trigger": "Click Complete all then click Clear completed.",
+        "scenario": "Click Complete all then click Clear completed.",
+        "checks": [
+          {
+            "expected": "All: 0 shown",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Complete all",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Clear completed",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:6",
+          "controls.json:5"
+        ]
+      }
+    ]
+  },
+  "hash": "f18f88aef5bd7c52c8416c0acdbecf19890aa5f4967c7af7065698115f7fa19d"
+}

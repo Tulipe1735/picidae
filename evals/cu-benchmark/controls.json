@@ -1,0 +1,9 @@
+{
+  "A1": ["Name", "Save"],
+  "A2": ["Name", "Save"],
+  "A3": ["Email alerts", "Save"],
+  "A4": ["Inbox", "Archive", "Open"],
+  "A5": ["Standard", "Express", "Gift wrap", "Checkout"],
+  "B": ["All", "Active", "Completed", "Clear completed", "Complete all", "Reopen all", "Add milk"],
+  "C": ["Left", "Right", "Up", "Down", "Zoom in", "Undo", "Reset", "Confirm", "Cancel"]
+}

@@ -41,6 +41,8 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 
 ## 创新点 2 · 同屏抗干扰原生执行实验
 
+[CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048。两个模型分别执行三组对照，另测用户接管后的误派发。[复现方法与任务清单](evals/cu-benchmark/README.md)
+
 原生执行器采用“分层路由 + 按需持续感知 + 事件驱动抢占 + 窗口定向派发”架构，与创新点 1 的浏览器回放保持解耦：
 
 - [分层调度器](src/native.ts)优先走 Tier 1（AT-SPI 或 UIA 语义直达，0 采帧、0 VLM 调用）；无法唯一定位或强制视觉模式时降级到 Tier 2，调用 [Terra 视觉定位](src/grounding.ts) 并在提交前校验窗口与目标有效性。

@@ -1,0 +1,115 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13915,
+    "outputTokens": 130,
+    "elapsedMs": 7814
+  },
+  "source": "path: /\n<button>Email alerts</button>\n<button>Save</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Email alerts",
+          "Save",
+          "Alerts enabled"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Alerts enabled\".",
+            "trigger": "Click Email alerts then click Save."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Email alerts then click Save.",
+          "checks": [
+            {
+              "expected": "Alerts enabled",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Email alerts",
+          "Save",
+          "Alerts enabled"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Email alerts",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Save",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Email alerts then click Save. The new status must read \"Alerts enabled\".",
+    "revision": "cbd77e9a5dfbf6d57f6861d265672f18e0a83b966e2348dc10ea8209c4f77f32",
+    "snapshot": "cbd77e9a5dfbf6d57f6861d265672f18e0a83b966e2348dc10ea8209c4f77f32",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Alerts enabled\".",
+        "trigger": "Click Email alerts then click Save.",
+        "scenario": "Click Email alerts then click Save.",
+        "checks": [
+          {
+            "expected": "Alerts enabled",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Email alerts",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Save",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:2",
+          "controls.json:3"
+        ]
+      }
+    ]
+  },
+  "hash": "76122c7c687a973a0b166b6d757b1e971c2e7d94f55bc448b0c465532bed2d98"
+}

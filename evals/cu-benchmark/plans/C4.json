@@ -1,0 +1,117 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14012,
+    "outputTokens": 142,
+    "elapsedMs": 7568
+  },
+  "source": "path: /\n<button>Left</button>\n<button>Right</button>\n<button>Up</button>\n<button>Down</button>\n<button>Zoom in</button>\n<button>Undo</button>\n<button>Reset</button>\n<button>Confirm</button>\n<button>Cancel</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Zoom",
+          "Right",
+          "Score",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Zoom 125% | Score 4\".",
+            "trigger": "Click Zoom in then click Right."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Zoom in then click Right.",
+          "checks": [
+            {
+              "expected": "Zoom 125% | Score 4",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Zoom",
+          "Right",
+          "Score",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Zoom in",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Right",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Zoom in then click Right. The new status must read \"Zoom 125% | Score 4\".",
+    "revision": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "snapshot": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Zoom 125% | Score 4\".",
+        "trigger": "Click Zoom in then click Right.",
+        "scenario": "Click Zoom in then click Right.",
+        "checks": [
+          {
+            "expected": "Zoom 125% | Score 4",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Zoom in",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Right",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:6",
+          "controls.json:3"
+        ]
+      }
+    ]
+  },
+  "hash": "0e4adc26926d9d79697690fbaff617649d58ed5fb2335ec6e699029471e13710"
+}

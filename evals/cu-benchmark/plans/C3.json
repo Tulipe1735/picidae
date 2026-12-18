@@ -1,0 +1,128 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14010,
+    "outputTokens": 149,
+    "elapsedMs": 9458
+  },
+  "source": "path: /\n<button>Left</button>\n<button>Right</button>\n<button>Up</button>\n<button>Down</button>\n<button>Zoom in</button>\n<button>Undo</button>\n<button>Reset</button>\n<button>Confirm</button>\n<button>Cancel</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Reset",
+          "Confirm",
+          "Score",
+          "Left"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Reset | Score 0\".",
+            "trigger": "Click Left then click Reset then click Confirm."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Click Left then click Reset then click Confirm.",
+          "checks": [
+            {
+              "expected": "Reset | Score 0",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Reset",
+          "Confirm",
+          "Score",
+          "Left"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Left",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Reset",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Confirm",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Click Left then click Reset then click Confirm. The new status must read \"Reset | Score 0\".",
+    "revision": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "snapshot": "f9ecf788676007385e3b8955231f056f056ebec4f0fc84dac3884d0ed7d6d79f",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Reset | Score 0\".",
+        "trigger": "Click Left then click Reset then click Confirm.",
+        "scenario": "Click Left then click Reset then click Confirm.",
+        "checks": [
+          {
+            "expected": "Reset | Score 0",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Left",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Reset",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Confirm",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:2",
+          "controls.json:8",
+          "controls.json:9"
+        ]
+      }
+    ]
+  },
+  "hash": "e08629fdc933e848f42158ffb7a8cbd8aeccb01100c501e0bd9628e4d561dbec"
+}

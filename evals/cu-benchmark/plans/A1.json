@@ -1,0 +1,115 @@
+{
+  "model": "codex/gpt-6.1-terra",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13917,
+    "outputTokens": 128,
+    "elapsedMs": 7375
+  },
+  "source": "path: /\n<input aria-label=\"Name\">\n<button>Save</button>",
+  "events": [
+    {
+      "event": "goals",
+      "data": {
+        "blocked": "",
+        "keywords": [
+          "Name",
+          "Save",
+          "status"
+        ],
+        "tasks": [
+          {
+            "outcome": "The new status must read \"Saved alice\".",
+            "trigger": "Fill Name with alice then click Save."
+          }
+        ]
+      }
+    },
+    {
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "Fill Name with alice then click Save.",
+          "checks": [
+            {
+              "expected": "Saved alice",
+              "kind": "appears",
+              "target": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "search",
+      "data": {
+        "terms": [
+          "Name",
+          "Save",
+          "status"
+        ],
+        "matches": [
+          "controls.json"
+        ]
+      }
+    },
+    {
+      "event": "bind",
+      "data": {
+        "blocked": "",
+        "path": "/",
+        "steps": [
+          {
+            "op": "fill",
+            "target": "Name",
+            "value": "alice"
+          },
+          {
+            "op": "click",
+            "target": "Save",
+            "value": ""
+          }
+        ]
+      }
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "intent": "Fill Name with alice then click Save. The new status must read \"Saved alice\".",
+    "revision": "6b7c7a8df09120625675a68d915afda6b039b1ba877fd45163e24a33c4195042",
+    "snapshot": "6b7c7a8df09120625675a68d915afda6b039b1ba877fd45163e24a33c4195042",
+    "cases": [
+      {
+        "outcome": "The new status must read \"Saved alice\".",
+        "trigger": "Fill Name with alice then click Save.",
+        "scenario": "Fill Name with alice then click Save.",
+        "checks": [
+          {
+            "expected": "Saved alice",
+            "kind": "appears",
+            "target": ""
+          }
+        ],
+        "path": "/",
+        "steps": [
+          {
+            "op": "fill",
+            "target": "Name",
+            "value": "alice"
+          },
+          {
+            "op": "click",
+            "target": "Save",
+            "value": ""
+          }
+        ],
+        "citations": [
+          "controls.json:1",
+          "controls.json:2",
+          "controls.json:3"
+        ]
+      }
+    ]
+  },
+  "hash": "5e8cfc8a45c74b0c63492fae1cfcee5b8a55c3846d9bf01e2b1c6dff0ae3d21a"
+}
