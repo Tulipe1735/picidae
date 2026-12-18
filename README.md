@@ -41,7 +41,7 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 
 ## 创新点 2 · 同屏抗干扰原生执行实验
 
-[CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048。两个模型分别执行三组对照，另测用户接管后的误派发。[复现方法与任务清单](evals/cu-benchmark/README.md)
+[CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048（[复现方法](evals/cu-benchmark/README.md)）。[RQ3 Rust vs. Legacy Python N=15 性能分布压测](results/cu-perf/README.md)覆盖 75 对交替试次与 15 次全局点击正对照（[复现说明](evals/cu-perf/methods.md)）。
 
 原生执行器采用“分层路由 + 按需持续感知 + 事件驱动抢占 + 窗口定向派发”架构，与创新点 1 的浏览器回放保持解耦：
 
