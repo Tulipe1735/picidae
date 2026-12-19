@@ -42,6 +42,8 @@ const suite = opt.ids
   : allSuite.filter(c => c.id !== 'beauty-lines')
 if (!suite.length) throw Error('No cases selected')
 const arms = (opt.arms || 'D,Prompt,B1').split(',').map(s => s.trim())
+if (new Set(arms).size !== arms.length || arms.some(a => !['D', 'Prompt', 'B1'].includes(a))) throw Error('Invalid arms')
+if (opt.ids && suite.length !== opt.ids.split(',').length) throw Error('Unknown or duplicate case IDs')
 
 const save = (file, value) => {
   const tmp = file + '.' + process.pid
@@ -263,8 +265,33 @@ async function generateArmV2(key, intent, task, repo, source, trace) {
   }
 }
 
+function checkedPlan(c) {
+  const block = read(planFile(c))
+  if (block.id !== c.id || block.model !== model || block.provider !== provider ||
+      block.manifestHash !== hash(c) || !block.frozen ||
+      arms.some(a => !block.arms[a]?.settled || (block.arms[a].plan && hash(block.arms[a].plan) !== block.arms[a].planSha256))) {
+    throw Error('Stale or incomplete frozen plan for ' + c.id)
+  }
+  return block
+}
+
+function checkedReplay(c, block) {
+  const output = read(outputFile(c))
+  if (!output.completed || output.id !== c.id || output.judgeModel !== judgeModel || output.judgeProvider !== judgeProvider ||
+      output.frozenFileSha256 !== sha(readFileSync(planFile(c)))) throw Error('Stale replay for ' + c.id)
+  for (const side of ['parent', 'fixed']) {
+    if (output.builds[side].rev !== c[side]) throw Error('Wrong revision for ' + c.id)
+    for (const a of arms) {
+      if (!block.arms[a].plan) continue
+      const result = output.arms[a]?.[side]
+      if (!result?.status || result.planSha256 !== block.arms[a].planSha256) throw Error('Incomplete pair for ' + c.id)
+    }
+  }
+  return output
+}
+
 async function freeze(c, work) {
-  if (existsSync(planFile(c))) return
+  if (existsSync(planFile(c))) return checkedPlan(c)
   const dir = join(work, 'parent')
   checkout(c, c.parent, dir)
   // Scope repository strictly to the target app directory c.dir (known pre-fix app root)
@@ -286,7 +313,7 @@ async function freeze(c, work) {
   const working = planFile(c) + '.partial'
   if (existsSync(working)) {
     const previous = read(working)
-    if (previous.manifestHash === block.manifestHash && previous.snapshot === repo.snapshot) {
+    if (previous.model === model && previous.provider === provider && previous.manifestHash === block.manifestHash && previous.snapshot === repo.snapshot) {
       Object.assign(block, previous)
     }
   }
@@ -457,13 +484,14 @@ async function structured(executor, site, plan) {
 }
 
 async function replay(c, work, browser, executor) {
-  if (existsSync(outputFile(c))) return
-  const block = read(planFile(c))
+  const block = checkedPlan(c)
+  if (existsSync(outputFile(c))) return checkedReplay(c, block)
   const output = {
     id: c.id,
     model,
     started: now(),
     chrome: browser.version(),
+    judgeModel, judgeProvider,
     frozenFileSha256: sha(readFileSync(planFile(c))),
     builds: {},
     arms: {},
@@ -492,6 +520,7 @@ async function replay(c, work, browser, executor) {
 
 async function batch(fn) {
   const queue = [...suite]
+  const failed = []
   async function worker() {
     while (queue.length) {
       const c = queue.shift()
@@ -499,6 +528,7 @@ async function batch(fn) {
       try {
         await fn(c, work)
       } catch (e) {
+        failed.push(c.id)
         console.error('ERR', c.id, e.message.slice(0, 400))
       } finally {
         rmSync(work, { recursive: true, force: true })
@@ -506,15 +536,15 @@ async function batch(fn) {
     }
   }
   await Promise.all(Array.from({ length: Number(opt.jobs || 1) }, worker))
+  if (failed.length || queue.length) throw Error('Incomplete batch: ' + [...failed, ...queue.map(c => c.id)].join(', '))
 }
 
 function summarize() {
   const counts = Object.fromEntries(arms.map(a => [a, { discriminating: 0, falsePass: 0, brokenFixed: 0, refusal: 0, invalid: 0, unresolved: 0 }]))
   const perCase = []
   for (const c of suite) {
-    if (!existsSync(planFile(c)) || !existsSync(outputFile(c))) continue
-    const frozen = read(planFile(c))
-    const browser = read(outputFile(c))
+    const frozen = checkedPlan(c)
+    const browser = checkedReplay(c, frozen)
     const row = { id: c.id, repo: c.repo, arms: {} }
     for (const key of arms) {
       const tr = frozen.arms[key]
@@ -546,7 +576,7 @@ function summarize() {
     }
     perCase.push(row)
   }
-  const out = { model, provider, judgeModel, totalCases: perCase.length, counts, perCase }
+  const out = { model, provider, judgeModel, judgeProvider, totalCases: perCase.length, counts, perCase }
   save(join(root, 'summary.json'), out)
   console.log('\n=== REAL HISTORICAL BUGS V2 SUMMARY (' + model + ', N=' + perCase.length + ') ===')
   for (const a of arms) {

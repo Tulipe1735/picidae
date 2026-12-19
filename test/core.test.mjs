@@ -9,7 +9,7 @@ import { generate } from '../src/agent.ts'
 import { evaluate, addedLines } from '../src/oracle.ts'
 import { makeSite } from '../src/site.ts'
 
-function fixture(t, extra = {}) {
+function fixture(t, extra = {}, link = false) {
   const root = mkdtempSync(join(tmpdir(), 'intent-test-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const git = (...args) => execFileSync('git', ['-C', root, ...args])
@@ -24,13 +24,22 @@ function fixture(t, extra = {}) {
     mkdirSync(join(full, '..'), { recursive: true })
     writeFileSync(full, body)
   }
-  symlinkSync('notes.md', join(root, 'link.ts'))
+  if (link) symlinkSync('notes.md', join(root, 'link.ts'))
   git('add', '.')
   git('-c', 'user.name=Fixture', '-c', 'user.email=local@example.invalid', 'commit', '-qm', 'fixture')
   return repository(root)
 }
 
-test('only tracked source is available, excluding tests, wiki, prose and symlinks', t => {
+test('tracked symlinks are excluded', t => {
+  try {
+    assert.equal(fixture(t, {}, true).count, 1)
+  } catch (e) {
+    if (process.platform === 'win32' && e.syscall === 'symlink' && e.code === 'EPERM') return t.skip('Requires symlink privilege')
+    throw e
+  }
+})
+
+test('only tracked source is available, excluding tests, wiki and prose', t => {
   const repo = fixture(t)
   assert.equal(repo.count, 1)
   assert.deepEqual(repo.search(['ignored']), [])

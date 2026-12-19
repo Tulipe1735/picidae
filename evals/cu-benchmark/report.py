@@ -96,6 +96,12 @@ def stats(rows):
     clean = {r["id"] for r in rows if r["variant"] == "clean" and r["verdict"] == "PASS"}
     mutants = [r for r in rows if r["variant"] == "mutant"]
     detected = {r["id"] for r in mutants if r["verdict"] == "FAIL"}
+    # Require a nonempty input probe on BOTH runs. Equal lengths alone
+    # cannot establish that the foreground app received the intended text.
+    safe = clean & detected
+    for r in rows:
+        if r["focus"] or r["sent"] <= 0 or r["sent"] % 3 or r["received"] != "xyz" * (r["sent"] // 3):
+            safe.discard(r["id"])
     calls = [c for r in rows for c in r["calls"]]
     routes = Counter(e["track"] for r in rows for e in r["trace"] if e["decision"] == "dispatched")
     return {
@@ -103,6 +109,7 @@ def stats(rows):
         "clean": len(clean),
         "recall": len(detected),
         "paired": len(clean & detected),
+        "paired_without_interference": len(safe),
         "false_pass": sum(r["verdict"] == "PASS" for r in mutants),
         "inconclusive": sum(r["verdict"] not in ("PASS", "FAIL") for r in mutants),
         "calls": len(calls),
@@ -167,6 +174,10 @@ def summarize(rows, probes, frozen, out, reviews):
                     f"{s['false_pass']} | {s['inconclusive']} | {s['calls']} | {s['tokens']} | "
                     f"{s['mean_s']:.2f} | {s['median_s']:.2f} | {s['lost']}/{s['sent']} | {s['focus']} |"
                 )
+        lines.extend(["", "事后联合指标要求配对检出，且两次运行均发送非空探针、逐字收到全部 xyz、记录到零失焦。", ""])
+        for arm, label in ARMS.items():
+            s = summary[f"{model}-全部-{arm}"]
+            lines.append(f"- {label}组无干扰配对检出 {s['paired_without_interference']}/{s['n']}。")
         lines.extend(["", "完整组按已派发动作统计路径。接管探针与主试次分开执行。", ""])
         for group in "ABC":
             routes = summary[f"{model}-{group}-3"]["routes"]

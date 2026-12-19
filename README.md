@@ -39,7 +39,11 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 3. Agent 选择初始路径和点击、输入、按键动作。绑定阶段不能重写前面的断言；路径与控件必须能在锚定源码中找到。仅当初始绑定返回 `blocked` 时，才按需触发至多 1 次 `read`/`search` 回退。
 4. 执行层通过独立的 [executor 会话接口](src/executor.ts)操作页面，记录截图、请求路径及每项判断。默认由 Playwright 定位控件。模型不生成任意可执行脚本。
 
-## 创新点 2 · 同屏抗干扰原生执行实验
+## 从意图隔离到同屏抗干扰执行
+
+[投稿实验审计与补实验设计](results/issta-evidence.md) · [桌面联合指标](results/cu-benchmark/metrics.md)
+
+桌面实验用预设控件清单生成并冻结计划，检验同一计划在不同执行策略下能否同时检出缺陷并保护前台输入。完整仓库检索到桌面执行的端到端效果仍待验证。
 
 [CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048（[复现方法](evals/cu-benchmark/README.md)）。[RQ3 Rust vs. Legacy Python N=15 性能分布压测](results/cu-perf/README.md)覆盖 75 对交替试次与 15 次全局点击正对照（[复现说明](evals/cu-perf/methods.md)）。
 

@@ -72,18 +72,19 @@ export function summarizeArmRows(rows) {
   }
 }
 
-export function buildMallSnapshot(webRepoDir, patch = null) {
+export function buildMallSnapshot(webRepoDir, patch = null, revision = 'HEAD') {
   const root = realpathOrResolve(webRepoDir)
   const temp = mkdtempSync(join(tmpdir(), 'p0-mall-'))
-  execFileSync('bash', ['-c', 'git -C "$1" archive HEAD | tar -x -C "$2"', '--', root, temp])
+  const archive = execFileSync('git', ['-C', root, 'archive', '--format=tar', revision], { maxBuffer: 256 * 1024 ** 2 })
+  execFileSync('tar', ['-xf', '-', '-C', temp], { input: archive })
   if (patch) {
     const target = join(temp, patch.file)
     const original = readFileSync(target, 'utf8')
-    if (!original.includes(patch.find)) {
+    if (!patch.find || original.split(patch.find).length !== 2 || patch.find === patch.replace) {
       rmSync(temp, { recursive: true, force: true })
-      throw Error(`Mutant patch did not match ${patch.file}`)
+      throw Error(`Expected one unique nontrivial mutation in ${patch.file}`)
     }
-    writeFileSync(target, original.replace(patch.find, patch.replace))
+    writeFileSync(target, original.replace(patch.find, () => patch.replace))
   }
   const git = (...args) => execFileSync('git', ['-C', temp, ...args], { stdio: 'ignore' })
   git('init', '--quiet')
@@ -94,7 +95,7 @@ export function buildMallSnapshot(webRepoDir, patch = null) {
     rmSync(temp, { recursive: true, force: true })
     throw Error(`Missing node_modules in ${root}; run bun install first`)
   }
-  symlinkSync(nm, join(temp, 'node_modules'), 'dir')
+  symlinkSync(nm, join(temp, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir')
   const distDir = join(temp, 'dist')
   execFileSync('bun', ['run', 'vite', 'build', '--outDir', distDir, '--logLevel', 'error'], {
     cwd: temp,

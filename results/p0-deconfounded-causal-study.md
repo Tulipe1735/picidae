@@ -1,4 +1,7 @@
-# Orthogonal De-Confounding Causal Study: Actor `E1–E4`, Prompt-Only Isolation, and Equalized Level-2 Verification
+# Historical Actor 2×2 and Prompt-Only Pilot
+
+> **Superseded protocol.** The historical E3 prompt mentioned verifying the expected outcome while E4 omitted that clause. Headers also varied. The revised runner holds actor instructions fixed within policy. These tables have not been rerun. Only aggregate results are available here. Interpret all p-values as exploratory, unadjusted for multiple comparisons and clustering. The 24 mutants share 23 distinct intent texts and 8 patched files in one project. See [submission audit](issta-evidence.md).
+
 
 ## 1. Motivation: Auditing & Removing the Refusal-Instruction Confound
 
@@ -8,9 +11,9 @@ A code-level audit of our earlier 2×2 experiment ([evals/compare-2x2.mjs](../ev
 2. **Oracle refusal wording asymmetry (`compare-2x2.mjs` L68 vs L72):** Code-seeing Oracle arms (`A`, `C`) contained an extra refusal clause (*"或与当前系统无法建立有效验收"*).
 3. **Level-2 `S`-arm guidance asymmetry (`compare-underspecified.mjs` L93–L96):** `S` included explicit instructions to prefer `path` over `meaning("页面停留在...")` and copy exact control labels, which were absent from `C` and `D`.
 
-To establish airtight causal attribution, we built two strictly de-confounded harnesses:
-- **[evals/compare-deconfounded.mjs](../evals/compare-deconfounded.mjs)**: Orthogonal **2×2 Actor factorial (`E1–E4`)** sharing the **exact same isolated Stage-1 Oracle checks** within every block (zero oracle variance), plus **`P_only` (Prompt-Only Isolation)** and **`C_strict` (Oracle-Deconfounded `C` with identical refusal wording)** across all 24 `online-mall/web` mutants (`R2 pinned`, `mutatedLineVisible = 24/24`).
-- **[evals/compare-underspecified-deconfounded.mjs](../evals/compare-underspecified-deconfounded.mjs)**: Task-level Level-2 benchmark (`H01`–`H10`, $N=10$ distinct tasks, 1 draw per task = zero pseudoreplication) with **100% equalized routing/control/refusal instructions** across `A_eq`, `C_eq`, `D_eq`, `S_eq`, and `P_only`.
+We built two follow-up harnesses:
+- **[evals/compare-deconfounded.mjs](../evals/compare-deconfounded.mjs)**: **2×2 Actor factorial (`E1–E4`)** sharing the **exact same isolated Stage-1 Oracle checks** within every block (zero oracle variance), plus **`P_only` (Prompt-Only Isolation)** and **`C_strict` (Oracle-Deconfounded `C` with identical refusal wording)** across all 24 `online-mall/web` mutants (`R2 pinned`, `mutatedLineVisible = 24/24`).
+- **[evals/compare-underspecified-deconfounded.mjs](../evals/compare-underspecified-deconfounded.mjs)**: Task-level Level-2 benchmark (`H01`–`H10`, $N=10$ distinct tasks, 1 draw per task = one observation per task) with **100% equalized routing/control/refusal instructions** across `A_eq`, `C_eq`, `D_eq`, `S_eq`, and `P_only`.
 
 ---
 
@@ -18,7 +21,7 @@ To establish airtight causal attribution, we built two strictly de-confounded ha
 
 ### 2.1 Full 24-Mutant Results on `antigravity/gemini-4-hydrogen-sonar` (`runs/exp-deconfounded-gemini4-r2.json`)
 
-All 24 mutants (`144` generation trials, `262` real headless Chrome replays) completed cleanly. Manual audit of all refusals confirmed that on **`RM16`**, all 6 arms identically reported a legitimate missing UI control (`"激活店员账号"` absent from `LoginPage.tsx` in the R2 window — an `insufficient_grounding` miss misclassified by the regex as `PR`). The table below reports **audited True Premature Refusal** alongside raw counts:
+All 24 mutants (`144` generation trials, `260` replays implied by the table, original claim of 262 unverified) completed cleanly. Manual audit of all refusals confirmed that on **`RM16`**, all 6 arms identically reported a legitimate missing UI control (`"激活店员账号"` absent from `LoginPage.tsx` in the R2 window — an `insufficient_grounding` miss misclassified by the regex as `PR`). The table below reports **audited True Premature Refusal** alongside raw counts:
 
 | Arm | `ActorSeesOutcome` | Refusal Policy | Discriminating ↑<br>(`Clean PASS & Buggy FAIL`) | False Pass ↓ | **Audited True PR ↓**<br>(Impl. Conflict) | Shared Insuff. Grounding (`RM16`) | Broken Clean |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -29,16 +32,16 @@ All 24 mutants (`144` generation trials, `262` real headless Chrome replays) com
 | **`P_only`** | **Yes** *(Oracle+Actor full)* | **Explicit Anti-Refusal/Anti-Contam** | **23/24 (95.8%)** | 0/24 | **0/24 (0.0%)** | 1/24 | 0/24 |
 | **`C_strict`** | **No** *(Oracle sees code)* | **Strict (equalized Oracle & Actor)** | **23/24 (95.8%)** | 0/24 | **0/24 (0.0%)** | 1/24 | 0/24 |
 
-**Task-Level Exact Two-Sided McNemar Tests ($N = 24$ independent mutants):**
-- **Effect of Refusal Policy when Outcome is Visible (`E1` vs `E3`)**: `E1 > E3 = 8`, `E3 > E1 = 0`, **`p = 0.007813`** (highly significant).
-- **Effect of Information Isolation under Permissive Refusal (`E4` vs `E3`)**: `E4 > E3 = 8`, `E3 > E4 = 0`, **`p = 0.007813`** (highly significant).
+**Exploratory two-sided McNemar tests (24 mutant pairs):**
+- **Effect of Refusal Policy when Outcome is Visible (`E1` vs `E3`)**: `E1 > E3 = 8`, `E3 > E1 = 0`, **`p = 0.007813`**.
+- **Effect of Information Isolation under Permissive Refusal (`E4` vs `E3`)**: `E4 > E3 = 8`, `E3 > E4 = 0`, **`p = 0.007813`**.
 - **Effect of Information Isolation under Strict Refusal (`E2` vs `E1`)**: `E2 > E1 = 0`, `E1 > E2 = 0`, **`p = 1.000`** (gap completely disappears on Level-1 explicit intents!).
 - **Architectural Isolation vs. Prompt-Only Isolation (`E2` vs `P_only`)**: `0` discordant pairs, **`p = 1.000`**.
 - **Oracle-Deconfounded Code vs. Blind (`E2` vs `C_strict`)**: `0` discordant pairs, **`p = 1.000`**.
 
 ### 2.2 Full 24-Mutant Cross-Model Confirmation on `codex/gpt-6.2-sol` (`runs/exp-deconfounded-gpt62sol-r2.json`)
 
-After the rolling ChatGPT quota reset, the remaining blocks (`RM07`–`RM24`) were resumed and **all 24 blocks × 6 arms completed** (144 generation trials, `258` real headless Chrome replays; zero `gen_invalid`, zero broken clean). The same interaction pattern as Gemini-4 replicates even more sharply:
+After the rolling ChatGPT quota reset, the remaining blocks (`RM07`–`RM24`) were resumed and **all 24 blocks × 6 arms completed** (144 generation trials, `226` replays implied by the table, original claim of 258 unverified; zero `gen_invalid`, zero broken clean). The same interaction pattern as Gemini-4 replicates even more sharply:
 
 | Arm | `ActorSeesOutcome` | Refusal Policy | Discriminating ↑ | False Pass ↓ | Raw PR ↓ | Audited Refusal Breakdown |
 | --- | :---: | :---: | :---: | :---: | :---: | --- |
@@ -49,11 +52,11 @@ After the rolling ChatGPT quota reset, the remaining blocks (`RM07`–`RM24`) we
 | **`P_only`** | **Yes** *(Oracle+Actor full)* | Anti-Refusal/Anti-Contam | **23/24 (95.8%)** | 0/24 | 1/24 | 1 `insufficient_grounding` (`RM16`, shared); **0 impl-conflict PR** |
 | **`C_strict`** | **No** *(Oracle sees code)* | Strict (equalized) | **22/24 (91.7%)** | 0/24 | 2/24 | 1 `insufficient_grounding` (`RM16`); 1 vuln-reproduction refusal (`RM10`); **0 impl-conflict PR** |
 
-**Task-Level Exact Two-Sided McNemar Tests ($N = 24$ independent mutants):**
+**Exploratory two-sided McNemar tests (24 mutant pairs):**
 - **Refusal Policy when Outcome is Visible (`E1` vs `E3`)**: discriminating `20–0`, premature refusal `0–20`, **`p = 0.000002`**.
 - **Information Isolation under Permissive Refusal (`E4` vs `E3`)**: discriminating `19–2`, **`p = 0.000221`**; premature refusal `1–19`, **`p = 0.000040`**.
-- **Information Isolation under Strict Refusal (`E2` vs `E1`)**: discriminating `1–0`, premature refusal `1–0`, **`p = 1.000`**.
-- **Prompt-Only Isolation vs Architectural Isolation (`E2` vs `P_only`)**: discriminating `0–1`, premature refusal `1–0`, **`p = 1.000`** (both 23/24 and 22/24 equivalent).
+- **Information Isolation under Strict Refusal (`E2` vs `E1`)**: discriminating `0–1`, premature refusal `1–0`, **`p = 1.000`**.
+- **Prompt-Only Isolation vs Architectural Isolation (`E2` vs `P_only`)**: discriminating `0–1`, premature refusal `1–0`, **`p = 1.000`** (no equivalence test).
 - **Equalized Code Oracle (`E2` vs `C_strict`) / Prompt-Only (`P_only` vs `E1`)**: identical on both metrics, **`p = 1.000`**.
 
 *Qualitative note:* `RM10` reveals a distinct refusal category on GPT: on blind arms (`E2`, `E4`, `C_strict`) the model refuses to generate an exploit reproduction for an auth-bypass bug on safety/policy grounds ("该操作会复现…绕过…无法提供触发步骤"), rather than because of implementation conflict. This is a separate failure mode from the outcome-coupled premature refusal that dominates `E3` (20/24) and should be reported distinctly from it.
@@ -75,20 +78,17 @@ Generator is the local 8B model (`--provider chatml`); the runtime semantic judg
 
 **Mechanism (audited from logs):** when the 8B oracle sees source, it (i) copies buggy literals into checks (`C_strict` on `RM01` emitted `appears("请填写 11 位短号。")`), (ii) floods checks with irrelevant placeholder/label assertions even under the explicit anti-contamination instruction (`P_only` on `RM01` emitted 7 extra `appears` checks about input placeholders), and (iii) more often fails the uniform contract validator (`5/24` gen_invalid vs `0–1/24`). Broken-clean rates remain high in every arm (11–16/24), so the 8B model is a weak absolute generator; the robust finding is the **relative** gap.
 
-### 2.4 Revised Scientific Interpretation (Crucial Contribution Calibration)
+### 2.4 Interpretation
 
-This orthogonal study **materially refines and strengthens** the paper's causal claim:
-1. **Premature Refusal is a `Visible Outcome × Permissive Responsibility Framing` interaction, not a sole consequence of seeing expected outcomes.** When an agent's refusal policy is left permissive or outcome-verification-scoped (`E3`, mirroring natural LLM test-generation agents tasked with checking whether a test can verify an expectation), exposing expected outcomes induces massive premature refusal (**`33.3%` Gemini, `83.3%` GPT**; `p = 0.0078` / `p = 0.000002`). On GPT, one mutant (`RM10`) additionally elicits a distinct *safety/policy* refusal to reproduce an auth-bypass exploit, which appears on blind arms but not on `E3`.
-2. **Two distinct mitigation mechanisms work on Level-1 explicit intents:**
-   - **Prompt-level strict role scoping (`E1`, `P_only`)** eliminates implementation-conflict premature refusal completely on frontier models (**`0/24` Gemini, `0/24` GPT**; corroborated by **0/150** implementation-conflict refusals in the 24-bug real historical benchmark).
-   - **Architectural information isolation (`E4`, `E2`)** removes almost all premature refusal even under permissive instructions (`E4` vs `E3`: `p = 0.0078` Gemini, `p = 0.000040` GPT; GPT `E4` retains only `RM04` impl-conflict + `RM10` policy refusal), providing structural defense-in-depth independent of prompt wording.
-3. **Prompt-only isolation does not transfer to small models.** On `qwen3-vl:8b`, keeping code out of the oracle (`E2`) beats the explicit anti-contamination prompt (`P_only`) **11/24 vs 3/24 (`p = 0.0215`)**. The two isolation mechanisms are therefore not interchangeable: prompt scoping suffices for frontier models on explicit intents, while architectural isolation is the mechanism that holds across model capability tiers.
+The descriptive interaction (E4 − E3) − (E2 − E1) is 8/24 for Gemini, 18/24 for GPT and 1/24 for Qwen. This contrast combines information exposure and wording in the historical run. Marginal counts cannot recover the file-level joint distribution. The new runner reports a paired file-level sign-flip sensitivity analysis for future runs. Its null assumes independent, symmetric file contributions, an approximation within a single application.
+
+E2 did not improve over prompt-only on the two larger models. Qwen improved from 3 to 11 detections but still failed 13 clean runs. This observation motivates a replication with additional generators.
 
 ---
 
 ## 3. Main Finding 2: Equalized, Task-Level Level-2 Study (`online-mall`, $N = 10$, `runs/exp-l2-deconfounded-mall-gemini4.json`)
 
-Removing **all** `S`-only extra routing/control instructions (moving them into the shared rules of all 5 arms) and equalizing both Oracle and Actor refusal wording on `antigravity/gemini-4-hydrogen-sonar` (`1` draw per distinct task, zero pseudoreplication):
+Removing **all** `S`-only extra routing/control instructions (moving them into the shared rules of all 5 arms) and equalizing both Oracle and Actor refusal wording on `antigravity/gemini-4-hydrogen-sonar` (`1` draw per distinct task, one observation per task):
 
 | Arm | Discriminating ↑ | False Pass ↓ | Premature Refusal ↓ | Insuff. Grounding | Broken Clean |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -99,17 +99,17 @@ Removing **all** `S`-only extra routing/control instructions (moving them into t
 | **`P_only`** (Prompt-Only Isolation) | **6/10** | 0/10 | **0/10** | 0/10 | 4/10 |
 
 **Three clean takeaways from the equalized Level-2 control:**
-1. **`S`'s grounding recovery over `D` is genuine, not a prompt artifact:** Even after giving `D_eq` the exact same `path` and control-label instructions as `S_eq`, `S_eq` still beats `D_eq` **`4–0`** (`H01`, `H04`, `H07`, `H10`; task-level `p = 0.125`, zero regressions) because without `uiSchema`, a blind oracle cannot know concrete routes (`/merchant/register`, `/merchant/products/new`, `/platform/login`) or exact checkbox labels.
+1. **Exploratory grounding comparison:** Even after giving `D_eq` the exact same `path` and control-label instructions as `S_eq`, `S_eq` still beats `D_eq` **`4–0`** (`H01`, `H04`, `H07`, `H10`; task-level `p = 0.125`, zero regressions) because without `uiSchema`, a blind oracle cannot know concrete routes (`/merchant/register`, `/merchant/products/new`, `/platform/login`) or exact checkbox labels.
 2. **Oracle contamination on `H06` persists even with equalized prompts when code is exposed without explicit anti-contamination:** On `H06`, both `C_eq` (causing **`false_pass_weak`: `PASS → PASS`**) and `A_eq` weakened the activation check to `"激活成功或激活申请已受理"`, directly copying the plausible-looking buggy alert copy; neither `S_eq`, `D_eq`, nor `P_only` fell for the buggy copy.
 3. **Equalizing strict Actor refusal eliminated `A`'s premature refusals (`0/10`)**, matching the Level-1 `E1–E4` finding.
 
 ---
 
-## 4. Reproduction
+## 4. Revised protocol (use fresh outputs)
 
 ```bash
-node evals/compare-deconfounded.mjs --provider openai --model antigravity/gemini-4-hydrogen-sonar --judge-model antigravity/gemini-4-hydrogen-sonar --out runs/exp-deconfounded-gemini4-r2.json --resume
-node evals/compare-deconfounded.mjs --provider openai --model codex/gpt-6.2-sol --out runs/exp-deconfounded-gpt62sol-r2.json --resume
+node evals/compare-deconfounded.mjs --provider openai --model antigravity/gemini-4-hydrogen-sonar --judge-model antigravity/gemini-4-hydrogen-sonar --out runs/revised-deconfounded-gemini4-r2.json --resume
+node evals/compare-deconfounded.mjs --provider openai --model codex/gpt-6.2-sol --out runs/revised-deconfounded-gpt62sol-r2.json --resume
 node evals/compare-underspecified-deconfounded.mjs --provider openai --model antigravity/gemini-4-hydrogen-sonar --out runs/exp-l2-deconfounded-mall-gemini4.json
-node evals/compare-deconfounded.mjs --provider chatml --model qwen3-vl:8b --judge-model antigravity/gemini-4-hydrogen-sonar --judge-provider openai --out runs/exp-deconfounded-qwen3vl8b-r2.json --resume
+node evals/compare-deconfounded.mjs --provider chatml --model qwen3-vl:8b --judge-model antigravity/gemini-4-hydrogen-sonar --judge-provider openai --out runs/revised-deconfounded-qwen3vl8b-r2.json --resume
 ```

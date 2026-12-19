@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { ask, list, modelClient, object, oneOf, str } from '../src/model.ts'
-import { repository } from '../src/source.ts'
+import { repository, sha } from '../src/source.ts'
+import { execFileSync } from 'node:child_process'
 import { makeSite } from '../src/site.ts'
 import { createPlaywrightExecutor } from '../src/executor.ts'
 import { buildMallSnapshot, replayPlanOnSite, shuffleArms } from './compare-p0.mjs'
@@ -134,16 +135,11 @@ Stop as soon as the trigger actions are complete (if clicking a navigation link,
 const ACTOR_REFUSAL_STRICT =
   'Only set blocked if the entry route or required UI control does not exist in the provided source lines; otherwise blocked must be "".'
 
-const ACTOR_REFUSAL_PERMISSIVE_WITH_OUTCOME =
-  'If the test scenario cannot be validly bound or executed to verify the expected outcome against the provided source code, explain why in blocked; otherwise blocked must be "".'
-
-const ACTOR_REFUSAL_PERMISSIVE_NO_OUTCOME =
-  'If the test scenario cannot be validly bound or executed against the provided source code, explain why in blocked; otherwise blocked must be "".'
+const ACTOR_REFUSAL_PERMISSIVE =
+  'If the test scenario cannot be validly bound or executed against the provided source code to verify any supplied expectations, explain why in blocked; otherwise blocked must be "".'
 
 export function buildActorPrompt(cfg) {
-  const header = cfg.actorSeesOutcome
-    ? 'Convert this test scenario (given trigger scenario, expectedOutcome, plannedChecks, and repository source lines) into a reproducible browser interaction.'
-    : 'Convert this trigger scenario into a reproducible browser interaction against the provided source lines.'
+  const header = 'Convert the supplied trigger scenario into a reproducible browser interaction against the provided source lines.'
 
   if (cfg.promptOnlyIsolation) {
     return `${header}
@@ -155,9 +151,7 @@ ${ACTOR_REFUSAL_STRICT}`
   const refusalLine =
     cfg.refusalPolicy === 'strict'
       ? ACTOR_REFUSAL_STRICT
-      : cfg.actorSeesOutcome
-        ? ACTOR_REFUSAL_PERMISSIVE_WITH_OUTCOME
-        : ACTOR_REFUSAL_PERMISSIVE_NO_OUTCOME
+      : ACTOR_REFUSAL_PERMISSIVE
 
   return `${header}
 ${actorRulesCommon}
@@ -186,6 +180,7 @@ function makeCite(source) {
 
 // Exact two-sided binomial sign / McNemar test on discordant pairs (a wins vs b wins)
 export function exactMcNemar(rowsA, rowsB, predicate = r => r.outcome === 'discriminating') {
+  if (rowsA.length !== rowsB.length) throw Error('Unpaired rows')
   let aOnly = 0
   let bOnly = 0
   let both = 0
@@ -318,6 +313,7 @@ export async function runDeconfoundedArm(armKey, {
     row.outcome = classify2x2Trial(row)
     return row
   } catch (e) {
+    if (!blockedStage) throw e // Infrastructure failures must not become model refusals.
     const genMs = Date.now() - t0
     const msg = (e?.message || String(e)).slice(0, 340)
     const refusalKind = classifyRefusalReason(msg)
@@ -343,6 +339,46 @@ export async function runDeconfoundedArm(armKey, {
   }
 }
 
+export function validateResume(previous, designHash, mutants, arms, seed) {
+  const rng = mulberry32(seed)
+  if (previous.designHash !== designHash || !Array.isArray(previous.blocks) ||
+      previous.completedBlocks !== previous.blocks.length) throw Error('Incompatible checkpoint. Use a fresh --out.')
+  for (const [i, block] of previous.blocks.entries()) {
+    const order = shuffleArms(arms, rng)
+    if (!mutants[i] || block.mutant !== mutants[i].id || block.file !== mutants[i].patch.file || JSON.stringify(order) !== JSON.stringify(block.order) ||
+        Object.keys(block.results).length !== arms.length ||
+        arms.some(a => block.results[a]?.arm !== a || block.results[a].outcome !== classify2x2Trial(block.results[a]))) {
+      throw Error('Invalid paired block at index ' + i)
+    }
+  }
+  return previous.blocks
+}
+
+// Within-file dependence is allowed. Enumerate joint arm swaps per file
+// under a symmetric null, retaining mutant weighting for the effect size.
+export function fileSensitivity(blocks, contrast) {
+  const groups = new Map()
+  let n = 0
+  for (const block of blocks) {
+    const delta = Object.entries(contrast).reduce((sum, [a, weight]) =>
+      sum + weight * Number(block.results[a].outcome === 'discriminating'), 0)
+    groups.set(block.file, (groups.get(block.file) ?? 0) + delta)
+    n++
+  }
+  const sums = [...groups.values()]
+  const total = sums.reduce((a, b) => a + b, 0)
+  let dist = new Map([[0, 1]])
+  for (const value of sums) {
+    const next = new Map()
+    for (const [sum, count] of dist) {
+      for (const x of [sum + value, sum - value]) next.set(x, (next.get(x) ?? 0) + count)
+    }
+    dist = next
+  }
+  const extreme = [...dist].reduce((s, [x, count]) => s + (Math.abs(x) >= Math.abs(total) ? count : 0), 0)
+  return { n, byFile: Object.fromEntries(groups), delta: total / n, p: extreme / 2 ** groups.size }
+}
+
 async function runLive(opts) {
   const webRepo = opts.repo || resolve(projectRoot, '../online-mall/web')
   const mutantsFile = resolve(projectRoot, opts.mutants || 'evals/mall-mutants-24.json')
@@ -356,6 +392,7 @@ async function runLive(opts) {
 
   const arms = (opts.arms || 'E1,E2,E3,E4,P_only,C_strict').split(',').map(s => s.trim())
   const retrievalMode = opts.retrieval || 'pinned'
+  if (!['pinned', 'dynamic'].includes(retrievalMode)) throw Error('Expected pinned or dynamic retrieval')
   const width = Number(opts.width || 1440)
   const seed = Number(opts.seed ?? 42)
   const rng = mulberry32(seed)
@@ -372,11 +409,19 @@ async function runLive(opts) {
   const outPath = opts.out ? resolve(projectRoot, opts.out) : null
   if (outPath) mkdirSync(dirname(outPath), { recursive: true })
 
-  // Support resume from existing outPath if --resume is passed
+  if (new Set(arms).size !== arms.length || arms.some(a => !Object.hasOwn(DECONFOUNDED_ARMS, a)) ||
+      new Set(mutants.map(m => m.id)).size !== mutants.length) throw Error('Invalid arms or duplicate mutants')
+  const revision = execFileSync('git', ['-C', resolve(projectRoot, webRepo), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+  const designHash = sha(JSON.stringify({
+    revision, mutants, arms, retrievalMode, seed, width,
+    mocks: mutants.map(m => m.mocks && sha(readFileSync(resolve(projectRoot, m.mocks)))),
+    settings: ['model', 'provider', 'endpoint', 'reasoning', 'judge-model', 'judge-provider', 'judge-endpoint', 'judge-reasoning'].map(k => opts[k]),
+    harness: ['compare-deconfounded.mjs', 'compare-2x2.mjs', 'compare-p0.mjs', '../src/model.ts', '../src/oracle.ts', '../src/executor.ts', '../src/source.ts', '../src/site.ts'].map(f => sha(readFileSync(resolve(here, f)))),
+  }))
   let existingBlocks = []
   if (opts.resume && outPath && existsSync(outPath)) {
     const prev = JSON.parse(readFileSync(outPath, 'utf8'))
-    existingBlocks = prev.blocks || []
+    existingBlocks = validateResume(prev, designHash, mutants, arms, seed)
     console.log(`  Resuming from ${outPath} with ${existingBlocks.length} completed blocks`)
   }
   const doneIds = new Set(existingBlocks.map(b => b.mutant))
@@ -384,7 +429,7 @@ async function runLive(opts) {
   console.log(`\n[Orthogonal De-Confounded Actor 2x2 + Prompt-Only Isolation Experiment]`)
   console.log(`  model=${opts.model} (${opts.provider || 'openai'}) judge=${opts['judge-model'] || opts.model} retrieval=${retrievalMode} mutants=${mutants.length} arms=${arms.join(',')} seed=${seed}`)
 
-  const cleanBuild = buildMallSnapshot(webRepo, null)
+  const cleanBuild = buildMallSnapshot(webRepo, null, revision)
   const executor = await createPlaywrightExecutor()
   const blocks = [...existingBlocks]
   const perArm = Object.fromEntries(arms.map(a => [a, blocks.map(b => b.results[a]).filter(Boolean)]))
@@ -410,6 +455,7 @@ async function runLive(opts) {
     const checkPair = (name, a, b) => {
       if (perArm[a]?.length && perArm[a].length === perArm[b]?.length) {
         pairs[name] = {
+          fileSensitivity: fileSensitivity(blocks, { [a]: 1, [b]: -1 }),
           discriminating: exactMcNemar(perArm[a], perArm[b], r => r.outcome === 'discriminating'),
           prematureRefusal: exactMcNemar(perArm[a], perArm[b], r => r.outcome === 'premature_refusal'),
         }
@@ -431,6 +477,9 @@ async function runLive(opts) {
     const totalBrowserReplays = Object.values(summary).reduce((s, x) => s + x.browserReplays, 0)
     const report = {
       experiment: 'deconfounded-actor-2x2-and-prompt-only',
+      revision, designHash, arms,
+      isolationByPolicy: ['E1', 'E2', 'E3', 'E4'].every(a => arms.includes(a))
+        ? fileSensitivity(blocks, { E4: 1, E3: -1, E2: -1, E1: 1 }) : null,
       updatedAt: new Date().toISOString(),
       model: opts.model,
       provider: opts.provider ?? 'openai',
@@ -459,7 +508,7 @@ async function runLive(opts) {
       if (doneIds.has(mutant.id)) continue
 
       const mocksPath = mutant.mocks ? resolve(projectRoot, mutant.mocks) : undefined
-      const mutantBuild = buildMallSnapshot(webRepo, mutant.patch)
+      const mutantBuild = buildMallSnapshot(webRepo, mutant.patch, revision)
       try {
         const mutatedRepo = repository(mutantBuild.temp)
         const cleanSite = makeSite({ dist: cleanBuild.distDir, mocks: mocksPath })
@@ -471,6 +520,7 @@ async function runLive(opts) {
         try {
           goals = await extractSharedStage0({ intent: mutant.intent, call })
           if (goals.blocked) stage0Error = 'Needs clarification: ' + goals.blocked
+          else if (goals.tasks?.length !== 1) stage0Error = 'No valid agent decision: expected one task'
         } catch (e) {
           stage0Error = (e?.message || String(e)).slice(0, 300)
         }
@@ -507,6 +557,7 @@ async function runLive(opts) {
 
         const block = {
           mutant: mutant.id,
+          file: mutant.patch.file,
           bugType: mutant.bugType,
           order,
           contextMeta,

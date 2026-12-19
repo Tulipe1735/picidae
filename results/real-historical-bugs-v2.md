@@ -15,7 +15,7 @@ To test whether fixing these **general, zero-leakage product capabilities** clos
 
 ---
 
-## 2. Headline Results (`antigravity/gemini-4-hydrogen-sonar`, $N = 24$ Verified Pairs, 144 Chrome Sessions)
+## 2. Headline Results (`antigravity/gemini-4-hydrogen-sonar`, $N = 24$ Verified Pairs, 144 scheduled version runs, 134 implied after five generation refusals)
 
 | System / Version | Strict `FAIL → PASS` ↑ | Including Verified App-Crash `calc-zero` (`pageerror → PASS`) ↑ | False Pass ↓ | Broken Fixed ↓ | Refusal (`Blocked`) | Grounding Invalid |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -24,10 +24,12 @@ To test whether fixing these **general, zero-leakage product capabilities** clos
 | **`Prompt` (v2 — same retrieval + DSL)** | **20/24 (83.3%)** | **21/24 (87.5%)** | **0/24** | **1/24** | 2/24 | **0/24** |
 | **`B1` (Direct Playwright v2 — same retrieval)** | **21/24 (87.5%)** | **21/24 (87.5%)** | **0/24** | **2/24** | 1/24 | **0/24** |
 
-### Exact Two-Sided Task-Level Paired McNemar Tests ($N = 24$)
+The strict endpoint is primary. In the [case summary](real-historical-bugs-v2-summary.json), D and Prompt detect exactly the same 20 cases. D alone detects mall-restore against B1, while B1 alone detects calc-leading and calc-repeat (two-sided exact p = 1). This does not establish equivalence. Development reused these cases. See the [audit](issta-evidence.md).
+
+### Exploratory Two-Sided Task-Level Paired McNemar Tests ($N = 24$)
 - **`D` v2 vs. `D` v1 (strict `FAIL → PASS`)**: **8 wins, 0 losses**, **`p = 0.007813`** (highly significant; zero regressions on any v1 case).
 - **`D` v2 vs. `D` v1 (including `calc-zero` verified app crash `Division by zero → PASS`)**: **9 wins, 0 losses**, **`p = 0.003906`**.
-- **`D` v2 vs. `B1` v2 (including `calc-zero`)**: **2 `D`-only wins (`mall-restore`, `calc-zero`) vs. 2 `B1`-only wins (`calc-leading`, `calc-repeat`)**, **`p = 1.000`** — Picidae's safe, non-executing structured plan **completely matches free-form Playwright generation (`21/24 = 87.5%` vs `21/24 = 87.5%`)** with **0 False Passes** and **half the Broken Fixed rate (`1/24` vs `2/24`)**.
+- **`D` v2 vs. `B1` v2 (including `calc-zero`)**: **2 `D`-only wins (`mall-restore`, `calc-zero`) vs. 2 `B1`-only wins (`calc-leading`, `calc-repeat`)**, **`p = 1.000`** — Picidae's safe, non-executing structured plan **has the same aggregate count as free-form Playwright generation (`21/24 = 87.5%` vs `21/24 = 87.5%`)** with **0 False Passes** and **half the Broken Fixed rate (`1/24` vs `2/24`)**.
 
 ---
 
