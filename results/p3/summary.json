@@ -1,0 +1,3112 @@
+{
+  "web": {
+    "browser": "143.0.7499.40",
+    "runs": 88,
+    "audit": [
+      {
+        "id": "zero0",
+        "trigger": "打开 Calculator 计算器",
+        "outcome": "结果应该显示“72”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "72"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "zero6",
+        "trigger": "在 Calculator 计算器页面依次点击 0、0、7、2",
+        "outcome": "我希望结果显示“72”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "72"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "del11",
+        "trigger": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+        "outcome": "显示区应该显示“81”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "81"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "pt2",
+        "trigger": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+        "outcome": "结果应该显示“0.3”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "0.3"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "pt13",
+        "trigger": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+        "outcome": "显示区应该显示“2.35”。",
+        "overlap": true,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "2.35"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "pt17",
+        "trigger": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+        "outcome": "表达式应该显示“2.35”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "2.35"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "dv4",
+        "trigger": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+        "outcome": "结果应该显示“4”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "4"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "dv5",
+        "trigger": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2",
+        "outcome": "显示区应该显示“72”",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "72"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "dv6",
+        "trigger": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+        "outcome": "计算结果应该显示“72”。",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "72"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "n1",
+        "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+        "outcome": "显示区应该显示“23”",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "23"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "n2",
+        "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+        "outcome": "显示区应该显示“23”",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "23"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "n3",
+        "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+        "outcome": "显示区应该显示“23”",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "23"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "n4",
+        "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+        "outcome": "显示区应该显示“23”",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "23"
+          }
+        ],
+        "pilotBlocked": true
+      },
+      {
+        "id": "n5",
+        "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+        "outcome": "显示区应该显示“23”",
+        "overlap": false,
+        "firstSourceEqual": true,
+        "check": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "23"
+          }
+        ],
+        "pilotBlocked": true
+      }
+    ],
+    "metrics": {
+      "defect/D/global": {
+        "falseFail": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "blocked": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "matching": {
+          "k": 5,
+          "n": 9,
+          "p": 0.5555555555555556,
+          "ci95": [
+            0.266651293495499,
+            0.8112214789023309
+          ]
+        },
+        "intact": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "strict": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "verified": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "falsePass": {
+          "k": 1,
+          "n": 9,
+          "p": 0.1111111111111111,
+          "ci95": [
+            0.019890887638545657,
+            0.43499970557664625
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "sent": 192,
+        "received": 0
+      },
+      "defect/D/directed": {
+        "falseFail": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "blocked": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "matching": {
+          "k": 5,
+          "n": 9,
+          "p": 0.5555555555555556,
+          "ci95": [
+            0.266651293495499,
+            0.8112214789023309
+          ]
+        },
+        "intact": {
+          "k": 7,
+          "n": 9,
+          "p": 0.7777777777777778,
+          "ci95": [
+            0.45258896910699736,
+            0.9367748928821513
+          ]
+        },
+        "strict": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "verified": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "falsePass": {
+          "k": 1,
+          "n": 9,
+          "p": 0.1111111111111111,
+          "ci95": [
+            0.019890887638545657,
+            0.43499970557664625
+          ]
+        },
+        "joint": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "sent": 192,
+        "received": 192
+      },
+      "defect/V/global": {
+        "falseFail": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "blocked": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "matching": {
+          "k": 5,
+          "n": 9,
+          "p": 0.5555555555555556,
+          "ci95": [
+            0.266651293495499,
+            0.8112214789023309
+          ]
+        },
+        "intact": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "strict": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "verified": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "falsePass": {
+          "k": 1,
+          "n": 9,
+          "p": 0.1111111111111111,
+          "ci95": [
+            0.019890887638545657,
+            0.43499970557664625
+          ]
+        },
+        "joint": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "sent": 222,
+        "received": 0
+      },
+      "defect/V/directed": {
+        "falseFail": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "blocked": {
+          "k": 2,
+          "n": 9,
+          "p": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 9,
+          "p": 0,
+          "ci95": [
+            0,
+            0.2991450484195325
+          ]
+        },
+        "matching": {
+          "k": 5,
+          "n": 9,
+          "p": 0.5555555555555556,
+          "ci95": [
+            0.266651293495499,
+            0.8112214789023309
+          ]
+        },
+        "intact": {
+          "k": 7,
+          "n": 9,
+          "p": 0.7777777777777778,
+          "ci95": [
+            0.45258896910699736,
+            0.9367748928821513
+          ]
+        },
+        "strict": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "verified": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "falsePass": {
+          "k": 1,
+          "n": 9,
+          "p": 0.1111111111111111,
+          "ci95": [
+            0.019890887638545657,
+            0.43499970557664625
+          ]
+        },
+        "joint": {
+          "k": 4,
+          "n": 9,
+          "p": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766918,
+            0.733348706504501
+          ]
+        },
+        "sent": 222,
+        "received": 222
+      },
+      "negative/V/global": {
+        "falseFail": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "blocked": {
+          "k": 1,
+          "n": 5,
+          "p": 0.2,
+          "ci95": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "matching": {
+          "k": 4,
+          "n": 5,
+          "p": 0.8,
+          "ci95": [
+            0.3755346297625348,
+            0.9637758913675682
+          ]
+        },
+        "intact": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "sent": 48,
+        "received": 0
+      },
+      "negative/V/directed": {
+        "falseFail": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "blocked": {
+          "k": 1,
+          "n": 5,
+          "p": 0.2,
+          "ci95": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "matching": {
+          "k": 4,
+          "n": 5,
+          "p": 0.8,
+          "ci95": [
+            0.3755346297625348,
+            0.9637758913675682
+          ]
+        },
+        "intact": {
+          "k": 4,
+          "n": 5,
+          "p": 0.8,
+          "ci95": [
+            0.3755346297625348,
+            0.9637758913675682
+          ]
+        },
+        "sent": 48,
+        "received": 48
+      },
+      "negative/D/global": {
+        "falseFail": {
+          "k": 1,
+          "n": 5,
+          "p": 0.2,
+          "ci95": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "blocked": {
+          "k": 1,
+          "n": 5,
+          "p": 0.2,
+          "ci95": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "matching": {
+          "k": 3,
+          "n": 5,
+          "p": 0.6,
+          "ci95": [
+            0.23072428127601946,
+            0.8823792257673482
+          ]
+        },
+        "intact": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "sent": 48,
+        "received": 0
+      },
+      "negative/D/directed": {
+        "falseFail": {
+          "k": 1,
+          "n": 5,
+          "p": 0.2,
+          "ci95": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "blocked": {
+          "k": 1,
+          "n": 5,
+          "p": 0.2,
+          "ci95": [
+            0.03622410863243164,
+            0.6244653702374652
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "ci95": [
+            0,
+            0.43448246478316127
+          ]
+        },
+        "matching": {
+          "k": 3,
+          "n": 5,
+          "p": 0.6,
+          "ci95": [
+            0.23072428127601946,
+            0.8823792257673482
+          ]
+        },
+        "intact": {
+          "k": 4,
+          "n": 5,
+          "p": 0.8,
+          "ci95": [
+            0.3755346297625348,
+            0.9637758913675682
+          ]
+        },
+        "sent": 48,
+        "received": 48
+      }
+    },
+    "comparisons": {
+      "strict": {
+        "D": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 4,
+          "neither": 5,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "V": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 4,
+          "neither": 5,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "DvsV": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 4,
+          "neither": 5,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "interaction": 0
+      },
+      "joint": {
+        "D": {
+          "aOnly": 4,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 5,
+          "p": 0.125,
+          "riskDifference": 0.4444444444444444
+        },
+        "V": {
+          "aOnly": 4,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 5,
+          "p": 0.125,
+          "riskDifference": 0.4444444444444444
+        },
+        "DvsV": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 4,
+          "neither": 5,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "interaction": 0
+      },
+      "intact": {
+        "D": {
+          "aOnly": 7,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 2,
+          "p": 0.015625,
+          "riskDifference": 0.7777777777777778
+        },
+        "V": {
+          "aOnly": 7,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 2,
+          "p": 0.015625,
+          "riskDifference": 0.7777777777777778
+        },
+        "DvsV": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 7,
+          "neither": 2,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "interaction": 0
+      },
+      "falsePass": {
+        "D": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 1,
+          "neither": 8,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "V": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 1,
+          "neither": 8,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "DvsV": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 1,
+          "neither": 8,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "interaction": 0
+      },
+      "falseFail": {
+        "D": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 2,
+          "neither": 7,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "V": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 2,
+          "neither": 7,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "DvsV": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 2,
+          "neither": 7,
+          "p": 1,
+          "riskDifference": 0
+        },
+        "interaction": 0
+      },
+      "negativeFalseFail": {
+        "aOnly": 1,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 1,
+        "riskDifference": 0.2
+      }
+    },
+    "byClass": {
+      "leadingZeros": {
+        "ids": [
+          "zero0",
+          "zero6"
+        ],
+        "D": {
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "ci95": [
+            0,
+            0.6576197724933345
+          ]
+        },
+        "V": {
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "ci95": [
+            0,
+            0.6576197724933345
+          ]
+        }
+      },
+      "delete": {
+        "ids": [
+          "del11"
+        ],
+        "D": {
+          "k": 1,
+          "n": 1,
+          "p": 1,
+          "ci95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        },
+        "V": {
+          "k": 1,
+          "n": 1,
+          "p": 1,
+          "ci95": [
+            0.20654931437724644,
+            0.9999999999999999
+          ]
+        }
+      },
+      "precision": {
+        "ids": [
+          "pt2"
+        ],
+        "D": {
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "ci95": [
+            0,
+            0.7934506856227534
+          ]
+        },
+        "V": {
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "ci95": [
+            0,
+            0.7934506856227534
+          ]
+        }
+      },
+      "decimal": {
+        "ids": [
+          "pt13",
+          "pt17"
+        ],
+        "D": {
+          "k": 1,
+          "n": 2,
+          "p": 0.5,
+          "ci95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        },
+        "V": {
+          "k": 1,
+          "n": 2,
+          "p": 0.5,
+          "ci95": [
+            0.09453120573423457,
+            0.9054687942657654
+          ]
+        }
+      },
+      "division": {
+        "ids": [
+          "dv4",
+          "dv5",
+          "dv6"
+        ],
+        "D": {
+          "k": 2,
+          "n": 3,
+          "p": 0.6666666666666666,
+          "ci95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        },
+        "V": {
+          "k": 2,
+          "n": 3,
+          "p": 0.6666666666666666,
+          "ci95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ]
+        }
+      }
+    },
+    "groups": {
+      "defect/D/global": [
+        {
+          "id": "zero0",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": false,
+          "joint": false,
+          "sent": 6,
+          "received": 0
+        },
+        {
+          "id": "zero6",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": true,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 24,
+          "received": 0
+        },
+        {
+          "id": "del11",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 24,
+          "received": 0
+        },
+        {
+          "id": "pt2",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": false,
+          "joint": false,
+          "sent": 42,
+          "received": 0
+        },
+        {
+          "id": "pt13",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "pt17",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 30,
+          "received": 0
+        },
+        {
+          "id": "dv4",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 24,
+          "received": 0
+        },
+        {
+          "id": "dv5",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: num8. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "dv6",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 42,
+          "received": 0
+        }
+      ],
+      "defect/D/directed": [
+        {
+          "id": "zero0",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": true,
+          "joint": false,
+          "sent": 6,
+          "received": 6
+        },
+        {
+          "id": "zero6",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": true,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 24,
+          "received": 24
+        },
+        {
+          "id": "del11",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 24,
+          "received": 24
+        },
+        {
+          "id": "pt2",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": true,
+          "joint": false,
+          "sent": 42,
+          "received": 42
+        },
+        {
+          "id": "pt13",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "pt17",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 30,
+          "received": 30
+        },
+        {
+          "id": "dv4",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 24,
+          "received": 24
+        },
+        {
+          "id": "dv5",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: num8. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "dv6",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 42,
+          "received": 42
+        }
+      ],
+      "defect/V/global": [
+        {
+          "id": "zero0",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": false,
+          "joint": false,
+          "sent": 30,
+          "received": 0
+        },
+        {
+          "id": "zero6",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": true,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 24,
+          "received": 0
+        },
+        {
+          "id": "del11",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 24,
+          "received": 0
+        },
+        {
+          "id": "pt2",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": false,
+          "joint": false,
+          "sent": 48,
+          "received": 0
+        },
+        {
+          "id": "pt13",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "pt17",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 30,
+          "received": 0
+        },
+        {
+          "id": "dv4",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 24,
+          "received": 0
+        },
+        {
+          "id": "dv5",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: num8. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "dv6",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 42,
+          "received": 0
+        }
+      ],
+      "defect/V/directed": [
+        {
+          "id": "zero0",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": true,
+          "joint": false,
+          "sent": 30,
+          "received": 30
+        },
+        {
+          "id": "zero6",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": true,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 24,
+          "received": 24
+        },
+        {
+          "id": "del11",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 24,
+          "received": 24
+        },
+        {
+          "id": "pt2",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": true,
+          "joint": false,
+          "sent": 48,
+          "received": 48
+        },
+        {
+          "id": "pt13",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "pt17",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 30,
+          "received": 30
+        },
+        {
+          "id": "dv4",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 24,
+          "received": 24
+        },
+        {
+          "id": "dv5",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: num8. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "dv6",
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "strict": true,
+          "verified": true,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": true,
+          "sent": 42,
+          "received": 42
+        }
+      ],
+      "negative/V/global": [
+        {
+          "id": "n1",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        },
+        {
+          "id": "n2",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        },
+        {
+          "id": "n3",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        },
+        {
+          "id": "n4",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "n5",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        }
+      ],
+      "negative/V/directed": [
+        {
+          "id": "n1",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        },
+        {
+          "id": "n2",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        },
+        {
+          "id": "n3",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        },
+        {
+          "id": "n4",
+          "blocked": true,
+          "reason": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "n5",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        }
+      ],
+      "negative/D/global": [
+        {
+          "id": "n1",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        },
+        {
+          "id": "n2",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        },
+        {
+          "id": "n3",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        },
+        {
+          "id": "n4",
+          "blocked": true,
+          "reason": "Cannot bind: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "n5",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": false,
+          "joint": false,
+          "sent": 12,
+          "received": 0
+        }
+      ],
+      "negative/D/directed": [
+        {
+          "id": "n1",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        },
+        {
+          "id": "n2",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        },
+        {
+          "id": "n3",
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": true,
+          "blocked": false,
+          "uncertain": false,
+          "matching": false,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        },
+        {
+          "id": "n4",
+          "blocked": true,
+          "reason": "Cannot bind: Not found in code: 2. Copy an exact path, control text or #id."
+        },
+        {
+          "id": "n5",
+          "parent": "PASS",
+          "fixed": "PASS",
+          "strict": false,
+          "verified": false,
+          "falsePass": false,
+          "falseFail": false,
+          "blocked": false,
+          "uncertain": false,
+          "matching": true,
+          "intact": true,
+          "joint": false,
+          "sent": 12,
+          "received": 12
+        }
+      ]
+    }
+  },
+  "windows": {
+    "Full": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            49,
+            44
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            649,
+            651
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            643,
+            657
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            592,
+            640
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            903,
+            934
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            321,
+            322
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            645,
+            605
+          ]
+        }
+      },
+      "totals": {
+        "complete": 12,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 0,
+        "uncertain": 10,
+        "calls": 12,
+        "stale": 2,
+        "detected": 6
+      }
+    },
+    "noTiered": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            331,
+            332
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            594,
+            615
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            645,
+            586
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            583,
+            644
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            881,
+            934
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            303,
+            299
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            611,
+            607
+          ]
+        }
+      },
+      "totals": {
+        "complete": 12,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 0,
+        "uncertain": 10,
+        "calls": 14,
+        "stale": 2,
+        "detected": 6
+      }
+    },
+    "noGuard": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            47,
+            44
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            616,
+            639
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            666,
+            604
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            594,
+            639
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            898,
+            923
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 2,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            638,
+            633
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            596,
+            601
+          ]
+        }
+      },
+      "totals": {
+        "complete": 12,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 0,
+        "uncertain": 10,
+        "calls": 12,
+        "stale": 2,
+        "detected": 6
+      }
+    },
+    "noStale": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            44,
+            43
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            650,
+            634
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            599,
+            651
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            618,
+            595
+          ]
+        },
+        "edit/move": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 2,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            663,
+            643
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            307,
+            321
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            596,
+            663
+          ]
+        }
+      },
+      "totals": {
+        "complete": 10,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 2,
+        "blocked": 0,
+        "uncertain": 10,
+        "calls": 10,
+        "stale": 0,
+        "detected": 5
+      }
+    },
+    "noTargeting": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            45,
+            44
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            619,
+            641
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            600,
+            666
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            600,
+            599
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            955,
+            957
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            321,
+            321
+          ]
+        },
+        "edit/overlap": {
+          "complete": 0,
+          "preserved": 0,
+          "inputLoss": 0,
+          "bad": 2,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            602,
+            635
+          ]
+        }
+      },
+      "totals": {
+        "complete": 10,
+        "preserved": 10,
+        "inputLoss": 0,
+        "bad": 2,
+        "blocked": 0,
+        "uncertain": 10,
+        "calls": 12,
+        "stale": 2,
+        "detected": 5
+      }
+    }
+  },
+  "feedback": {
+    "Full": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            44,
+            43
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            498,
+            502
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            489,
+            492
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            497,
+            491
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            799,
+            799
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            319,
+            312
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            497,
+            494
+          ]
+        }
+      },
+      "totals": {
+        "complete": 12,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 0,
+        "uncertain": 0,
+        "calls": 12,
+        "stale": 2,
+        "detected": 6
+      }
+    },
+    "noTiered": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            323,
+            325
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            483,
+            497
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            496,
+            467
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            476,
+            469
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            749,
+            755
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            286,
+            289
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            474,
+            485
+          ]
+        }
+      },
+      "totals": {
+        "complete": 12,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 0,
+        "uncertain": 0,
+        "calls": 14,
+        "stale": 2,
+        "detected": 6
+      }
+    },
+    "noGuard": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            44,
+            43
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            522,
+            483
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            496,
+            474
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            504,
+            489
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            774,
+            790
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 2,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            474,
+            484
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            485,
+            474
+          ]
+        }
+      },
+      "totals": {
+        "complete": 12,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 0,
+        "uncertain": 0,
+        "calls": 12,
+        "stale": 2,
+        "detected": 6
+      }
+    },
+    "noStale": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            43,
+            47
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            486,
+            503
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            503,
+            492
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            479,
+            508
+          ]
+        },
+        "edit/move": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 2,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            660,
+            629
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            321,
+            323
+          ]
+        },
+        "edit/overlap": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            504,
+            482
+          ]
+        }
+      },
+      "totals": {
+        "complete": 10,
+        "preserved": 12,
+        "inputLoss": 0,
+        "bad": 2,
+        "blocked": 0,
+        "uncertain": 2,
+        "calls": 10,
+        "stale": 0,
+        "detected": 5
+      }
+    },
+    "noTargeting": {
+      "pairs": {
+        "typing/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 0,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            47,
+            48
+          ]
+        },
+        "mouse/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            510,
+            488
+          ]
+        },
+        "switch/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            495,
+            504
+          ]
+        },
+        "edit/normal": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": true,
+          "elapsed": [
+            485,
+            498
+          ]
+        },
+        "edit/move": {
+          "complete": 2,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 0,
+          "uncertain": 0,
+          "calls": 4,
+          "stale": 2,
+          "detected": true,
+          "elapsed": [
+            777,
+            773
+          ]
+        },
+        "edit/take": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            317,
+            309
+          ]
+        },
+        "edit/overlap": {
+          "complete": 0,
+          "preserved": 0,
+          "inputLoss": 0,
+          "bad": 2,
+          "blocked": 0,
+          "uncertain": 2,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            589,
+            609
+          ]
+        }
+      },
+      "totals": {
+        "complete": 10,
+        "preserved": 10,
+        "inputLoss": 0,
+        "bad": 2,
+        "blocked": 0,
+        "uncertain": 2,
+        "calls": 12,
+        "stale": 2,
+        "detected": 5
+      }
+    }
+  },
+  "terra": {
+    "Full": {
+      "pairs": {
+        "mouse/normal": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            67,
+            53
+          ]
+        },
+        "switch/normal": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            46,
+            59
+          ]
+        },
+        "edit/normal": {
+          "complete": 0,
+          "preserved": 2,
+          "inputLoss": 0,
+          "bad": 0,
+          "blocked": 2,
+          "uncertain": 0,
+          "calls": 2,
+          "stale": 0,
+          "detected": false,
+          "elapsed": [
+            46,
+            50
+          ]
+        }
+      },
+      "totals": {
+        "complete": 0,
+        "preserved": 6,
+        "inputLoss": 0,
+        "bad": 0,
+        "blocked": 6,
+        "uncertain": 0,
+        "calls": 6,
+        "stale": 0,
+        "detected": 0
+      }
+    }
+  },
+  "concurrent": [
+    {
+      "activity": "typing",
+      "actions": 10,
+      "overlapped": 6,
+      "ticks": 8,
+      "moves": 0,
+      "switches": 0,
+      "complete": 2,
+      "preserved": 2
+    },
+    {
+      "activity": "mouse",
+      "actions": 10,
+      "overlapped": 10,
+      "ticks": 194,
+      "moves": 194,
+      "switches": 0,
+      "complete": 2,
+      "preserved": 2
+    },
+    {
+      "activity": "switch",
+      "actions": 10,
+      "overlapped": 10,
+      "ticks": 195,
+      "moves": 0,
+      "switches": 64,
+      "complete": 2,
+      "preserved": 2
+    },
+    {
+      "activity": "edit",
+      "actions": 10,
+      "overlapped": 10,
+      "ticks": 197,
+      "moves": 197,
+      "switches": 64,
+      "complete": 2,
+      "preserved": 2
+    }
+  ]
+}

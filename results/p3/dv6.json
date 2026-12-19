@@ -1,0 +1,417 @@
+{
+  "id": "dv6",
+  "revision": "ed4884b3235d813cdefabd8d5b51a90618f2691e",
+  "snapshot": "58b26c8ea4144d8afbe7e282544184e1ca76b4b623024f7eae23fe09dc976610",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =，计算结果应该显示“72”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "c55a4ad10b858adb3c84b129536992b4bb95ec0eaf851d980e5bafa7a5659b4f",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 388,
+      "output": 61,
+      "answer": "{\"tasks\":[{\"trigger\":\"打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =\",\"outcome\":\"计算结果应该显示“72”。\"}],\"keywords\":[\"Calculator\",\"calculator\",\"calculator page\",\"calculator app\",\"calculator module\",\"compute\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+            "outcome": "计算结果应该显示“72”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "calculator",
+          "calculator page",
+          "calculator app",
+          "calculator module",
+          "compute"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "9842a87110a1ef28b22cf76895066825020abe359ef3a93bcb81eb7f4453da19",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 499,
+      "output": 34,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"计算结果应该显示“72”\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "19cace066d67594e287953e1c3ad818c7f760da048f32843be7d89fa7f36b9aa",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 537,
+      "output": 29,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"72\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "calculator",
+          "calculator page",
+          "calculator app",
+          "calculator module",
+          "compute"
+        ],
+        "matches": [
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "b622686de8e1687ebc7f2fdf15425e10daf34038b8bec9c809d55d66519c2c2a",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "e3f315266e1b4c6dc4b8c3e3b18c49d7721ab656f226c9f6a82379ba01ad2f6a",
+      "input": 990,
+      "output": 87,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"divide\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"add\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"equal\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "8",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "divide",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "0",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "add",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "7",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "equal",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+            "outcome": "计算结果应该显示“72”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "calculator",
+          "calculator page",
+          "calculator app",
+          "calculator module",
+          "compute"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "calculator",
+          "calculator page",
+          "calculator app",
+          "calculator module",
+          "compute"
+        ],
+        "matches": [
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "9b98b5ee336d116d9a2ac17736696ded6b7f079f0683d6dca402c753c7af80e9",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "e3f315266e1b4c6dc4b8c3e3b18c49d7721ab656f226c9f6a82379ba01ad2f6a",
+      "input": 1019,
+      "output": 87,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"divide\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"add\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"equal\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "8",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "divide",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "0",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "add",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "7",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "equal",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "D": {
+      "version": 1,
+      "intent": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =，计算结果应该显示“72”。",
+      "revision": "ed4884b3235d813cdefabd8d5b51a90618f2691e",
+      "snapshot": "58b26c8ea4144d8afbe7e282544184e1ca76b4b623024f7eae23fe09dc976610",
+      "cases": [
+        {
+          "trigger": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+          "outcome": "计算结果应该显示“72”。",
+          "scenario": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "8",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "divide",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "0",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "add",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "7",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "equal",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:22",
+            "index.html:18",
+            "index.html:5",
+            "index.html:36",
+            "index.html:21",
+            "index.html:20",
+            "index.html:41"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "version": 1,
+      "intent": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =，计算结果应该显示“72”。",
+      "revision": "ed4884b3235d813cdefabd8d5b51a90618f2691e",
+      "snapshot": "58b26c8ea4144d8afbe7e282544184e1ca76b4b623024f7eae23fe09dc976610",
+      "cases": [
+        {
+          "trigger": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+          "outcome": "计算结果应该显示“72”。",
+          "scenario": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "8",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "divide",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "0",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "add",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "7",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "equal",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:22",
+            "index.html:18",
+            "index.html:5",
+            "index.html:36",
+            "index.html:21",
+            "index.html:20",
+            "index.html:41"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "6b314507fe466a89bf95e01d4c8006f4424224a2ef247e095cdf0ea962fa79fd"
+}

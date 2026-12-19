@@ -1,0 +1,47 @@
+{
+  "id": "n1",
+  "revision": "2fc28755ae5ba7373fe565ef5f0f93427013dcc1",
+  "snapshot": "1df60e7b0176903104494c97c12ec5ea3181cceca82ef630f008bbf99d152efd",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 计算器页面先点击 2 再点击 3，显示区应该显示“23”。",
+  "order": [
+    "V",
+    "D"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "45096b6caee6a47c4dcbdeee59b500fbf093643132b486c2a93550763fff9e63",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 301,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"number\", \"click\", \"page\", \"input\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "791f6b6cf09515914a5b73d3c15b85212cfbae318e4a17d33598ea8cdbcf3247",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 311,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"number\", \"click\", \"page\", \"input\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "dcf36bbf971f23e9d6f246279011fe7e810faeadb4603781fafb2a4090404a20"
+}

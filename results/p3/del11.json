@@ -1,0 +1,353 @@
+{
+  "id": "del11",
+  "revision": "31cd854dc7318b5dc032c78b5cb7068ba810693a",
+  "snapshot": "4ec3c8d8328a2f87d54eb22c2f9945fd6c447f95a56498334d6f159eb23fed26",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL，显示区应该显示“81”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "b55a90e7d17d915d6ee4f792ca2e03a4376a440d9aa801bf0b518f7aff45ee98",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 383,
+      "output": 55,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Calculator 计算器依次点击 8、1、5，再点击 DEL\",\"outcome\":\"显示区应该显示“81”。\"}],\"keywords\":[\"Calculator\",\"计算\",\"点击\",\"DEL\",\"显示区\",\"81\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+            "outcome": "显示区应该显示“81”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "点击",
+          "DEL",
+          "显示区",
+          "81"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "2c7545018b8d720fb8d1029dbcd80ac83edfc4dd5495947013d9fc46e7b1121c",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 499,
+      "output": 34,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"显示区应该显示“81”\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "4b1ea86f147558014a76b533d0b559c40c26faea1120a01f8de9eb13aa18134a",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 537,
+      "output": 29,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"81\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "81"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "点击",
+          "DEL",
+          "显示区",
+          "81"
+        ],
+        "matches": [
+          "index.html",
+          "script.js"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "a16cdacd88d73cf82e9720ec1e67bb19ed5d1416a3ca8dd7b83addd54ee366ea",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "a416ba5d98e05678d80418685387b35788c1d0163a9951e15a6042016051437c",
+      "input": 751,
+      "output": 54,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"1\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"DEL\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "8",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "1",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "5",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "DEL",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+            "outcome": "显示区应该显示“81”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "点击",
+          "DEL",
+          "显示区",
+          "81"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "81"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "点击",
+          "DEL",
+          "显示区",
+          "81"
+        ],
+        "matches": [
+          "index.html",
+          "script.js"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "d8fef9a12cfc3cd191fcd5632edef06d53557e37f4cd61a90cfe04e56cbbae61",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "a416ba5d98e05678d80418685387b35788c1d0163a9951e15a6042016051437c",
+      "input": 780,
+      "output": 54,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"1\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"DEL\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "8",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "1",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "5",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "DEL",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "D": {
+      "version": 1,
+      "intent": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL，显示区应该显示“81”。",
+      "revision": "31cd854dc7318b5dc032c78b5cb7068ba810693a",
+      "snapshot": "4ec3c8d8328a2f87d54eb22c2f9945fd6c447f95a56498334d6f159eb23fed26",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+          "outcome": "显示区应该显示“81”。",
+          "scenario": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "81"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "8",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "1",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "5",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "DEL",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:20",
+            "index.html:5",
+            "index.html:26",
+            "index.html:15"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "version": 1,
+      "intent": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL，显示区应该显示“81”。",
+      "revision": "31cd854dc7318b5dc032c78b5cb7068ba810693a",
+      "snapshot": "4ec3c8d8328a2f87d54eb22c2f9945fd6c447f95a56498334d6f159eb23fed26",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+          "outcome": "显示区应该显示“81”。",
+          "scenario": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "81"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "8",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "1",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "5",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "DEL",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:20",
+            "index.html:5",
+            "index.html:26",
+            "index.html:15"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "8e66f6e715878fa52c7bb75395cd065cc19a490d9aa730ab70d8dca351c9bcc0"
+}

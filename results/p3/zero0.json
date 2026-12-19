@@ -1,0 +1,327 @@
+{
+  "id": "zero0",
+  "revision": "60ebb93d23647613b06f5de883400ec2e2a05846",
+  "snapshot": "8ae6a1461a333ac4c22375ace1c39acaeda1b23f8205d20ffd1a49ab980ddd22",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "打开 Calculator 计算器，依次点击 0、0、7、2 和 =，结果应该显示“72”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "a82bc41ebc91da73dc7e6e36703a8ed208843828cbc376243cd2e46a5eae833b",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 383,
+      "output": 39,
+      "answer": "{\"tasks\":[{\"trigger\":\"打开 Calculator 计算器\",\"outcome\":\"结果应该显示“72”。\"}],\"keywords\":[\"Calculator\",\"calculator\",\"Calculator 页面\",\"计算\",\"计算器\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "打开 Calculator 计算器",
+            "outcome": "结果应该显示“72”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "calculator",
+          "Calculator 页面",
+          "计算",
+          "计算器"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "bb5dfc344876a25b11d35f371b302e30bd31126f5ddd81f9a97e2d7b2ce959e2",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 498,
+      "output": 33,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"结果应该显示“72”\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "8cc6a9022590796408fd2ea1146367eef2148e6190f3559ee599d8690112aecb",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 536,
+      "output": 29,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"72\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "打开 Calculator 计算器",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "calculator",
+          "Calculator 页面",
+          "计算",
+          "计算器"
+        ],
+        "matches": [
+          "app.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "7910aa69d47b5dec8f8d45c6e6a149a56f5494477e2abf8069939dce83c49d41",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "7ce91c6600c21c9a072be8214b3c52ffa976c670b5c1c83ee2fc61027f2a4e16",
+      "input": 1124,
+      "output": 22,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"clearButton\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "clearButton",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "打开 Calculator 计算器",
+            "outcome": "结果应该显示“72”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "calculator",
+          "Calculator 页面",
+          "计算",
+          "计算器"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "打开 Calculator 计算器",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "calculator",
+          "Calculator 页面",
+          "计算",
+          "计算器"
+        ],
+        "matches": [
+          "app.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "1facea592e685ec2a3a0687c629128d7c1befcb53ff72cb6b2f674123f31413c",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "7ce91c6600c21c9a072be8214b3c52ffa976c670b5c1c83ee2fc61027f2a4e16",
+      "input": 1152,
+      "output": 71,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"numberSeven\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"numberEight\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"multiplicationButton\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"numberTwo\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"equalsButton\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "numberSeven",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "numberEight",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "multiplicationButton",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "numberTwo",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "equalsButton",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "D": {
+      "version": 1,
+      "intent": "打开 Calculator 计算器，依次点击 0、0、7、2 和 =，结果应该显示“72”。",
+      "revision": "60ebb93d23647613b06f5de883400ec2e2a05846",
+      "snapshot": "8ae6a1461a333ac4c22375ace1c39acaeda1b23f8205d20ffd1a49ab980ddd22",
+      "cases": [
+        {
+          "trigger": "打开 Calculator 计算器",
+          "outcome": "结果应该显示“72”。",
+          "scenario": "打开 Calculator 计算器",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "clearButton",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:17"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "version": 1,
+      "intent": "打开 Calculator 计算器，依次点击 0、0、7、2 和 =，结果应该显示“72”。",
+      "revision": "60ebb93d23647613b06f5de883400ec2e2a05846",
+      "snapshot": "8ae6a1461a333ac4c22375ace1c39acaeda1b23f8205d20ffd1a49ab980ddd22",
+      "cases": [
+        {
+          "trigger": "打开 Calculator 计算器",
+          "outcome": "结果应该显示“72”。",
+          "scenario": "打开 Calculator 计算器",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "numberSeven",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "numberEight",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "multiplicationButton",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "numberTwo",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "equalsButton",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:21",
+            "index.html:22",
+            "index.html:24",
+            "index.html:30",
+            "index.html:35"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "9adf196cc77dca9f4eddbc07f934249a6718a7d106c0fba9728050726f0d810c"
+}

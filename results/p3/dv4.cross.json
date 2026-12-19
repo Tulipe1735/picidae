@@ -1,0 +1,390 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "06a975ff232a1d3d8e077c78b0bad691f3424a25d356a97f6f5d66c6c76321d9",
+  "rows": [
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "PASS",
+          "actual": [
+            "8 ÷ 2 =",
+            "4"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "PASS",
+        "actual": [
+          "8 ÷ 2 =",
+          "4"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "4",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "PASS",
+          "actual": [
+            "8 ÷ 2 =",
+            "4"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "PASS",
+        "actual": [
+          "8 ÷ 2 =",
+          "4"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "4",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "PASS",
+          "actual": [
+            "8 ÷ 2 =",
+            "4"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "PASS",
+        "actual": [
+          "8 ÷ 2 =",
+          "4"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "4",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "FAIL",
+          "actual": [
+            "8 ÷ 2 =",
+            "oops ๑>؂•̀๑"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "FAIL",
+        "actual": [
+          "8 ÷ 2 =",
+          "oops ๑>؂•̀๑"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "oops ๑>؂•̀๑",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "FAIL",
+          "actual": [
+            "8 ÷ 2 =",
+            "oops ๑>؂•̀๑"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "FAIL",
+        "actual": [
+          "8 ÷ 2 =",
+          "oops ๑>؂•̀๑"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "oops ๑>؂•̀๑",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "FAIL",
+          "actual": [
+            "8 ÷ 2 =",
+            "oops ๑>؂•̀๑"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "FAIL",
+        "actual": [
+          "8 ÷ 2 =",
+          "oops ๑>؂•̀๑"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "oops ๑>؂•̀๑",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "FAIL",
+          "actual": [
+            "8 ÷ 2 =",
+            "oops ๑>؂•̀๑"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "FAIL",
+        "actual": [
+          "8 ÷ 2 =",
+          "oops ๑>؂•̀๑"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "oops ๑>؂•̀๑",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "4",
+          "status": "PASS",
+          "actual": [
+            "8 ÷ 2 =",
+            "4"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "4",
+        "status": "PASS",
+        "actual": [
+          "8 ÷ 2 =",
+          "4"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "4",
+      "actual": [
+        "8",
+        "÷",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    }
+  ]
+}

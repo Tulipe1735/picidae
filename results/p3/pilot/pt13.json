@@ -1,0 +1,47 @@
+{
+  "id": "pt13",
+  "revision": "d9ad7d5ab444edcc12f38f432691b5a3b3ce7f57",
+  "snapshot": "3da35e1cf2901c66c57bf0bd7f1cc2f73d3f54323409f40cff081bbaedd63a60",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+  "order": [
+    "V",
+    "D"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "ca35ed2117d2a749dbc765efc313f0a28e088e44ad0e8b08311f3d283cfc18bf",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 307,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"input\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "4aad1fe26d5c51ea8a5fc84185ad397416702537ae1e4188ec641bce6f0f4790",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 317,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"input\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "dcf36bbf971f23e9d6f246279011fe7e810faeadb4603781fafb2a4090404a20"
+}

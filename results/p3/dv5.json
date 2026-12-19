@@ -1,0 +1,241 @@
+{
+  "id": "dv5",
+  "revision": "2228c4fd78b88eefd266c0cdffd27b6dc278cf79",
+  "snapshot": "58e92cfdbf90dbaa0616c9fa3a09a7b63a11916f8ef6e0518868389210a7a6a1",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2，显示区应该显示“72”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "afd44982845fc62abc361427c05228200eea85942f2f0769a26b05e397c23560",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 387,
+      "output": 57,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Calculator 计算器上依次点击 8、/、0、=、7 和 2\",\"outcome\":\"显示区应该显示“72”\"}],\"keywords\":[\"Calculator\",\"计算\",\"点击\",\"显示区\",\"72\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2",
+            "outcome": "显示区应该显示“72”"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "点击",
+          "显示区",
+          "72"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "c63c65a032c04332ef40f7fef7c8d07fb006a46e87401c06877b584cc651b337",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 499,
+      "output": 29,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"72\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "点击",
+          "显示区",
+          "72"
+        ],
+        "matches": [
+          "home.html"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "e676864cf47fb66760905210d923cd8e3210fe49f48394c1a559c6ddfc3e60c3",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "1923bcd2269e85d7c80ac34f583300b84d22700987bba950e8c3126074a941f5",
+      "input": 794,
+      "output": 79,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"num8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"/\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "a44336468bbf42064780695a135b67a45af069d36433f571960e5549c387fac4",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "1923bcd2269e85d7c80ac34f583300b84d22700987bba950e8c3126074a941f5",
+      "input": 817,
+      "output": 76,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"num8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"/\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "a44336468bbf42064780695a135b67a45af069d36433f571960e5549c387fac4",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "1923bcd2269e85d7c80ac34f583300b84d22700987bba950e8c3126074a941f5",
+      "input": 817,
+      "output": 76,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"num8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"/\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2",
+            "outcome": "显示区应该显示“72”"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "点击",
+          "显示区",
+          "72"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "点击",
+          "显示区",
+          "72"
+        ],
+        "matches": [
+          "home.html"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "cc1aa8030bbab432e924ed2e96657d295330515c07d2dca19f30b1380e770ad6",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "1923bcd2269e85d7c80ac34f583300b84d22700987bba950e8c3126074a941f5",
+      "input": 823,
+      "output": 79,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"num8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"/\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "d796e7684cf6feb4c24d67a978c6528eae5d5aa96760a35fc056bfcb7ae6f274",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "1923bcd2269e85d7c80ac34f583300b84d22700987bba950e8c3126074a941f5",
+      "input": 845,
+      "output": 79,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"num8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"/\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "d796e7684cf6feb4c24d67a978c6528eae5d5aa96760a35fc056bfcb7ae6f274",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "1923bcd2269e85d7c80ac34f583300b84d22700987bba950e8c3126074a941f5",
+      "input": 845,
+      "output": 79,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"num8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"/\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num7\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"num2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: Not found in code: num8. Copy an exact path, control text or #id."
+    },
+    "V": {
+      "blocked": "No valid agent decision: Not found in code: num8. Copy an exact path, control text or #id."
+    }
+  },
+  "planHash": "f3be1f0de711efa402d84bea1cdaec106155e2ea956fab49e78afdc2821bafd9"
+}

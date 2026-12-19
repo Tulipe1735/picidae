@@ -1,0 +1,7 @@
+# P3 protocol before model inference
+
+One witness-eligible defect per new project. Refactor controls are analyzed separately, only for the observable under test. Accept if both versions have no application errors and the independent display probe agrees with the expectation only after repair (both for negatives). Stub only remote font stylesheets. Retain failures and blocks. Use the production generate() routine, adding route metadata inferred from tracked HTML. D and V share the intent split and blind checks. Only V exposes the extracted outcome and checks to the action binder. No post-hoc Oracle changes. Freeze before replay.
+
+Cross with global X11 and directed Chromium dispatch in Xvfb with typing, seed 42. Strict = fixed PASS and parent assertion FAIL. Confirm separately with exact display and click logs. Joint = strict and both versions preserve test input and sampled focus. Count a false pass for a defective parent PASS and a false fail for any assertion FAIL on a correct version. Also report generation, runtime blocks and uncertain cases. Wilson 95% intervals by defect and paired differences with exploratory exact McNemar. No noninferiority margin. No pooling with old datasets.
+
+Win32: paired normal and faulty outcomes under scripted concurrent activity, plus separate stale relocation, foreground-event conflict and overlap probes. Same fixture family throughout. Mechanism removals use isolated builds, never dispatch to unrelated user windows. Report fixture counts without treating repetitions as projects.

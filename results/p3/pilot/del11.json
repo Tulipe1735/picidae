@@ -1,0 +1,47 @@
+{
+  "id": "del11",
+  "revision": "31cd854dc7318b5dc032c78b5cb7068ba810693a",
+  "snapshot": "4ec3c8d8328a2f87d54eb22c2f9945fd6c447f95a56498334d6f159eb23fed26",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 计算器依次点击 8、1、5，再点击 DEL，显示区应该显示“81”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "751a67f42e0c17c42eca565bbcdc10eab8a2a2b179ba4af5a78bb0807551dc9c",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 303,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"buttons\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "9c83c821f43265c5eb72ff3592754578794998cc8f689c1db1963f923962d147",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 313,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"digits\", \"delete\", \"input\", \"button\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "41c18dd6acf790ff56c219c5894a0ad0c6833ec3d00a2e426b42dc1edbc9d2dc"
+}

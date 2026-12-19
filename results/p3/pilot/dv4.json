@@ -1,0 +1,47 @@
+{
+  "id": "dv4",
+  "revision": "ccf32bc0654b7e77b7b753fe861704d5b79dca73",
+  "snapshot": "e8daef6f1eb96a354819e8f406036b6c1dde317fdc641b16291ebe73a329f708",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 计算器上依次点击 8、÷、2 和 =，结果应该显示“4”。",
+  "order": [
+    "V",
+    "D"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "e4a498958a9787d36adde5f1afa32c4e2034ffcd15a084ee9d1dac9985c0d847",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 300,
+      "output": 41,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"calculator-home\", \"calculator-page\", \"calculator-component\", \"calculator-screen\", \"calculator-buttons\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "3b6209b7f65d85dad9858e2badc77545389b928592b63a8466be74dc4e056f89",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 310,
+      "output": 41,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"calculator-home\", \"calculator-page\", \"calculator-component\", \"calculator-screen\", \"calculator-buttons\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "dcf36bbf971f23e9d6f246279011fe7e810faeadb4603781fafb2a4090404a20"
+}

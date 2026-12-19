@@ -1,0 +1,374 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "1e7dee9dc32423a26ff1374a47f60f1322510b1396df8c7d7430b36aee113995",
+  "rows": [
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "72"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "72"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "72",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "00072"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "00072"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "00072",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "72"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "72"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "72",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "72"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "72"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "72",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "72"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "72"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "72",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "00072"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "00072"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "00072",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "00072"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "00072"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "00072",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "xyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "72",
+          "status": "PASS",
+          "actual": [
+            "00072"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "72",
+        "status": "PASS",
+        "actual": [
+          "00072"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "00072",
+      "actual": [
+        "0",
+        "0",
+        "7",
+        "2"
+      ],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

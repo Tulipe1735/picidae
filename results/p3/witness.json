@@ -1,0 +1,107 @@
+[
+  {
+    "id": "zero0",
+    "parent": "0072",
+    "fixed": "72",
+    "eligible": true
+  },
+  {
+    "id": "zero3",
+    "parent": "0072",
+    "fixed": "0072",
+    "eligible": false
+  },
+  {
+    "id": "zero6",
+    "parent": "00072",
+    "fixed": "72",
+    "eligible": true
+  },
+  {
+    "id": "del11",
+    "parent": "",
+    "fixed": "81",
+    "eligible": true
+  },
+  {
+    "id": "pt0",
+    "parent": "2.45",
+    "fixed": "2.45",
+    "eligible": false
+  },
+  {
+    "id": "pt2",
+    "parent": "3.00000e-1",
+    "fixed": "0.3",
+    "eligible": true
+  },
+  {
+    "id": "pt13",
+    "parent": "2.3.5",
+    "fixed": "2.35",
+    "eligible": true
+  },
+  {
+    "id": "pt17",
+    "parent": "2.3.5",
+    "fixed": "2.35",
+    "eligible": true
+  },
+  {
+    "id": "dv3",
+    "parent": "",
+    "parentErrors": [
+      "handleKeyboardInput is not defined"
+    ],
+    "fixed": "Error",
+    "eligible": false
+  },
+  {
+    "id": "dv4",
+    "parent": "oops ๑>؂•̀๑",
+    "fixed": "4",
+    "eligible": true
+  },
+  {
+    "id": "dv5",
+    "parent": "Infinity72",
+    "fixed": "72",
+    "eligible": true
+  },
+  {
+    "id": "dv6",
+    "parent": "NaN",
+    "fixed": "72",
+    "eligible": true
+  },
+  {
+    "id": "n1",
+    "parent": "23",
+    "fixed": "23",
+    "eligible": true
+  },
+  {
+    "id": "n2",
+    "parent": "23",
+    "fixed": "23",
+    "eligible": true
+  },
+  {
+    "id": "n3",
+    "parent": "23",
+    "fixed": "23",
+    "eligible": true
+  },
+  {
+    "id": "n4",
+    "parent": "23",
+    "fixed": "23",
+    "eligible": true
+  },
+  {
+    "id": "n5",
+    "parent": "23",
+    "fixed": "23",
+    "eligible": true
+  }
+]

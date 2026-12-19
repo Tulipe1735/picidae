@@ -1,0 +1,47 @@
+{
+  "id": "pt2",
+  "revision": "a60f6f1eda699d623bd2e8f7edaf88ed9777e3d3",
+  "snapshot": "39ec6d41038e0468e6e7a58ac4e158dce66aa3e93dd5f61f1b376de364e733c1",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =，结果应该显示“0.3”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "9c71b55b9bf5d5bb079db0e8f102e88ffe63418d0cd2597b4e1569ecc88a078f",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 310,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"input\", \"button\", \"display\", \"operation\", \"equals\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "ed858e1e3d5d6c32f887e660e1af0150c5301c29507c09755a0ad5b23e9976e7",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 320,
+      "output": 30,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"input\", \"operation\", \"result\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "41c18dd6acf790ff56c219c5894a0ad0c6833ec3d00a2e426b42dc1edbc9d2dc"
+}

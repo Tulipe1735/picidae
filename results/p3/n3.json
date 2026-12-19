@@ -1,0 +1,297 @@
+{
+  "id": "n3",
+  "revision": "ae81460b38f477e1436d080c0850933c5c6bbaf7",
+  "snapshot": "e757c0cc7daed52493e796a8374ad6cc3f70890c0bc9d191f296d59fe950479a",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "在 Calculator 计算器页面先点击 2 再点击 3，显示区应该显示“23”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "19941faa1f513b495ecdd145bb91f4b0705dc2a65771cef264ee1d8cacb04e80",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 381,
+      "output": 52,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Calculator 计算器页面先点击 2 再点击 3\",\"outcome\":\"显示区应该显示“23”\"}],\"keywords\":[\"Calculator\",\"计算\",\"2\",\"3\",\"显示区\",\"点击\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+            "outcome": "显示区应该显示“23”"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "2",
+          "3",
+          "显示区",
+          "点击"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "dcf82eb71dfa42c58d4cedd349b846a662ccd308aa8bb89e305952e72674bdfd",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 499,
+      "output": 29,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"23\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器页面先点击 2 再点击 3",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "2",
+          "3",
+          "显示区",
+          "点击"
+        ],
+        "matches": [
+          "calculator.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "2a7357bd2caed1f0177a5fa1535750475f6abc7bd297ff9ce858fa60438f1267",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "9269ca05c116b6430f26ede270af206dd9d7f047e16a3448843698a5716f017c",
+      "input": 1095,
+      "output": 32,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "3",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+            "outcome": "显示区应该显示“23”"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "2",
+          "3",
+          "显示区",
+          "点击"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器页面先点击 2 再点击 3",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "2",
+          "3",
+          "显示区",
+          "点击"
+        ],
+        "matches": [
+          "calculator.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "63ecab9cbe6fc6367c151a3769456cbdb78355b6dd5af5cbe6e558f2a4da6297",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "9269ca05c116b6430f26ede270af206dd9d7f047e16a3448843698a5716f017c",
+      "input": 1124,
+      "output": 32,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "3",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "D": {
+      "version": 1,
+      "intent": "在 Calculator 计算器页面先点击 2 再点击 3，显示区应该显示“23”。",
+      "revision": "ae81460b38f477e1436d080c0850933c5c6bbaf7",
+      "snapshot": "e757c0cc7daed52493e796a8374ad6cc3f70890c0bc9d191f296d59fe950479a",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+          "outcome": "显示区应该显示“23”",
+          "scenario": "在 Calculator 计算器页面先点击 2 再点击 3",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "23"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "3",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:32",
+            "index.html:31"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "version": 1,
+      "intent": "在 Calculator 计算器页面先点击 2 再点击 3，显示区应该显示“23”。",
+      "revision": "ae81460b38f477e1436d080c0850933c5c6bbaf7",
+      "snapshot": "e757c0cc7daed52493e796a8374ad6cc3f70890c0bc9d191f296d59fe950479a",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器页面先点击 2 再点击 3",
+          "outcome": "显示区应该显示“23”",
+          "scenario": "在 Calculator 计算器页面先点击 2 再点击 3",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "23"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "3",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:31",
+            "index.html:32"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "ddda61d58796b1ba4bba1ef6955b4b82d20f1df633f66b01c61e75f39ecf486f"
+}

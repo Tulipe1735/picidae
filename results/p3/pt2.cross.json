@@ -1,0 +1,402 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "87937cb925d3147d303bed875ac9f40fe9e1401b041297a4a2610fa91333a391",
+  "rows": [
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        ".",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 8,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        ".",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 7,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        ".",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 8,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        ".",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyzxyz",
+      "focusLoss": 7,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "0.3",
+          "status": "FAIL",
+          "actual": [
+            "12.2"
+          ]
+        }
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "0.3",
+        "status": "FAIL",
+        "actual": [
+          "12.2"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "12.2",
+      "actual": [
+        "1",
+        "2",
+        "+",
+        "0",
+        ".",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

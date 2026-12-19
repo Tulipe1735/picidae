@@ -1,0 +1,169 @@
+[
+  {
+    "id": "zero0",
+    "repo": "lewismcfarlane/calculator",
+    "fixed": "954068fe13922b2acf314caf0c2c27f679162a8f",
+    "clicks": "0 0 7 2 =",
+    "witness": "#userInputDisplay",
+    "expected": "72",
+    "parent": "60ebb93d23647613b06f5de883400ec2e2a05846"
+  },
+  {
+    "id": "zero3",
+    "repo": "naomitzhao/top-projects",
+    "fixed": "6e9727d9d3b2337a1c62c6df7e18e455d3977591",
+    "clicks": "0 0 7 2",
+    "witness": "#mainDisplay",
+    "expected": "72",
+    "dir": "calculator",
+    "parent": "bc9589dec7b2ebf67130a7a234042286a4400cec"
+  },
+  {
+    "id": "zero6",
+    "repo": "Oanekrif/Calculator",
+    "fixed": "89fcb0619b08738ab5ec6d536b45a6f94bf75862",
+    "clicks": "0 0 7 2",
+    "witness": "#result",
+    "expected": "72",
+    "parent": "3dc3ebf70bb538dc8aa12fdcb83b02915f222c08"
+  },
+  {
+    "id": "del11",
+    "repo": "adityamore2006/calculator",
+    "fixed": "ef59c6411c03bbae91ccd0aa66d289aef81ea72b",
+    "clicks": "8 1 5 DEL",
+    "witness": ".display",
+    "expected": "81",
+    "parent": "31cd854dc7318b5dc032c78b5cb7068ba810693a"
+  },
+  {
+    "id": "pt0",
+    "repo": "bourbiafawzi/calculator-project",
+    "fixed": "fefead1cefc39c9ac959296df08a4544ca5bcdb2",
+    "clicks": "2 . 4 . 5",
+    "witness": ".container-result",
+    "expected": "2.45",
+    "dir": "Day1",
+    "parent": "8a465c93813ffc12ec22f0209e8b980c08af4194"
+  },
+  {
+    "id": "pt2",
+    "repo": "4hmedsalah/calculator",
+    "fixed": "4633021924587113da0a7b03b8b25bba3df6530c",
+    "clicks": "0 . 1 + 0 . 2 =",
+    "witness": "#result",
+    "expected": "0.3",
+    "parent": "a60f6f1eda699d623bd2e8f7edaf88ed9777e3d3"
+  },
+  {
+    "id": "pt13",
+    "repo": "Kingsolomon-s/calculator-js",
+    "fixed": "3dfd4acc569a52f4401345face818953500dbb94",
+    "clicks": "2 . 3 . 5",
+    "witness": ".screen p",
+    "expected": "2.35",
+    "parent": "d9ad7d5ab444edcc12f38f432691b5a3b3ce7f57"
+  },
+  {
+    "id": "pt17",
+    "repo": "yof9/10-Calculator",
+    "fixed": "9134dd6f8e753eb0cb0f1f55c124864ee78444d7",
+    "clicks": "2 . 3 . 5",
+    "witness": ".expression",
+    "expected": "2.35",
+    "parent": "750ef676cc23bd19a4605a1fdf5a84f226fdbee2"
+  },
+  {
+    "id": "dv3",
+    "repo": "LavenderPeach/Calculator",
+    "fixed": "7b5eae82fa7459cf076f59265382e345d061c413",
+    "clicks": "7 ÷ 0 =",
+    "witness": ".screen-current",
+    "expected": "Error",
+    "parent": "e3ec6d0fb992ccf4f24523dbeff6004fe93551dc"
+  },
+  {
+    "id": "dv4",
+    "repo": "JellyRollJunior/calculator",
+    "fixed": "29cf440c1ce44d8638736ab37c82d71038239e8e",
+    "clicks": "8 ÷ 2 =",
+    "witness": "#working-display",
+    "expected": "4",
+    "parent": "ccf32bc0654b7e77b7b753fe861704d5b79dca73"
+  },
+  {
+    "id": "dv5",
+    "repo": "arjun-119/calculator",
+    "fixed": "92356b9c9217cb110c8b51dee78a953835205110",
+    "clicks": "8 / 0 = 7 2",
+    "witness": "#display",
+    "expected": "72",
+    "entry": "home.html",
+    "parent": "2228c4fd78b88eefd266c0cdffd27b6dc278cf79"
+  },
+  {
+    "id": "dv6",
+    "repo": "BrianJ-4/Odin-Calculator",
+    "fixed": "ec51648aa3ca524160fdfef4d36743f78125323c",
+    "clicks": "8 ÷ 0 + 7 2 =",
+    "witness": "#screen",
+    "expected": "72",
+    "parent": "ed4884b3235d813cdefabd8d5b51a90618f2691e"
+  },
+  {
+    "id": "n1",
+    "repo": "JellyRollJunior/calculator",
+    "repoDir": "dv4",
+    "fixed": "2f3512b546f40b4a370d62356f8a1c201c5db608",
+    "clicks": "2 3",
+    "expected": "23",
+    "witness": "#working-display",
+    "negative": true,
+    "parent": "2fc28755ae5ba7373fe565ef5f0f93427013dcc1"
+  },
+  {
+    "id": "n2",
+    "repo": "4hmedsalah/calculator",
+    "repoDir": "pt2",
+    "fixed": "88e45f5ab5b26030765a4000dcf73ec082925c3f",
+    "clicks": "2 3",
+    "expected": "23",
+    "witness": "#result",
+    "negative": true,
+    "parent": "8d102eefac726012341f08b66186bf95411d2128"
+  },
+  {
+    "id": "n3",
+    "repo": "yof9/10-Calculator",
+    "repoDir": "pt17",
+    "fixed": "c71e8248b8cf59781664449df3f0b46238301b2d",
+    "clicks": "2 3",
+    "expected": "23",
+    "witness": ".expression",
+    "negative": true,
+    "parent": "ae81460b38f477e1436d080c0850933c5c6bbaf7"
+  },
+  {
+    "id": "n4",
+    "repo": "naomitzhao/top-projects",
+    "repoDir": "zero3",
+    "fixed": "e7453433ee7b154b64b51e312f35820935f1cf34",
+    "clicks": "2 3",
+    "expected": "23",
+    "witness": "#mainDisplay",
+    "negative": true,
+    "dir": "calculator",
+    "parent": "96e30cc56efd62d584c23af249ceb310874a3341"
+  },
+  {
+    "id": "n5",
+    "repo": "batuyazici/odin-calculator",
+    "repoDir": "del17",
+    "fixed": "978fbe6f83b14bdf1ec029bf0a1166fe30a6f3c5",
+    "clicks": "2 3",
+    "expected": "23",
+    "witness": ".display",
+    "negative": true,
+    "parent": "59c8b607792d2fb1b425917e760df1676f2bf1ec"
+  }
+]

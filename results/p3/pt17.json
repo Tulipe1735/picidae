@@ -1,0 +1,375 @@
+{
+  "id": "pt17",
+  "revision": "750ef676cc23bd19a4605a1fdf5a84f226fdbee2",
+  "snapshot": "e358e96f40037c0810bdbd2916ba3abadd72c9c221d7f9efd96e946caf31c0d6",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "在 Calculator 页面依次点击 2、.、3、. 和 5，表达式应该显示“2.35”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "2ffdff6d129ef278278ef9936db524390760d9449b12f250e6201a98745e546c",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 383,
+      "output": 51,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Calculator 页面依次点击 2、.、3、. 和 5\",\"outcome\":\"表达式应该显示“2.35”。\"}],\"keywords\":[\"Calculator\",\"2\",\".\",\"3\",\".\",\"5\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+            "outcome": "表达式应该显示“2.35”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "2",
+          ".",
+          "3",
+          ".",
+          "5"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "58b580d61921b3bb2e6079d1683b232963805e52c0f277421b2e058567c85db3",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 501,
+      "output": 36,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"表达式应该显示“2.35”。\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "06873109f18b8cd28f583fb92678d0d2d5a96b2444cc9e5a5eb0f3229b765b84",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 541,
+      "output": 31,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"2.35\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "2.35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "2",
+          ".",
+          "3",
+          ".",
+          "5"
+        ],
+        "matches": [
+          "calculator.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "b694ccdbcafcdd67f0e036654b365351ddf47c5a5440c3307f3747de4703cb5d",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "3c3264633a39b081f992f67b661072ac1ac09e756e75b313a75f5869d6f0cebe",
+      "input": 1096,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "3",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "5",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+            "outcome": "表达式应该显示“2.35”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "2",
+          ".",
+          "3",
+          ".",
+          "5"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "2.35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "2",
+          ".",
+          "3",
+          ".",
+          "5"
+        ],
+        "matches": [
+          "calculator.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "c90728e1d179cdbe7ee2a041776655a8fcefd890cc9f8286e19e4e3a95442591",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "3c3264633a39b081f992f67b661072ac1ac09e756e75b313a75f5869d6f0cebe",
+      "input": 1129,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "3",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "5",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "D": {
+      "version": 1,
+      "intent": "在 Calculator 页面依次点击 2、.、3、. 和 5，表达式应该显示“2.35”。",
+      "revision": "750ef676cc23bd19a4605a1fdf5a84f226fdbee2",
+      "snapshot": "e358e96f40037c0810bdbd2916ba3abadd72c9c221d7f9efd96e946caf31c0d6",
+      "cases": [
+        {
+          "trigger": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+          "outcome": "表达式应该显示“2.35”。",
+          "scenario": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "2.35"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "3",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "5",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:32",
+            "index.html:6",
+            "index.html:33",
+            "index.html:6",
+            "index.html:50"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "version": 1,
+      "intent": "在 Calculator 页面依次点击 2、.、3、. 和 5，表达式应该显示“2.35”。",
+      "revision": "750ef676cc23bd19a4605a1fdf5a84f226fdbee2",
+      "snapshot": "e358e96f40037c0810bdbd2916ba3abadd72c9c221d7f9efd96e946caf31c0d6",
+      "cases": [
+        {
+          "trigger": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+          "outcome": "表达式应该显示“2.35”。",
+          "scenario": "在 Calculator 页面依次点击 2、.、3、. 和 5",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "2.35"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "3",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "5",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:32",
+            "index.html:6",
+            "index.html:33",
+            "index.html:6",
+            "index.html:50"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "8a1788274fdd68e332b5dd5a6a38a1b2a7579ba9675d09f657757b4ee731aa7f"
+}

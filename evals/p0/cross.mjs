@@ -3,11 +3,13 @@ import {execFileSync} from 'node:child_process'
 import {setTimeout as wait} from 'node:timers/promises'
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {sha} from '../../src/source.ts'
-import {performStep} from '../../src/executor.ts'
+import {control,performStep} from '../../src/executor.ts'
 import {evaluate} from '../../src/oracle.ts'
-import {open,button,readWitness} from './site.mjs'
-import cases from './cases.json' with {type:'json'}
-import witnesses from '../../results/p0/witness.json' with {type:'json'}
+const study=process.argv.includes('--p3')?'p3':'p0'
+const full=study==='p3'
+const {open,button,readWitness}=await import('../'+study+'/site.mjs')
+const cases=JSON.parse(readFileSync('evals/'+study+'/cases.json'))
+const witnesses=JSON.parse(readFileSync('results/'+study+'/witness.json'))
 import {mulberry32} from '../compare-b0.mjs'
 import {shuffleArms} from '../compare-p0.mjs'
 
@@ -30,7 +32,7 @@ const foreground=()=>x('getactivewindow')===noteId
 const rng=mulberry32(42)
 
 async function trial(c,plan,{side,route,load}){
- const {page,ctx,errors,dialogs}=await open(browser,c,side)
+ const {page,ctx,errors,dialogs}=await open(browser,c,side,full?plan.path:undefined)
  const record={side,route,load,errors,dialogs,sent:'',focusLoss:0}
  try{
   await page.evaluate(()=>{
@@ -58,7 +60,8 @@ async function trial(c,plan,{side,route,load}){
   for(const step of plan.steps){
     if(route==='semantic')await performStep(page,step)
     else{
-      const loc=button(page,step.target)
+      if(full&&step.op!=='click')throw Error('Unsupported action in crossed click study')
+      const loc=full?await control(page,step.target,false):button(page,step.target)
       await loc.scrollIntoViewIfNeeded()
       const box=await loc.boundingBox()
       const px=Math.round(box.x+box.width/2),py=Math.round(box.y+box.height/2)
@@ -77,17 +80,21 @@ async function trial(c,plan,{side,route,load}){
     await wait(35)
   }
   const after=[await page.locator('body').innerText(),...dialogs].join('\n')
-  const check=plan.checks[0]
+  record.checks=[]
+  for(const check of plan.checks){
   const fields={}
   if(check.kind==='value'){
     const field=check.target==='input:1'?page.locator('input').first():button(page,check.target)
     fields[check.target]=await field.inputValue()
   }
-  record.check=await evaluate(check,{before,after,fields,requests:[]})
-  record.verdict=errors.length?'BLOCKED':record.check.status
+    record.checks.push(await evaluate(check,{before,after,fields,path:new URL(page.url()).pathname,requests:[]}))
+  }
+  record.check=record.checks[0]
+  record.verdict=errors.length||!record.check?'BLOCKED':record.checks.some(x=>x.status==='FAIL')?'FAIL':record.checks.every(x=>x.status==='PASS')?'PASS':'REVIEW'
+  if(!full)delete record.checks
  }catch(e){record.verdict='BLOCKED';record.error=e.message.split('\n')[0]}
  finally{
-   record.observed=await readWitness(page,dialogs,c)
+   record.observed=await readWitness(page,dialogs,c).catch(e=>{if(!full)throw e;record.verdict='BLOCKED';return null})
    record.actual=await page.evaluate(()=>window.actual)
    record.received=await pad.locator('textarea').inputValue()
    record.blur=await pad.evaluate(()=>window.loss)
@@ -98,14 +105,14 @@ async function trial(c,plan,{side,route,load}){
 try{
  for(const c of cases){
   if(!witnesses.find(w=>w.id===c.id)?.eligible)continue
-  const dir='results/p0/'
+  const dir='results/'+study+'/'
   const frozen=pilot?null:JSON.parse(readFileSync(dir+c.id+'.json'))
   if(!pilot&&sha(JSON.stringify(frozen.plans))!==frozen.planHash)throw Error('Modified plan')
   const plans=pilot?{pilot:{steps:c.clicks.split(' ').map(target=>({op:'click',target})),checks:[{kind:'exact',expected:c.expected,target:''}]}}:frozen.plans
   const queue=[]
   for(const arm of Object.keys(plans)){
    if(arm==='B1'||plans[arm].blocked)continue
-   for(const route of ['global','directed','semantic'])for(const load of ['idle','typing'])for(const side of ['parent','fixed']){
+   for(const route of (full?['global','directed']:['global','directed','semantic']))for(const load of (full?['typing']:['idle','typing']))for(const side of ['parent','fixed']){
     queue.push({arm,route,load,side})
    }
   }
@@ -114,7 +121,8 @@ try{
   if(process.env.P0_IDS&&!process.env.P0_IDS.split(',').includes(c.id))continue
   for(const spec of order){
     if(pilot&&(c.id!=='dec2'||spec.side!=='fixed'||spec.load!=='typing'))continue
-    const row={arm:spec.arm,...await trial(c,plans[spec.arm],spec)}
+    const plan=plans[spec.arm]
+    const row={arm:spec.arm,...await trial(c,full?plan.cases[0]:plan,spec)}
     if(!row.geometry)throw Error('Invalid setup: '+row.error)
     rows.push(row)
     if(pilot)console.log(row)

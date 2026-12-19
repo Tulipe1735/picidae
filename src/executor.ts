@@ -32,7 +32,7 @@ export function findChromeExecutable(): string | undefined {
   return undefined
 }
 
-async function control(page: Page, target: string | undefined, input: boolean): Promise<Locator> {
+export async function control(page: Page, target: string | undefined, input: boolean): Promise<Locator> {
   if (typeof target !== 'string' || !target) throw Error('Invalid target')
   const tagOrdinal = target.match(/^(textarea|input|contenteditable)(?::(\d+))?$/i)
   if (tagOrdinal) {

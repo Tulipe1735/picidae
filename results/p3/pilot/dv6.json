@@ -1,0 +1,47 @@
+{
+  "id": "dv6",
+  "revision": "ed4884b3235d813cdefabd8d5b51a90618f2691e",
+  "snapshot": "58b26c8ea4144d8afbe7e282544184e1ca76b4b623024f7eae23fe09dc976610",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "打开 Calculator 计算器，依次点击 8、÷、0、+、7、2 和 =，计算结果应该显示“72”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "64502fa9a8b9b721f1beefc897957cad33cd989c1d5892f79a83848e6656ddb7",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 308,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"calculate\", \"input\", \"operation\", \"result\", \"equals\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "14c5063304ed8ade4f932a91d53e5797013e242821ba46222087fb85bb5f5855",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 318,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"calculate\", \"input\", \"result\", \"operation\", \"equals\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "41c18dd6acf790ff56c219c5894a0ad0c6833ec3d00a2e426b42dc1edbc9d2dc"
+}

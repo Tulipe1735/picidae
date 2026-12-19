@@ -1,0 +1,257 @@
+{
+  "id": "pt13",
+  "revision": "d9ad7d5ab444edcc12f38f432691b5a3b3ce7f57",
+  "snapshot": "3da35e1cf2901c66c57bf0bd7f1cc2f73d3f54323409f40cff081bbaedd63a60",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+  "order": [
+    "V",
+    "D"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "d860b61c11093d9d4f38c8de9e78862dbbb2382b21ba172783a9034b0c17cf1a",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 387,
+      "output": 69,
+      "answer": "{\"tasks\":[{\"trigger\":\"打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。\",\"outcome\":\"显示区应该显示“2.35”。\"}],\"keywords\":[\"Calculator\",\"计算\",\"计算器\",\"显示区\",\"数字\",\"点\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+            "outcome": "显示区应该显示“2.35”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "计算器",
+          "显示区",
+          "数字",
+          "点"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "8ede16e80b37d3aefd9b278ada7293cf122feda43f85ced294c86f474162d341",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 501,
+      "output": 36,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"显示区应该显示“2.35”。\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "11c65aa0c2dcedabde4fe377c760d1bbf7b1353e2d102736b783aee02cf7494b",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 541,
+      "output": 31,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"2.35\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "2.35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "计算器",
+          "显示区",
+          "数字",
+          "点"
+        ],
+        "matches": [
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "de112c6b67d1c31fe33ba48586b90b574d09c7e16a09a63a66345300879e4b61",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "a69c4efb00d1331470b63aeb6442379d1421cd263a3e7a7072bd2b97340a322e",
+      "input": 507,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "b3ab75117e4b28cec2f130a0edb399245d6c125af18d8cd72db88346c2088e7e",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "a69c4efb00d1331470b63aeb6442379d1421cd263a3e7a7072bd2b97340a322e",
+      "input": 529,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "b3ab75117e4b28cec2f130a0edb399245d6c125af18d8cd72db88346c2088e7e",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "a69c4efb00d1331470b63aeb6442379d1421cd263a3e7a7072bd2b97340a322e",
+      "input": 529,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+            "outcome": "显示区应该显示“2.35”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算",
+          "计算器",
+          "显示区",
+          "数字",
+          "点"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "打开 Calculator 计算器，依次点击 2、.、3、. 和 5，显示区应该显示“2.35”。",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "2.35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算",
+          "计算器",
+          "显示区",
+          "数字",
+          "点"
+        ],
+        "matches": [
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "fd50d317e1e289d9c9267e870f2a96e1f53b41fbcaf2695812d587a0729b3e95",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "a69c4efb00d1331470b63aeb6442379d1421cd263a3e7a7072bd2b97340a322e",
+      "input": 474,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "e195bb9c9da420766b488fd4b7f521e99fb9573c7dd6607edc889b9c82d9adc6",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "a69c4efb00d1331470b63aeb6442379d1421cd263a3e7a7072bd2b97340a322e",
+      "input": 497,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "e195bb9c9da420766b488fd4b7f521e99fb9573c7dd6607edc889b9c82d9adc6",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "a69c4efb00d1331470b63aeb6442379d1421cd263a3e7a7072bd2b97340a322e",
+      "input": 497,
+      "output": 63,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"3\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"5\",\"value\":\"\"}],\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "V": {
+      "blocked": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+    },
+    "D": {
+      "blocked": "No valid agent decision: Not found in code: 2. Copy an exact path, control text or #id."
+    }
+  },
+  "planHash": "64e792090350c967be9f7045d4bc7613fd1b9125ceb866dd1fe1c5bd1a2c30f0"
+}

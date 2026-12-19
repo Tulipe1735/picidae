@@ -1,0 +1,47 @@
+{
+  "id": "zero6",
+  "revision": "3dc3ebf70bb538dc8aa12fdcb83b02915f222c08",
+  "snapshot": "0fef8f6f956baa0a7404b7fd4774ff465bce9e5eb09cef0dbfb723a57e1edc1c",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 计算器页面依次点击 0、0、7、2，我希望结果显示“72”。",
+  "order": [
+    "V",
+    "D"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "02215ffc351f68174e2d5e1784066fad7a02f15bf5aa744ca67d453b04f62b43",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 300,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"input\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "3bb4164118681ce5e8b2e35ba8d463efe4925ff6e8392d69d4ba1a047b89a24e",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 310,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"buttons\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "dcf36bbf971f23e9d6f246279011fe7e810faeadb4603781fafb2a4090404a20"
+}

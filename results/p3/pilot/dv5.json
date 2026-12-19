@@ -1,0 +1,47 @@
+{
+  "id": "dv5",
+  "revision": "2228c4fd78b88eefd266c0cdffd27b6dc278cf79",
+  "snapshot": "58e92cfdbf90dbaa0616c9fa3a09a7b63a11916f8ef6e0518868389210a7a6a1",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 计算器上依次点击 8、/、0、=、7 和 2，显示区应该显示“72”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "ef5f8318bbd8f2ae199b37256e6df8f21f714432f282ef2ddf1b49dca32e2ae7",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 307,
+      "output": 33,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"input\", \"operation\", \"result\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "e997292b670e52fd4910fb5dc1910967fe4d6a4e9a5d014a8b472b0540e6f3fe",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 317,
+      "output": 36,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"display\", \"input\", \"operation\", \"result\", \"button\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "41c18dd6acf790ff56c219c5894a0ad0c6833ec3d00a2e426b42dc1edbc9d2dc"
+}

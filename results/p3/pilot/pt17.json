@@ -1,0 +1,47 @@
+{
+  "id": "pt17",
+  "revision": "750ef676cc23bd19a4605a1fdf5a84f226fdbee2",
+  "snapshot": "e358e96f40037c0810bdbd2916ba3abadd72c9c221d7f9efd96e946caf31c0d6",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "在 Calculator 页面依次点击 2、.、3、. 和 5，表达式应该显示“2.35”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "e075243c5059801037326b7381c7cf4c60fceae757759c6ccd1bc7e105980e7e",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 303,
+      "output": 33,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"Calculator\", \"input\", \"display\", \"number\", \"decimal\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "e15b105b1560d081c62b2e65bfef30b8e48bc475f1e60aa452fa37bc3f84e266",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 313,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"input\", \"display\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "41c18dd6acf790ff56c219c5894a0ad0c6833ec3d00a2e426b42dc1edbc9d2dc"
+}

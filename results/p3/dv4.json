@@ -1,0 +1,353 @@
+{
+  "id": "dv4",
+  "revision": "ccf32bc0654b7e77b7b753fe861704d5b79dca73",
+  "snapshot": "e8daef6f1eb96a354819e8f406036b6c1dde317fdc641b16291ebe73a329f708",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "在 Calculator 计算器上依次点击 8、÷、2 和 =，结果应该显示“4”。",
+  "order": [
+    "V",
+    "D"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "faaa4fd784f99fa1b90896ad4af1b8db5f1abb62f35bef259a6161bdbf94e7aa",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 380,
+      "output": 50,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Calculator 计算器上依次点击 8、÷、2 和 =\",\"outcome\":\"结果应该显示“4”。\"}],\"keywords\":[\"Calculator\",\"8\",\"÷\",\"2\",\"=\",\"=\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+            "outcome": "结果应该显示“4”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "8",
+          "÷",
+          "2",
+          "=",
+          "="
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "a66a3dcfe841e7eeebc9079e8c6354c0220e9149c742a8a518cba59c5fe252ac",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 497,
+      "output": 32,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"结果应该显示“4”。\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "4ac1fdc12ca5885769ce39c3986ad68902afa1a9c3aeb7a4f9f34dac9f11143e",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 534,
+      "output": 28,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"4\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "8",
+          "÷",
+          "2",
+          "=",
+          "="
+        ],
+        "matches": [
+          "index.html",
+          "javascript.js"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "ff2260eed2a82b647a030cb2a34b40a62a5d272012c6fc4d5929393283db70a4",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "75c9827c6d77a322a7bb576913b092c5720b2352679b73174478084fb180b3a2",
+      "input": 837,
+      "output": 54,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"÷\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "8",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "÷",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "=",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+            "outcome": "结果应该显示“4”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "8",
+          "÷",
+          "2",
+          "=",
+          "="
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "8",
+          "÷",
+          "2",
+          "=",
+          "="
+        ],
+        "matches": [
+          "index.html",
+          "javascript.js"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "443eb45512c85e6f5079f60b16248650f6902b22b32646b4cd71fff38d66fe87",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "75c9827c6d77a322a7bb576913b092c5720b2352679b73174478084fb180b3a2",
+      "input": 811,
+      "output": 54,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"8\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"÷\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "8",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "÷",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "=",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "V": {
+      "version": 1,
+      "intent": "在 Calculator 计算器上依次点击 8、÷、2 和 =，结果应该显示“4”。",
+      "revision": "ccf32bc0654b7e77b7b753fe861704d5b79dca73",
+      "snapshot": "e8daef6f1eb96a354819e8f406036b6c1dde317fdc641b16291ebe73a329f708",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+          "outcome": "结果应该显示“4”。",
+          "scenario": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "4"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "8",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "÷",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "=",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:21",
+            "index.html:31",
+            "index.html:35",
+            "index.html:6"
+          ]
+        }
+      ]
+    },
+    "D": {
+      "version": 1,
+      "intent": "在 Calculator 计算器上依次点击 8、÷、2 和 =，结果应该显示“4”。",
+      "revision": "ccf32bc0654b7e77b7b753fe861704d5b79dca73",
+      "snapshot": "e8daef6f1eb96a354819e8f406036b6c1dde317fdc641b16291ebe73a329f708",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+          "outcome": "结果应该显示“4”。",
+          "scenario": "在 Calculator 计算器上依次点击 8、÷、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "4"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "8",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "÷",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "=",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:21",
+            "index.html:31",
+            "index.html:35",
+            "index.html:6"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "06a975ff232a1d3d8e077c78b0bad691f3424a25d356a97f6f5d66c6c76321d9"
+}

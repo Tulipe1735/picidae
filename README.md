@@ -6,6 +6,8 @@
 
 [网上商城实测](results/online-mall-web/README.md) · [基准评测集](evals/cases.json) · [生成器](src/agent.ts) · [执行器](src/replay.ts) · [判定器](src/oracle.ts) · [Rust 原生后端](crates/picidae-native/README.md)
 
+[Picidae 端到端交叉实验、真实缺陷与 Windows 消融](results/p3/README.md) · [复现步骤](evals/p3/README.md)
+
 ## 运行
 
 需要 Node 22.18+、Git 和可用的模型。Web 回放默认使用 [ego(lite) + ego-browser](evals/ego/README.md)，可通过 `--web-backend playwright` 保留 Chrome / Playwright 基线。原商城实验使用 Node 24、Chrome 153 与本机 Ollama 已有的 Qwen3-VL 8B。可用 `CHROME` 指定浏览器绝对路径。以下 Bash 示例假定网上商城 Web 位于相邻目录。

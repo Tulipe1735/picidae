@@ -1,0 +1,47 @@
+{
+  "id": "zero0",
+  "revision": "60ebb93d23647613b06f5de883400ec2e2a05846",
+  "snapshot": "8ae6a1461a333ac4c22375ace1c39acaeda1b23f8205d20ffd1a49ab980ddd22",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "1bb9f4e9b90a3c905892a1b922393e30ecb75bca34215f203d118b136f4adcb5",
+  "intent": "打开 Calculator 计算器，依次点击 0、0、7、2 和 =，结果应该显示“72”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "982f9edc9d4a8759063a99d4ff68abdf3e288334a07d841f5c6bddafd4ede200",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 303,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"input\", \"equals\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "6a8ccb80691233cebfe6027bb0ba9483f414057255a399e1a3622264af3b8eb9",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 313,
+      "output": 27,
+      "answer": "{\n    \"tasks\": [\n    ],\n    \"keywords\": [\"calculator\", \"input\", \"equals\"],\n    \"blocked\": \"\"\n}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    },
+    "V": {
+      "blocked": "No valid agent decision: 明确任务或说明缺少什么"
+    }
+  },
+  "planHash": "41c18dd6acf790ff56c219c5894a0ad0c6833ec3d00a2e426b42dc1edbc9d2dc"
+}

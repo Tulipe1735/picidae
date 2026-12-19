@@ -1,0 +1,430 @@
+{
+  "id": "pt2",
+  "revision": "a60f6f1eda699d623bd2e8f7edaf88ed9777e3d3",
+  "snapshot": "39ec6d41038e0468e6e7a58ac4e158dce66aa3e93dd5f61f1b376de364e733c1",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "f1ed244a28c3bdaf1c37df69a752e7944bc4159581bb929f3029040c5a367a6b",
+  "intent": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =，结果应该显示“0.3”。",
+  "order": [
+    "D",
+    "V"
+  ],
+  "trace": [
+    {
+      "arm": "shared",
+      "stage": "split",
+      "key": "38e1a59580842bc6caebf5a94c0c42593c1b5d849ccc550e2c1350a1e8a8620d",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 390,
+      "output": 65,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =\",\"outcome\":\"结果应该显示“0.3”。\"}],\"keywords\":[\"Calculator\",\"计算器\",\"0\",\".\",\"1\",\"+','0','.','2','=\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+            "outcome": "结果应该显示“0.3”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算器",
+          "0",
+          ".",
+          "1",
+          "+','0','.','2','="
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "6ba5c572302b98c7d8cafac73778fd313d9297241ebedaf2cb1f87ce6f1e569d",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 499,
+      "output": 34,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"结果应该显示“0.3”。\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "shared",
+      "stage": "oracle",
+      "key": "e0f6de5c022c3f43f1122af984654c7ebc952a74981a194652bb66abdbf0fb7e",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 538,
+      "output": 30,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"0.3\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "0.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "D",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算器",
+          "0",
+          ".",
+          "1",
+          "+','0','.','2','="
+        ],
+        "matches": [
+          "index.html",
+          "js/script.js"
+        ]
+      }
+    },
+    {
+      "arm": "D",
+      "stage": "actor",
+      "key": "600428d8e9624710e99c74e3dbff9675177c5af4b1c50ab9ee25c019f705915c",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "314d2710fd06e450eb59f47a164cf2e8ab7b8661d33ea67bf8ea1f715e830ef5",
+      "input": 1485,
+      "output": 86,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"1\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"plus\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "D",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "1",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "plus",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "0",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "=",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+            "outcome": "结果应该显示“0.3”。"
+          }
+        ],
+        "keywords": [
+          "Calculator",
+          "计算器",
+          "0",
+          ".",
+          "1",
+          "+','0','.','2','="
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "V",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "0.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "V",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Calculator",
+          "计算器",
+          "0",
+          ".",
+          "1",
+          "+','0','.','2','="
+        ],
+        "matches": [
+          "index.html",
+          "js/script.js"
+        ]
+      }
+    },
+    {
+      "arm": "V",
+      "stage": "actor",
+      "key": "10ed450a2ce04a9efc38b13b078dbe5b2f7f06c3cb3bc0a20aa394895be62cb8",
+      "fields": [
+        "scenario",
+        "source",
+        "correction",
+        "expectedOutcome",
+        "plannedChecks"
+      ],
+      "sourceHash": "314d2710fd06e450eb59f47a164cf2e8ab7b8661d33ea67bf8ea1f715e830ef5",
+      "input": 1515,
+      "output": 95,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"1\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"+\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"0\",\"value\":\"\"},{\"op\":\"click\",\"target\":\".\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"2\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"=\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "V",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "1",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "+",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "0",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "=",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "D": {
+      "version": 1,
+      "intent": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =，结果应该显示“0.3”。",
+      "revision": "a60f6f1eda699d623bd2e8f7edaf88ed9777e3d3",
+      "snapshot": "39ec6d41038e0468e6e7a58ac4e158dce66aa3e93dd5f61f1b376de364e733c1",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+          "outcome": "结果应该显示“0.3”。",
+          "scenario": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "0.3"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "1",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "plus",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "0",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "=",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:6",
+            "index.html:11",
+            "index.html:66",
+            "index.html:6",
+            "index.html:6",
+            "index.html:11",
+            "index.html:6"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "version": 1,
+      "intent": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =，结果应该显示“0.3”。",
+      "revision": "a60f6f1eda699d623bd2e8f7edaf88ed9777e3d3",
+      "snapshot": "39ec6d41038e0468e6e7a58ac4e158dce66aa3e93dd5f61f1b376de364e733c1",
+      "cases": [
+        {
+          "trigger": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+          "outcome": "结果应该显示“0.3”。",
+          "scenario": "在 Calculator 计算器页面依次点击 0、.、1、+、0、.、2 和 =",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "0.3"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "1",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "+",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "0",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": ".",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "2",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "=",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "index.html:6",
+            "index.html:11",
+            "index.html:6",
+            "index.html:17",
+            "index.html:6",
+            "index.html:6",
+            "index.html:11",
+            "index.html:6"
+          ]
+        }
+      ]
+    }
+  },
+  "planHash": "87937cb925d3147d303bed875ac9f40fe9e1401b041297a4a2610fa91333a391"
+}
