@@ -43,6 +43,8 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 
 [投稿实验审计与补实验设计](results/issta-evidence.md) · [桌面联合指标](results/cu-benchmark/metrics.md)
 
+[P0 真实缺陷留出集与同屏交叉实验](results/p0/README.md)在 9 个新仓库中复用同一批冻结计划。隔离与可见预期组均检出 6/9。打字负载下，两组从全局点击切换到定向点击后，无干扰检出均从 0/9 提高至 5/9。除零提示框仍可能引发失焦。[复现与复核](evals/p0/README.md)
+
 桌面实验用预设控件清单生成并冻结计划，检验同一计划在不同执行策略下能否同时检出缺陷并保护前台输入。完整仓库检索到桌面执行的端到端效果仍待验证。
 
 [CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048（[复现方法](evals/cu-benchmark/README.md)）。[RQ3 Rust vs. Legacy Python N=15 性能分布压测](results/cu-perf/README.md)覆盖 75 对交替试次与 15 次全局点击正对照（[复现说明](evals/cu-perf/methods.md)）。

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "dec0",
+    "repo": "redirwin-archive/simplecalc",
+    "fixed": "1f0694f19b3230d9fef9d10fc493aafee3fafd7f",
+    "clicks": "2 .",
+    "witness": "#display",
+    "expected": "2.",
+    "entry": "popup.html",
+    "parent": "82d729e2e051d86eae1aea93742a0d3bc4c4a74f"
+  },
+  {
+    "id": "dec1",
+    "repo": "marwanmoub/The-Odin-Projects",
+    "fixed": "38c38cf65fdb11e1929ed0129cbe39ec6233d9a8",
+    "clicks": "1 . 2 + 2 . 3",
+    "witness": ".current-screen",
+    "expected": "1.2+2.3",
+    "dir": "Calculator",
+    "parent": "2eb67ff54e9870dca195a855195e0116e612a5f6"
+  },
+  {
+    "id": "dec2",
+    "repo": "Hayam999/Calculator",
+    "fixed": "b9779f526912b5fb0ef9f4933721378c36f2997c",
+    "clicks": "2 . 3 . 4",
+    "witness": "#display",
+    "expected": "2.34",
+    "parent": "4bea18ee30f1ab7b0d6d5f3308f8c6b7c1088845"
+  },
+  {
+    "id": "dec3",
+    "repo": "UltraForte/calculator",
+    "fixed": "6a7dcbde925c13a3c73531dba9bc4138af13cd5e",
+    "clicks": "1 / 3 =",
+    "witness": "#displayInput",
+    "expected": "0.33333333",
+    "parent": "9638a40bb611fbab9fce0fc4d7c35749d6a59b1d"
+  },
+  {
+    "id": "dec4",
+    "repo": "tortegaf/Calculator-JS",
+    "fixed": "68ad81f844b74ab20de333b66fd1c779df1e673d",
+    "clicks": "1 , 5 + 2 =",
+    "witness": "#display",
+    "expected": "3,5",
+    "parent": "f0b70c229d20fcaa10869b5be98776b59be42b62"
+  },
+  {
+    "id": "dec6",
+    "repo": "The-Snollygoster/Calculator",
+    "fixed": "a12c78ca0c6ba45220733adc50c6edeabaa472f6",
+    "clicks": "1 ÷ 3 =",
+    "witness": ".display",
+    "expected": "0.33",
+    "parent": "64b44b166c463da19973254fc1ceb9da844b7a89"
+  },
+  {
+    "id": "dec8",
+    "repo": "May-14/odin-calculator",
+    "fixed": "6b56aea20fffe77565f5d6022150f3b0f8f8999b",
+    "clicks": ". 5",
+    "witness": ".display",
+    "expected": "0.5",
+    "parent": "64d03bf3985d6870a6c4a1563ef33d38b63a1509"
+  },
+  {
+    "id": "dec9",
+    "repo": "mike-c2/odin-calculator",
+    "fixed": "79841430f2e23ef79389221254986e185a4c6e2f",
+    "clicks": "1 ÷ 0 = ⇐",
+    "witness": "#result-value",
+    "expected": "Error",
+    "parent": "79ef68411bc1e277767e9b1eff69c2902792bd71"
+  },
+  {
+    "id": "dec10",
+    "repo": "Grayvox/odin-calculator",
+    "fixed": "9748836a333941d258e1c039cdece459cac87df3",
+    "clicks": "1 2 3 DELETE",
+    "witness": "#current-number",
+    "expected": "12",
+    "parent": "15c35351c8f311b614ad83a9a5dfd194db889d50"
+  },
+  {
+    "id": "div0",
+    "repo": "KrzysztofLight/calculator",
+    "fixed": "3aa55a123bcec3a3975f940a2e20c9c6c6932bef",
+    "clicks": "2 / 0 + 1 =",
+    "witness": "dialog",
+    "expected": "Division by zero is not allowed!",
+    "parent": "9b013f3b9f66d3737ad70c86ec39f4933f8973ae"
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "id": "dec8",
+  "parent": "64d03bf3985d6870a6c4a1563ef33d38b63a1509",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "30e35a421ca392a2f80247f02d9a95b4f98a7bcf60de4804270f120965801165",
+  "intent": "Open / and click these buttons in order: \".\", \"5\". The displayed result text should be exactly \"0.5\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 143,
+      "output": 18,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"0.5\"}"
+    },
+    {
+      "stage": "D",
+      "input": 2569,
+      "output": 34,
+      "answer": "{\"targets\":[\"7\",\"8\",\"9\",\"÷\",\"4\",\"5\",\"6\",\"x\",\"1\",\"2\",\"3\",\"-\",\"0\",\".\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 2598,
+      "output": 9,
+      "answer": "{\"targets\":[\".\",\"5\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 2599,
+      "output": 15,
+      "answer": "{\"kind\":\"exact\",\"target\":\"display\",\"expected\":\"0.5\"}"
+    },
+    {
+      "stage": "P",
+      "input": 2617,
+      "output": 9,
+      "answer": "{\"targets\":[\".\",\"5\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "B1",
+      "input": 2962,
+      "output": 900,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\".\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector"
+    },
+    {
+      "stage": "B1",
+      "input": 2990,
+      "output": 900,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 10000 });\\nawait page.click(\\\".digit\\\", { timeout: 1000"
+    },
+    {
+      "stage": "B1",
+      "input": 2990,
+      "output": 275,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click(\\\".digit\\\", { selector: \\\"7\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"8\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"9\\\" });\\nawait page.click(\\\".operator\\\", { selector: \\\"÷\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"4\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"5\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"6\\\" });\\nawait page.click(\\\".operator\\\", { selector: \\\"x\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"1\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"2\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"3\\\" });\\nawait page.click(\\\".operator\\\", { selector: \\\"-\\\" });\\nawait page.click(\\\".digit\\\", { selector: \\\"0\\\" });\\nawait page.click(\\\".decimal\\\", { selector: \\\".\\\" });\\nawait page.click(\\\".equal\\\", { selector: \\\"=\\\" });\\nawait page.waitForFunction(\\\"() => document.querySelector('.display span').textContent === '0.5'\\\");\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "7",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "8",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "9",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "÷",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "4",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "5",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "6",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "x",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "-",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "0",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "0.5"
+        }
+      ]
+    },
+    "V": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "5",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "0.5"
+        }
+      ]
+    },
+    "P": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "5",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "display",
+          "expected": "0.5"
+        }
+      ]
+    },
+    "B1": {
+      "testBody": "await page.goto('/');\nawait page.click(\".digit\", { selector: \"7\" });\nawait page.click(\".digit\", { selector: \"8\" });\nawait page.click(\".digit\", { selector: \"9\" });\nawait page.click(\".operator\", { selector: \"÷\" });\nawait page.click(\".digit\", { selector: \"4\" });\nawait page.click(\".digit\", { selector: \"5\" });\nawait page.click(\".digit\", { selector: \"6\" });\nawait page.click(\".operator\", { selector: \"x\" });\nawait page.click(\".digit\", { selector: \"1\" });\nawait page.click(\".digit\", { selector: \"2\" });\nawait page.click(\".digit\", { selector: \"3\" });\nawait page.click(\".operator\", { selector: \"-\" });\nawait page.click(\".digit\", { selector: \"0\" });\nawait page.click(\".decimal\", { selector: \".\" });\nawait page.click(\".equal\", { selector: \"=\" });\nawait page.waitForFunction(\"() => document.querySelector('.display span').textContent === '0.5'\");",
+      "blocked": ""
+    }
+  },
+  "planHash": "dc2f3b3da55777b6bb92503656d1c542d5bd00f7bf4b40d6941758e224f7f182"
+}

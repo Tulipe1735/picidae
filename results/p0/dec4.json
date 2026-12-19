@@ -1,0 +1,175 @@
+{
+  "id": "dec4",
+  "parent": "f0b70c229d20fcaa10869b5be98776b59be42b62",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "761ad68b26489a59a78fad6611e32d37f86134efede1401a6876d9766badcdfd",
+  "intent": "Open / and click these buttons in order: \"1\", \",\", \"5\", \"+\", \"2\", \"=\". The displayed result text should be exactly \"3,5\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 143,
+      "output": 18,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"3,5\"}"
+    },
+    {
+      "stage": "D",
+      "input": 1845,
+      "output": 17,
+      "answer": "{\"targets\":[\"1\",\",\",\"5\",\"+\",\"2\",\"=\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 1874,
+      "output": 15,
+      "answer": "{\"targets\":[\"1\",\".\",\"5\",\"+\",\"+\",\"=\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 1864,
+      "output": 16,
+      "answer": "{\"kind\":\"exact\",\"target\":\"#display\",\"expected\":\"3,5\"}"
+    },
+    {
+      "stage": "P",
+      "input": 1894,
+      "output": 13,
+      "answer": "{\"targets\":[\"1\",\".\",\"5\",\"=\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "B1",
+      "input": 2238,
+      "output": 123,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click(\\\"button:has-text(\\\"1\\\")\\\");\\nawait page.click(\\\"button:has-text(\\\"$\\\")\\\");\\nawait page.click(\\\"button:has-text(\\\"5\\\")\\\");\\nawait page.click(\\\"button:has-text(\\\"+\\\")\\\");\\nawait page.click(\\\"button:has-text(\\\"2\\\")\\\");\\nawait page.click(\\\"button:has-text(\\\"=\\\")\\\");\\nawait expect(page.locator(\\\"#display\\\")).toHaveText(\\\"3,5\\\");\",\"blocked\":\"\"}"
+    },
+    {
+      "stage": "B1",
+      "input": 2247,
+      "output": 137,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click(\\\"#display\\\");\\nawait page.click(\\\".btn-dark:nth-child(5)\\\");\\nawait page.click(\\\".btn-dark:nth-child(6)\\\");\\nawait page.click(\\\".btn-accent:nth-child(13)\\\");\\nawait page.click(\\\".btn-accent:nth-child(16)\\\");\\nawait page.click(\\\".btn-dark:nth-child(17)\\\");\\nawait page.click(\\\".btn-accent:nth-child(18)\\\");\\nawait page.click(\\\".btn-accent:nth-child(19)\\\");\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ",",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "5",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "=",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "3,5"
+        }
+      ]
+    },
+    "V": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "5",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "=",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "3,5"
+        }
+      ]
+    },
+    "P": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "5",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "=",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "#display",
+          "expected": "3,5"
+        }
+      ]
+    },
+    "B1": {
+      "testBody": "await page.goto('/');\nawait page.click(\"#display\");\nawait page.click(\".btn-dark:nth-child(5)\");\nawait page.click(\".btn-dark:nth-child(6)\");\nawait page.click(\".btn-accent:nth-child(13)\");\nawait page.click(\".btn-accent:nth-child(16)\");\nawait page.click(\".btn-dark:nth-child(17)\");\nawait page.click(\".btn-accent:nth-child(18)\");\nawait page.click(\".btn-accent:nth-child(19)\");",
+      "blocked": ""
+    }
+  },
+  "planHash": "1cb291f327a16167cd4aa86654a20a596673fcda31eff9eecc26ab60f3a3491f"
+}

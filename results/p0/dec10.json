@@ -1,0 +1,149 @@
+{
+  "id": "dec10",
+  "parent": "15c35351c8f311b614ad83a9a5dfd194db889d50",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "2a5e6908785b5f64a3bf30b0b33ef158fd31949bd261c1afb2078f628eb7378c",
+  "intent": "Open / and click these buttons in order: \"1\", \"2\", \"3\", \"DELETE\". The displayed result text should be exactly \"12\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 142,
+      "output": 17,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"12\"}"
+    },
+    {
+      "stage": "D",
+      "input": 2056,
+      "output": 14,
+      "answer": "{\"targets\":[\"1\",\"2\",\"3\",\"DELETE\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 2083,
+      "output": 14,
+      "answer": "{\"targets\":[\"1\",\"2\",\"3\",\"DELETE\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 2079,
+      "output": 16,
+      "answer": "{\"kind\":\"exact\",\"target\":\"#current-number\",\"expected\":\"12\"}"
+    },
+    {
+      "stage": "P",
+      "input": 2104,
+      "output": 23,
+      "answer": "{\n    \"targets\": [\"1\", \"2\", \"3\", \"DELETE\"],\n    \"blocked\": \"\"\n}"
+    },
+    {
+      "stage": "B1",
+      "input": 2448,
+      "output": 86,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click('button:has-text(\\\"1\\\")');\\nawait page.click('button:has-text(\\\"2\\\")');\\nawait page.click('button:has-text(\\\"3\\\")');\\nawait page.click('button:has-text(\\\"DELETE\\\")');\\nawait expect(page.locator('#current-number')).toHaveText('12');\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "DELETE",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "12"
+        }
+      ]
+    },
+    "V": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "DELETE",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "12"
+        }
+      ]
+    },
+    "P": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "DELETE",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "#current-number",
+          "expected": "12"
+        }
+      ]
+    },
+    "B1": {
+      "testBody": "await page.goto('/');\nawait page.click('button:has-text(\"1\")');\nawait page.click('button:has-text(\"2\")');\nawait page.click('button:has-text(\"3\")');\nawait page.click('button:has-text(\"DELETE\")');\nawait expect(page.locator('#current-number')).toHaveText('12');",
+      "blocked": ""
+    }
+  },
+  "planHash": "09bf9c7d5a37c23d63d45d559aceea3a1a389527787a39aa998eba08578d47fe"
+}

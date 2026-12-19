@@ -1,0 +1,140 @@
+{
+  "id": "div0",
+  "parent": "9b013f3b9f66d3737ad70c86ec39f4933f8973ae",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "63aa56f7ee45e7c9dc3b2af4d225683b9200d0e495d642eb7bb32e60ad108520",
+  "intent": "Open / and click these buttons in order: \"2\", \"/\", \"0\", \"+\", \"1\", \"=\". The alert should be exactly \"Division by zero is not allowed!\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 145,
+      "output": 23,
+      "answer": "{\"kind\": \"appears\", \"target\": \"\", \"expected\": \"Division by zero is not allowed!\"}"
+    },
+    {
+      "stage": "D",
+      "input": 1896,
+      "output": 17,
+      "answer": "{\"targets\":[\"2\",\"/\",\"0\",\"+\",\"1\",\"=\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 1932,
+      "output": 17,
+      "answer": "{\"targets\":[\"2\",\"/\",\"0\",\"+\",\"1\",\"=\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 1917,
+      "output": 17,
+      "answer": "{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"Division by zero is not allowed\"}"
+    },
+    {
+      "stage": "P",
+      "input": 1948,
+      "output": 32,
+      "answer": "{\n    \"targets\": [\"2\", \"/\", \"0\", \"+\", \"1\", \"=\"],\n    \"blocked\": \"Division by zero is not allowed!\"\n}"
+    },
+    {
+      "stage": "B1",
+      "input": 2291,
+      "output": 95,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click(\\\"#two\\\");\\nawait page.click(\\\"#\\\");\\nawait page.click(\\\"#zero\\\");\\nawait page.click(\\\"#\\\");\\nawait page.click(\\\"#one\\\");\\nawait page.click(\\\"#equals\\\");\\nawait page.waitForFunction(\\\"() => document.hasAttribute('alert', 'Division by zero is not allowed!')\\\");\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "/",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "0",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "=",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Division by zero is not allowed!"
+        }
+      ]
+    },
+    "V": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "/",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "0",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "=",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Division by zero is not allowed!"
+        }
+      ]
+    },
+    "P": {
+      "blocked": "Division by zero is not allowed!"
+    },
+    "B1": {
+      "testBody": "await page.goto('/');\nawait page.click(\"#two\");\nawait page.click(\"#\");\nawait page.click(\"#zero\");\nawait page.click(\"#\");\nawait page.click(\"#one\");\nawait page.click(\"#equals\");\nawait page.waitForFunction(\"() => document.hasAttribute('alert', 'Division by zero is not allowed!')\");",
+      "blocked": ""
+    }
+  },
+  "planHash": "2d57c9d43adccf99ad77709d5c542fe75bae75e0c578921efb451e24fe1fcced"
+}

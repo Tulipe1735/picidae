@@ -1,0 +1,1026 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "1cb291f327a16167cd4aa86654a20a596673fcda31eff9eecc26ab60f3a3491f",
+  "rows": [
+    {
+      "arm": "P",
+      "side": "parent",
+      "route": "global",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "3,5",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "semantic",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "directed",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "parent",
+      "route": "directed",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "global",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 6,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "7",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "fixed",
+      "route": "global",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "global",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 6,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "3,5",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "semantic",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 6,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "7",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 6,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "3,5",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "semantic",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "7",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "directed",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "parent",
+      "route": "semantic",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "7",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "7",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "semantic",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "fixed",
+      "route": "directed",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "semantic",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "observed": "7",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "semantic",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "parent",
+      "route": "semantic",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "semantic",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "3,5",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "fixed",
+      "route": "semantic",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "global",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "parent",
+      "route": "global",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "semantic",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "3,5",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "V",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P",
+      "side": "fixed",
+      "route": "semantic",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "PLAN_STALE click target unavailable after deadline",
+      "observed": "1",
+      "actual": [
+        "1"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "idle",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "3,5",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

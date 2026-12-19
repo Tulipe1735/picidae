@@ -1,0 +1,1526 @@
+{
+  "browser": "159.0.8154.59",
+  "hashes": [
+    [
+      "dec0.json",
+      "8ceaf2256133a8753bac6ce3fc181f346addd92a576cb23018b9d981937d6c26"
+    ],
+    [
+      "dec1.json",
+      "52c3638cff142a2ce6ab381da8bc9b1fdace8cd3e00f51e86554a40c036cc512"
+    ],
+    [
+      "dec10.json",
+      "09bf9c7d5a37c23d63d45d559aceea3a1a389527787a39aa998eba08578d47fe"
+    ],
+    [
+      "dec2.json",
+      "8d64b485b1bfe59889c326540178eb77b64e3ea7babffbea68c58d91136a623a"
+    ],
+    [
+      "dec3.json",
+      "ec6c1e581a5dfb501025b64455b0a31e685b87070741f1b99b99f5585a92bae2"
+    ],
+    [
+      "dec4.json",
+      "1cb291f327a16167cd4aa86654a20a596673fcda31eff9eecc26ab60f3a3491f"
+    ],
+    [
+      "dec6.json",
+      "31c5314606dd8d25d0e8b1ca5c3b03fd7e0017cd0e42ae48b416335cc480d9f7"
+    ],
+    [
+      "dec8.json",
+      "dc2f3b3da55777b6bb92503656d1c542d5bd00f7bf4b40d6941758e224f7f182"
+    ],
+    [
+      "div0.json",
+      "2d57c9d43adccf99ad77709d5c542fe75bae75e0c578921efb451e24fe1fcced"
+    ]
+  ],
+  "rows": [
+    {
+      "id": "dec0",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "2.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2."
+    },
+    {
+      "id": "dec0",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "2.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2"
+    },
+    {
+      "id": "dec0",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.locator(...).toHaveText is not a function",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2"
+    },
+    {
+      "id": "dec0",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.locator(...).toHaveText is not a function",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2."
+    },
+    {
+      "id": "dec0",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "2.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2."
+    },
+    {
+      "id": "dec0",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "2.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2"
+    },
+    {
+      "id": "dec0",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#display",
+        "expected": "2.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2"
+    },
+    {
+      "id": "dec0",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#display",
+        "expected": "2.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "."
+      ],
+      "observed": "2."
+    },
+    {
+      "id": "dec1",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "1.2+2.3",
+        "status": "FAIL",
+        "actual": [
+          "1.2+23"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+23"
+    },
+    {
+      "id": "dec1",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "1.2+2.3",
+        "status": "PASS",
+        "actual": [
+          "1.2+2.3"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+2.3"
+    },
+    {
+      "id": "dec1",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "1.2+2.3",
+        "status": "PASS",
+        "actual": [
+          "1.2+2.3"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+2.3"
+    },
+    {
+      "id": "dec1",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "1.2+2.3",
+        "status": "FAIL",
+        "actual": [
+          "1.2+23"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+23"
+    },
+    {
+      "id": "dec1",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+2.3"
+    },
+    {
+      "id": "dec1",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "FAIL",
+      "reason": "Assertion failed (expected condition within 4000ms); actual=\"1.2+23\"",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+23"
+    },
+    {
+      "id": "dec1",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#current-screen",
+        "expected": "1.2+2.3",
+        "status": "FAIL",
+        "actual": [
+          "1.2+23"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+23"
+    },
+    {
+      "id": "dec1",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#current-screen",
+        "expected": "1.2+2.3",
+        "status": "PASS",
+        "actual": [
+          "1.2+2.3"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        ".",
+        "2",
+        "+",
+        "2",
+        ".",
+        "3"
+      ],
+      "observed": "1.2+2.3"
+    },
+    {
+      "id": "dec2",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "PASS",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.34"
+    },
+    {
+      "id": "dec2",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "FAIL",
+      "reason": "Assertion failed (expected condition within 4000ms); actual=\"2.3.4\"",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.3.4"
+    },
+    {
+      "id": "dec2",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#display",
+        "expected": "2.34",
+        "status": "FAIL",
+        "actual": [
+          "2.3.4"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.3.4"
+    },
+    {
+      "id": "dec2",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#display",
+        "expected": "2.34",
+        "status": "PASS",
+        "actual": [
+          "2.34"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.34"
+    },
+    {
+      "id": "dec2",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "2.34",
+        "status": "FAIL",
+        "actual": [
+          "2.3.4"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.3.4"
+    },
+    {
+      "id": "dec2",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "2.34",
+        "status": "PASS",
+        "actual": [
+          "2.34"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.34"
+    },
+    {
+      "id": "dec2",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "2.34",
+        "status": "PASS",
+        "actual": [
+          "2.34"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.34"
+    },
+    {
+      "id": "dec2",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "2.34",
+        "status": "FAIL",
+        "actual": [
+          "2.3.4"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        ".",
+        "3",
+        ".",
+        "4"
+      ],
+      "observed": "2.3.4"
+    },
+    {
+      "id": "dec3",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#displayInput",
+        "expected": "0.33333333",
+        "status": "FAIL",
+        "actual": [
+          "0.3333333333333333"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "="
+      ],
+      "observed": "0.3333333333333333"
+    },
+    {
+      "id": "dec3",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#displayInput",
+        "expected": "0.33333333",
+        "status": "PASS",
+        "actual": [
+          "0.33333333"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "="
+      ],
+      "observed": "0.33333333"
+    },
+    {
+      "id": "dec3",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.locator(...).toHaveText is not a function",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "+"
+      ],
+      "observed": "1/3+"
+    },
+    {
+      "id": "dec3",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.locator(...).toHaveText is not a function",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "+"
+      ],
+      "observed": "1/3+"
+    },
+    {
+      "id": "dec3",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.33333333",
+        "status": "FAIL",
+        "actual": [
+          "0.3333333333333333"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "="
+      ],
+      "observed": "0.3333333333333333"
+    },
+    {
+      "id": "dec3",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.33333333",
+        "status": "PASS",
+        "actual": [
+          "0.33333333"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "="
+      ],
+      "observed": "0.33333333"
+    },
+    {
+      "id": "dec3",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.33333333",
+        "status": "PASS",
+        "actual": [
+          "0.33333333"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "="
+      ],
+      "observed": "0.33333333"
+    },
+    {
+      "id": "dec3",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.33333333",
+        "status": "FAIL",
+        "actual": [
+          "0.3333333333333333"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "/",
+        "3",
+        "="
+      ],
+      "observed": "0.3333333333333333"
+    },
+    {
+      "id": "dec4",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "PLAN_STALE click target unavailable after deadline",
+      "actual": [
+        "1"
+      ],
+      "observed": "1"
+    },
+    {
+      "id": "dec4",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "PLAN_STALE click target unavailable after deadline",
+      "actual": [
+        "1"
+      ],
+      "observed": "1"
+    },
+    {
+      "id": "dec4",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: Timeout 4000ms exceeded.",
+      "actual": [
+        "0",
+        "7",
+        "8"
+      ],
+      "observed": "78"
+    },
+    {
+      "id": "dec4",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: Timeout 4000ms exceeded.",
+      "actual": [
+        "0",
+        "7",
+        "8"
+      ],
+      "observed": "78"
+    },
+    {
+      "id": "dec4",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "PASS",
+        "actual": [
+          "3,5"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "observed": "3,5"
+    },
+    {
+      "id": "dec4",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "3,5",
+        "status": "FAIL",
+        "actual": [
+          "7"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        ",",
+        "5",
+        "+",
+        "2",
+        "="
+      ],
+      "observed": "7"
+    },
+    {
+      "id": "dec4",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "PLAN_STALE click target unavailable after deadline",
+      "actual": [
+        "1"
+      ],
+      "observed": "1"
+    },
+    {
+      "id": "dec4",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "PLAN_STALE click target unavailable after deadline",
+      "actual": [
+        "1"
+      ],
+      "observed": "1"
+    },
+    {
+      "id": "dec6",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '#1' is not a valid selector.",
+      "actual": [],
+      "observed": ""
+    },
+    {
+      "id": "dec6",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '#1' is not a valid selector.",
+      "actual": [],
+      "observed": ""
+    },
+    {
+      "id": "dec6",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "observed": "0.33"
+    },
+    {
+      "id": "dec6",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "observed": "0.3333333333333333"
+    },
+    {
+      "id": "dec6",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "observed": "0.3333333333333333"
+    },
+    {
+      "id": "dec6",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "observed": "0.33"
+    },
+    {
+      "id": "dec6",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "observed": "0.33"
+    },
+    {
+      "id": "dec6",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "observed": "0.3333333333333333"
+    },
+    {
+      "id": "dec8",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "display",
+        "expected": "0.5",
+        "status": "PASS",
+        "actual": [
+          "0.5"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        ".",
+        "5"
+      ],
+      "observed": "0.5"
+    },
+    {
+      "id": "dec8",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "display",
+        "expected": "0.5",
+        "status": "FAIL",
+        "actual": [
+          ".5"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        ".",
+        "5"
+      ],
+      "observed": ".5"
+    },
+    {
+      "id": "dec8",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.5",
+        "status": "PASS",
+        "actual": [
+          "0.5"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        ".",
+        "5"
+      ],
+      "observed": "0.5"
+    },
+    {
+      "id": "dec8",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.5",
+        "status": "FAIL",
+        "actual": [
+          ".5"
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        ".",
+        "5"
+      ],
+      "observed": ".5"
+    },
+    {
+      "id": "dec8",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: Error while parsing css selector \"7\". Did you mean to CSS.escape it?",
+      "actual": [],
+      "observed": "0000000000"
+    },
+    {
+      "id": "dec8",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: Error while parsing css selector \"7\". Did you mean to CSS.escape it?",
+      "actual": [],
+      "observed": "0000000000"
+    },
+    {
+      "id": "dec8",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.5",
+        "status": "FAIL",
+        "actual": [
+          "ans-0."
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "7",
+        "8",
+        "9",
+        "÷",
+        "4",
+        "5",
+        "6",
+        "x",
+        "1",
+        "2",
+        "3",
+        "-",
+        "0",
+        "."
+      ],
+      "observed": "ans-0."
+    },
+    {
+      "id": "dec8",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.5",
+        "status": "FAIL",
+        "actual": [
+          "ans-0."
+        ]
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "7",
+        "8",
+        "9",
+        "÷",
+        "4",
+        "5",
+        "6",
+        "x",
+        "1",
+        "2",
+        "3",
+        "-",
+        "0",
+        "."
+      ],
+      "observed": "ans-0."
+    },
+    {
+      "id": "dec10",
+      "arm": "P",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#current-number",
+        "expected": "12",
+        "status": "PASS",
+        "actual": [
+          "12"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": "12"
+    },
+    {
+      "id": "dec10",
+      "arm": "P",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "#current-number",
+        "expected": "12",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": ""
+    },
+    {
+      "id": "dec10",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": "12"
+    },
+    {
+      "id": "dec10",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "FAIL",
+      "reason": "Assertion failed (expected condition within 4000ms); actual=\"\"",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": ""
+    },
+    {
+      "id": "dec10",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "12",
+        "status": "PASS",
+        "actual": [
+          "12"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": "12"
+    },
+    {
+      "id": "dec10",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "12",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": ""
+    },
+    {
+      "id": "dec10",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "12",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": ""
+    },
+    {
+      "id": "dec10",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "12",
+        "status": "PASS",
+        "actual": [
+          "12"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "DELETE"
+      ],
+      "observed": "12"
+    },
+    {
+      "id": "div0",
+      "arm": "D",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "observed": ""
+    },
+    {
+      "id": "div0",
+      "arm": "D",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [
+        "Division by zero is not allowed!"
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "PASS",
+        "actual": [
+          "Division by zero is not allowed!"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "observed": "Division by zero is not allowed!"
+    },
+    {
+      "id": "div0",
+      "arm": "V",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "observed": ""
+    },
+    {
+      "id": "div0",
+      "arm": "V",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [
+        "Division by zero is not allowed!"
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "PASS",
+        "actual": [
+          "Division by zero is not allowed!"
+        ]
+      },
+      "verdict": "PASS",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "observed": "Division by zero is not allowed!"
+    },
+    {
+      "id": "div0",
+      "arm": "B1",
+      "side": "parent",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: Unexpected token \"#\" while parsing css selector \"#\". Did you mean to CSS.escape it?",
+      "actual": [
+        "2"
+      ],
+      "observed": ""
+    },
+    {
+      "id": "div0",
+      "arm": "B1",
+      "side": "fixed",
+      "errors": [],
+      "dialogs": [],
+      "verdict": "BLOCKED",
+      "reason": "page.click: Unexpected token \"#\" while parsing css selector \"#\". Did you mean to CSS.escape it?",
+      "actual": [
+        "2"
+      ],
+      "observed": ""
+    }
+  ]
+}

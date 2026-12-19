@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dec0",
+    "parent": "2",
+    "fixed": "2.",
+    "eligible": true
+  },
+  {
+    "id": "dec1",
+    "parent": "1.2+23",
+    "fixed": "1.2+2.3",
+    "eligible": true
+  },
+  {
+    "id": "dec2",
+    "parent": "2.3.4",
+    "fixed": "2.34",
+    "eligible": true
+  },
+  {
+    "id": "dec3",
+    "parent": "0.3333333333333333",
+    "fixed": "0.33333333",
+    "eligible": true
+  },
+  {
+    "id": "dec4",
+    "parent": "7",
+    "fixed": "3,5",
+    "eligible": true
+  },
+  {
+    "id": "dec6",
+    "parent": "0.3333333333333333",
+    "fixed": "0.33",
+    "eligible": true
+  },
+  {
+    "id": "dec8",
+    "parent": ".5",
+    "fixed": "0.5",
+    "eligible": true
+  },
+  {
+    "id": "dec9",
+    "parent": "div by 0!",
+    "fixed": "div by 0!",
+    "eligible": false
+  },
+  {
+    "id": "dec10",
+    "parent": "",
+    "fixed": "12",
+    "eligible": true
+  },
+  {
+    "id": "div0",
+    "parent": "",
+    "fixed": "Division by zero is not allowed!",
+    "eligible": true
+  }
+]

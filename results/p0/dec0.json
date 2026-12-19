@@ -1,0 +1,119 @@
+{
+  "id": "dec0",
+  "parent": "82d729e2e051d86eae1aea93742a0d3bc4c4a74f",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "924c44405c20a54d84354a2e5a6a78cefb6af17c251f7c85a31b36334bff196f",
+  "intent": "Open /popup.html and click these buttons in order: \"2\", \".\". The first text input value should be exactly \"2.\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 142,
+      "output": 21,
+      "answer": "{\"kind\": \"exact\", \"target\": \"input:1\", \"expected\": \"2.\"}"
+    },
+    {
+      "stage": "D",
+      "input": 2685,
+      "output": 10,
+      "answer": "{\"targets\":[\"2\",\".\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 2716,
+      "output": 10,
+      "answer": "{\"targets\":[\"2\",\".\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 2712,
+      "output": 15,
+      "answer": "{\"kind\":\"exact\",\"target\":\"#display\",\"expected\":\"2.\"}"
+    },
+    {
+      "stage": "P",
+      "input": 2732,
+      "output": 10,
+      "answer": "{\"targets\":[\"2\",\".\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "B1",
+      "input": 3077,
+      "output": 59,
+      "answer": "{\"testBody\":\"await page.goto('/popup.html');\\nawait page.click('button:has-text(\\\"2\\\")');\\nawait page.click('button:has-text(\\\".\\\")');\\nawait page.locator('input#display').toHaveText('2.');\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/popup.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "input:1",
+          "expected": "2."
+        }
+      ]
+    },
+    "V": {
+      "path": "/popup.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "input:1",
+          "expected": "2."
+        }
+      ]
+    },
+    "P": {
+      "path": "/popup.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "#display",
+          "expected": "2."
+        }
+      ]
+    },
+    "B1": {
+      "testBody": "await page.goto('/popup.html');\nawait page.click('button:has-text(\"2\")');\nawait page.click('button:has-text(\".\")');\nawait page.locator('input#display').toHaveText('2.');",
+      "blocked": ""
+    }
+  },
+  "planHash": "8ceaf2256133a8753bac6ce3fc181f346addd92a576cb23018b9d981937d6c26"
+}

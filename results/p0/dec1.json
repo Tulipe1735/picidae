@@ -1,0 +1,194 @@
+{
+  "id": "dec1",
+  "parent": "2eb67ff54e9870dca195a855195e0116e612a5f6",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "80f66a4ea077fb0928bf4f31021ba1941a0ba734f87655b0ca5dbeeccf0c81e9",
+  "intent": "Open / and click these buttons in order: \"1\", \".\", \"2\", \"+\", \"2\", \".\", \"3\". The displayed result text should be exactly \"1.2+2.3\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 147,
+      "output": 22,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"1.2+2.3\"}"
+    },
+    {
+      "stage": "D",
+      "input": 1824,
+      "output": 17,
+      "answer": "{\"targets\":[\"1\",\".\",\"2\",\"+\",\"2\",\".\",\"3\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 1861,
+      "output": 17,
+      "answer": "{\"targets\":[\"1\",\".\",\"2\",\"+\",\"2\",\".\",\"3\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 1843,
+      "output": 21,
+      "answer": "{\"kind\":\"exact\",\"target\":\"#current-screen\",\"expected\":\"1.2+2.3\"}"
+    },
+    {
+      "stage": "P",
+      "input": 1882,
+      "output": 17,
+      "answer": "{\"targets\":[\"1\",\".\",\"2\",\"+\",\"2\",\".\",\"3\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "B1",
+      "input": 2221,
+      "output": 134,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click('button:has-text(\\\"1\\\")');\\nawait page.click('button:has-text(\\\".\\\")');\\nawait page.click('button:has-text(\\\"2\\\")');\\nawait page.click('button:has-text(\\\"+\\\")');\\nawait page.click('button:has-text(\\\"2\\\")');\\nawait page.click('button:has-text(\\\".\\\")');\\nawait page.click('button:has-text(\\\"3\\\")');\\n\\nawait expect(page.locator('.current-screen')).toHaveText('1.2+2.3');\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "1.2+2.3"
+        }
+      ]
+    },
+    "V": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "1.2+2.3"
+        }
+      ]
+    },
+    "P": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "+",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "#current-screen",
+          "expected": "1.2+2.3"
+        }
+      ]
+    },
+    "B1": {
+      "testBody": "await page.goto('/');\nawait page.click('button:has-text(\"1\")');\nawait page.click('button:has-text(\".\")');\nawait page.click('button:has-text(\"2\")');\nawait page.click('button:has-text(\"+\")');\nawait page.click('button:has-text(\"2\")');\nawait page.click('button:has-text(\".\")');\nawait page.click('button:has-text(\"3\")');\n\nawait expect(page.locator('.current-screen')).toHaveText('1.2+2.3');",
+      "blocked": ""
+    }
+  },
+  "planHash": "52c3638cff142a2ce6ab381da8bc9b1fdace8cd3e00f51e86554a40c036cc512"
+}

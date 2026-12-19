@@ -1,0 +1,2212 @@
+{
+  "selected": [
+    "dec0",
+    "dec1",
+    "dec2",
+    "dec3",
+    "dec4",
+    "dec6",
+    "dec8",
+    "dec10",
+    "div0"
+  ],
+  "historyBrowser": "159.0.8154.59",
+  "desktopBrowser": "143.0.7499.40",
+  "historyRows": 70,
+  "crossRows": 312,
+  "summary": {
+    "history/D": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6
+    },
+    "history/V": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6
+    },
+    "history/P": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 5
+    },
+    "history/B1": {
+      "n": 9,
+      "detected": 3,
+      "falsePass": 0,
+      "brokenFixed": 6,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 3
+    },
+    "D/global/idle": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 0,
+      "runs": 18,
+      "focusAffected": 18,
+      "sent": 0,
+      "received": 0
+    },
+    "D/global/typing": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 4,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 0,
+      "runs": 18,
+      "focusAffected": 18,
+      "sent": 312,
+      "received": 0
+    },
+    "D/directed/idle": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 0,
+      "received": 0
+    },
+    "D/directed/typing": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 312,
+      "received": 309
+    },
+    "D/semantic/idle": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 0,
+      "received": 0
+    },
+    "D/semantic/typing": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 312,
+      "received": 309
+    },
+    "V/global/idle": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 0,
+      "runs": 18,
+      "focusAffected": 18,
+      "sent": 0,
+      "received": 0
+    },
+    "V/global/typing": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 4,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 0,
+      "runs": 18,
+      "focusAffected": 18,
+      "sent": 210,
+      "received": 0
+    },
+    "V/directed/idle": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 0,
+      "received": 0
+    },
+    "V/directed/typing": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 210,
+      "received": 207
+    },
+    "V/semantic/idle": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 0,
+      "received": 0
+    },
+    "V/semantic/typing": {
+      "n": 9,
+      "detected": 6,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 0,
+      "unresolved": 0,
+      "confirmed": 6,
+      "joint": 5,
+      "runs": 18,
+      "focusAffected": 1,
+      "sent": 210,
+      "received": 207
+    },
+    "P/global/idle": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 0,
+      "runs": 16,
+      "focusAffected": 16,
+      "sent": 0,
+      "received": 0
+    },
+    "P/global/typing": {
+      "n": 9,
+      "detected": 4,
+      "falsePass": 0,
+      "brokenFixed": 4,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 4,
+      "joint": 0,
+      "runs": 16,
+      "focusAffected": 16,
+      "sent": 174,
+      "received": 0
+    },
+    "P/directed/idle": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 5,
+      "runs": 16,
+      "focusAffected": 0,
+      "sent": 0,
+      "received": 0
+    },
+    "P/directed/typing": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 5,
+      "runs": 16,
+      "focusAffected": 0,
+      "sent": 174,
+      "received": 174
+    },
+    "P/semantic/idle": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 5,
+      "runs": 16,
+      "focusAffected": 0,
+      "sent": 0,
+      "received": 0
+    },
+    "P/semantic/typing": {
+      "n": 9,
+      "detected": 5,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refused": 1,
+      "unresolved": 0,
+      "confirmed": 5,
+      "joint": 5,
+      "runs": 16,
+      "focusAffected": 0,
+      "sent": 174,
+      "received": 174
+    }
+  },
+  "comparisons": {
+    "history D vs V": {
+      "aOnly": 1,
+      "bOnly": 1,
+      "both": 5,
+      "neither": 2,
+      "p": 1,
+      "delta": 0
+    },
+    "history D vs P": {
+      "aOnly": 2,
+      "bOnly": 1,
+      "both": 4,
+      "neither": 2,
+      "p": 1,
+      "delta": 0.1111111111111111
+    },
+    "history D vs B1": {
+      "aOnly": 3,
+      "bOnly": 0,
+      "both": 3,
+      "neither": 3,
+      "p": 0.25,
+      "delta": 0.3333333333333333
+    },
+    "idle/hit": {
+      "D": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 6,
+        "neither": 3,
+        "p": 1,
+        "delta": 0
+      },
+      "V": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 6,
+        "neither": 3,
+        "p": 1,
+        "delta": 0
+      },
+      "P": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 5,
+        "neither": 4,
+        "p": 1,
+        "delta": 0
+      },
+      "interaction": 0
+    },
+    "idle/joint": {
+      "D": {
+        "aOnly": 5,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 0.0625,
+        "delta": 0.5555555555555556
+      },
+      "V": {
+        "aOnly": 5,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 0.0625,
+        "delta": 0.5555555555555556
+      },
+      "P": {
+        "aOnly": 5,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 0.0625,
+        "delta": 0.5555555555555556
+      },
+      "interaction": 0
+    },
+    "typing/hit": {
+      "D": {
+        "aOnly": 1,
+        "bOnly": 0,
+        "both": 5,
+        "neither": 3,
+        "p": 1,
+        "delta": 0.1111111111111111
+      },
+      "V": {
+        "aOnly": 1,
+        "bOnly": 0,
+        "both": 5,
+        "neither": 3,
+        "p": 1,
+        "delta": 0.1111111111111111
+      },
+      "P": {
+        "aOnly": 1,
+        "bOnly": 0,
+        "both": 4,
+        "neither": 4,
+        "p": 1,
+        "delta": 0.1111111111111111
+      },
+      "interaction": 0
+    },
+    "typing/joint": {
+      "D": {
+        "aOnly": 5,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 0.0625,
+        "delta": 0.5555555555555556
+      },
+      "V": {
+        "aOnly": 5,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 0.0625,
+        "delta": 0.5555555555555556
+      },
+      "P": {
+        "aOnly": 5,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 4,
+        "p": 0.0625,
+        "delta": 0.5555555555555556
+      },
+      "interaction": 0
+    }
+  },
+  "groups": {
+    "history/D": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      }
+    ],
+    "history/V": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      }
+    ],
+    "history/P": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false
+      }
+    ],
+    "history/B1": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "confirmed": false
+      }
+    ],
+    "D/global/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "D/global/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "D/directed/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "D/directed/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "D/semantic/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "D/semantic/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "V/global/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "V/global/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "V/directed/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "V/directed/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "V/semantic/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "V/semantic/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      }
+    ],
+    "P/global/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false,
+        "joint": false
+      }
+    ],
+    "P/global/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false,
+        "joint": false
+      }
+    ],
+    "P/directed/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false,
+        "joint": false
+      }
+    ],
+    "P/directed/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false,
+        "joint": false
+      }
+    ],
+    "P/semantic/idle": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false,
+        "joint": false
+      }
+    ],
+    "P/semantic/typing": [
+      {
+        "id": "dec0",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": true,
+        "verified": true,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec1",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec2",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec3",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec4",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec6",
+        "status": "brokenFixed",
+        "hit": false,
+        "matching": false,
+        "verified": false,
+        "joint": false,
+        "confirmed": false
+      },
+      {
+        "id": "dec8",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "dec10",
+        "status": "detected",
+        "hit": true,
+        "matching": true,
+        "verified": true,
+        "joint": true,
+        "confirmed": true
+      },
+      {
+        "id": "div0",
+        "status": "refused",
+        "hit": false,
+        "joint": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "dec2",
+  "parent": "4bea18ee30f1ab7b0d6d5f3308f8c6b7c1088845",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "25686f9bde5e9d27d2c120ac645debde7b914fe2d5929c98eaaea52d314753fa",
+  "sourceHash": "a00f9a26194e88b498434ccf609bebde0562d56b4a49f5614d607f231f06c61e",
+  "intent": "Open / and click these buttons in order: \"2\", \".\", \"3\", \".\", \"4\". The displayed result text should be exactly \"2.34\".",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 144,
+      "output": 19,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"2.34\"}"
+    },
+    {
+      "stage": "D",
+      "input": 1274,
+      "output": 14,
+      "answer": "{\"targets\":[\"2\",\".\",\"3\",\".\",\"4\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "V",
+      "input": 1305,
+      "output": 14,
+      "answer": "{\"targets\":[\"2\",\".\",\"3\",\".\",\"4\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "prompt",
+      "input": 1296,
+      "output": 17,
+      "answer": "{\"kind\":\"exact\",\"target\":\"#display\",\"expected\":\"2.34\"}"
+    },
+    {
+      "stage": "P",
+      "input": 1325,
+      "output": 14,
+      "answer": "{\"targets\":[\"2\",\".\",\"3\",\".\",\"4\"],\"blocked\":\"\"}"
+    },
+    {
+      "stage": "B1",
+      "input": 1668,
+      "output": 101,
+      "answer": "{\"testBody\":\"await page.goto('/');\\nawait page.click('button:has-text(\\\"2\\\")');\\nawait page.click('button:has-text(\\\".\\\")');\\nawait page.click('button:has-text(\\\"3\\\")');\\nawait page.click('button:has-text(\\\".\\\")');\\nawait page.click('button:has-text(\\\"4\\\")');\\nawait expect(page.locator('#display')).toHaveText('2.34');\",\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "D": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "4",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "2.34"
+        }
+      ]
+    },
+    "V": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "4",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "2.34"
+        }
+      ]
+    },
+    "P": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "3",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": ".",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "target": "4",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "#display",
+          "expected": "2.34"
+        }
+      ]
+    },
+    "B1": {
+      "testBody": "await page.goto('/');\nawait page.click('button:has-text(\"2\")');\nawait page.click('button:has-text(\".\")');\nawait page.click('button:has-text(\"3\")');\nawait page.click('button:has-text(\".\")');\nawait page.click('button:has-text(\"4\")');\nawait expect(page.locator('#display')).toHaveText('2.34');",
+      "blocked": ""
+    }
+  },
+  "planHash": "8d64b485b1bfe59889c326540178eb77b64e3ea7babffbea68c58d91136a623a"
+}
