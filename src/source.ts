@@ -137,7 +137,9 @@ export function repository(folder: string, { subdir }: { subdir?: string } = {})
   const locales: SourceFileEntry[] = []
   const labelsEn = new Map<string, BindingRow | null>()
   const lsArgs = cleanSubdir ? ['ls-files', '-z', '--', cleanSubdir] : ['ls-files', '-z']
-  for (const name of git(...lsArgs).split('\0').sort()) {
+  for (const name of git(...lsArgs)
+    .split('\0')
+    .sort()) {
     const locale = /(?:^|\/)locales\/en\/common\.json$/.test(name)
     if ((!code.test(name) && !locale) || excluded.test(name)) continue
     const file = join(root, name)

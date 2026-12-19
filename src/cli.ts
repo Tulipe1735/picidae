@@ -8,6 +8,7 @@ import type { ParseArgsConfig } from 'node:util'
 import { parseArgs } from 'node:util'
 import { generate } from './agent.ts'
 import { openCdpWindow } from './cdp.ts'
+import { egoCommand } from './ego-bridge.ts'
 import { findChromeExecutable } from './executor.ts'
 import { visualLocator } from './grounding.ts'
 import type { HealResult } from './heal.ts'
@@ -87,6 +88,9 @@ Fill "Title" with "Sample" and click "Preview". Show "Ready Sample".
 export function runDoctor() {
   const nodeMajor = Number(process.versions.node.split('.')[0])
   const chrome = findChromeExecutable()
+  const { bin } = egoCommand()
+  const probe = spawnSync(bin, ['--version'], { encoding: 'utf8', timeout: 5000, windowsHide: true })
+  const egoVersion = probe.status === 0 ? (probe.stdout + probe.stderr).match(/ego-browser ([\d.]+)/)?.[1] : null
   let gitVersion: string | null = null
   try {
     gitVersion = execFileSync('git', ['--version'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
@@ -126,6 +130,7 @@ export function runDoctor() {
       typescript: (process.features as any)?.typescript ?? null,
     },
     git: { ok: Boolean(gitVersion), version: gitVersion },
+    ego: { ok: Boolean(egoVersion), version: egoVersion ?? null, executablePath: bin },
     chrome: {
       ok: Boolean(chrome) || process.platform === 'win32',
       executablePath: chrome ?? (process.platform === 'win32' ? 'channel:chrome' : null),
@@ -139,7 +144,7 @@ export function runDoctor() {
     },
   }
   return {
-    ok: checks.node.ok && checks.git.ok && checks.chrome.ok,
+    ok: checks.node.ok && checks.git.ok && (checks.ego.ok || checks.chrome.ok),
     platform: process.platform,
     checks,
   }
@@ -269,6 +274,8 @@ async function runWebPlan({
 }): Promise<VerificationReport> {
   const local = !opts.dist && !opts.origin ? opts.local || config.web?.localUrl : undefined
   return runWebReplay({
+    webBackend: opts['web-backend'] ?? config.web?.backend,
+    recheck: opts.recheck,
     plan: planPath,
     out: outDir,
     dist: opts.dist,
@@ -354,6 +361,8 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     entries: { type: 'string' },
     mocks: { type: 'string' },
     widths: { type: 'string' },
+    'web-backend': { type: 'string' },
+    recheck: { type: 'string' },
     window: { type: 'string' },
     'title-pattern': { type: 'string' },
     'process-name': { type: 'string' },
@@ -390,7 +399,7 @@ Usage:
   peck grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]
   peck sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]
   peck heal --plan FILE [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]
-  peck run --plan FILE --out DIR [--target web|desktop] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed] [--json]
+  peck run --plan FILE --out DIR [--target web|desktop] [--web-backend ego|playwright] [--recheck FILE] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed] [--json]
   peck report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]
 `)
 }
@@ -428,6 +437,7 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       console.log(`Platform: ${result.platform}`)
       console.log(`Node:     ${result.checks.node.version} (${result.checks.node.ok ? 'OK' : 'NEED >=22'})`)
       console.log(`Git:      ${result.checks.git.version || 'MISSING'}`)
+      console.log(`Ego:      ${result.checks.ego.version ?? 'MISSING (use --web-backend playwright for the baseline)'}`)
       console.log(`Chrome:   ${result.checks.chrome.executablePath || 'MISSING'}`)
       console.log(
         `Native:   ${result.checks.nativeRust.ok ? 'Rust binary ready' : 'Rust binary missing (run `npm run native:build`)'}`,

@@ -3,8 +3,9 @@ import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { createEgoExecutor } from './ego.ts'
 import { withEnvironment } from './env.ts'
-import type { PlaywrightExecutor } from './executor.ts'
+import type { WebExecutor } from './executor.ts'
 import { createPlaywrightExecutor } from './executor.ts'
 import { modelClient } from './model.ts'
 import { evaluate } from './oracle.ts'
@@ -13,6 +14,9 @@ import { assertValidPlan } from './schemas.ts'
 import { makeSite } from './site.ts'
 
 export interface WebReplayOptions {
+  webBackend?: string
+  witness?: string
+  height?: number
   plan: string
   out: string
   origin?: string
@@ -40,6 +44,11 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
   if (!opts.out || !opts.plan) {
     throw Error('Provide --plan FILE --out NEW_DIR and --dist DIR, --local URL, or --origin URL --entries PATHS')
   }
+  const webBackend = opts.webBackend ?? 'ego'
+  if (webBackend !== 'ego' && webBackend !== 'playwright') throw Error('Invalid --web-backend')
+  const height = opts.height ?? 900
+  if (!Number.isInteger(height) || height < 240 || height > 4096 || (webBackend === 'playwright' && height !== 900))
+    throw Error('Invalid viewport height')
   const raw = readFileSync(opts.plan)
   const parsed: unknown = JSON.parse(raw.toString('utf8'))
   assertValidPlan(parsed)
@@ -58,6 +67,8 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     throw Error('Invalid viewport widths')
   }
   const report: VerificationReport & { results: ReportRow[] } = {
+    webBackend,
+    height,
     intent: plan.intent,
     planHash: createHash('sha256').update(raw).digest('hex'),
     mocksHash: site.mocksHash,
@@ -73,7 +84,12 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     : null
   if (
     previous &&
-    (previous.planHash !== report.planHash ||
+    ((previous.webBackend ?? 'playwright') !== webBackend ||
+      (previous.height ?? 900) !== height ||
+      previous.results?.some(
+        (row, i) => row.id !== Math.floor(i / widths.length) + 1 + '-' + widths[i % widths.length],
+      ) ||
+      previous.planHash !== report.planHash ||
       (previous.mocksHash ?? null) !== report.mocksHash ||
       previous.origin !== report.origin ||
       previous.model !== report.model ||
@@ -90,13 +106,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     writeFileSync(join(opts.out, 'report.json'), JSON.stringify(report, null, 2) + '\n')
   }
 
-  async function runCase(
-    executor: PlaywrightExecutor,
-    testCase: PlanCase,
-    id: string,
-    width: number,
-    signal: AbortSignal,
-  ) {
+  async function runCase(executor: WebExecutor, testCase: PlanCase, id: string, width: number, signal: AbortSignal) {
     signal.throwIfAborted()
     const row: ReportRow & {
       requests: unknown[]
@@ -190,14 +200,19 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       storageState: opts.storageState,
     },
     async ({ storageState, signal }) => {
-      const executor = await createPlaywrightExecutor({
+      const createExecutor = webBackend === 'ego' ? createEgoExecutor : createPlaywrightExecutor
+      const executor = await createExecutor({
         bypass: site.bypass,
+        witness: opts.witness,
+        height,
         storageState,
         signal,
         uploadRoot: opts.uploadRoot,
       })
       report.browser = executor.version
       try {
+        if (webBackend === 'ego' && previous && previous.browser !== report.browser)
+          throw Object.assign(Error('ENV_BLOCKED Incompatible baseline browser version'), { code: 'ENV_BLOCKED' })
         for (const [index, testCase] of plan.cases.entries()) {
           for (const width of widths) await runCase(executor, testCase, index + 1 + '-' + width, width, signal)
         }
@@ -235,6 +250,7 @@ if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === imp
   const { values: raw } = parseArgs({
     options: Object.fromEntries(
       [
+        'web-backend',
         'plan',
         'out',
         'origin',
@@ -259,6 +275,7 @@ if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === imp
     ),
   })
   const report = await runWebReplay({
+    webBackend: raw['web-backend'] as string | undefined,
     plan: raw.plan as string,
     out: raw.out as string,
     origin: raw.origin as string | undefined,

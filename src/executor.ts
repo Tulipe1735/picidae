@@ -67,7 +67,7 @@ async function control(page: Page, target: string | undefined, input: boolean): 
   return page.getByText(target, { exact: true }).or(label)
 }
 
-async function fixturePath(root: string | undefined, file: string | undefined): Promise<string> {
+export async function fixturePath(root: string | undefined, file: string | undefined): Promise<string> {
   if (!root || typeof file !== 'string' || !file || isAbsolute(file) || file.split(/[\\/]/).includes('..')) {
     throw Error('Upload requires a relative fixture path inside uploadRoot')
   }
@@ -219,7 +219,9 @@ export interface BrowserSession {
   close: () => Promise<void>
 }
 
-export interface PlaywrightExecutor {
+export type PlaywrightExecutor = WebExecutor
+
+export interface WebExecutor {
   version: string
   open: (opts: {
     width: number
@@ -231,7 +233,7 @@ export interface PlaywrightExecutor {
   close: () => Promise<void>
 }
 
-// Default DOM-grounded browser executor. Alternative executors (e.g. window-scoped
+// Playwright baseline. Alternative executors (e.g. window-scoped
 // anti-interference CU executors) implement this same session contract.
 export async function createPlaywrightExecutor({
   bypass,
@@ -333,7 +335,9 @@ export async function createPlaywrightExecutor({
               fields[target] =
                 kind === 'value'
                   ? await element.evaluate(el =>
-                      el.matches('input,textarea,select') ? (el as HTMLInputElement).value : (el.textContent ?? '').trim(),
+                      el.matches('input,textarea,select')
+                        ? (el as HTMLInputElement).value
+                        : (el.textContent ?? '').trim(),
                     )
                   : String(await element.isChecked())
             }

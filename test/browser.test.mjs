@@ -19,7 +19,7 @@ test('the same UI message with an unexpected request fails and a clean replay re
     }],
   }))
   const cli = fileURLToPath(new URL('../src/replay.ts', import.meta.url))
-  const args = [cli, '--dist', dir, '--plan', plan, '--widths', '480']
+  const args = [cli, '--web-backend', 'playwright', '--dist', dir, '--plan', plan, '--widths', '480']
   const render = code => writeFileSync(join(dir, 'index.html'),
     '<button onclick="document.body.innerText=\'Ready\';' + code + '">Preview</button>')
   const red = join(dir, 'red')

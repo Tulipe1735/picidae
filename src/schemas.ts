@@ -12,16 +12,7 @@ export function createAjv(options?: AjvOptions): AjvInstance {
 }
 
 export type CheckKind =
-  | 'meaning'
-  | 'appears'
-  | 'disappears'
-  | 'absent'
-  | 'exact'
-  | 'path'
-  | 'value'
-  | 'checked'
-  | 'request'
-  | 'noRequest'
+  'meaning' | 'appears' | 'disappears' | 'absent' | 'exact' | 'path' | 'value' | 'checked' | 'request' | 'noRequest'
 export type StepOp = 'click' | 'fill' | 'press' | 'select' | 'scroll' | 'wait' | 'upload'
 export type CheckStatus = 'PASS' | 'FAIL' | 'REVIEW' | 'UNSURE'
 export type RowStatus = 'PASS' | 'FAIL' | 'REVIEW' | 'BLOCKED'
@@ -95,6 +86,7 @@ export interface PicidaeConfig {
   plansDir?: string
   target?: 'web' | 'desktop'
   web?: {
+    backend?: 'ego' | 'playwright'
     localUrl?: string
     startCommand?: string
     readyUrl?: string
@@ -206,7 +198,9 @@ export interface VerificationReport {
   target?: string
   platform?: string
   widths?: number[]
+  height?: number
   model?: string | null
+  webBackend?: 'ego' | 'playwright'
   browser?: string
   privacyAudit?: Record<string, unknown> | null
   started?: string
@@ -271,7 +265,18 @@ export const planSchema = {
               properties: {
                 kind: {
                   type: 'string',
-                  enum: ['meaning', 'appears', 'disappears', 'absent', 'exact', 'path', 'value', 'checked', 'request', 'noRequest'],
+                  enum: [
+                    'meaning',
+                    'appears',
+                    'disappears',
+                    'absent',
+                    'exact',
+                    'path',
+                    'value',
+                    'checked',
+                    'request',
+                    'noRequest',
+                  ],
                 },
                 target: { type: 'string' },
                 expected: { type: 'string' },
@@ -298,6 +303,7 @@ export const configSchema = {
       type: 'object',
       additionalProperties: true,
       properties: {
+        backend: { type: 'string', enum: ['ego', 'playwright'] },
         localUrl: { type: 'string' },
         startCommand: { type: 'string' },
         readyUrl: { type: 'string' },

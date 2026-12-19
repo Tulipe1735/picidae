@@ -162,7 +162,7 @@ test('replay CLI hosts an app, reuses auth state and cleans up', browserTest, as
       checks: [{ kind: 'appears', expected: 'Signed in' }] }],
   }))
   await promisify(execFile)(process.execPath, [
-    join(src, 'replay.ts'), '--plan', 'plan.json', '--out', 'result', '--local', origin, '--widths', '480',
+    join(src, 'replay.ts'), '--web-backend', 'playwright', '--plan', 'plan.json', '--out', 'result', '--local', origin, '--widths', '480',
     '--before-hook', options.beforeHook, '--start-cmd', options.startCommand, '--ready-timeout', '4000',
     '--ready-url', options.readyUrl, '--storage-state', 'state.json', '--after-hook', options.afterHook,
   ], { cwd: options.cwd, env: { ...process.env, ...options.env } })

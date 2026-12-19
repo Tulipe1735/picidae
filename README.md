@@ -8,7 +8,7 @@
 
 ## 运行
 
-需要 Node 22+、Git、Chrome 和可用的模型。本次使用 Node 24、Chrome 153 与本机 Ollama 已有的 Qwen3-VL 8B。可用 `CHROME` 指定浏览器绝对路径。以下 Bash 示例假定网上商城 Web 位于相邻目录。
+需要 Node 22.18+、Git 和可用的模型。Web 回放默认使用 [ego(lite) + ego-browser](evals/ego/README.md)，可通过 `--web-backend playwright` 保留 Chrome / Playwright 基线。原商城实验使用 Node 24、Chrome 153 与本机 Ollama 已有的 Qwen3-VL 8B。可用 `CHROME` 指定浏览器绝对路径。以下 Bash 示例假定网上商城 Web 位于相邻目录。
 
 ```bash
 set -eu
@@ -30,14 +30,16 @@ cat "$run/design/plan.json"
 node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run/first" "${model[@]}"
 ```
 
-每轮使用新目录。修正后重建，再执行相同命令，将输出换为新目录，并加 `--recheck "$run/first/report.json"`。复验比对计划哈希、站点、模型名、视口与记录数。只有先前失败、本次通过的条目进入 `recovered`。不匹配的计划不能用来宣称故障已修复。
+每轮使用新目录。修正后重建，再执行相同命令，将输出换为新目录，并加 `--recheck "$run/first/report.json"`。复验比对后端、计划哈希、站点、模拟规则、模型名、视口与记录 ID。ego 还会核对运行时版本。只有先前失败、本次通过的条目进入 `recovered`。不匹配的计划不能用来宣称故障已修复。
 
 ## Agent 如何工作
 
 1. 从用户原话摘出触发条件和预期。判定阶段只收到结果片段，模型先确定如何验收，再接触源码实现。支持混合意图（引号字面/控件断言与自然语言语义断言并存）。要求不清楚、模型输出无效或缺少源码依据时，生成失败并留下 `events.jsonl`。
 2. 确定性检索器直接索引 Git 跟踪的应用源码及工作区内容（排除 Markdown、文档、wiki、测试、依赖和符号链接），自动提取匹配页面的 UI 控件（含 2 字中文标签、多行 `<label>`/`<Link>`/`<button>`）及路由绑定（支持相对路径与 `@/` 别名），记录 Git 提交与源码摘要。常规场景 0 次额外探索调用即可完成源码锚定。
 3. Agent 选择初始路径和点击、输入、按键动作。绑定阶段不能重写前面的断言；路径与控件必须能在锚定源码中找到。仅当初始绑定返回 `blocked` 时，才按需触发至多 1 次 `read`/`search` 回退。
-4. 执行层通过独立的 [executor 会话接口](src/executor.ts)操作页面，记录截图、请求路径及每项判断。默认由 Playwright 定位控件。模型不生成任意可执行脚本。
+4. 执行层通过独立的 [executor 会话接口](src/executor.ts)操作页面，记录截图、请求路径及每项判断。默认按用例和视口创建独立的 ego TaskSpace，通过 Page 和 CDP 执行动作与记录证据。模型不生成任意可执行脚本。
+
+[Web 后端迁移补实验](results/ego/README.md)复用原有 D 组计划和 Playwright 归档。ego 首轮 18/18 条判定、点击和见证值一致，检出同样的 6/9 个缺陷。无头双 Space 试次收到 630/630 个字符。该数据限于浏览器页面层。请使用专用测试配置，Space 可能共享登录状态。未安装 ego-browser 时请显式选择基线。
 
 ## 从意图隔离到同屏抗干扰执行
 
@@ -95,7 +97,7 @@ node evals/cu/win32.mjs --scenario win-canvas-tiered --model codex/gpt-6.1-terra
 
 ```bash
 peck init --repo /path/to/repo                                        # 初始化 picidae.config.json 与 verification/intent.md
-peck doctor [--json]                                                  # 自检 Node / Git / Chrome / Rust 原生二进制状态
+peck doctor [--json]                                                  # 自检 Node / Git / ego-browser / Chrome / Rust 原生二进制状态
 peck grill --repo /path/to/repo [--spec spec.md]                      # 防污染 Grilling 提问清单（零实现答案泄露）
 peck sync --repo /path/to/repo [--base main] [--generate] [--heal]    # 三方对账：MISSING_PLAN / INTENT_EVOLVED / PLAN_STALE / AFFECTED / ORPHAN_PLAN
 peck heal --plan verification/plans/foo.json --repo /path/to/repo --write  # 断言加密锁死的 0-LLM 自动自愈

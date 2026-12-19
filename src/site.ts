@@ -3,7 +3,7 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { extname, join, sep } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
-import type { BrowserContext, Request } from 'playwright-core'
+import type { BrowserContext, Request, Route } from 'playwright-core'
 
 const mime: Record<string, string> = {
   '.html': 'text/html',
@@ -63,7 +63,17 @@ export interface SiteLog {
   errors: string[]
 }
 
+type SiteRequest = Pick<Request, 'url' | 'method' | 'resourceType' | 'headers' | 'postData'>
+export interface SiteRoute {
+  request: () => SiteRequest
+  abort: () => Promise<void>
+  continue: () => Promise<void>
+  fulfill: (response: Parameters<Route['fulfill']>[0]) => Promise<void>
+}
+
 export interface SiteController {
+  storage: MockStorage | null
+  router: (log: SiteLog) => (route: SiteRoute) => Promise<void>
   host: string
   assets: Record<string, string>
   bypass: string | null
@@ -106,7 +116,7 @@ export function loadMocks(file?: string): MockSpec {
   return { rules, storage, hash: createHash('sha256').update(raw).digest('hex') }
 }
 
-function matchMock(rules: MockRule[], used: Set<number>, req: Request, url: URL): MockRule | null {
+function matchMock(rules: MockRule[], used: Set<number>, req: SiteRequest, url: URL): MockRule | null {
   for (let i = 0; i < rules.length; i++) {
     const r = rules[i]
     if (r.once && used.has(i)) continue
@@ -126,7 +136,7 @@ function matchMock(rules: MockRule[], used: Set<number>, req: Request, url: URL)
   return null
 }
 
-function isNextFrameworkGet(req: Request, url: URL): boolean {
+function isNextFrameworkGet(req: SiteRequest, url: URL): boolean {
   if (req.method() !== 'GET') return false
   if (url.pathname.startsWith('/_next/')) return true
   if (url.searchParams.has('_rsc')) return true
@@ -186,8 +196,6 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
   }
 
   async function attach(context: BrowserContext, log: SiteLog) {
-    // Per-session consumption tracker so `once: true` rules reset cleanly across viewports/cases.
-    const usedMocks = new Set<number>()
     if (mockSpec.storage && typeof context.addInitScript === 'function') {
       await context.addInitScript((seed: MockStorage) => {
         for (const [k, v] of Object.entries(seed.session || {})) {
@@ -210,7 +218,12 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
       log.errors.push('WebSocket blocked')
       return socket.close()
     })
-    await context.route('**/*', async route => {
+    await context.route('**/*', router(log))
+  }
+
+  function router(log: SiteLog) {
+    const usedMocks = new Set<number>()
+    return async (route: SiteRoute) => {
       const req = route.request()
       const url = new URL(req.url())
       const path = url.pathname
@@ -256,7 +269,7 @@ export function makeSite({ dist, origin, local, entries = [], hashes = {}, mocks
         log.errors.push(e instanceof Error ? e.message : String(e))
         return route.abort()
       }
-    })
+    }
   }
-  return { host, assets, bypass, mocksHash: mockSpec.hash, attach }
+  return { host, assets, bypass, mocksHash: mockSpec.hash, attach, router, storage: mockSpec.storage }
 }

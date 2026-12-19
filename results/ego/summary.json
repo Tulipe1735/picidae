@@ -1,0 +1,127 @@
+{
+  "versions": [
+    "ego-browser 0.6.5.39/Chrome/158.0.8127.89/true"
+  ],
+  "projects": 9,
+  "rows": 63,
+  "closed": 63,
+  "blocked": 0,
+  "comparisons": 18,
+  "sameVerdict": 18,
+  "sameClicks": 18,
+  "sameWitness": 18,
+  "identical": 18,
+  "stable": 18,
+  "baseline": [
+    "dec1",
+    "dec2",
+    "dec3",
+    "dec4",
+    "dec10",
+    "div0"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "strict": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "confirmed": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "recovered": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "round": 2,
+      "strict": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "confirmed": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "recovered": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "round": 3,
+      "strict": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "confirmed": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "recovered": [
+        "dec1",
+        "dec2",
+        "dec3",
+        "dec4",
+        "dec10",
+        "div0"
+      ],
+      "lost": [],
+      "gained": []
+    }
+  ],
+  "unchanged": 9,
+  "spuriousRecovery": 0,
+  "parallel": {
+    "runs": 18,
+    "intact": 18,
+    "blur": 0,
+    "hidden": 0,
+    "sent": 630,
+    "received": 630,
+    "joint": 6
+  },
+  "fixtures": {
+    "expected": 24,
+    "rejected": 8
+  }
+}
