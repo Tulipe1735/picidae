@@ -1,0 +1,202 @@
+[
+  {
+    "scenario": "m4",
+    "trigger": "focus",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 17.4165,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "scenario": "m4",
+    "trigger": "focusB",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 14.055416,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "scenario": "m4",
+    "trigger": "closeA",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "Window disappeared",
+    "triggerToInterruptionMs": 2.093917,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0
+  },
+  {
+    "scenario": "m5",
+    "typing": "local",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 48,
+      "received": 48,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        24
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 4
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "scenario": "m5",
+    "typing": "human",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": false,
+    "reason": "Manual input lost focus",
+    "operations": [],
+    "returned": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 1,
+    "input": {
+      "expected": 24,
+      "received": 0,
+      "matched": false,
+      "lengthsAtDispatch": [],
+      "overlap": false
+    }
+  },
+  {
+    "scenario": "m5",
+    "typing": "human",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": false,
+    "reason": "Typing did not overlap both native dispatches",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 24,
+      "received": 24,
+      "matched": true,
+      "lengthsAtDispatch": [
+        0,
+        12
+      ],
+      "overlap": false
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "scenario": "m5",
+    "typing": "human",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 24,
+      "received": 24,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        12
+      ],
+      "overlap": true
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  }
+]

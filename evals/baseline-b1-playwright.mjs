@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
-import { execFileSync } from 'node:child_process'
+import { findChromeExecutable } from '../src/executor.ts'
 import { chromium } from 'playwright-core'
 import { ask, modelClient, object, str } from '../src/model.ts'
 import { repository } from '../src/source.ts'
@@ -381,7 +381,7 @@ export async function launchHeadlessChrome() {
   return chromium.launch({
     headless: true,
     chromiumSandbox: true,
-    executablePath: process.env.CHROME || execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim(),
+    executablePath: findChromeExecutable(),
     proxy: { server: 'http://127.0.0.1:1' },
   })
 }

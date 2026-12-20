@@ -3,6 +3,7 @@ use std::{collections::VecDeque, sync::Arc};
 use crate::protocol::Point;
 use image::{GrayImage, Rgb, RgbImage};
 
+#[cfg(any(windows, target_os = "linux"))]
 pub fn bgrx(data: &[u8], w: u32, h: u32) -> RgbImage {
     RgbImage::from_fn(w, h, |x, y| {
         let i = ((y * w + x) * 4) as usize;

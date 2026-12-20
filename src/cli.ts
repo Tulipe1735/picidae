@@ -16,7 +16,7 @@ import { healPlan } from './heal.ts'
 import type { IntentEntry } from './intents.ts'
 import { buildGrillingBrief, parseIntentCatalog, reconcileIntents } from './intents.ts'
 import { modelClient } from './model.ts'
-import { findRustNativeBinary, openNativeWindow } from './native.ts'
+import { findRustNativeBinary, nativePlatform, openNativeWindow } from './native.ts'
 import { evaluate } from './oracle.ts'
 import { runWebReplay } from './replay.ts'
 import { renderHtmlReport } from './report_html.ts'
@@ -53,7 +53,7 @@ export function initProject(repoDir: string) {
           plansDir: 'verification/plans',
           target: 'web',
           web: { localUrl: 'http://127.0.0.1:3000', startCommand: '', storageState: '' },
-          desktop: { platform: process.platform === 'win32' ? 'win32' : 'x11', overlay: false, routing: 'tiered' },
+          desktop: { platform: nativePlatform(), overlay: false, routing: 'tiered' },
           privacy: 'local-only',
         },
         null,
@@ -97,15 +97,26 @@ export function runDoctor() {
   } catch {
     gitVersion = null
   }
-  const rustLinux = findRustNativeBinary('x11')
-  const rustWin32 = findRustNativeBinary('win32')
+  const platform = nativePlatform()
+  const activeRust = findRustNativeBinary(platform)
   let rustCapabilities: unknown = null
-  const activeRust = process.platform === 'win32' ? rustWin32 : rustLinux
+  let nativeIssue: string | null = 'Rust binary missing (run `npm run native:build`)'
   if (activeRust) {
+    nativeIssue = 'Rust binary did not report valid capabilities'
     const res = spawnSync(activeRust, ['capabilities'], { encoding: 'utf8', timeout: 3000 })
     if (res.status === 0 && res.stdout.trim()) {
       try {
-        rustCapabilities = JSON.parse(res.stdout)
+        const caps = JSON.parse(res.stdout)
+        rustCapabilities = caps
+        if (!Array.isArray(caps?.platforms) || !caps.platforms.includes(platform)) {
+          nativeIssue = `Rust binary does not support ${platform}`
+        } else if (platform === 'macos' && caps.semantic !== true) {
+          nativeIssue = 'macOS AX actions unavailable'
+        } else if (platform === 'macos' && caps.accessibility !== true) {
+          nativeIssue = 'macOS Accessibility permission required for the native worker'
+        } else {
+          nativeIssue = null
+        }
       } catch {
         rustCapabilities = res.stdout.trim()
       }
@@ -136,9 +147,11 @@ export function runDoctor() {
       executablePath: chrome ?? (process.platform === 'win32' ? 'channel:chrome' : null),
     },
     nativeRust: {
-      ok: Boolean(activeRust),
-      linuxBinary: rustLinux,
-      win32Binary: rustWin32,
+      ok: nativeIssue === null,
+      issue: nativeIssue,
+      linuxBinary: platform === 'x11' ? activeRust : null,
+      macosBinary: platform === 'macos' ? activeRust : null,
+      win32Binary: platform !== 'win32' && process.env.PICIDAE_NATIVE_BIN ? null : findRustNativeBinary('win32'),
       capabilities: rustCapabilities,
       rustc: rustcVersion,
     },
@@ -174,7 +187,7 @@ async function runDesktopPlan({
   opts: Record<string, any>
   config: PicidaeConfig
 }): Promise<VerificationReport> {
-  const platform = opts.platform || config.desktop?.platform || (process.platform === 'win32' ? 'win32' : 'x11')
+  const platform = opts.platform || config.desktop?.platform || nativePlatform()
   const routing = opts.routing || config.desktop?.routing || 'tiered'
   const overlay = Boolean(opts.overlay ?? config.desktop?.overlay)
   const pid = Number(opts.pid || 0)
@@ -182,8 +195,8 @@ async function runDesktopPlan({
   const titlePattern = opts['title-pattern'] || config.desktop?.titlePattern
   const processName = opts['process-name'] || config.desktop?.processName
   const cdpEndpoint = opts['cdp-endpoint'] || config.desktop?.cdpEndpoint
-  if (!cdpEndpoint && !title && !titlePattern && !processName) {
-    throw Error('Desktop run requires --window, --title-pattern, --process-name, or --cdp-endpoint')
+  if (!cdpEndpoint && !pid && !title && !titlePattern && !processName) {
+    throw Error('Desktop run requires --pid, --window, --title-pattern, --process-name, or --cdp-endpoint')
   }
   const locate =
     !cdpEndpoint && opts['cu-model']
@@ -199,6 +212,7 @@ async function runDesktopPlan({
   const session = cdpEndpoint
     ? await openCdpWindow({
         endpoint: cdpEndpoint,
+        platform,
         title,
         titlePattern,
         url: opts['cdp-url'],
@@ -224,26 +238,34 @@ async function runDesktopPlan({
       try {
         const before = await session.read()
         for (const step of testCase.steps) {
-          await session.perform(step)
+          const receipt = await session.perform(step)
+          if (cdpEndpoint)
+            trace.push({ op: step.op, target: step.target, track: 'cdp', decision: receipt.decision as string })
         }
         const after = await session.read()
         row.observation = { intent: plan.intent, before: before.text, after: after.text, fields: after.fields }
         for (const check of testCase.checks) {
           row.checks.push(await evaluate(check, row.observation, judge))
+          if ('signal' in session) session.signal.throwIfAborted()
         }
       } catch (error) {
         row.errors.push(error instanceof Error ? error.message : String(error))
+        if (error instanceof Error && 'code' in error && error.code === 'ENV_BLOCKED') row.errorCode = error.code
       }
       row.trace = trace.slice(beforeOffset)
+      const uncertainAx = row.trace.some(t => t.track === 'ax' && t.delivery === 'uncertain')
       row.elapsedMs = Math.round(performance.now() - start)
-      row.status = row.errors.length
-        ? 'BLOCKED'
-        : row.checks.some(c => c.status === 'FAIL')
-          ? 'FAIL'
-          : row.checks.some(c => c.status === 'REVIEW')
-            ? 'REVIEW'
-            : 'PASS'
+      row.status = uncertainAx
+        ? 'REVIEW'
+        : row.errors.length
+          ? 'BLOCKED'
+          : row.checks.some(c => c.status === 'FAIL')
+            ? 'FAIL'
+            : row.checks.some(c => c.status === 'REVIEW')
+              ? 'REVIEW'
+              : 'PASS'
       results.push(row)
+      if (uncertainAx || row.errorCode === 'ENV_BLOCKED' || ('signal' in session && session.signal.aborted)) break
     }
   } finally {
     await session.close()
@@ -257,7 +279,7 @@ async function runDesktopPlan({
     privacyAudit: locate?.privacyAudit ? { ...locate.privacyAudit } : null,
     started,
     results,
-    verified: results.every(r => r.status === 'PASS'),
+    verified: results.length === plan.cases.length && results.every(r => r.status === 'PASS'),
   }
 }
 
@@ -439,9 +461,7 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       console.log(`Git:      ${result.checks.git.version || 'MISSING'}`)
       console.log(`Ego:      ${result.checks.ego.version ?? 'MISSING (use --web-backend playwright for the baseline)'}`)
       console.log(`Chrome:   ${result.checks.chrome.executablePath || 'MISSING'}`)
-      console.log(
-        `Native:   ${result.checks.nativeRust.ok ? 'Rust binary ready' : 'Rust binary missing (run `npm run native:build`)'}`,
-      )
+      console.log(`Native:   ${result.checks.nativeRust.issue ?? 'Rust binary ready'}`)
     }
     return result.ok ? 0 : 1
   }
@@ -561,7 +581,7 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     const intentEntry = findIntentEntry(intentFile, plan)
     const target =
       opts.target ||
-      (opts['cdp-endpoint'] || opts.window || opts['title-pattern'] || opts['process-name'] || plan.window
+      (opts['cdp-endpoint'] || opts.pid || opts.window || opts['title-pattern'] || opts['process-name'] || plan.window
         ? 'desktop'
         : config.target || 'web')
     const outDir = resolve(opts.out)
@@ -577,7 +597,13 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     let triage = triageReport(report, { plan, intentEntry })
     let healResult: HealResult | null = null
 
-    if (opts.heal && triage.overall === 'PLAN_STALE') {
+    // 桌面重跑会再次执行整份计划。已派发、接管或结果未知时禁止自动重放。
+    const canReplay =
+      target !== 'desktop' ||
+      (!triage.counts.ENV_BLOCKED &&
+        !triage.counts.NEEDS_REVIEW &&
+        !report.results?.some(row => row.trace?.some(t => t.decision === 'dispatched' || t.delivery === 'uncertain')))
+    if (opts.heal && triage.overall === 'PLAN_STALE' && canReplay) {
       const call = opts.model ? modelClient(opts) : null
       healResult = await healPlan({ plan, repoDir, intentEntry, call })
       if (healResult.changes.length) {

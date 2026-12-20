@@ -20,6 +20,8 @@ pub enum Semantic {
     Absent(&'static str),
     Unsafe(&'static str),
     Sent(Rect, u64),
+    #[cfg(target_os = "macos")]
+    Uncertain(Rect, u64),
 }
 
 pub trait Desktop {
@@ -132,6 +134,19 @@ impl<D: Desktop> Worker<D> {
         let outcome = self.desktop.semantic(op, target, value, None)?;
         self.desktop.guard(false)?;
         let (result, dispatch, observed) = match outcome {
+            #[cfg(target_os = "macos")]
+            Semantic::Uncertain(bounds, dispatch_ms) => (
+                Decision::Dispatched {
+                    track: D::TRACK,
+                    bounds: Some(bounds),
+                    pointer_unchanged: None,
+                    delivery: Some(Delivery::Uncertain),
+                    dispatch_ms,
+                    settle_ms: 0,
+                },
+                dispatch_ms,
+                Some(0),
+            ),
             Semantic::Sent(bounds, dispatch_ms) => (
                 Decision::Dispatched {
                     track: D::TRACK,
@@ -142,6 +157,16 @@ impl<D: Desktop> Worker<D> {
                     settle_ms: 0,
                 },
                 dispatch_ms,
+                Some(0),
+            ),
+            // macOS 首版只允许 AX，不把禁用、歧义或缺失的控件降级为键鼠输入。
+            Semantic::Absent(reason) | Semantic::Unsafe(reason) if D::TRACK == Track::Ax => (
+                Decision::Blocked {
+                    reason: reason.into(),
+                    track: D::TRACK,
+                    settle_ms: Some(0),
+                },
+                0,
                 Some(0),
             ),
             Semantic::Absent(reason) | Semantic::Unsafe(reason) => (
@@ -271,6 +296,8 @@ impl<D: Desktop> Worker<D> {
                     },
                 ));
             }
+            #[cfg(target_os = "macos")]
+            Semantic::Uncertain(_, _) => bail!("AX delivery uncertain"),
             Semantic::Sent(bounds, dispatch_ms) => {
                 if !Self::WINDOWS {
                     self.desktop.guard(false)?;

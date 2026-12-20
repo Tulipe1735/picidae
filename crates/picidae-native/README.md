@@ -24,18 +24,32 @@ cargo build --locked --release --target x86_64-pc-windows-gnu
 
 The resulting executable is `target/x86_64-pc-windows-gnu/release/picidae-native.exe`. A WSL caller can spawn that executable directly.
 
+## macOS AX worker
+
+On macOS use `worker --platform macos --pid PID --title "Window title"`. The worker needs Accessibility permission. Check `capabilities` for `accessibility`, `semantic` and `vision`. This stage supports only background AX reads, clicks and fills. An ambiguous or disabled control is blocked. A failed mutation may have taken effect, so an uncertain receipt disables further writes. Activating any window in the target process ends the session. Visual commands are unsupported. AX boxes use window-local points, with no screenshot or overlay.
+
+The [macOS adapter guide](../../docs/macos-adapter.md) covers setup, CLI options and troubleshooting. The [AppKit trials](../../results/cu/macos.md) exercise two same-process documents and a separate foreground editor. The optional `PICIDAE_AX_AUDIT` path is created exclusively for one worker and holds action timing without text. Run tests on a dedicated interactive desktop.
+
 ## Worker protocol
 
-Send one JSON object per line and wait for the response before sending another. All specified filters must match exactly one background window. An empty string or PID zero disables that filter. Title patterns use Rust regex syntax including inline flags such as `(?i)`. Lookaround and backreferences are unsupported.
+Send one JSON object per line and wait for the response before sending another. An `interrupted` or `error` response ends the worker, including interruptions received while idle. All specified filters must match exactly one background window. An empty string or PID zero disables that filter. Title patterns use Rust regex syntax including inline flags such as `(?i)`. Lookaround and backreferences are unsupported.
 
 ```jsonl
 {"command":"read"}
 {"command":"act_semantic","op":"fill","target":"Title","value":"example"}
+{"command":"act_semantic","op":"click","target":"Preview"}
+```
+
+On macOS use the semantic commands above. A dispatched action has `tier: 1` and `track: "ax"`. Read back the resulting state before treating the test as passed. A `blocked` decision sends no input. If the worker reports `delivery: "uncertain"`, stop writing and check the target before deciding how to proceed.
+
+### Visual commands on X11 and Windows
+
+```jsonl
 {"command":"prepare","op":"click","target":"Apply"}
 {"command":"commit","seq":1,"point":{"status":"visible","x":100,"y":60}}
 ```
 
-Use the actual sequence from `prepare` for `commit`. Points are physical pixels relative to the captured window. Only the local action or commit needs the fill value. A stale frame can be prepared again. A dispatch with uncertain delivery may already have taken effect. An `interrupted` or `error` response ends the worker, including interruptions received while idle.
+Use the actual sequence from `prepare` for `commit`. Points are physical pixels relative to the captured window. Only the local action or commit needs the fill value. A stale frame can be prepared again. A dispatch with uncertain delivery may already have taken effect.
 
 X11 requires Composite, a 24-bit BGRX capture, EWMH client and foreground properties, and local process identity in `/proc`. AT-SPI uses the accessibility bus when available. Pixel fills support printable ASCII on the first two keyboard levels. Windows pixel fills accept printable BMP text and require a Unicode child for non-ASCII input. Both pixel paths address only the bound window or its children.
 

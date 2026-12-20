@@ -64,6 +64,7 @@ pub enum Delivery {
 pub enum Track {
     Atspi,
     Uia,
+    Ax,
     X11Pixel,
     Win32Pixel,
 }

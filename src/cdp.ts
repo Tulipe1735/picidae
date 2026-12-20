@@ -130,7 +130,7 @@ export async function openCdpWindow({
     nativeGuard = openNativeWindow({
       title: title || '',
       titlePattern: titlePattern || '',
-      platform: platform || (process.platform === 'win32' ? 'win32' : 'x11'),
+      platform,
     })
   }
   async function unique(): Promise<Page> {

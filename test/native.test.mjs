@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { visualLocator } from '../src/grounding.ts'
-import { openNativeWindow, windowPerformer } from '../src/native.ts'
+import { nativePlatform, openNativeWindow, windowPerformer } from '../src/native.ts'
+import { triageRow } from '../src/triage.ts'
 
 const step = { op: 'fill', target: 'Title', value: 'local text' }
 const point = { status: 'visible', x: 42, y: 21 }
@@ -199,9 +200,42 @@ for (const delivery of ['confirmed_visual', 'uncertain']) {
   })
 }
 
+test('uncertain AX writes forbid later steps and automatic retries', async () => {
+  const trace = []
+  const perform = windowPerformer({
+    trace,
+    request: async () => ({ track: 'ax', decision: 'dispatched', delivery: 'uncertain' }),
+    locate: async () => assert.fail('AX may have already changed the target'),
+  })
+  await assert.rejects(perform(step), /uncertain/)
+  await assert.rejects(perform({ op: 'click', target: 'Preview' }), /uncertain/)
+  assert.equal(trace.length, 1)
+  assert.equal(trace[0].decision, 'dispatched')
+  const triage = triageRow({ status: 'PASS', trace })
+  assert.equal(triage.category, 'NEEDS_REVIEW')
+  assert.equal(triage.healable, false)
+})
+
+test('takeover preserves earlier receipts and window changes do not invalidate plans', () => {
+  const trace = [{ op: 'fill', track: 'ax', decision: 'dispatched' }, { op: 'click', decision: 'blocked' }]
+  const stopped = triageRow({ status: 'BLOCKED', errors: ['User takeover'], trace })
+  assert.equal(stopped.category, 'ENV_BLOCKED')
+  assert.match(stopped.headline, /recorded dispatches: 1/)
+  const missing = triageRow({ status: 'BLOCKED', errors: ['User takeover'] })
+  assert.doesNotMatch(missing.headline, /0 dispatch/)
+  for (const reason of ['Native window repeatedly changed', 'Window changed', 'target_roi_changed']) {
+    const row = triageRow({ status: 'BLOCKED', errors: [reason] })
+    assert.equal(row.category, 'ENV_BLOCKED')
+    assert.equal(row.healable, false)
+  }
+})
+
 test('native platform and routing validation precede worker creation', () => {
+  assert.equal(nativePlatform('darwin'), 'macos')
+  assert.equal(nativePlatform('win32'), 'win32')
+  assert.equal(nativePlatform('linux'), 'x11')
   assert.throws(() => openNativeWindow({ platform: 'wayland' }), /platform/)
-  for (const platform of ['x11', 'win32']) {
+  for (const platform of ['x11', 'win32', 'macos']) {
     assert.throws(() => openNativeWindow({ platform, routing: 'unknown' }), /routing/)
     assert.throws(() => openNativeWindow({ platform, routing: 'vision' }), /locator/)
   }

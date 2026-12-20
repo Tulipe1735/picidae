@@ -1,4 +1,6 @@
 mod change_gate;
+#[cfg(target_os = "macos")]
+mod macos;
 mod protocol;
 #[cfg(windows)]
 mod win32;
@@ -22,13 +24,30 @@ use std::{
     sync::atomic::{AtomicBool, Ordering},
 };
 
+#[cfg(target_os = "macos")]
+use macos as host;
 #[cfg(windows)]
 use win32 as host;
 #[cfg(target_os = "linux")]
 use x11 as host;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-const PLATFORM: &str = if cfg!(windows) { "win32" } else { "x11" };
+const PLATFORM: &str = if cfg!(windows) {
+    "win32"
+} else if cfg!(target_os = "macos") {
+    "macos"
+} else {
+    "x11"
+};
+
+fn capabilities() -> serde_json::Value {
+    let caps = serde_json::json!({
+        "os":env::consts::OS,"platforms":[PLATFORM],"overlay":cfg!(windows),"version":VERSION
+    });
+    #[cfg(target_os = "macos")]
+    let caps = macos::capabilities(caps);
+    caps
+}
 
 #[derive(Default)]
 struct Selector {
@@ -105,10 +124,7 @@ fn run() -> Result<()> {
     let mut args = env::args().skip(1);
     match args.next().as_deref() {
         Some("--version") => println!("picidae-native {VERSION}"),
-        Some("capabilities") => println!(
-            "{}",
-            serde_json::json!({"os":env::consts::OS,"platforms":[PLATFORM],"overlay":cfg!(windows),"version":VERSION})
-        ),
+        Some("capabilities") => println!("{}", capabilities()),
         Some("overlay") => {
             #[cfg(windows)]
             win32::overlay::run()?;
@@ -168,6 +184,9 @@ fn main() {
             error.as_str(),
             "User takeover" | "Window disappeared" | "Window hidden"
         ) {
+            #[cfg(target_os = "macos")]
+            macos::stop(&error);
+            #[cfg(not(target_os = "macos"))]
             interrupt(&error)
         }
         let _ = emit(&Response::Error { error });

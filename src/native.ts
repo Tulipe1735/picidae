@@ -10,9 +10,14 @@ const ROUTING_MODES = new Set(['tiered', 'semantic', 'vision'])
 const SRC_DIR = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = dirname(SRC_DIR)
 
-export type NativePlatform = 'x11' | 'win32'
+export type NativePlatform = 'x11' | 'win32' | 'macos'
 export type NativeRouting = 'tiered' | 'semantic' | 'vision'
 export type NativeLocateFn = (input: LocateInput) => Promise<NativePoint | LocateResult>
+
+export function nativePlatform(host: NodeJS.Platform = process.platform): NativePlatform {
+  if (host === 'darwin') return 'macos'
+  return host === 'win32' ? 'win32' : 'x11'
+}
 
 export interface OverlayController {
   emit: (event: Record<string, unknown>) => void
@@ -33,30 +38,30 @@ export interface NativeWindowOptions {
 
 export interface NativeSession {
   backend: 'rust'
+  readonly signal: AbortSignal
   read: () => Promise<{ hasA11y: boolean; fields: Record<string, string>; text: string }>
   perform: (step: PlanStep) => Promise<TraceEntry>
   close: () => Promise<void>
 }
 
-export function findRustNativeBinary(platform: NativePlatform): string | null {
+export function findRustNativeBinary(platform: NativePlatform = nativePlatform()): string | null {
   const envOverride = process.env.PICIDAE_NATIVE_BIN
   if (envOverride && existsSync(envOverride)) return envOverride
+  // Linux 和 macOS 的文件名相同，普通构建目录只能用于当前主机。WSL 可启动 Windows 交叉编译产物。
+  if (platform !== 'win32' && platform !== nativePlatform()) return null
   const binName = platform === 'win32' ? 'picidae-native.exe' : 'picidae-native'
-  const candidates =
+  const target = join(REPO_ROOT, 'crates', 'picidae-native', 'target')
+  const triples =
     platform === 'win32'
-      ? [
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-gnu', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-msvc', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-gnu', 'debug', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'debug', binName),
-        ]
-      : [
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'debug', binName),
-        ]
-  for (const candidate of candidates) {
-    if (existsSync(candidate)) return candidate
+      ? ['x86_64-pc-windows-gnu', 'x86_64-pc-windows-msvc', '']
+      : platform === 'macos'
+        ? ['', process.arch === 'arm64' ? 'aarch64-apple-darwin' : 'x86_64-apple-darwin']
+        : ['']
+  for (const profile of ['release', 'debug']) {
+    for (const triple of triples) {
+      const candidate = join(target, triple, profile, binName)
+      if (existsSync(candidate)) return candidate
+    }
   }
   return null
 }
@@ -92,13 +97,12 @@ export function openNativeWindow({
   processName = '',
   locate,
   routing = 'tiered',
-  platform = 'x11',
+  platform = nativePlatform(),
   overlay = false,
   trace = [],
 }: NativeWindowOptions): NativeSession {
   validateRouting(routing, locate)
-  if (!['x11', 'win32'].includes(platform)) throw Error('Unknown native platform')
-  const typedPlatform = platform as NativePlatform
+  if (platform !== 'x11' && platform !== 'win32' && platform !== 'macos') throw Error('Unknown native platform')
   let patternStr = ''
   if (titlePattern instanceof RegExp) {
     if (/[^ims]/.test(titlePattern.flags)) throw Error('Unsupported native titlePattern flags')
@@ -115,19 +119,17 @@ export function openNativeWindow({
   ) {
     throw Error('Invalid native window selector')
   }
-  const windows = typedPlatform === 'win32'
-  const rustBin = findRustNativeBinary(typedPlatform)
+  const windows = platform === 'win32'
+  const rustBin = findRustNativeBinary(platform)
   if (!rustBin) {
-    throw Error(
-      `Rust native binary not found for ${typedPlatform}. Run \`npm run native:build\` or set PICIDAE_NATIVE_BIN.`,
-    )
+    throw Error(`Rust native binary not found for ${platform}. Run \`npm run native:build\` or set PICIDAE_NATIVE_BIN.`)
   }
   const worker = spawn(
     rustBin,
     [
       'worker',
       '--platform',
-      typedPlatform,
+      platform,
       '--pid',
       String(pid),
       '--title',
@@ -197,6 +199,7 @@ export function openNativeWindow({
 
   return {
     backend: 'rust',
+    signal,
     read: () => request('read'),
     perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
     async close() {
@@ -245,10 +248,19 @@ export function windowPerformer({
     { once: true },
   )
   let busy = false
+  let uncertainAx = false
+  function checkDelivery(entry: TraceEntry) {
+    // AX 的写操作超时仍可能生效。保留原始回执，禁止此会话再写入。
+    if (entry.track === 'ax' && entry.delivery === 'uncertain') {
+      uncertainAx = true
+      throw Error('AX action outcome uncertain')
+    }
+  }
   return async ({ op, target, value }: PlanStep): Promise<TraceEntry> => {
     if (busy) throw Error('Previous action pending')
     if (!['click', 'fill'].includes(op) || !target) throw Error('Unsupported native action')
     signal?.throwIfAborted()
+    if (uncertainAx) throw Error('AX action outcome uncertain')
     busy = true
     function feedback(
       { box, windowRect }: { box?: number[]; windowRect?: number[] },
@@ -270,6 +282,7 @@ export function windowPerformer({
         emit('locate', { tier: 1, op, target })
         const result = await request('act_semantic', { op, target, value: op === 'fill' ? value : undefined })
         Object.assign(fast, result)
+        checkDelivery(fast)
         if (result.decision === 'dispatched') {
           feedback(result, 1)
           return fast
@@ -310,6 +323,7 @@ export function windowPerformer({
         }
         const result = await request('commit', { seq: frame.seq, point, value: op === 'fill' ? value : undefined })
         Object.assign(event, result)
+        checkDelivery(event)
         if (result.decision === 'stale') {
           bind(result.windowRect)
           emit('stale', { reason: result.reason })
