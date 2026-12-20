@@ -1,0 +1,154 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "2d57c9d43adccf99ad77709d5c542fe75bae75e0c578921efb451e24fe1fcced",
+  "rows": [
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Division by zero is not allowed!"
+      ],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "PASS",
+        "actual": [
+          "Division by zero is not allowed!"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "Division by zero is not allowed!",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyzxyz",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Division by zero is not allowed!"
+      ],
+      "sent": "xyzxyzxyzxyzxyzxyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Division by zero is not allowed!",
+        "status": "PASS",
+        "actual": [
+          "Division by zero is not allowed!"
+        ]
+      },
+      "verdict": "PASS",
+      "observed": "Division by zero is not allowed!",
+      "actual": [
+        "2",
+        "/",
+        "0",
+        "+",
+        "1",
+        "="
+      ],
+      "received": "xyzxyzxyzxyzxyz",
+      "blur": 0
+    }
+  ]
+}

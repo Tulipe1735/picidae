@@ -113,6 +113,7 @@ export function modelClient({
         Object.assign(body, { messages, think: false })
       }
     } else {
+      if (numPredict !== undefined) body.max_completion_tokens = predictLimit
       body.messages = messages
       body.response_format =
         schemaMode === 'json_schema'

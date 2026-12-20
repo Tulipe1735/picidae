@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
-import { findChromeExecutable } from '../src/executor.ts'
+import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
 import { ask, modelClient, object, str } from '../src/model.ts'
 import { repository } from '../src/source.ts'
@@ -19,6 +19,8 @@ export const b1Schema = object({
   testBody: str,
   blocked: str,
 })
+
+export const locatorGuidance = 'Prefer role and accessible name, then label or stable test ID. Scope locators to the relevant region. Use Playwright auto-waiting, avoid fixed sleeps and use CSS or indexes only when semantic locators are unavailable.'
 
 export const b1Prompt = `You are a senior QA engineer writing an end-to-end Playwright test in JavaScript.
 Given a user intent and relevant source files from the repository, produce ONE runnable Playwright test body verifying every requirement in the user intent.
@@ -36,6 +38,7 @@ Your code runs as the body of:
   - Async locator matchers (support .not): toBeVisible(), toBeHidden(), toContainText(strOrRegex), toHaveText(strOrRegex), toHaveValue(strOrRegex), toBeChecked(), toBeEnabled(), toBeDisabled(), toHaveCount(n), toHaveAttribute(name, val)
   - Async page matchers (support .not): toHaveURL(pathOrRegex), toHaveTitle(strOrRegex)
   - Sync value matchers (support .not): toBe(v), toEqual(v), toContain(v), toHaveLength(n), toMatch(reOrStr), toBeTruthy(), toBeFalsy(), toBeGreaterThan(n), toBeLessThan(n)
+${locatorGuidance}
 - If and only if the user intent has no observable expectation or refers to a feature absent from the repository, explain why in "blocked" and leave "testBody" as ""; otherwise "blocked" MUST be "".`
 
 const hintMap = [
@@ -101,7 +104,7 @@ export function compileB1Body(rawBody) {
   if (!code) throw Error('Empty testBody')
   if (forbiddenGlobals.test(code)) throw Error('Forbidden Node global in browser testBody')
   // Syntax check via AsyncFunction constructor (throws SyntaxError if TS annotations or invalid JS).
-  const fn = new AsyncFunction('page', 'expect', 'baseURL', code)
+  const fn = new AsyncFunction('page', 'expect', 'baseURL', 'checkpoint', code)
   return { code, fn }
 }
 
@@ -381,7 +384,7 @@ export async function launchHeadlessChrome() {
   return chromium.launch({
     headless: true,
     chromiumSandbox: true,
-    executablePath: findChromeExecutable(),
+    executablePath: process.env.CHROME || execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim(),
     proxy: { server: 'http://127.0.0.1:1' },
   })
 }

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "vue-expense",
+    "parent": [
+      "Expense Tracker",
+      "YOUR BALANCE",
+      "$419.98",
+      "INCOME",
+      "+$449.97",
+      "EXPENSE",
+      "-$-29.99",
+      "History",
+      "Flower",
+      "$-19.99",
+      "x",
+      "Salary",
+      "$299.97",
+      "x",
+      "Book",
+      "$-10",
+      "x",
+      "Camera",
+      "$150",
+      "x",
+      "Add new transaction",
+      "Text",
+      "Amount",
+      "(negative - expense, positive - income)",
+      "Add transaction"
+    ],
+    "fixed": [
+      "Expense Tracker",
+      "YOUR BALANCE",
+      "$419.98",
+      "INCOME",
+      "+$449.97",
+      "EXPENSE",
+      "-$-29.99",
+      "History",
+      "Flower",
+      "$-19.99",
+      "x",
+      "Salary",
+      "$299.97",
+      "x",
+      "Book",
+      "$-10",
+      "x",
+      "Camera",
+      "$150",
+      "x",
+      "Add new transaction",
+      "Text",
+      "Amount",
+      "(negative - expense, positive - income)",
+      "Add transaction",
+      "Both fields must be filled.",
+      "×"
+    ],
+    "eligible": true
+  },
+  {
+    "id": "employees",
+    "parent": [
+      "Employees",
+      "Employee nameEmployee EmailAdd Employee",
+      "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+      "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+      "Dinesh Chugtai\tdinesh@piedpiper.com"
+    ],
+    "fixed": [
+      "Employees",
+      "Employee nameEmployee Email",
+      "❗ Please fill out all required fields",
+      "Add Employee",
+      "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+      "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+      "Dinesh Chugtai\tdinesh@piedpiper.com"
+    ],
+    "eligible": true
+  },
+  {
+    "id": "contact",
+    "parent": [
+      "Contact Me",
+      "Hi there, contact me to ask me about anything you have in mind.",
+      "First Name",
+      "Last Name",
+      "Email Address",
+      "Message",
+      "You agree to providing your data to Divine Edwin, who may contact you.",
+      "Send message",
+      "HNG Internship 9 Frontend Task"
+    ],
+    "fixed": [
+      "Contact Me",
+      "Hi there, contact me to ask me about anything you have in mind.",
+      "First Name",
+      "Please enter First Name",
+      "Last Name",
+      "Please enter Last Name",
+      "Email Address",
+      "Please enter valid Email",
+      "Message",
+      "Please enter a message",
+      "You agree to providing your data to Divine Edwin, who may contact you.",
+      "Send message",
+      "HNG Internship 9 Frontend Task"
+    ],
+    "eligible": true
+  }
+]

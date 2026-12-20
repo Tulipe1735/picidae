@@ -1,0 +1,49 @@
+[
+  {
+    "id": "markdown-preview",
+    "repo": "markdown-editor",
+    "repoUrl": "https://github.com/jbt/markdown-editor",
+    "dir": ".",
+    "parent": "d2df5a5685be1c58405d602552cdfb608e96fb1a",
+    "intent": "In the live Markdown editor, replace the document with the Markdown heading \"# Release notes\". The rendered preview should display the heading Release notes as you type.",
+    "intentSource": "https://github.com/jbt/markdown-editor/blob/d2df5a5685be1c58405d602552cdfb608e96fb1a/README.md",
+    "versions": [
+      {
+        "rev": "d2df5a5685be1c58405d602552cdfb608e96fb1a"
+      },
+      {
+        "rev": "e5cfc0a8e667f77d95ae9bacfe4ebd09c31a407f"
+      },
+      {
+        "rev": "e36d75b128f6d874985b04c4fcb80a8d7aebdeae"
+      },
+      {
+        "rev": "2296803fed2551cd219a9e7f37251a4b27769082"
+      },
+      {
+        "rev": "ef81a8f84357352f9d03be363cf8c9e3387298b3"
+      },
+      {
+        "rev": "e651c9769a4a3e10e2fbfd855deb58b15ae43f2b"
+      },
+      {
+        "rev": "542bc05321a6f2bf80d95a62765851ad5edf4724"
+      },
+      {
+        "rev": "bdffc4c703aa66e939a64288b893abf96c576e03"
+      },
+      {
+        "rev": "3059311be66de6ae131b3034bf29744aedfe42d8"
+      },
+      {
+        "rev": "f4a5c188cf58684111d312995ad324d5dc54f227"
+      },
+      {
+        "rev": "d08baf97fa3f501c10603f566fb7fe73c2c5da72"
+      },
+      {
+        "rev": "58aa8bfe18c5a30af2c6fb08221b00b841688dd9"
+      }
+    ]
+  }
+]

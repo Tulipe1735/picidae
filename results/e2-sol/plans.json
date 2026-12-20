@@ -1,0 +1,1910 @@
+[
+  {
+    "id": "beauty-comma",
+    "sourceHash": "fc7b60810b3872dbcdc81e7b15eb6f45c396a05e43daa38d825a7312a2fd5bdf",
+    "order": [
+      "B4",
+      "B5",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "top": [
+      "python/jsbeautifier/__init__.py",
+      "index.html",
+      "js/lib/beautify.js",
+      "js/lib/cli.js",
+      "web/third-party/codemirror/lib/codemirror.js",
+      "web/third-party/codemirror/mode/javascript/typescript.html"
+    ],
+    "plans": {
+      "B4": {
+        "hash": "157ebb6ecb3f64078e0a4ff04628ded1ab2f8e8d3d866584e8510fa80a467a05",
+        "checks": [
+          {
+            "kind": "checked",
+            "target": "Use comma-first list style?",
+            "expected": "true"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "157ebb6ecb3f64078e0a4ff04628ded1ab2f8e8d3d866584e8510fa80a467a05",
+        "checks": [
+          {
+            "kind": "checked",
+            "target": "Use comma-first list style?",
+            "expected": "true"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "7d41ab26bccdb7889fa67356d33d24b417349cc0f654d80b9c0443de1f779ad3"
+      },
+      "B2": {
+        "hash": "cdaba273bde9fcdba9a23d2f63dc7f17757cec71e7c0bcbe66e6e56db4330427",
+        "checks": [
+          {
+            "kind": "checked",
+            "target": "#comma-first",
+            "expected": "true"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "3fad30ed217ab098365d2c26ff0bf74e230bb00c305f9dbb05c44e516ec99dd9",
+        "checks": [
+          {
+            "kind": "checked",
+            "target": "Use comma-first list style?",
+            "expected": "true"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "calc-decimal",
+    "sourceHash": "57f435d5919b8525c26be1bdb565da9aae6d661462f9760e4f4673aca431688a",
+    "order": [
+      "B4",
+      "B5",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "plans": {
+      "B4": null,
+      "B5": null,
+      "B1": {
+        "hash": "49d23d6992c775d8b96033ac1ba14a90a7f6fc6413156edce23ef681c3a00922"
+      },
+      "B2": {
+        "hash": "10cc62f5e61ba7565787679017be0e80cb4d16caa1a8c3f7aa07fd91495ac632",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0.5"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "f5bac0fba721f0bd5cfe66f78d39d6015fd1fdb6089b95ccdf3bac81430eb3c3",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0.5"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "calc-leading",
+    "sourceHash": "9b24d7e8ae3c52a13cb310de5a643afc175e7a7e1dbc1cc753cb6ef84382304a",
+    "order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "plans": {
+      "B1": {
+        "hash": "17c695178494f8fc78cf27d2c39a5daa3aa82b5e1eb2ce4f8edcd3933f5f6278"
+      },
+      "B2": {
+        "hash": "61c61a88164245af2ab143d199ba215a410da23967921c3764eb2554cbffbf86",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "72"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "9b49b7e077f55238dd8ad61d2ff43d7842892d84a26facff0ccbc60d3a36ab22",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "72"
+          }
+        ]
+      },
+      "B4": null,
+      "B5": null
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "calc-percent",
+    "sourceHash": "2b2fb1fe6976c934b1952468dfcd207a5190808ca1fddaaf392118daa5488a63",
+    "order": [
+      "B5",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "plans": {
+      "B5": null,
+      "B1": {
+        "hash": "5fcd30cf313513323a62d76546d0fad9796dd3193e65f40725bbea91537e7996"
+      },
+      "B2": {
+        "hash": "116b0061fc0b9c2f34cea21c4e6e72b1388d422f7937bfb2a5f7c048712aeb0c",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0.5"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "e604262f504d23c55d16c65a2191966161ef529d867fac2da26e9251a83c95c1",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0.5"
+          }
+        ]
+      },
+      "B4": null
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "calc-repeat",
+    "sourceHash": "51e86cb5dd5ac2188f673dce5b08086ef9f6dc3b7395e8d8ac92eaf5ba0c9872",
+    "order": [
+      "B3",
+      "B4",
+      "B5",
+      "B1",
+      "B2"
+    ],
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "plans": {
+      "B3": {
+        "hash": "43ecc037530040e66b2f4fd595053ab6e95242f9265bb962aa82e300a8157708",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "12"
+          }
+        ]
+      },
+      "B4": null,
+      "B5": null,
+      "B1": {
+        "hash": "dc7951ff97fad5c6ced4dfe5cfc9e21e7daa085532d02db08a6f2123545c0b80"
+      },
+      "B2": {
+        "hash": "41c260cdc0d50943c90e5f52280e3ef7ff2853f56c6b255abf7ec6a8a105b757",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "12"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B3": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "calc-zero",
+    "sourceHash": "9113903a7f44efbe260c2d6513212272ff7040bb2d65278121aa0d3d88622781",
+    "order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "top": [
+      "src/logic/operate.js",
+      "public/index.html",
+      "src/component/ButtonPanel.js",
+      "src/logic/calculate.js",
+      "src/component/App.js",
+      "src/component/Button.js"
+    ],
+    "plans": {
+      "B1": {
+        "hash": "2f74a983da3d5eea2e40a752e931f0eb1164a33a86d84b82a147bfcb99699721"
+      },
+      "B2": {
+        "hash": "cdd84760a1cad1d1936c4dbeefe4a738d5b3f88aa9bc426ff051a00fccba1d52",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The calculator reports an error because the divisor is zero."
+          }
+        ]
+      },
+      "B3": {
+        "hash": "caa629ccda262f9aad9dacb389280e9734fc2d081a292db5d2cd89feb2e72960",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The calculation failed because division by zero is undefined."
+          }
+        ]
+      },
+      "B4": {
+        "hash": "827e9c422449c0a830276047957b576afbb651f31da059da71c161d116cf4bee",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The calculation failed because division by zero is undefined."
+          }
+        ]
+      },
+      "B5": {
+        "hash": "827e9c422449c0a830276047957b576afbb651f31da059da71c161d116cf4bee",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The calculation failed because division by zero is undefined."
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B1": [
+        [
+          "[big.js] Division by zero"
+        ],
+        []
+      ],
+      "B2": [
+        [
+          "[big.js] Division by zero"
+        ],
+        []
+      ],
+      "B3": [
+        [
+          "[big.js] Division by zero"
+        ],
+        []
+      ],
+      "B4": [
+        [
+          "[big.js] Division by zero"
+        ],
+        []
+      ],
+      "B5": [
+        [
+          "[big.js] Division by zero"
+        ],
+        []
+      ]
+    }
+  },
+  {
+    "id": "mall-legacy",
+    "sourceHash": "1eb5e7eefabb7dc693a021f9cd4c634008ef3ef9f89841f9354ecc04d2fd4ae8",
+    "order": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B1"
+    ],
+    "top": [
+      "src/merchant/pages/LoginPage.tsx",
+      "src/merchant/apply/model.ts",
+      "src/merchant/pages/ActivatePage.tsx",
+      "src/merchant/apply/OwnerActivation.tsx",
+      "src/merchant/members/model.ts",
+      "src/merchant/apply/ApplicationForm.tsx"
+    ],
+    "plans": {
+      "B2": {
+        "hash": "c03405d52d7bb04891b5f4bdad9f2edaaead06a2ab16780ddb1774af286f4cfa",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "890bdc80be5d471f08b6702590e2d3c02950556f6cbb71a4f9346f25c9460581",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "82246907ba7e594ac70d06e087c7613c094d14ee5a88b3ce8d875740b0da33f3",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "82246907ba7e594ac70d06e087c7613c094d14ee5a88b3ce8d875740b0da33f3",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "f56648647ef20f1aac598cc4b73b3d9b8a4356559245be42d87015a9d208f278"
+      }
+    },
+    "errors": {
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "mall-permission",
+    "sourceHash": "caadb6422b6e99a0a3a1863e8083f7994959b48668bf46aac200e8f2255c1336",
+    "order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "top": [
+      "src/merchant/members/model.ts",
+      "src/platform/access/model.ts",
+      "src/merchant/pages/LoginPage.tsx",
+      "src/merchant/pages/ActivatePage.tsx",
+      "src/merchant/pages/ReviewPage.tsx",
+      "src/platform/pages/ProductAppealsPage.tsx"
+    ],
+    "plans": {
+      "B1": {
+        "hash": "d448641e3ec5a0696f247439535dc292a7705a271916f0564540d2e77850ad95"
+      },
+      "B2": {
+        "hash": "cd50faff7058f13d363d495277ba8f18b2d3e9b22853d81794643490d2af68ac",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "回复评价"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "0cfc21a625368308e3268ef95fb99350030ee5a0bcb9ece596f19773f9bb90e6",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "回复评价"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "765dd70798237f7aea28f8f8ea52984b020fdabf5d67fbd02bbe9a0b883fb863",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "回复评价"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "765dd70798237f7aea28f8f8ea52984b020fdabf5d67fbd02bbe9a0b883fb863",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "回复评价"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "mall-restore",
+    "sourceHash": "c45e59d4601d2eea9bdbc670467398cd7e63bc0fcdbf2e389f2bc4151db09e44",
+    "order": [
+      "B3",
+      "B4",
+      "B5",
+      "B1",
+      "B2"
+    ],
+    "top": [
+      "src/merchant/pages/HomePage.tsx",
+      "src/merchant/router.tsx",
+      "src/merchant/dashboard/spec.ts",
+      "src/merchant/members/model.ts",
+      "src/merchant/session.ts",
+      "src/merchant/pages/LoginPage.tsx"
+    ],
+    "plans": {
+      "B3": {
+        "hash": "d5e18829559b411774ac49e4833f21918b20a044f0de470fa75f0f6ca835dedf",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "ba9da2f42043374e3b93c243e1ed8bff4b985e7399ce8d400d67d373dcebee09",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "ba9da2f42043374e3b93c243e1ed8bff4b985e7399ce8d400d67d373dcebee09",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "4a04507db003d87ea17a28d7f4d2c32dfe6585b768860624d1ca03fe37e971d1"
+      },
+      "B2": {
+        "hash": "32a7bffaa03e2255993491e944169bec484bad90d27059c29b9a0c40a5d6cf4d",
+        "checks": [
+          {
+            "kind": "path",
+            "target": "",
+            "expected": "/merchant"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B3": [
+        [
+          "locator.waitFor: Timeout 4000ms exceeded."
+        ],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [
+          "locator.waitFor: Timeout 4000ms exceeded."
+        ],
+        []
+      ]
+    }
+  },
+  {
+    "id": "todo-angular",
+    "sourceHash": "cbbacfbb8e4b9758e2f98201f11a47772b643deccd71306e99203f36efed5b2b",
+    "order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "top": [
+      "architecture-examples/angularjs/index.html",
+      "architecture-examples/angularjs/js/app.js",
+      "architecture-examples/angularjs/js/controllers/todoCtrl.js",
+      "architecture-examples/angularjs/js/directives/todoEscape.js",
+      "architecture-examples/angularjs/js/directives/todoFocus.js"
+    ],
+    "plans": {
+      "B1": {
+        "hash": "10de3f94ed340f4aaa48405cc0845d1692170eeadf7d54196aa680eeac387dd6"
+      },
+      "B2": {
+        "hash": "085d23582971977a3d8e7bd2a70d7f89638772300401251c49926f7408f06d09",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "fa22ea9443b299f770f0570ecadc70a78a9732802d8c6198d2e1b5f5f29960cd",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "a5c5fddf56cb20707ba858c2417b681ffc2b6d8c358569c94d5f1ba050b05eb9",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "a5c5fddf56cb20707ba858c2417b681ffc2b6d8c358569c94d5f1ba050b05eb9",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "todo-backbone",
+    "sourceHash": "964bec5a329c985a977528df4a972966073c8175c56e423112437f88c1d1c05b",
+    "order": [
+      "B3",
+      "B4",
+      "B5",
+      "B1",
+      "B2"
+    ],
+    "top": [
+      "labs/architecture-examples/typescript-backbone/index.html",
+      "labs/architecture-examples/typescript-backbone/js/app.js",
+      "labs/architecture-examples/typescript-backbone/js/app.ts",
+      "labs/architecture-examples/typescript-backbone/js/libs/backbone/backbone.localStorage.js"
+    ],
+    "plans": {
+      "B3": {
+        "hash": "48899d372cbf1669811afc254e62ad58e2653484e32758594d4c8f8a277f7529",
+        "checks": [
+          {
+            "kind": "absent",
+            "target": "",
+            "expected": "1 item left"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "0b994b6f0283c0bdd7946b0618a534b0a0556bcce2b36ef052e17f3ca3dd7065",
+        "checks": [
+          {
+            "kind": "absent",
+            "target": "",
+            "expected": "1 item left"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "0b994b6f0283c0bdd7946b0618a534b0a0556bcce2b36ef052e17f3ca3dd7065",
+        "checks": [
+          {
+            "kind": "absent",
+            "target": "",
+            "expected": "1 item left"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "765f25f1e79fb4da8f6e3f53488896c9317698f3cd47da734244ae7e4d34760e"
+      },
+      "B2": {
+        "hash": "8937122b1a0d48c076c20bd0fb062cc98ff80132bb2278df5c6baef0e65ae0a7",
+        "checks": [
+          {
+            "kind": "absent",
+            "target": "",
+            "expected": "1 item left"
+          },
+          {
+            "kind": "absent",
+            "target": "",
+            "expected": "items left"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "todo-clear",
+    "sourceHash": "2a9f8d91ab983686c309927826b83c0c7c764665d256626cfc2c53b62e27203c",
+    "order": [
+      "B3",
+      "B4",
+      "B5",
+      "B1",
+      "B2"
+    ],
+    "top": [
+      "architecture-examples/angularjs-perf/index.html",
+      "architecture-examples/angularjs-perf/js/services/todoStorage.js",
+      "architecture-examples/angularjs-perf/js/app.js",
+      "architecture-examples/angularjs-perf/js/controllers/todoCtrl.js",
+      "architecture-examples/angularjs-perf/js/directives/todoFocus.js"
+    ],
+    "plans": {
+      "B3": {
+        "hash": "f7d0596e1ca80ed3aa69a50f4bd974852d238d7b713e562ea18e9d3795482bdb",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "Clear completed (1)"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "e283b5a785678e90dfc143fc09b2993444ad2748536737dc880cbceebaa82531",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "Clear completed (1)"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "e283b5a785678e90dfc143fc09b2993444ad2748536737dc880cbceebaa82531",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "Clear completed (1)"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "243e07d7f6da834d7a5d3ffbbe6b4880d2ff51e79322815c6047ded5526cee2b"
+      },
+      "B2": {
+        "hash": "a03be39a796264d868fabeb7d31fffe601b82c08317716f515cb9587a82eefea",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "Clear completed (1)"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "todo-humble",
+    "sourceHash": "d4c2d41d2b8a8989b2c1b30a6a95336b7b5a439026a39d270c99df7a22872744",
+    "order": [
+      "B4",
+      "B5",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "top": [
+      "examples/humble/go/views/app.go",
+      "examples/humble/go/views/todo.go",
+      "examples/humble/go/models/todo_list.go",
+      "examples/humble/go/templates/templates.go",
+      "examples/humble/go/models/todo.go",
+      "examples/humble/index.html"
+    ],
+    "plans": {
+      "B4": null,
+      "B5": null,
+      "B1": {
+        "hash": "1721a51d2566599ae01579ee69cca14eaf6c99c98d31941badab98a64dcccd21"
+      },
+      "B2": null,
+      "B3": null
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "todo-perf",
+    "sourceHash": "4b1e39375778ef929c53cadbce17a625a0b6fe37d72ec2853b98e98fb4971952",
+    "order": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B1"
+    ],
+    "top": [
+      "examples/angularjs-perf/index.html",
+      "examples/angularjs-perf/js/services/todoStorage.js",
+      "examples/angularjs-perf/js/app.js",
+      "examples/angularjs-perf/js/controllers/todoCtrl.js",
+      "examples/angularjs-perf/js/directives/todoEscape.js",
+      "examples/angularjs-perf/js/directives/todoFocus.js"
+    ],
+    "plans": {
+      "B2": {
+        "hash": "c54684d981cfc12ef337f6d16bc57071e378086cdc938d839e2a832ee7096724",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "43fe2ab42fddcf876dc35ceba3e956d1068642754bc7cd3e697bfce4dd5f1a5a",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "fc7e4607121a44dff5b30afbab669feb374898052a86aa221062bd82ac5d6220",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "fc7e4607121a44dff5b30afbab669feb374898052a86aa221062bd82ac5d6220",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "84dcf0bea554740c969d10542bf1ec0effff9b97a510a91281dc25117ffc887a"
+      }
+    },
+    "errors": {
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "todo-ts",
+    "sourceHash": "4d46522fc274d8da2ccacf2f836bb4680a086fc38eee1e33d2f12a7565764ba9",
+    "order": [
+      "B5",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "top": [
+      "labs/architecture-examples/typescript-angular/index.html",
+      "labs/architecture-examples/typescript-angular/js/libs/jquery/jquery.d.ts",
+      "labs/architecture-examples/typescript-angular/js/Application.js",
+      "labs/architecture-examples/typescript-angular/js/Application.ts",
+      "labs/architecture-examples/typescript-angular/js/controllers/TodoCtrl.js",
+      "labs/architecture-examples/typescript-angular/js/controllers/TodoCtrl.ts"
+    ],
+    "plans": {
+      "B5": {
+        "hash": "9d71936356f5614f624e432e30546d8c7e7a0fcf316d985cbee70cdb0659ff85",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "cd23a01243689fc0e9c28b0c92fd032bf6c5d80f80190be0f8c9385cd8340312"
+      },
+      "B2": {
+        "hash": "c1b2526e4934b9ab1be9456127c3480e2749bbbbf90baf60329c7be882f66259",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "5de351d53f083809b2c4384db7feb274ae757a922950f5560296d7fb101cb22a",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "9d71936356f5614f624e432e30546d8c7e7a0fcf316d985cbee70cdb0659ff85",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "0 items left"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-continuation",
+    "sourceHash": "c8322bba4c882b9c624674cc974639f26a3afc3b1da88953db0755972fa6e44a",
+    "order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "top": [
+      "js-escapes/index.html",
+      "js-escapes/eff.js"
+    ],
+    "plans": {
+      "B1": {
+        "hash": "fda74db6a8692e6fa848c0426847c791122958be5e041e7185679a41302c9828"
+      },
+      "B2": {
+        "hash": "57b04965686502c6061d19b7e12711b9015fbad670c069c53bc10dc5d8b63631",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "'ab'"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "a604ee5ffdbf35404cf2c6bece95f5605526670dc37454ba4e4377edec3f5bed",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "'ab'"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "771de8cc4f66ce5a677fce84c5d7d1d15dbb878113f9c23b84527206fb248d0d",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "'ab'"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "771de8cc4f66ce5a677fce84c5d7d1d15dbb878113f9c23b84527206fb248d0d",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "'ab'"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-css",
+    "sourceHash": "e3a961209bdba89af1ccd675556813dc15becfc76674db4cbfb3a363ba4f33e6",
+    "order": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B1"
+    ],
+    "top": [
+      "css-escapes/eff.js",
+      "css-escapes/index.html"
+    ],
+    "plans": {
+      "B2": {
+        "hash": "23ac29e8eccf2b89d962406be5b5d69b63b24a77e3bd51f4738fff14ef4f2e40",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "#-abc {"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "aab6a4da0b1dc1d7dc15be5f384e8f47e3d02b9e5c8e856c80f104cef4b7bd9f",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "#-abc"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "58f3def7fc6db63d21291a23ee48bfeeeaf1301d23e6af877de0dd16d07715e8",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "#-abc"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "58f3def7fc6db63d21291a23ee48bfeeeaf1301d23e6af877de0dd16d07715e8",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "#-abc"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "2fad82318ec296eae429f3092493964e5ad7c13b1bab88619a04fdf809aa33d2"
+      }
+    },
+    "errors": {
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-domain",
+    "sourceHash": "c52a5d7c12d888ae192732bff88b0224d434e5dd2819da7a10718c438bb64331",
+    "order": [
+      "B4",
+      "B5",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "top": [
+      "punycode/index.html",
+      "punycode/eff.js"
+    ],
+    "plans": {
+      "B4": {
+        "hash": "86fb4ed322aac1862fafbf9ec1ed07b7570312e2353da8eee4a169e1fb757ce6",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "xn--maana-pta.com"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "86fb4ed322aac1862fafbf9ec1ed07b7570312e2353da8eee4a169e1fb757ce6",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "xn--maana-pta.com"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "2498cb7e762579d3c48e9a9fe73a85ed2edb9b8e971fb5baa0d4e8affc8e3cbb"
+      },
+      "B2": {
+        "hash": "17481b96f2a218d738556fac398c82ea46dd351f529723fd39f9d39b2dc135ae",
+        "checks": [
+          {
+            "kind": "value",
+            "target": "#encoded",
+            "expected": "xn--maana-pta.com"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "6946ed516ed0ab42358fe894c2d97b89fb377abd3d2257a1670eaa0e7660a5bc",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "xn--maana-pta.com"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-hyphen",
+    "sourceHash": "4cce19d85692980fbf4334b614630e6e461742f799e8ca267349e4c6008a223d",
+    "order": [
+      "B4",
+      "B5",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "top": [
+      "unquoted-attributes/index.html",
+      "unquoted-attributes/eff.js"
+    ],
+    "plans": {
+      "B4": {
+        "hash": "33a5da2a1693e9192b67fd9b033c270e1fcaf28632c3392ed111eaa25a3afd6f",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "In CSS, that’s an invalid unquoted attribute value"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "33a5da2a1693e9192b67fd9b033c270e1fcaf28632c3392ed111eaa25a3afd6f",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "In CSS, that’s an invalid unquoted attribute value"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "368a32ab6fabb8cc134566dd53e7af8feafee9e47033c90f7dfcf73290e6cf7e"
+      },
+      "B2": {
+        "hash": "89817ddfa44f3e918829ef1694c7a9c97572aa87a74358f9ebb338189399d846",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "In CSS, that’s an invalid unquoted attribute value"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "ed4ed3342ae481b6dd5972aeb65e66e323b4177f71a63c7e75204b52ed263626",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "In CSS, that’s an invalid unquoted attribute value"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-keyword",
+    "sourceHash": "df34a6581a5fc0788193f4814722eddece97126c3ee760fec44529f350595ef1",
+    "order": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B1"
+    ],
+    "top": [
+      "font-family/index.html",
+      "font-family/eff.js"
+    ],
+    "plans": {
+      "B2": {
+        "hash": "8423f76fff201fb9d9e68576cea1d218b553a3c9b5dcb668987b9cfc781d53f8",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The validator warns that using the entered name without quotes makes CSS interpret it as a keyword."
+          },
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The validator recommends enclosing the entered name in quotes to use it as a font family name."
+          }
+        ]
+      },
+      "B3": {
+        "hash": "6f587e10cfb5bbb81d0de7baeda068681b982d62fa0e035cdc9a4c655fc960e3",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The warning identifies the keyword in the name and recommends putting the name in quotation marks."
+          }
+        ]
+      },
+      "B4": {
+        "hash": "5b061de830986293869fe958833091cefd09e53d943b0f9b47812cdd420b0dd8",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The warning identifies the keyword in the name and recommends putting the name in quotation marks."
+          }
+        ]
+      },
+      "B5": {
+        "hash": "5b061de830986293869fe958833091cefd09e53d943b0f9b47812cdd420b0dd8",
+        "checks": [
+          {
+            "kind": "meaning",
+            "target": "",
+            "expected": "The warning identifies the keyword in the name and recommends putting the name in quotation marks."
+          }
+        ]
+      },
+      "B1": {
+        "hash": "31491e117ea011b80c4b2a25726135e86121dfc5b0c8de953464b143a237657a"
+      }
+    },
+    "errors": {
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-plus",
+    "sourceHash": "46f47e36331ec3d20fff4b318f849741e11e1c1be795f6acd14e33dc7d2423c7",
+    "order": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B1"
+    ],
+    "top": [
+      "url/index.html",
+      "url/eff.js"
+    ],
+    "plans": {
+      "B2": {
+        "hash": "872e21db2564b4485bcbe760d10f3cb29e8f0411560347e8252a28cfa5fac6a7",
+        "checks": [
+          {
+            "kind": "value",
+            "target": "textarea:1",
+            "expected": "hello world"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "db1253da6f639464dc7f009e5f02b7dfd998ec497ca735cd28b442f842ded038",
+        "checks": [
+          {
+            "kind": "value",
+            "target": "textarea:1",
+            "expected": "hello world"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "71f29e3fd784e156d4f69d371034a31bfb2600db264d3203bd91870dd148df76",
+        "checks": [
+          {
+            "kind": "value",
+            "target": "textarea:1",
+            "expected": "hello world"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "71f29e3fd784e156d4f69d371034a31bfb2600db264d3203bd91870dd148df76",
+        "checks": [
+          {
+            "kind": "value",
+            "target": "textarea:1",
+            "expected": "hello world"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "7875cbf4e0dc9ad0b6538e738d704aa3301a062d399727e20ff21b7021bed454"
+      }
+    },
+    "errors": {
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-slash",
+    "sourceHash": "6940519d38a4d85450bf65ee801f76560e626d420c0a9d4d78e650ea447bd4cf",
+    "order": [
+      "B3",
+      "B4",
+      "B5",
+      "B1",
+      "B2"
+    ],
+    "top": [
+      "js-properties/index.html",
+      "js-properties/eff.js"
+    ],
+    "plans": {
+      "B3": {
+        "hash": "03f22644cf8635edfb98c493b3735c378822f4042fd91e4f322c1e8619652f51",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "object['\\\\'] = 42;"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "c856db28db1acbc839f2dfa5f481d2eaebbaf3128872ef043494f5ec8dda400a",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "object['\\\\'] = 42;"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "c856db28db1acbc839f2dfa5f481d2eaebbaf3128872ef043494f5ec8dda400a",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "object['\\\\'] = 42;"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "d11831d6f806c09a948f1112fe621b1cedf8863f276ffe7f60638c2492cb3a58"
+      },
+      "B2": {
+        "hash": "dffe7b0a8a547d4bfe84f2ef7c994cc383458b38db6f73d9913fabddb104e30f",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "object['\\\\'] = 42;"
+          }
+        ]
+      }
+    },
+    "repair": [
+      {
+        "caseIndex": 0,
+        "stepIndex": 0,
+        "op": "fill",
+        "from": "Enter an attribute value:",
+        "to": "Enter a property name:",
+        "method": "llm"
+      }
+    ],
+    "errors": {
+      "B3": [
+        [],
+        [
+          "locator.fill: Timeout 4000ms exceeded."
+        ]
+      ],
+      "B4": [
+        [],
+        [
+          "PLAN_STALE fill target unavailable after deadline"
+        ]
+      ],
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        [
+          "locator.fill: Timeout 4000ms exceeded."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tool-space",
+    "sourceHash": "67f38503cc88cb812ff5bff3b3af473230fec3344a3bc1429630f69affad83e1",
+    "order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "top": [
+      "font-family/index.html",
+      "font-family/eff.js"
+    ],
+    "plans": {
+      "B1": {
+        "hash": "bdf0db73a074f5b27ed727441878f8c71e3cc8bfbb205188c073999c19c4fdcb"
+      },
+      "B2": {
+        "hash": "6213c017fd445d733c15eb9a92194e94c6d4cfa45ff6c7d4b6a3d9fc8e88093f",
+        "checks": [
+          {
+            "kind": "exact",
+            "target": "",
+            "expected": "font-family: \\ Demo;"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "2407a6b23f826bbbe71b0c3b6daa65fb911fbaabbd2bb6f8beffa08509025750",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "font-family: \\ Demo;"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "c57f5a978db131ce27403d174bac445fda624a4f55f4460766d8ad52f6578314",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "font-family: \\ Demo;"
+          }
+        ]
+      },
+      "B5": {
+        "hash": "c57f5a978db131ce27403d174bac445fda624a4f55f4460766d8ad52f6578314",
+        "checks": [
+          {
+            "kind": "appears",
+            "target": "",
+            "expected": "font-family: \\ Demo;"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ],
+      "B5": [
+        [],
+        []
+      ]
+    }
+  },
+  {
+    "id": "tool-uppercase",
+    "sourceHash": "f66d66758b6e0062cf72146f92e7afc9682971e6d096ed92c100a490a15ea0a4",
+    "order": [
+      "B5",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "top": [
+      "custom-element-name/index.html",
+      "custom-element-name/eff.js"
+    ],
+    "plans": {
+      "B5": {
+        "hash": "e7d804964209f0a72ae0dc550ca154c57edd8792203c11ba25147b9e3b77b4ad",
+        "checks": [
+          {
+            "kind": "disappears",
+            "target": "",
+            "expected": "a valid custom element name"
+          }
+        ]
+      },
+      "B1": {
+        "hash": "ec925e68704a1f4c731177b82e8e40f80431b1a8f81b58bb70a67ad2099027ed"
+      },
+      "B2": {
+        "hash": "2366f56788e6482de640b5887ec45b7f21bf6c7c8bcb913ef7bff97b05b054ab",
+        "checks": [
+          {
+            "kind": "disappears",
+            "target": "",
+            "expected": "a valid custom element name"
+          }
+        ]
+      },
+      "B3": {
+        "hash": "728873b0344f3d46a4b9531a52a4991ae32af153a12a13c29ca87a1d5dd508d1",
+        "checks": [
+          {
+            "kind": "disappears",
+            "target": "",
+            "expected": "a valid custom element name"
+          }
+        ]
+      },
+      "B4": {
+        "hash": "e7d804964209f0a72ae0dc550ca154c57edd8792203c11ba25147b9e3b77b4ad",
+        "checks": [
+          {
+            "kind": "disappears",
+            "target": "",
+            "expected": "a valid custom element name"
+          }
+        ]
+      }
+    },
+    "errors": {
+      "B5": [
+        [],
+        []
+      ],
+      "B1": [
+        [],
+        []
+      ],
+      "B2": [
+        [],
+        []
+      ],
+      "B3": [
+        [],
+        []
+      ],
+      "B4": [
+        [],
+        []
+      ]
+    }
+  }
+]

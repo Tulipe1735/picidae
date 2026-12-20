@@ -1,0 +1,1159 @@
+{
+  "revision": "2adee59bdbfa0a44ae2a55265291089ae645fdbd",
+  "model": "codex/gpt-6.2-sol",
+  "browser": "153.0.8010.52",
+  "usage": {
+    "calls": 15,
+    "inputTokens": 86088,
+    "outputTokens": 422,
+    "elapsedMs": 45602
+  },
+  "records": [
+    {
+      "id": "RN09-copy-register-phone-validation",
+      "testBody": "await page.goto(new URL(\"/merchant/register\",baseURL).href);\nawait checkpoint();\nawait page.locator(\"#reg-phone\").fill(\"123\");\nawait page.getByRole(\"button\",{name:\"获取验证码\",exact:true}).click()",
+      "checks": [
+        {
+          "kind": "meaning",
+          "target": "",
+          "expected": "页面提示用户应该填写 11 位的手机号"
+        },
+        {
+          "kind": "noRequest",
+          "target": "",
+          "expected": ""
+        }
+      ],
+      "versions": {
+        "clean": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "页面提示用户应该填写 11 位的手机号",
+                "status": "PASS",
+                "actual": [
+                  "没有注册成功",
+                  "请填写 11 位大陆手机号。"
+                ],
+                "quote": "请填写 11 位大陆手机号。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "页面提示用户应该填写 11 位的手机号",
+                "status": "PASS",
+                "quote": "请填写 11 位大陆手机号。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/register"
+          }
+        },
+        "copy": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "页面提示用户应该填写 11 位的手机号",
+                "status": "PASS",
+                "actual": [
+                  "注册信息校验未通过",
+                  "请输入有效的 11 位中国大陆手机号码。"
+                ],
+                "quote": "请输入有效的 11 位中国大陆手机号码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "页面提示用户应该填写 11 位的手机号",
+                "status": "PASS",
+                "quote": "请输入有效的 11 位中国大陆手机号码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/register"
+          }
+        },
+        "reversal": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "页面提示用户应该填写 11 位的手机号",
+                "status": "FAIL",
+                "actual": [
+                  "注册信息校验未通过",
+                  "请输入有效的 8 位中国大陆手机号码。"
+                ],
+                "quote": "请输入有效的 8 位中国大陆手机号码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "FAIL"
+          },
+          "picidae": {
+            "status": "FAIL",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "页面提示用户应该填写 11 位的手机号",
+                "status": "FAIL",
+                "quote": "请输入有效的 8 位中国大陆手机号码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/register"
+          }
+        }
+      }
+    },
+    {
+      "id": "RN10-copy-merchant-login-invalid-account",
+      "testBody": "await page.goto(new URL(\"/merchant/login\",baseURL).href);\nawait checkpoint();\nawait page.locator(\"#account\").fill(\"abc\");\nawait page.getByRole(\"button\",{name:\"登录\",exact:true}).click()",
+      "checks": [
+        {
+          "kind": "meaning",
+          "target": "",
+          "expected": "提示用户输入店员邮箱或 11 位手机号"
+        },
+        {
+          "kind": "noRequest",
+          "target": "",
+          "expected": ""
+        }
+      ],
+      "versions": {
+        "clean": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示用户输入店员邮箱或 11 位手机号",
+                "status": "PASS",
+                "actual": [
+                  "没有登录成功",
+                  "请填写店员邮箱，或申请开店用的 11 位手机号。"
+                ],
+                "quote": "请填写店员邮箱，或申请开店用的 11 位手机号。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示用户输入店员邮箱或 11 位手机号",
+                "status": "PASS",
+                "quote": "请填写店员邮箱，或申请开店用的 11 位手机号。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/login"
+          }
+        },
+        "copy": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示用户输入店员邮箱或 11 位手机号",
+                "status": "PASS",
+                "actual": [
+                  "登录校验失败",
+                  "请输入正确的店员电子邮箱或 11 位开店申请手机号码。"
+                ],
+                "quote": "请输入正确的店员电子邮箱或 11 位开店申请手机号码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示用户输入店员邮箱或 11 位手机号",
+                "status": "PASS",
+                "quote": "请输入正确的店员电子邮箱或 11 位开店申请手机号码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/login"
+          }
+        },
+        "reversal": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示用户输入店员邮箱或 11 位手机号",
+                "status": "FAIL",
+                "actual": [
+                  "登录校验失败",
+                  "请输入店员昵称。"
+                ],
+                "quote": "请输入店员昵称。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "FAIL"
+          },
+          "picidae": {
+            "status": "FAIL",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示用户输入店员邮箱或 11 位手机号",
+                "status": "FAIL",
+                "quote": "请输入店员昵称。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/login"
+          }
+        }
+      }
+    },
+    {
+      "id": "RN11-copy-merchant-login-wrong-password",
+      "blocked": "Cannot bind: The password input control on LoginPage.tsx is not present in the provided source lines."
+    },
+    {
+      "id": "RN12-copy-platform-login-wrong-password",
+      "testBody": "await page.goto(new URL(\"/platform/login\",baseURL).href);\nawait checkpoint();\nawait page.locator(\"#email\").fill(\"bad@mall.test\");\nawait page.locator(\"#password\").fill(\"wrong123\");\nawait page.getByRole(\"button\",{name:\"登录\",exact:true}).click()",
+      "checks": [
+        {
+          "kind": "request",
+          "target": "",
+          "expected": "POST /api/auth/platform_staff/emailpass"
+        },
+        {
+          "kind": "meaning",
+          "target": "",
+          "expected": "提示账号或密码不对导致登录失败"
+        }
+      ],
+      "versions": {
+        "clean": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [
+              "POST /api/auth/platform_staff/emailpass",
+              {
+                "method": "POST",
+                "path": "/api/auth/platform_staff/emailpass",
+                "status": 401
+              }
+            ],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/auth/platform_staff/emailpass",
+                "status": "PASS",
+                "actual": [
+                  "POST /api/auth/platform_staff/emailpass",
+                  {
+                    "method": "POST",
+                    "path": "/api/auth/platform_staff/emailpass",
+                    "status": 401
+                  }
+                ]
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示账号或密码不对导致登录失败",
+                "status": "PASS",
+                "actual": [
+                  "没有登录成功",
+                  "邮箱或密码不正确，请检查后重试。"
+                ],
+                "quote": "邮箱或密码不正确，请检查后重试。"
+              }
+            ],
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/auth/platform_staff/emailpass",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示账号或密码不对导致登录失败",
+                "status": "PASS",
+                "quote": "邮箱或密码不正确，请检查后重试。"
+              }
+            ],
+            "requests": [
+              "POST /api/auth/platform_staff/emailpass"
+            ],
+            "path": "/platform/login"
+          }
+        },
+        "copy": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [
+              "POST /api/auth/platform_staff/emailpass",
+              {
+                "method": "POST",
+                "path": "/api/auth/platform_staff/emailpass",
+                "status": 401
+              }
+            ],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/auth/platform_staff/emailpass",
+                "status": "PASS",
+                "actual": [
+                  "POST /api/auth/platform_staff/emailpass",
+                  {
+                    "method": "POST",
+                    "path": "/api/auth/platform_staff/emailpass",
+                    "status": 401
+                  }
+                ]
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示账号或密码不对导致登录失败",
+                "status": "PASS",
+                "actual": [
+                  "登录验证失败",
+                  "凭证校验未通过，请确认邮箱及密码后重试。"
+                ],
+                "quote": "凭证校验未通过，请确认邮箱及密码后重试。"
+              }
+            ],
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/auth/platform_staff/emailpass",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示账号或密码不对导致登录失败",
+                "status": "PASS",
+                "quote": "凭证校验未通过，请确认邮箱及密码后重试。"
+              }
+            ],
+            "requests": [
+              "POST /api/auth/platform_staff/emailpass"
+            ],
+            "path": "/platform/login"
+          }
+        },
+        "reversal": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [
+              "POST /api/auth/platform_staff/emailpass",
+              {
+                "method": "POST",
+                "path": "/api/auth/platform_staff/emailpass",
+                "status": 401
+              }
+            ],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/auth/platform_staff/emailpass",
+                "status": "PASS",
+                "actual": [
+                  "POST /api/auth/platform_staff/emailpass",
+                  {
+                    "method": "POST",
+                    "path": "/api/auth/platform_staff/emailpass",
+                    "status": 401
+                  }
+                ]
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示账号或密码不对导致登录失败",
+                "status": "FAIL",
+                "actual": [
+                  "登录验证失败",
+                  "凭证校验通过，登录成功。"
+                ],
+                "quote": "凭证校验通过，登录成功。"
+              }
+            ],
+            "consoleErrors": [
+              "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+            ],
+            "status": "FAIL"
+          },
+          "picidae": {
+            "status": "FAIL",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/auth/platform_staff/emailpass",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示账号或密码不对导致登录失败",
+                "status": "FAIL",
+                "quote": "凭证校验通过，登录成功。"
+              }
+            ],
+            "requests": [
+              "POST /api/auth/platform_staff/emailpass"
+            ],
+            "path": "/platform/login"
+          }
+        }
+      }
+    },
+    {
+      "id": "RN13-copy-merchant-activate-short-code",
+      "testBody": "await page.goto(new URL(\"/merchant/activate\",baseURL).href);\nawait checkpoint();\nawait page.locator(\"#act-email\").fill(\"a@b.com\");\nawait page.locator(\"#act-token\").fill(\"inv_demo\");\nawait page.locator(\"#act-challenge\").fill(\"ch_demo\");\nawait page.locator(\"#act-code\").fill(\"12\");\nawait page.locator(\"#act-password\").fill(\"Pass123456\");\nawait page.getByRole(\"button\",{name:\"确认激活\",exact:true}).click()",
+      "checks": [
+        {
+          "kind": "meaning",
+          "target": "",
+          "expected": "验证码必须是 6 位数字"
+        },
+        {
+          "kind": "noRequest",
+          "target": "",
+          "expected": ""
+        }
+      ],
+      "versions": {
+        "clean": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "验证码必须是 6 位数字",
+                "status": "PASS",
+                "actual": [
+                  "未能完成激活",
+                  "请输入 6 位数字验证码。"
+                ],
+                "quote": "请输入 6 位数字验证码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "验证码必须是 6 位数字",
+                "status": "PASS",
+                "quote": "请输入 6 位数字验证码。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/activate"
+          }
+        },
+        "copy": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "验证码必须是 6 位数字",
+                "status": "PASS",
+                "actual": [
+                  "激活信息有误",
+                  "短信校验码格式有误，请填写完整的 6 位纯数字。"
+                ],
+                "quote": "短信校验码格式有误，请填写完整的 6 位纯数字。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "验证码必须是 6 位数字",
+                "status": "PASS",
+                "quote": "短信校验码格式有误，请填写完整的 6 位纯数字。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/activate"
+          }
+        },
+        "reversal": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "验证码必须是 6 位数字",
+                "status": "FAIL",
+                "actual": [
+                  "激活信息有误",
+                  "短信校验码格式有误，请填写完整的 4 位纯数字。"
+                ],
+                "quote": "短信校验码格式有误，请填写完整的 4 位纯数字。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "actual": []
+              }
+            ],
+            "consoleErrors": [],
+            "status": "FAIL"
+          },
+          "picidae": {
+            "status": "FAIL",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "验证码必须是 6 位数字",
+                "status": "FAIL",
+                "quote": "短信校验码格式有误，请填写完整的 4 位纯数字。"
+              },
+              {
+                "kind": "noRequest",
+                "target": "",
+                "expected": "",
+                "status": "PASS",
+                "quote": null
+              }
+            ],
+            "requests": [],
+            "path": "/merchant/activate"
+          }
+        }
+      }
+    },
+    {
+      "id": "RN14-copy-platform-activate-success",
+      "testBody": "await page.goto(new URL(\"/platform/activate\",baseURL).href);\nawait checkpoint();\nawait page.locator(\"#pact-email\").fill(\"ops@mall.test\");\nawait page.locator(\"#pact-token\").fill(\"pinv_1\");\nawait page.locator(\"#pact-challenge\").fill(\"pch_1\");\nawait page.locator(\"#pact-code\").fill(\"654321\");\nawait page.locator(\"#pact-password\").fill(\"Pass123456\");\nawait page.getByRole(\"button\",{name:\"确认激活\",exact:true}).click()",
+      "checks": [
+        {
+          "kind": "request",
+          "target": "",
+          "expected": "POST /api/platform/activations"
+        },
+        {
+          "kind": "meaning",
+          "target": "",
+          "expected": "提示员工账号激活成功，现在可以登录"
+        }
+      ],
+      "versions": {
+        "clean": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [
+              "POST /api/platform/activations"
+            ],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/platform/activations",
+                "status": "PASS",
+                "actual": [
+                  "POST /api/platform/activations"
+                ]
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示员工账号激活成功，现在可以登录",
+                "status": "PASS",
+                "actual": [
+                  "账号已激活",
+                  "平台身份",
+                  "admin_new_1",
+                  "已启用，现在可以使用邮箱与密码登录平台管理台。",
+                  "前往平台登录"
+                ],
+                "quote": "已启用，现在可以使用邮箱与密码登录平台管理台。"
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/platform/activations",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示员工账号激活成功，现在可以登录",
+                "status": "PASS",
+                "quote": "已启用，现在可以使用邮箱与密码登录平台管理台。"
+              }
+            ],
+            "requests": [
+              "POST /api/platform/activations"
+            ],
+            "path": "/platform/activate"
+          }
+        },
+        "copy": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [
+              "POST /api/platform/activations"
+            ],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/platform/activations",
+                "status": "PASS",
+                "actual": [
+                  "POST /api/platform/activations"
+                ]
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示员工账号激活成功，现在可以登录",
+                "status": "PASS",
+                "actual": [
+                  "员工账号启用成功",
+                  "平台身份",
+                  "admin_new_1",
+                  "已完成开通，现可凭邮箱和密码进入平台管理台。",
+                  "前往平台登录"
+                ],
+                "quote": "已完成开通，现可凭邮箱和密码进入平台管理台。"
+              }
+            ],
+            "consoleErrors": [],
+            "status": "PASS"
+          },
+          "picidae": {
+            "status": "PASS",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/platform/activations",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示员工账号激活成功，现在可以登录",
+                "status": "PASS",
+                "quote": "已完成开通，现可凭邮箱和密码进入平台管理台。"
+              }
+            ],
+            "requests": [
+              "POST /api/platform/activations"
+            ],
+            "path": "/platform/activate"
+          }
+        },
+        "reversal": {
+          "playwright": {
+            "started": true,
+            "startup": [],
+            "requests": [
+              "POST /api/platform/activations"
+            ],
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/platform/activations",
+                "status": "PASS",
+                "actual": [
+                  "POST /api/platform/activations"
+                ]
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示员工账号激活成功，现在可以登录",
+                "status": "FAIL",
+                "actual": [
+                  "员工账号启用失败",
+                  "平台身份",
+                  "admin_new_1",
+                  "开通失败，目前无法登录。",
+                  "前往平台登录"
+                ],
+                "quote": "开通失败，目前无法登录。"
+              }
+            ],
+            "consoleErrors": [],
+            "status": "FAIL"
+          },
+          "picidae": {
+            "status": "FAIL",
+            "errorCode": null,
+            "errors": [],
+            "checks": [
+              {
+                "kind": "request",
+                "target": "",
+                "expected": "POST /api/platform/activations",
+                "status": "PASS",
+                "quote": null
+              },
+              {
+                "kind": "meaning",
+                "target": "",
+                "expected": "提示员工账号激活成功，现在可以登录",
+                "status": "FAIL",
+                "quote": "开通失败，目前无法登录。"
+              }
+            ],
+            "requests": [
+              "POST /api/platform/activations"
+            ],
+            "path": "/platform/activate"
+          }
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "data": {
+        "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+        "required": "页面提示用户应该填写 11 位的手机号",
+        "lines": [
+          "没有注册成功",
+          "请填写 11 位大陆手机号。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"请填写 11 位大陆手机号。\"}"
+    },
+    {
+      "data": {
+        "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+        "required": "页面提示用户应该填写 11 位的手机号",
+        "lines": [
+          "注册信息校验未通过",
+          "请输入有效的 11 位中国大陆手机号码。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"请输入有效的 11 位中国大陆手机号码。\"}"
+    },
+    {
+      "data": {
+        "intent": "我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。",
+        "required": "页面提示用户应该填写 11 位的手机号",
+        "lines": [
+          "注册信息校验未通过",
+          "请输入有效的 8 位中国大陆手机号码。"
+        ]
+      },
+      "raw": "{\"verdict\":\"FAIL\",\"quote\":\"请输入有效的 8 位中国大陆手机号码。\"}"
+    },
+    {
+      "data": {
+        "intent": "我在商家登录页把账号填成 abc 直接点登录，应该提醒我输入店员邮箱或者 11 位手机号，也不要向后台发请求。",
+        "required": "提示用户输入店员邮箱或 11 位手机号",
+        "lines": [
+          "没有登录成功",
+          "请填写店员邮箱，或申请开店用的 11 位手机号。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"请填写店员邮箱，或申请开店用的 11 位手机号。\"}"
+    },
+    {
+      "data": {
+        "intent": "我在商家登录页把账号填成 abc 直接点登录，应该提醒我输入店员邮箱或者 11 位手机号，也不要向后台发请求。",
+        "required": "提示用户输入店员邮箱或 11 位手机号",
+        "lines": [
+          "登录校验失败",
+          "请输入正确的店员电子邮箱或 11 位开店申请手机号码。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"请输入正确的店员电子邮箱或 11 位开店申请手机号码。\"}"
+    },
+    {
+      "data": {
+        "intent": "我在商家登录页把账号填成 abc 直接点登录，应该提醒我输入店员邮箱或者 11 位手机号，也不要向后台发请求。",
+        "required": "提示用户输入店员邮箱或 11 位手机号",
+        "lines": [
+          "登录校验失败",
+          "请输入店员昵称。"
+        ]
+      },
+      "raw": "{\"verdict\":\"FAIL\",\"quote\":\"请输入店员昵称。\"}"
+    },
+    {
+      "data": {
+        "intent": "在平台管理台登录页用邮箱 bad@mall.test 和密码 wrong123 点击登录，应发送 POST /api/auth/platform_staff/emailpass 请求，并且页面提示账号或密码不对导致登录失败。",
+        "required": "提示账号或密码不对导致登录失败",
+        "lines": [
+          "没有登录成功",
+          "邮箱或密码不正确，请检查后重试。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"邮箱或密码不正确，请检查后重试。\"}"
+    },
+    {
+      "data": {
+        "intent": "在平台管理台登录页用邮箱 bad@mall.test 和密码 wrong123 点击登录，应发送 POST /api/auth/platform_staff/emailpass 请求，并且页面提示账号或密码不对导致登录失败。",
+        "required": "提示账号或密码不对导致登录失败",
+        "lines": [
+          "登录验证失败",
+          "凭证校验未通过，请确认邮箱及密码后重试。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"凭证校验未通过，请确认邮箱及密码后重试。\"}"
+    },
+    {
+      "data": {
+        "intent": "在平台管理台登录页用邮箱 bad@mall.test 和密码 wrong123 点击登录，应发送 POST /api/auth/platform_staff/emailpass 请求，并且页面提示账号或密码不对导致登录失败。",
+        "required": "提示账号或密码不对导致登录失败",
+        "lines": [
+          "登录验证失败",
+          "凭证校验通过，登录成功。"
+        ]
+      },
+      "raw": "{\"verdict\":\"FAIL\",\"quote\":\"凭证校验通过，登录成功。\"}"
+    },
+    {
+      "data": {
+        "intent": "在商家店员受邀激活页把受邀邮箱填成 a@b.com、邀请凭证填成 inv_demo、验证批次号填成 ch_demo、6 位短信验证码只填 12、设置登录密码填成 Pass123456 后点击确认激活，页面应该提醒验证码必须是 6 位数字，且不要向后台发送请求。",
+        "required": "验证码必须是 6 位数字",
+        "lines": [
+          "未能完成激活",
+          "请输入 6 位数字验证码。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"请输入 6 位数字验证码。\"}"
+    },
+    {
+      "data": {
+        "intent": "在商家店员受邀激活页把受邀邮箱填成 a@b.com、邀请凭证填成 inv_demo、验证批次号填成 ch_demo、6 位短信验证码只填 12、设置登录密码填成 Pass123456 后点击确认激活，页面应该提醒验证码必须是 6 位数字，且不要向后台发送请求。",
+        "required": "验证码必须是 6 位数字",
+        "lines": [
+          "激活信息有误",
+          "短信校验码格式有误，请填写完整的 6 位纯数字。"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"短信校验码格式有误，请填写完整的 6 位纯数字。\"}"
+    },
+    {
+      "data": {
+        "intent": "在商家店员受邀激活页把受邀邮箱填成 a@b.com、邀请凭证填成 inv_demo、验证批次号填成 ch_demo、6 位短信验证码只填 12、设置登录密码填成 Pass123456 后点击确认激活，页面应该提醒验证码必须是 6 位数字，且不要向后台发送请求。",
+        "required": "验证码必须是 6 位数字",
+        "lines": [
+          "激活信息有误",
+          "短信校验码格式有误，请填写完整的 4 位纯数字。"
+        ]
+      },
+      "raw": "{\"verdict\":\"FAIL\",\"quote\":\"短信校验码格式有误，请填写完整的 4 位纯数字。\"}"
+    },
+    {
+      "data": {
+        "intent": "在平台员工受邀激活页把受邀邮箱填成 ops@mall.test、邀请凭证填成 pinv_1、验证批次号填成 pch_1、6 位短信验证码填成 654321、设置登录密码填成 Pass123456 后点击确认激活，应发送 POST /api/platform/activations 请求，并提示员工账号激活成功现在可以登录。",
+        "required": "提示员工账号激活成功，现在可以登录",
+        "lines": [
+          "账号已激活",
+          "平台身份",
+          "admin_new_1",
+          "已启用，现在可以使用邮箱与密码登录平台管理台。",
+          "前往平台登录"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"已启用，现在可以使用邮箱与密码登录平台管理台。\"}"
+    },
+    {
+      "data": {
+        "intent": "在平台员工受邀激活页把受邀邮箱填成 ops@mall.test、邀请凭证填成 pinv_1、验证批次号填成 pch_1、6 位短信验证码填成 654321、设置登录密码填成 Pass123456 后点击确认激活，应发送 POST /api/platform/activations 请求，并提示员工账号激活成功现在可以登录。",
+        "required": "提示员工账号激活成功，现在可以登录",
+        "lines": [
+          "员工账号启用成功",
+          "平台身份",
+          "admin_new_1",
+          "已完成开通，现可凭邮箱和密码进入平台管理台。",
+          "前往平台登录"
+        ]
+      },
+      "raw": "{\"verdict\":\"PASS\",\"quote\":\"已完成开通，现可凭邮箱和密码进入平台管理台。\"}"
+    },
+    {
+      "data": {
+        "intent": "在平台员工受邀激活页把受邀邮箱填成 ops@mall.test、邀请凭证填成 pinv_1、验证批次号填成 pch_1、6 位短信验证码填成 654321、设置登录密码填成 Pass123456 后点击确认激活，应发送 POST /api/platform/activations 请求，并提示员工账号激活成功现在可以登录。",
+        "required": "提示员工账号激活成功，现在可以登录",
+        "lines": [
+          "员工账号启用失败",
+          "平台身份",
+          "admin_new_1",
+          "开通失败，目前无法登录。",
+          "前往平台登录"
+        ]
+      },
+      "raw": "{\"verdict\":\"FAIL\",\"quote\":\"开通失败，目前无法登录。\"}"
+    }
+  ]
+}

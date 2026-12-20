@@ -299,3 +299,10 @@ test('renderHtmlReport and CLI init/report work end-to-end on real desktop & web
   assert.match(bugHtml, /Coding Agent Repair Handoff/)
   assert.match(bugHtml, /POST \/api\/sms/)
 })
+
+test('headed replay rejects non-Playwright backends before opening a session', async () => {
+  const plan = join(import.meta.dirname, '../demos/online-mall/terra-plan.json')
+  const args = ['run', '--headed', '--plan', plan, '--out', join(tmpdir(), 'picidae-unused')]
+  await assert.rejects(runCli([...args, '--web-backend', 'ego']), /requires the Playwright Web backend/)
+  await assert.rejects(runCli([...args, '--target', 'desktop']), /Web replay only/)
+})

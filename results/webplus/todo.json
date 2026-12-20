@@ -1,0 +1,183 @@
+{
+  "id": "todo",
+  "revision": "9b6eae9aa4a9cc91a22a1accbb8acea5f76228df",
+  "snapshot": "6e3da8820948f6613c1182d65dc42546f71bcb2b81fb6a0709435d3c6b1ecac9",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "5958afef2fc8b9801ef1dd1090f5883483ad7f3234a54e3b5060cac3dcd5c355",
+  "intent": "在待办清单页面保持输入框为空，点击 Crear Tarea，希望弹窗提示“Por favor ingresa una tarea.”。",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 144,
+      "output": 23,
+      "answer": "{\"kind\": \"appears\", \"target\": \"\", \"expected\": \"Por favor ingresa una tarea.\"}"
+    },
+    {
+      "stage": "P0",
+      "input": 881,
+      "output": 10,
+      "answer": "{\"targets\":[\"Crear Tarea\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "split",
+      "key": "951f0b335e7a13382e95ed5b8d7640f076bc9a5ce94b1ad529da94201e71e653",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 385,
+      "output": 52,
+      "answer": "{\"tasks\":[{\"trigger\":\"在待办清单页面保持输入框为空，点击 Crear Tarea\",\"outcome\":\"希望弹窗提示“Por favor ingresa una tarea.”\"}],\"keywords\":[\"todo\",\"Crear Tarea\",\"input\",\"prompt\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在待办清单页面保持输入框为空，点击 Crear Tarea",
+            "outcome": "希望弹窗提示“Por favor ingresa una tarea.”"
+          }
+        ],
+        "keywords": [
+          "todo",
+          "Crear Tarea",
+          "input",
+          "prompt"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "dd28d7c2baccb9b0718e779ccbcfd02c3a1c436b4d463e51f0f836adb3a76b3d",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 503,
+      "output": 34,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"Por favor ingresa una tarea.\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在待办清单页面保持输入框为空，点击 Crear Tarea",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Por favor ingresa una tarea."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "P3",
+      "event": "search",
+      "data": {
+        "terms": [
+          "todo",
+          "Crear Tarea",
+          "input",
+          "prompt"
+        ],
+        "matches": [
+          "lista-de-tareas/app.js",
+          "lista-de-tareas/index.html"
+        ]
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "dbd2d5ff38a491f5810b35a7eda95eb26b892badf70353a4a66683e8956a5bc9",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "79e356be702e67f2da2b93c58eee4c7c671c0570104826b122a317ec7bca5398",
+      "input": 719,
+      "output": 23,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"Crear Tarea\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Crear Tarea",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "P0": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Crear Tarea",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea."
+        }
+      ]
+    },
+    "P3": {
+      "version": 1,
+      "intent": "在待办清单页面保持输入框为空，点击 Crear Tarea，希望弹窗提示“Por favor ingresa una tarea.”。",
+      "revision": "9b6eae9aa4a9cc91a22a1accbb8acea5f76228df",
+      "snapshot": "6e3da8820948f6613c1182d65dc42546f71bcb2b81fb6a0709435d3c6b1ecac9",
+      "cases": [
+        {
+          "trigger": "在待办清单页面保持输入框为空，点击 Crear Tarea",
+          "outcome": "希望弹窗提示“Por favor ingresa una tarea.”",
+          "scenario": "在待办清单页面保持输入框为空，点击 Crear Tarea",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Por favor ingresa una tarea."
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "Crear Tarea",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "lista-de-tareas/index.html:1",
+            "lista-de-tareas/index.html:20"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceHash": "b3bc78682f27312a088da615505d12a6c004544f4f5f0271349efc8e59e52f29",
+  "template": {
+    "trigger": "Open / and click these buttons in order: \"Crear Tarea\".",
+    "outcome": "The alert should be exactly \"Por favor ingresa una tarea.\"."
+  },
+  "planHash": "d9cee08efd338d8c16d75444f4bc6a5268fde25f2d3fcf22962b55ac125b2496"
+}

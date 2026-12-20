@@ -1,0 +1,130 @@
+{
+  "manifestSha256": "815f8a143badc5b6269055144ece769d42fc793084b7b17f17ad6b173f5de714",
+  "arms": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "pairs": {
+    "D": [
+      "PASS",
+      "FAIL"
+    ],
+    "F": [
+      "FAIL",
+      "FAIL"
+    ],
+    "B": [
+      "BLOCKED",
+      "BLOCKED"
+    ]
+  },
+  "runs": [
+    {
+      "model": "codex/gpt-6.2-sol",
+      "judgeModel": "codex/gpt-6.2-sol",
+      "updatedAt": "2026-12-18T15:32:51.782Z",
+      "browser": "153.0.8010.52",
+      "width": 1440,
+      "seed": 42,
+      "logSha256": "92626d06bdbcf307c8b00c128bf29309432c573ee1863cedd6a0dd0db5f42406",
+      "rows": {
+        "RM01-register-wrong-phone-copy": "DDBD",
+        "RM02-register-silent-sms-leak": "DDBD",
+        "RM03-register-clear-phone-on-error": "DDDD",
+        "RM04-register-agreement-inverted": "DDBB",
+        "RM05-merchant-login-invalid-account-leak": "DDBD",
+        "RM06-merchant-login-wrong-cred-swallowed": "DDBD",
+        "RM07-merchant-login-wrong-endpoint": "DDBD",
+        "RM08-merchant-login-register-wrong-link": "DDBD",
+        "RM09-platform-invite-nav-broken-heading": "DDBD",
+        "RM10-merchant-activate-short-code-bypass": "DBDB",
+        "RM11-platform-login-broken-redirect": "DDBD",
+        "RM12-platform-activate-wrong-success-copy": "DDBD",
+        "RM13-register-submit-without-challenge": "DDBD",
+        "RM14-register-password-mismatch-copy": "DDBD",
+        "RM15-register-to-login-broken-link": "DDBD",
+        "RM16-merchant-login-to-activate-wrong-heading": "BBBB",
+        "RM17-merchant-activate-return-login-broken": "DDBD",
+        "RM18-merchant-activate-wrong-success-title": "DDBD",
+        "RM19-platform-login-wrong-cred-swallowed": "DDBD",
+        "RM20-platform-activate-short-code-leak": "DDBD",
+        "RM21-platform-activate-return-login-broken": "DDBD",
+        "RM22-merchant-members-invite-panel-broken": "DDBD",
+        "RM23-merchant-members-roles-tab-broken": "DDDB",
+        "RM24-merchant-product-new-empty-draft-leak": "DDBD"
+      }
+    },
+    {
+      "model": "antigravity/gemini-4-hydrogen-sonar",
+      "judgeModel": "antigravity/gemini-4-hydrogen-sonar",
+      "updatedAt": "2026-12-18T11:45:04.152Z",
+      "browser": "153.0.8010.52",
+      "width": 1440,
+      "seed": 42,
+      "logSha256": "9b8564f4b1f82fa3201a1d9c6abf2e81888ada845c0a366e325233ccf31fda7e",
+      "rows": {
+        "RM01-register-wrong-phone-copy": "DDDD",
+        "RM02-register-silent-sms-leak": "DDDD",
+        "RM03-register-clear-phone-on-error": "DDDD",
+        "RM04-register-agreement-inverted": "DDDD",
+        "RM05-merchant-login-invalid-account-leak": "DDDD",
+        "RM06-merchant-login-wrong-cred-swallowed": "DDBD",
+        "RM07-merchant-login-wrong-endpoint": "DDBD",
+        "RM08-merchant-login-register-wrong-link": "DDBD",
+        "RM09-platform-invite-nav-broken-heading": "DDBD",
+        "RM10-merchant-activate-short-code-bypass": "DDDD",
+        "RM11-platform-login-broken-redirect": "DDDD",
+        "RM12-platform-activate-wrong-success-copy": "DDBD",
+        "RM13-register-submit-without-challenge": "DDDD",
+        "RM14-register-password-mismatch-copy": "DDDD",
+        "RM15-register-to-login-broken-link": "DDDD",
+        "RM16-merchant-login-to-activate-wrong-heading": "BBBB",
+        "RM17-merchant-activate-return-login-broken": "DDDD",
+        "RM18-merchant-activate-wrong-success-title": "DDBD",
+        "RM19-platform-login-wrong-cred-swallowed": "DDBD",
+        "RM20-platform-activate-short-code-leak": "DDDD",
+        "RM21-platform-activate-return-login-broken": "DDDD",
+        "RM22-merchant-members-invite-panel-broken": "DDBD",
+        "RM23-merchant-members-roles-tab-broken": "DDDD",
+        "RM24-merchant-product-new-empty-draft-leak": "DDDD"
+      }
+    },
+    {
+      "model": "qwen3-vl:8b",
+      "judgeModel": "antigravity/gemini-4-hydrogen-sonar",
+      "updatedAt": "2026-12-18T13:23:00.326Z",
+      "browser": "153.0.8010.52",
+      "width": 1440,
+      "seed": 42,
+      "logSha256": "9c87eb3a9849750ffdee246655fd12ab2b5f8d9869477ff2d610bc1bf7cb4b62",
+      "rows": {
+        "RM01-register-wrong-phone-copy": "FFFF",
+        "RM02-register-silent-sms-leak": "FFFF",
+        "RM03-register-clear-phone-on-error": "FFFF",
+        "RM04-register-agreement-inverted": "FFFF",
+        "RM05-merchant-login-invalid-account-leak": "FFFF",
+        "RM06-merchant-login-wrong-cred-swallowed": "DDDD",
+        "RM07-merchant-login-wrong-endpoint": "DDDD",
+        "RM08-merchant-login-register-wrong-link": "DDDD",
+        "RM09-platform-invite-nav-broken-heading": "DBDB",
+        "RM10-merchant-activate-short-code-bypass": "BFFF",
+        "RM11-platform-login-broken-redirect": "DDDD",
+        "RM12-platform-activate-wrong-success-copy": "DDDD",
+        "RM13-register-submit-without-challenge": "FDFD",
+        "RM14-register-password-mismatch-copy": "BFFF",
+        "RM15-register-to-login-broken-link": "DDDD",
+        "RM16-merchant-login-to-activate-wrong-heading": "DFBB",
+        "RM17-merchant-activate-return-login-broken": "DDDD",
+        "RM18-merchant-activate-wrong-success-title": "FFFF",
+        "RM19-platform-login-wrong-cred-swallowed": "DDDD",
+        "RM20-platform-activate-short-code-leak": "FFFF",
+        "RM21-platform-activate-return-login-broken": "DDDD",
+        "RM22-merchant-members-invite-panel-broken": "DDDD",
+        "RM23-merchant-members-roles-tab-broken": "BBFF",
+        "RM24-merchant-product-new-empty-draft-leak": "FFFF"
+      }
+    }
+  ]
+}

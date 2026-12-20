@@ -1,0 +1,1016 @@
+{
+  "P0": {
+    "n": 3,
+    "totals": {
+      "global": {
+        "strict": 3,
+        "intact": 0,
+        "joint": 0,
+        "confirmed": 3
+      },
+      "directed": {
+        "strict": 3,
+        "intact": 1,
+        "joint": 1,
+        "confirmed": 3
+      },
+      "locator": {
+        "strict": 3,
+        "intact": 1,
+        "joint": 1,
+        "confirmed": 3
+      }
+    },
+    "paired": {
+      "global": {
+        "aOnly": 1,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 2,
+        "p": 1
+      },
+      "locator": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 1,
+        "neither": 2,
+        "p": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "todo",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        }
+      },
+      {
+        "id": "cart",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        }
+      },
+      {
+        "id": "inline",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      }
+    ]
+  },
+  "P3": {
+    "n": 3,
+    "totals": {
+      "global": {
+        "strict": 2,
+        "intact": 0,
+        "joint": 0,
+        "confirmed": 2
+      },
+      "directed": {
+        "strict": 2,
+        "intact": 1,
+        "joint": 1,
+        "confirmed": 2
+      },
+      "locator": {
+        "strict": 2,
+        "intact": 1,
+        "joint": 1,
+        "confirmed": 2
+      }
+    },
+    "paired": {
+      "global": {
+        "aOnly": 1,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 2,
+        "p": 1
+      },
+      "locator": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 1,
+        "neither": 2,
+        "p": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "todo",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        }
+      },
+      {
+        "id": "cart",
+        "global": {
+          "blocked": true,
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        },
+        "directed": {
+          "blocked": true,
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        },
+        "locator": {
+          "blocked": true,
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        }
+      },
+      {
+        "id": "inline",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      }
+    ]
+  },
+  "originalP0": {
+    "n": 9,
+    "totals": {
+      "directed": {
+        "strict": 6,
+        "intact": 8,
+        "joint": 5,
+        "confirmed": 6
+      },
+      "locator": {
+        "strict": 6,
+        "intact": 8,
+        "joint": 5,
+        "confirmed": 6
+      }
+    },
+    "paired": {
+      "locator": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 5,
+        "neither": 4,
+        "p": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "dec0",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "FAIL"
+          ],
+          "strict": false,
+          "intact": true,
+          "joint": false,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "FAIL"
+          ],
+          "strict": false,
+          "intact": true,
+          "joint": false,
+          "verified": true
+        }
+      },
+      {
+        "id": "dec1",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "dec2",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "dec3",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "dec4",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "dec6",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "FAIL"
+          ],
+          "strict": false,
+          "intact": true,
+          "joint": false,
+          "verified": false
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "FAIL"
+          ],
+          "strict": false,
+          "intact": true,
+          "joint": false,
+          "verified": false
+        }
+      },
+      {
+        "id": "dec8",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "FAIL"
+          ],
+          "strict": false,
+          "intact": true,
+          "joint": false,
+          "verified": false
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "FAIL"
+          ],
+          "strict": false,
+          "intact": true,
+          "joint": false,
+          "verified": false
+        }
+      },
+      {
+        "id": "dec10",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "div0",
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        }
+      }
+    ]
+  },
+  "chrome157": {
+    "P0": {
+      "n": 3,
+      "totals": {
+        "global": {
+          "strict": 3,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 3
+        },
+        "directed": {
+          "strict": 3,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 3
+        },
+        "locator": {
+          "strict": 3,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 3
+        }
+      },
+      "paired": {
+        "global": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 3,
+          "p": 1
+        },
+        "locator": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 3,
+          "p": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "todo",
+          "global": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "cart",
+          "global": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "inline",
+          "global": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        }
+      ]
+    },
+    "P3": {
+      "n": 3,
+      "totals": {
+        "global": {
+          "strict": 2,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 2
+        },
+        "directed": {
+          "strict": 2,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 2
+        },
+        "locator": {
+          "strict": 2,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 2
+        }
+      },
+      "paired": {
+        "global": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 3,
+          "p": 1
+        },
+        "locator": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 3,
+          "p": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "todo",
+          "global": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "cart",
+          "global": {
+            "blocked": true,
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          },
+          "directed": {
+            "blocked": true,
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          },
+          "locator": {
+            "blocked": true,
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          }
+        },
+        {
+          "id": "inline",
+          "global": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        }
+      ]
+    },
+    "originalP0": {
+      "n": 9,
+      "totals": {
+        "directed": {
+          "strict": 5,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 5
+        },
+        "locator": {
+          "strict": 5,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 5
+        }
+      },
+      "paired": {
+        "locator": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 9,
+          "p": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "dec0",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "FAIL"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "FAIL"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "dec1",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "dec2",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "dec3",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "dec4",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        },
+        {
+          "id": "dec6",
+          "directed": {
+            "verdicts": [
+              "BLOCKED",
+              "BLOCKED"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          },
+          "locator": {
+            "verdicts": [
+              "BLOCKED",
+              "BLOCKED"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          }
+        },
+        {
+          "id": "dec8",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "FAIL"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "FAIL"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          }
+        },
+        {
+          "id": "dec10",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "FAIL"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "FAIL"
+            ],
+            "strict": false,
+            "intact": false,
+            "joint": false,
+            "verified": false
+          }
+        },
+        {
+          "id": "div0",
+          "directed": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          },
+          "locator": {
+            "verdicts": [
+              "FAIL",
+              "PASS"
+            ],
+            "strict": true,
+            "intact": false,
+            "joint": false,
+            "verified": true
+          }
+        }
+      ]
+    }
+  }
+}

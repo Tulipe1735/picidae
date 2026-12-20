@@ -1,0 +1,199 @@
+{
+  "id": "inline",
+  "revision": "f571a768fec2c40c1b5bd4068a99554f8d2b0d32",
+  "snapshot": "aab6bf018f611e92aa1cfdd7eecb6853d8306f198b4a0c5ad8615061ae185bc8",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "5958afef2fc8b9801ef1dd1090f5883483ad7f3234a54e3b5060cac3dcd5c355",
+  "intent": "在 Simple Todo List 中不填写活动名称，点击 Tambah，页面应该显示“Nama aktifitas jangan kosong!”。",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 149,
+      "output": 24,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"Nama aktifitas jangan kosong!\"}"
+    },
+    {
+      "stage": "P0",
+      "input": 1062,
+      "output": 8,
+      "answer": "{\"targets\":[\"Tambah\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "split",
+      "key": "3c79297b52cfce265fb07df9abff81c68a30c9f1c0cf81117d1ae1ba664dac94",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 384,
+      "output": 60,
+      "answer": "{\"tasks\":[{\"trigger\":\"在 Simple Todo List 中不填写活动名称，点击 Tambah\",\"outcome\":\"页面应该显示“Nama aktifitas jangan kosong!”\"}],\"keywords\":[\"Simple Todo List\",\"Tambah\",\"Nama aktifitas\",\"kosong\",\"jangan\",\"input\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在 Simple Todo List 中不填写活动名称，点击 Tambah",
+            "outcome": "页面应该显示“Nama aktifitas jangan kosong!”"
+          }
+        ],
+        "keywords": [
+          "Simple Todo List",
+          "Tambah",
+          "Nama aktifitas",
+          "kosong",
+          "jangan",
+          "input"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "6a3484ada037d7919ddebb5bc24feadf7134c972f2ab4ca12def4830a550cc1e",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 504,
+      "output": 39,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"页面应该显示“Nama aktifitas jangan kosong!”\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "50d9dfba9e20857f984a9d46fdb5f4a630f6ee3dbd3ff1a185d14baf92001e6f",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 549,
+      "output": 36,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"Nama aktifitas jangan kosong!\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在 Simple Todo List 中不填写活动名称，点击 Tambah",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Nama aktifitas jangan kosong!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "P3",
+      "event": "search",
+      "data": {
+        "terms": [
+          "Simple Todo List",
+          "Tambah",
+          "Nama aktifitas",
+          "kosong",
+          "jangan",
+          "input"
+        ],
+        "matches": [
+          "src/app.js",
+          "index.html"
+        ]
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "e03718d323cfa4031d264883aebfaf16659f7e449b478f3f0ec80ea91fc2517f",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "07df48150eeedb0a6a32993b764c92940693c384fc9a6510e9852700b818927f",
+      "input": 608,
+      "output": 21,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"Tambah\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Tambah",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "P0": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Tambah",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!"
+        }
+      ]
+    },
+    "P3": {
+      "version": 1,
+      "intent": "在 Simple Todo List 中不填写活动名称，点击 Tambah，页面应该显示“Nama aktifitas jangan kosong!”。",
+      "revision": "f571a768fec2c40c1b5bd4068a99554f8d2b0d32",
+      "snapshot": "aab6bf018f611e92aa1cfdd7eecb6853d8306f198b4a0c5ad8615061ae185bc8",
+      "cases": [
+        {
+          "trigger": "在 Simple Todo List 中不填写活动名称，点击 Tambah",
+          "outcome": "页面应该显示“Nama aktifitas jangan kosong!”",
+          "scenario": "在 Simple Todo List 中不填写活动名称，点击 Tambah",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Nama aktifitas jangan kosong!"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "Tambah",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "index.html:1",
+            "src/app.js:71"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceHash": "c73f634f9a9f055f5e522833f258456e2bfaec8ed3215e5d83ac85ae3f7ab710",
+  "template": {
+    "trigger": "Open / and click these buttons in order: \"Tambah\".",
+    "outcome": "The displayed result text should be exactly \"Nama aktifitas jangan kosong!\"."
+  },
+  "planHash": "b248802f58c37d3824cc40bcd650ceee9b5b08ae4e84dc351b477d29cecb68ac"
+}

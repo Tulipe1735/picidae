@@ -1,0 +1,510 @@
+{
+  "browser": "157.0.8103.78",
+  "planHash": "d9cee08efd338d8c16d75444f4bc6a5268fde25f2d3fcf22962b55ac125b2496",
+  "rows": [
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Por favor ingresa una tarea."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "PASS",
+        "actual": [
+          "Por favor ingresa una tarea."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "PASS",
+          "actual": [
+            "Por favor ingresa una tarea."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Por favor ingresa una tarea.",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Por favor ingresa una tarea."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "PASS",
+        "actual": [
+          "Por favor ingresa una tarea."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "PASS",
+          "actual": [
+            "Por favor ingresa una tarea."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Por favor ingresa una tarea.",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Por favor ingresa una tarea."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "PASS",
+        "actual": [
+          "Por favor ingresa una tarea."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "PASS",
+          "actual": [
+            "Por favor ingresa una tarea."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Por favor ingresa una tarea.",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Por favor ingresa una tarea."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "PASS",
+        "actual": [
+          "Por favor ingresa una tarea."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "PASS",
+          "actual": [
+            "Por favor ingresa una tarea."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Por favor ingresa una tarea.",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Por favor ingresa una tarea."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "PASS",
+        "actual": [
+          "Por favor ingresa una tarea."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "PASS",
+          "actual": [
+            "Por favor ingresa una tarea."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Por favor ingresa una tarea.",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Por favor ingresa una tarea."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Por favor ingresa una tarea.",
+        "status": "PASS",
+        "actual": [
+          "Por favor ingresa una tarea."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Por favor ingresa una tarea.",
+          "status": "PASS",
+          "actual": [
+            "Por favor ingresa una tarea."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Por favor ingresa una tarea.",
+      "actual": [
+        "Crear Tarea"
+      ],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

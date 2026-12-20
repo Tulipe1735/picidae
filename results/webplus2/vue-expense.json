@@ -1,0 +1,188 @@
+{
+  "id": "vue-expense",
+  "revision": "6121cf95e6753b0d64bc5fd26c592dc0701f2476",
+  "snapshot": "2c48d6fd9504d14c341c5f56fa15809db8f759d388c0007cbcd83023962756a9",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "9cb11ebc5d6a42a758223e7b07405cb061c6861f4143236c707e7a2fbe4df140",
+  "intent": "在记账应用首页保持交易文本和金额为空，点击 Add transaction，页面应该显示“Both fields must be filled.”。",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 145,
+      "output": 21,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"Both fields must be filled.\"}"
+    },
+    {
+      "stage": "P0",
+      "input": 1337,
+      "output": 9,
+      "answer": "{\"targets\":[\"AddTransaction\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "split",
+      "key": "04f554c4171711f3ce90b8653db838b2500442e550839d5c67c7ab7a181ccbff",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 383,
+      "output": 52,
+      "answer": "{\"tasks\":[{\"trigger\":\"在记账应用首页保持交易文本和金额为空，点击 Add transaction\",\"outcome\":\"页面应该显示“Both fields must be filled.”\"}],\"keywords\":[\"home\",\"transaction\",\"add\",\"fields\",\"filled\",\"error\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在记账应用首页保持交易文本和金额为空，点击 Add transaction",
+            "outcome": "页面应该显示“Both fields must be filled.”"
+          }
+        ],
+        "keywords": [
+          "home",
+          "transaction",
+          "add",
+          "fields",
+          "filled",
+          "error"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "3cfd8183c7bea78d2377fbb189f17352c68ee15fad9812f576d0ea1a45f669d3",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 501,
+      "output": 33,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"Both fields must be filled.\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在记账应用首页保持交易文本和金额为空，点击 Add transaction",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Both fields must be filled."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "P3",
+      "event": "search",
+      "data": {
+        "terms": [
+          "home",
+          "transaction",
+          "add",
+          "fields",
+          "filled",
+          "error"
+        ],
+        "matches": [
+          "src/components/AddTransaction.vue",
+          "src/components/TransactionList.vue",
+          "src/App.vue"
+        ]
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "6a5fe73394d7df519f64dc8b4b949ae41364b2ee1e6eef248451184f3c853b15",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "cba546f8c0d3fc61e0702c6742a9dcba0ac4b30d8fe9ff6b2862b2de6fb41978",
+      "input": 656,
+      "output": 22,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"Add transaction\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Add transaction",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "P0": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "AddTransaction",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Both fields must be filled."
+        }
+      ]
+    },
+    "P3": {
+      "version": 1,
+      "intent": "在记账应用首页保持交易文本和金额为空，点击 Add transaction，页面应该显示“Both fields must be filled.”。",
+      "revision": "6121cf95e6753b0d64bc5fd26c592dc0701f2476",
+      "snapshot": "2c48d6fd9504d14c341c5f56fa15809db8f759d388c0007cbcd83023962756a9",
+      "cases": [
+        {
+          "trigger": "在记账应用首页保持交易文本和金额为空，点击 Add transaction",
+          "outcome": "页面应该显示“Both fields must be filled.”",
+          "scenario": "在记账应用首页保持交易文本和金额为空，点击 Add transaction",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Both fields must be filled."
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "Add transaction",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "src/components/AddTransaction.vue:5",
+            "src/components/AddTransaction.vue:15"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceHash": "a4ed71497c113132dacaeb76bb5c8a9af37b36250b7b876419a1903efb502e94",
+  "template": {
+    "trigger": "Open / and click these buttons in order: \"Add transaction\".",
+    "outcome": "The displayed result text should be exactly \"Both fields must be filled.\"."
+  },
+  "planHash": "0402281d6ee08edd11728c380d5ebdfc93e6d1e1bf9ceec9aae7224d081ea29d"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "employees",
+  "revision": "b5f44f55fb7192490b7920d077dcce62b6542a62",
+  "snapshot": "a702dcf60219fd75d612d0708577f791511d4a16ded960add69ce62add6f0c40",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "9cb11ebc5d6a42a758223e7b07405cb061c6861f4143236c707e7a2fbe4df140",
+  "intent": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee，页面应该显示“❗ Please fill out all required fields”。",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 147,
+      "output": 22,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"❗ Please fill out all required fields\"}"
+    },
+    {
+      "stage": "P0",
+      "input": 1531,
+      "output": 9,
+      "answer": "{\"targets\":[\"Add Employee\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "split",
+      "key": "63cf29019a8b3d9ea089915f9931f155aa5cb77c560c65342474c92f168f14c5",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 382,
+      "output": 50,
+      "answer": "{\"tasks\":[{\"trigger\":\"在员工管理页面保持姓名和邮箱为空，点击 Add Employee\",\"outcome\":\"页面应该显示“❗ Please fill out all required fields”\"}],\"keywords\":[\"employee management\",\"Add Employee\",\"name\",\"email\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee",
+            "outcome": "页面应该显示“❗ Please fill out all required fields”"
+          }
+        ],
+        "keywords": [
+          "employee management",
+          "Add Employee",
+          "name",
+          "email"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "e76abf003ebf1ba773962d8849a93f8bbe50d21463bb9d339a85e60a47645b5b",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 503,
+      "output": 34,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"❗ Please fill out all required fields\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "❗ Please fill out all required fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "P3",
+      "event": "search",
+      "data": {
+        "terms": [
+          "employee management",
+          "Add Employee",
+          "name",
+          "email"
+        ],
+        "matches": [
+          "src/components/EmployeeForm.vue",
+          "src/App.vue",
+          "src/components/EmployeeTable.vue",
+          "public/index.html"
+        ]
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "16aafcdb9464df4cb2cd76fe7470388e80bf957a0087c1570876c1b7b984bf08",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "da6f371b1d9d339a5772abd903c74d92c1d975b40638721c143529a5207ce3fd",
+      "input": 677,
+      "output": 22,
+      "answer": "{\"path\":\"/\",\"steps\":[{\"op\":\"click\",\"target\":\"Add Employee\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "bind",
+      "data": {
+        "path": "/",
+        "steps": [
+          {
+            "op": "click",
+            "target": "Add Employee",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "P0": {
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Add Employee",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields"
+        }
+      ]
+    },
+    "P3": {
+      "version": 1,
+      "intent": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee，页面应该显示“❗ Please fill out all required fields”。",
+      "revision": "b5f44f55fb7192490b7920d077dcce62b6542a62",
+      "snapshot": "a702dcf60219fd75d612d0708577f791511d4a16ded960add69ce62add6f0c40",
+      "cases": [
+        {
+          "trigger": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee",
+          "outcome": "页面应该显示“❗ Please fill out all required fields”",
+          "scenario": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "❗ Please fill out all required fields"
+            }
+          ],
+          "path": "/",
+          "steps": [
+            {
+              "op": "click",
+              "target": "Add Employee",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "public/index.html:1",
+            "src/components/EmployeeForm.vue:8"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceHash": "f201c1d64791428fb987cea36793884bfc48c194df9401477c17d8e292c94026",
+  "template": {
+    "trigger": "Open / and click these buttons in order: \"Add Employee\".",
+    "outcome": "The displayed result text should be exactly \"❗ Please fill out all required fields\"."
+  },
+  "planHash": "bf12d1f1d31f55035549846361a6706097527cb82c700705c82f65d6719c5ae1"
+}

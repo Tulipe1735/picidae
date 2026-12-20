@@ -1,0 +1,534 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "6e8954b53f8347abd4b8517f40ae4c56e27c725d1c2f0ff263f8626b6ccd1072",
+  "rows": [
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.click: Timeout 1800ms exceeded.",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Please enter First Name",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [
+        "Send message"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Please enter First Name",
+        "status": "PASS",
+        "actual": [
+          "Please enter First Name",
+          "Please enter Last Name",
+          "Please enter valid Email",
+          "Please enter a message"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name",
+          "status": "PASS",
+          "actual": [
+            "Please enter First Name",
+            "Please enter Last Name",
+            "Please enter valid Email",
+            "Please enter a message"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Please enter First Name",
+        "Last Name",
+        "Please enter Last Name",
+        "Email Address",
+        "Please enter valid Email",
+        "Message",
+        "Please enter a message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [
+        "Send message"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Please enter First Name",
+        "status": "PASS",
+        "actual": [
+          "Please enter First Name",
+          "Please enter Last Name",
+          "Please enter valid Email",
+          "Please enter a message"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name",
+          "status": "PASS",
+          "actual": [
+            "Please enter First Name",
+            "Please enter Last Name",
+            "Please enter valid Email",
+            "Please enter a message"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Please enter First Name",
+        "Last Name",
+        "Please enter Last Name",
+        "Email Address",
+        "Please enter valid Email",
+        "Message",
+        "Please enter a message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [
+        "Send message"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Please enter First Name",
+        "status": "PASS",
+        "actual": [
+          "Please enter First Name",
+          "Please enter Last Name",
+          "Please enter valid Email",
+          "Please enter a message"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name",
+          "status": "PASS",
+          "actual": [
+            "Please enter First Name",
+            "Please enter Last Name",
+            "Please enter valid Email",
+            "Please enter a message"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Please enter First Name",
+        "Last Name",
+        "Please enter Last Name",
+        "Email Address",
+        "Please enter valid Email",
+        "Message",
+        "Please enter a message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [
+        "Send message"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.click: Timeout 1800ms exceeded.",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Please enter First Name",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [
+        "Send message"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Please enter First Name",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [
+        "Send message"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "verdict": "BLOCKED",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 1800ms exceeded.",
+      "observed": [
+        "Contact Me",
+        "Hi there, contact me to ask me about anything you have in mind.",
+        "First Name",
+        "Last Name",
+        "Email Address",
+        "Message",
+        "You agree to providing your data to Divine Edwin, who may contact you.",
+        "Send message",
+        "HNG Internship 9 Frontend Task"
+      ],
+      "actual": [],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

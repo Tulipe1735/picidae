@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { createEgoExecutor } from './ego.ts'
@@ -15,6 +16,7 @@ import { makeSite } from './site.ts'
 
 export interface WebReplayOptions {
   webBackend?: string
+  headed?: boolean
   witness?: string
   height?: number
   plan: string
@@ -44,7 +46,9 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
   if (!opts.out || !opts.plan) {
     throw Error('Provide --plan FILE --out NEW_DIR and --dist DIR, --local URL, or --origin URL --entries PATHS')
   }
-  const webBackend = opts.webBackend ?? 'ego'
+  const headed = opts.headed ?? false
+  const webBackend = opts.webBackend ?? (headed ? 'playwright' : 'ego')
+  if (headed && webBackend !== 'playwright') throw Error('--headed requires the Playwright Web backend')
   if (webBackend !== 'ego' && webBackend !== 'playwright') throw Error('Invalid --web-backend')
   const height = opts.height ?? 900
   if (!Number.isInteger(height) || height < 240 || height > 4096 || (webBackend === 'playwright' && height !== 900))
@@ -68,6 +72,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
   }
   const report: VerificationReport & { results: ReportRow[] } = {
     webBackend,
+    ...(headed && { headed }),
     height,
     intent: plan.intent,
     planHash: createHash('sha256').update(raw).digest('hex'),
@@ -85,6 +90,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
   if (
     previous &&
     ((previous.webBackend ?? 'playwright') !== webBackend ||
+      (previous.headed ?? false) !== headed ||
       (previous.height ?? 900) !== height ||
       previous.results?.some(
         (row, i) => row.id !== Math.floor(i / widths.length) + 1 + '-' + widths[i % widths.length],
@@ -143,6 +149,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       await capture('before')
       row.started = true
       for (const step of testCase.steps) {
+        if (headed) await wait(900, undefined, { signal })
         row.actions.push(await session.perform(step))
         if (row.actions.length < testCase.steps.length) await capture(String(row.actions.length))
       }
@@ -159,6 +166,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
         fields,
       }
       await capture('after')
+      if (headed) await wait(3000, undefined, { signal })
     } catch (e) {
       const err = e as Error & { code?: string }
       if (err.code) row.errorCode = err.code
@@ -202,6 +210,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     async ({ storageState, signal }) => {
       const createExecutor = webBackend === 'ego' ? createEgoExecutor : createPlaywrightExecutor
       const executor = await createExecutor({
+        headed,
         bypass: site.bypass,
         witness: opts.witness,
         height,

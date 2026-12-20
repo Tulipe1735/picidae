@@ -1,0 +1,92 @@
+{
+  arm: 'pilot',
+  side: 'fixed',
+  route: 'semantic',
+  load: 'typing',
+  errors: [],
+  dialogs: [],
+  sent: 'xyzxyzxyzxyzxyz',
+  focusLoss: 0,
+  geometry: [ 4, 87, 1082, 869 ],
+  check: {
+    kind: 'exact',
+    expected: '2.34',
+    target: '',
+    status: 'PASS',
+    actual: [ '2.34' ]
+  },
+  verdict: 'PASS',
+  observed: '2.34',
+  actual: [ '2', '.', '3', '.', '4' ],
+  received: 'xyzxyzxyzxyzxyz',
+  blur: 0
+}
+{
+  arm: 'pilot',
+  side: 'fixed',
+  route: 'directed',
+  load: 'typing',
+  errors: [],
+  dialogs: [],
+  sent: 'xyzxyzxyzxyzxyz',
+  focusLoss: 0,
+  geometry: [ 4, 87, 1082, 869 ],
+  check: {
+    kind: 'exact',
+    expected: '2.34',
+    target: '',
+    status: 'PASS',
+    actual: [ '2.34' ]
+  },
+  verdict: 'PASS',
+  observed: '2.34',
+  actual: [ '2', '.', '3', '.', '4' ],
+  received: 'xyzxyzxyzxyzxyz',
+  blur: 0
+}
+{
+  arm: 'pilot',
+  side: 'fixed',
+  route: 'global',
+  load: 'typing',
+  errors: [],
+  dialogs: [],
+  sent: 'xyzxyzxyzxyzxyz',
+  focusLoss: 5,
+  geometry: [ 4, 87, 1082, 869 ],
+  check: {
+    kind: 'exact',
+    expected: '2.34',
+    target: '',
+    status: 'PASS',
+    actual: [ '2.34' ]
+  },
+  verdict: 'PASS',
+  observed: '2.34',
+  actual: [ '2', '.', '3', '.', '4' ],
+  received: '',
+  blur: 0
+}
+{
+  arm: 'pilot',
+  side: 'fixed',
+  route: 'no-click',
+  load: 'typing',
+  errors: [],
+  dialogs: [],
+  sent: 'xyzxyzxyzxyzxyz',
+  focusLoss: 0,
+  geometry: [ 4, 87, 1082, 869 ],
+  check: {
+    kind: 'exact',
+    expected: '2.34',
+    target: '',
+    status: 'FAIL',
+    actual: []
+  },
+  verdict: 'FAIL',
+  observed: '',
+  actual: [],
+  received: 'xyzxyzxyzxyzxyz',
+  blur: 0
+}

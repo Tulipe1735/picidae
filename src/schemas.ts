@@ -95,7 +95,7 @@ export interface PicidaeConfig {
     uploadRoot?: string
   }
   desktop?: {
-    platform?: 'x11' | 'win32' | 'macos'
+    platform?: 'x11' | 'win32'
     overlay?: boolean
     routing?: 'tiered' | 'semantic' | 'vision'
     titlePattern?: string
@@ -201,6 +201,7 @@ export interface VerificationReport {
   height?: number
   model?: string | null
   webBackend?: 'ego' | 'playwright'
+  headed?: boolean
   browser?: string
   privacyAudit?: Record<string, unknown> | null
   started?: string
@@ -316,7 +317,7 @@ export const configSchema = {
       type: 'object',
       additionalProperties: true,
       properties: {
-        platform: { type: 'string', enum: ['x11', 'win32', 'macos'] },
+        platform: { type: 'string', enum: ['x11', 'win32'] },
         overlay: { type: 'boolean' },
         routing: { type: 'string', enum: ['tiered', 'semantic', 'vision'] },
         titlePattern: { type: 'string' },

@@ -1,0 +1,215 @@
+[
+  {
+    "id": "calc-decimal",
+    "original": "3dfed8b791608226383caf1bd925b44cd2f0aed9baf640037b43f91358291a60",
+    "splitHash": "817a348631dc667995017284d65f5547328ef6f9100076ecd5e4b700c9fd9890",
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "checks": [
+      {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.5"
+      }
+    ],
+    "rows": [
+      {
+        "files": 5,
+        "sourceHash": "57f435d5919b8525c26be1bdb565da9aae6d661462f9760e4f4673aca431688a",
+        "panelLines": 0,
+        "error": "No valid agent decision: Not found in code: 5. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+      },
+      {
+        "files": 6,
+        "sourceHash": "bb9e31728e0dfb9b15425983fb33b5c995e053ad6024316d0d4b69460aac4495",
+        "panelLines": 19,
+        "steps": [
+          {
+            "op": "click",
+            "target": ".",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "5",
+            "value": ""
+          }
+        ],
+        "parent": "FAIL",
+        "fixed": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "calc-percent",
+    "original": "175408dbdcac5537ffdd77fe15f3e7b6bf7a07537c2da92239a9f8f15836ea2f",
+    "splitHash": "e0b32486734fab4511bd8be400a647300163e8224382a952e744e914c11aaa00",
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "checks": [
+      {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.5"
+      }
+    ],
+    "rows": [
+      {
+        "files": 5,
+        "sourceHash": "2b2fb1fe6976c934b1952468dfcd207a5190808ca1fddaaf392118daa5488a63",
+        "panelLines": 0,
+        "error": "Blocked: The source shows that each button renders its name prop, but omits the ButtonPanel markup that supplies the names for 5, 0, and %."
+      },
+      {
+        "files": 6,
+        "sourceHash": "a46ccb6713fada3413263b0bb934d5a3741c90c0ce8312465dee7dc7e7e16153",
+        "panelLines": 19,
+        "steps": [
+          {
+            "op": "click",
+            "target": "5",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "0",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "%",
+            "value": ""
+          }
+        ],
+        "parent": "FAIL",
+        "fixed": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "calc-leading",
+    "original": "1a126a95531b60b8d98f4eb47416d3c628ab335aec03e824621ce0ff8e2aeb34",
+    "splitHash": "dfdbccaff5d5911460a88d70691e8075b2101f084b99ebae9ea1856eb489ae19",
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "checks": [
+      {
+        "kind": "exact",
+        "target": "",
+        "expected": "72"
+      }
+    ],
+    "rows": [
+      {
+        "files": 5,
+        "sourceHash": "9b24d7e8ae3c52a13cb310de5a643afc175e7a7e1dbc1cc753cb6ef84382304a",
+        "panelLines": 0,
+        "error": "No valid agent decision: Not found in code: 7. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+      },
+      {
+        "files": 6,
+        "sourceHash": "ac8314c6fa1b4022783fa4ef16a72e74cb799f5240eec4a0c83e3b4c33ab85c1",
+        "panelLines": 19,
+        "steps": [
+          {
+            "op": "click",
+            "target": "0",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "7",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "2",
+            "value": ""
+          }
+        ],
+        "parent": "FAIL",
+        "fixed": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "calc-repeat",
+    "original": "09d561eaa2bab573b5ddcf16945945f6c21709497cd13dfe3a16b2cf07152539",
+    "splitHash": "8907ed598a36fb7f800756b6e98a33734b15b0920efb07f4238688a6724664a0",
+    "top": [
+      "src/component/Display.js",
+      "public/index.html",
+      "src/component/App.js",
+      "src/logic/calculate.js",
+      "src/component/Button.js",
+      "src/component/ButtonPanel.js"
+    ],
+    "checks": [
+      {
+        "kind": "exact",
+        "target": "",
+        "expected": "12"
+      }
+    ],
+    "rows": [
+      {
+        "files": 5,
+        "sourceHash": "51e86cb5dd5ac2188f673dce5b08086ef9f6dc3b7395e8d8ac92eaf5ba0c9872",
+        "panelLines": 0,
+        "error": "Blocked: The provided source omits the ButtonPanel definitions. Button.js renders each button’s name prop, but the supplied lines do not show which names are passed or provide button IDs."
+      },
+      {
+        "files": 6,
+        "sourceHash": "ad2bcf0dbb0b810058a241451f8cb6967bf03e5ea224989432e309e17de890c4",
+        "panelLines": 19,
+        "steps": [
+          {
+            "op": "click",
+            "target": "4",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "x",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "x",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "3",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "=",
+            "value": ""
+          }
+        ],
+        "parent": "FAIL",
+        "fixed": "PASS"
+      }
+    ]
+  }
+]

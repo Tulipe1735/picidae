@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>Picidae Workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1525;color:#f4f7fc;font:22px "Noto Sans CJK SC",sans-serif;overflow:hidden}
+header,section,footer{position:absolute;left:44px;right:44px}header{top:24px;display:flex;align-items:center;gap:25px}
+strong{font:bold 40px Arial}strong i{color:#f4a263;font-style:normal}header span{color:#b8c9df;font-size:23px}
+small{font:19px monospace;color:#9cadc9}header small{margin-left:auto}em{font:21px monospace;color:#7ce6c5}
+section{top:104px;height:676px;width:854px;background:#121f35;border:1px solid #31445d;border-radius:14px;overflow:hidden}
+h3{margin:0;padding:16px 24px;background:#1c2b44;font-weight:500;font-size:21px}h3 small{float:right;line-height:31px}
+#code{position:absolute;top:78px;left:0;right:0;bottom:57px;display:flex;padding:0 24px}
+pre,textarea{font:23px/35px "DejaVu Sans Mono",monospace;white-space:pre;overflow:hidden;margin:0;border:none;outline:none;padding:0;resize:none;color:#e0ebff;background:none}
+pre{color:#647b9b;text-align:right;width:45px;margin-right:24px}textarea{flex:1;caret-color:#ffad69}
+aside{position:absolute;bottom:0;width:100%;padding:10px 24px;font-size:18px;background:#192c40;color:#8be3cc}
+#count{float:right}#mall{left:928px;width:auto}footer{top:807px;bottom:25px;display:grid;grid-template-columns:854px auto;gap:30px}
+article{border-top:1px solid #435570;padding:16px 0;line-height:1.7}
+p{margin:9px 0 0;font-size:23px;color:#d3def0}#log{font-size:21px;white-space:pre;line-height:1.65;margin-top:8px}
+b{color:#ffb774}#state{float:right;color:#85ebca;font:bold 24px monospace}
+</style>
+<header><strong><i>▰</i> Picidae</strong><span>网上商城 &nbsp; / &nbsp; 商家登录测试</span><small>codex/gpt-6.1-terra &nbsp; · &nbsp; <em id="time">00:00</em></small></header>
+<section><h3>前台编辑器 &nbsp; / &nbsp; login.spec.ts <small>TypeScript</small></h3>
+<div id=code><pre id=lines></pre><textarea spellcheck=false id=editor></textarea></div>
+<aside>● &nbsp; 系统键盘输入 · 脚本模拟 <span id=count></span></aside></section>
+<section id=mall><h3>商城窗口 &nbsp; / &nbsp; /merchant/login <small>Chrome · Web CU</small></h3></section>
+<footer><article><em>intent.md</em><p id=intent></p><small id=source></small></article>
+<article><em>Picidae &nbsp; / &nbsp; 执行日志</em><span id=state></span><div id=log></div></article></footer>
+<script>
+const editor=document.querySelector('textarea')
+window.lost=0
+editor.onblur=()=>window.lost++
+editor.oninput=()=>{
+ count.textContent=editor.value.length+' 字符   /   '+window.lost+' 次失焦'
+ lines.textContent=editor.value.split('\n').map((_,i)=>i+1).join('\n')
+ requestAnimationFrame(()=>lines.scrollTop=editor.scrollTop)
+}
+editor.onscroll=()=>lines.scrollTop=editor.scrollTop
+</script>

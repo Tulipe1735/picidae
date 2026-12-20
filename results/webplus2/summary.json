@@ -1,0 +1,362 @@
+{
+  "P0": {
+    "n": 3,
+    "totals": {
+      "global": {
+        "strict": 2,
+        "intact": 0,
+        "joint": 0,
+        "confirmed": 2
+      },
+      "directed": {
+        "strict": 2,
+        "intact": 2,
+        "joint": 2,
+        "confirmed": 2
+      },
+      "locator": {
+        "strict": 2,
+        "intact": 2,
+        "joint": 2,
+        "confirmed": 2
+      }
+    },
+    "paired": {
+      "global": {
+        "aOnly": 2,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 1,
+        "p": 0.5
+      },
+      "locator": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 2,
+        "neither": 1,
+        "p": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "vue-expense",
+        "global": {
+          "verdicts": [
+            "BLOCKED",
+            "BLOCKED"
+          ],
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        },
+        "directed": {
+          "verdicts": [
+            "BLOCKED",
+            "BLOCKED"
+          ],
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        },
+        "locator": {
+          "verdicts": [
+            "BLOCKED",
+            "BLOCKED"
+          ],
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        }
+      },
+      {
+        "id": "employees",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "contact",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      }
+    ]
+  },
+  "P3": {
+    "n": 3,
+    "totals": {
+      "global": {
+        "strict": 2,
+        "intact": 0,
+        "joint": 0,
+        "confirmed": 2
+      },
+      "directed": {
+        "strict": 2,
+        "intact": 2,
+        "joint": 2,
+        "confirmed": 2
+      },
+      "locator": {
+        "strict": 2,
+        "intact": 2,
+        "joint": 2,
+        "confirmed": 2
+      }
+    },
+    "paired": {
+      "global": {
+        "aOnly": 2,
+        "bOnly": 0,
+        "both": 0,
+        "neither": 1,
+        "p": 0.5
+      },
+      "locator": {
+        "aOnly": 0,
+        "bOnly": 0,
+        "both": 2,
+        "neither": 1,
+        "p": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "vue-expense",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "employees",
+        "global": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": false,
+          "joint": false,
+          "verified": true
+        },
+        "directed": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        },
+        "locator": {
+          "verdicts": [
+            "FAIL",
+            "PASS"
+          ],
+          "strict": true,
+          "intact": true,
+          "joint": true,
+          "verified": true
+        }
+      },
+      {
+        "id": "contact",
+        "global": {
+          "verdicts": [
+            "BLOCKED",
+            "BLOCKED"
+          ],
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        },
+        "directed": {
+          "verdicts": [
+            "BLOCKED",
+            "BLOCKED"
+          ],
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        },
+        "locator": {
+          "verdicts": [
+            "BLOCKED",
+            "BLOCKED"
+          ],
+          "strict": false,
+          "intact": false,
+          "joint": false,
+          "verified": false
+        }
+      }
+    ]
+  },
+  "withFirstExtension": {
+    "P0": {
+      "n": 6,
+      "totals": {
+        "global": {
+          "strict": 5,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 5
+        },
+        "directed": {
+          "strict": 5,
+          "intact": 3,
+          "joint": 3,
+          "confirmed": 5
+        },
+        "locator": {
+          "strict": 5,
+          "intact": 3,
+          "joint": 3,
+          "confirmed": 5
+        }
+      },
+      "paired": {
+        "global": {
+          "aOnly": 3,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 3,
+          "p": 0.25
+        },
+        "locator": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 3,
+          "neither": 3,
+          "p": 1
+        }
+      }
+    },
+    "P3": {
+      "n": 6,
+      "totals": {
+        "global": {
+          "strict": 4,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 4
+        },
+        "directed": {
+          "strict": 4,
+          "intact": 3,
+          "joint": 3,
+          "confirmed": 4
+        },
+        "locator": {
+          "strict": 4,
+          "intact": 3,
+          "joint": 3,
+          "confirmed": 4
+        }
+      },
+      "paired": {
+        "global": {
+          "aOnly": 3,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 3,
+          "p": 0.25
+        },
+        "locator": {
+          "aOnly": 0,
+          "bOnly": 0,
+          "both": 3,
+          "neither": 3,
+          "p": 1
+        }
+      }
+    }
+  }
+}

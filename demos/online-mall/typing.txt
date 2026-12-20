@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test'
+
+test('reject a short phone number', async ({ page }) => {
+  await page.goto('/merchant/login')
+
+  const account = page.locator('#account')
+  const password = page.locator('#password')
+
+  await account.fill('123')
+  await password.fill('DemoPass123')
+  await page.getByRole('button').click()
+
+  const error = page.getByRole('alert')
+  await expect(error).toBeVisible()
+  await expect(error).toContainText('11')
+  await expect(page).toHaveURL(/login/)
+})
+
+test('show a registration link', async ({ page }) => {
+  await page.goto('/merchant/login')
+  const link = page.locator('a[href="/merchant/register"]')
+  await expect(link).toBeVisible()
+  await link.click()
+  await expect(page).toHaveURL(/register/)
+})

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "todo",
+    "repo": "estefaniacn/proyectos-javascript-dom",
+    "dir": "lista-de-tareas",
+    "fixed": "43d3a5691fde38df330edf133e1f35d2d3b4074c",
+    "parent": "9b6eae9aa4a9cc91a22a1accbb8acea5f76228df",
+    "clicks": [
+      "Crear Tarea"
+    ],
+    "witness": "dialog",
+    "expected": "Por favor ingresa una tarea.",
+    "intent": "在待办清单页面保持输入框为空，点击 Crear Tarea，希望弹窗提示“Por favor ingresa una tarea.”。"
+  },
+  {
+    "id": "cart",
+    "repo": "mariuszciaston/Shopping-Cart",
+    "fixed": "80631a800dc3dbde9078e4d1be3b23ba3057dbad",
+    "parent": "ab7c5dd2dea15b67a1b8c4ba7dd6db63169c04b1",
+    "entry": "cart",
+    "clicks": [
+      "Checkout"
+    ],
+    "witness": "dialog",
+    "expected": "Cart is empty. Please add items before checking out.",
+    "intent": "在购物车 /cart 页面保持购物车为空，点击 Checkout，希望弹窗提示“Cart is empty. Please add items before checking out.”。"
+  },
+  {
+    "id": "inline",
+    "repo": "alfianchii/reactjs-cdn-todolist",
+    "fixed": "f6156c6ba1415e2cda9c27dffaad1fca2e2032e9",
+    "parent": "f571a768fec2c40c1b5bd4068a99554f8d2b0d32",
+    "clicks": [
+      "Tambah"
+    ],
+    "witness": "body",
+    "expected": "Nama aktifitas jangan kosong!",
+    "intent": "在 Simple Todo List 中不填写活动名称，点击 Tambah，页面应该显示“Nama aktifitas jangan kosong!”。"
+  }
+]

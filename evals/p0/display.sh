@@ -18,4 +18,9 @@ wm=$!
 trap 'kill "$wm" "$server" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$wm"
-P0_DISPLAY="$DISPLAY" node evals/p0/cross.mjs "$@"
+if [[ "${1:-}" == --focus-probe ]]; then
+  shift
+  P0_DISPLAY="$DISPLAY" node evals/focus/probe.mjs "$@"
+else
+  P0_DISPLAY="$DISPLAY" node evals/p0/cross.mjs "$@"
+fi

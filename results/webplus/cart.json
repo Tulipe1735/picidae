@@ -1,0 +1,179 @@
+{
+  "id": "cart",
+  "revision": "ab7c5dd2dea15b67a1b8c4ba7dd6db63169c04b1",
+  "snapshot": "6de518ab377679bf43bb5446abbf35f1e70c2e6fb3fa74d7868cb6f5f6bc66b4",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "5958afef2fc8b9801ef1dd1090f5883483ad7f3234a54e3b5060cac3dcd5c355",
+  "intent": "在购物车 /cart 页面保持购物车为空，点击 Checkout，希望弹窗提示“Cart is empty. Please add items before checking out.”。",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 148,
+      "output": 27,
+      "answer": "{\"kind\": \"appears\", \"target\": \"\", \"expected\": \"Cart is empty. Please add items before checking out.\"}"
+    },
+    {
+      "stage": "P0",
+      "input": 1469,
+      "output": 8,
+      "answer": "{\"targets\":[\"Checkout\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "split",
+      "key": "efe3dcbe7f0990526fba57ccf0e4572ddd76e838ec6ef1dcaa3302693a096ce4",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 387,
+      "output": 59,
+      "answer": "{\"tasks\":[{\"trigger\":\"在购物车 /cart 页面保持购物车为空，点击 Checkout\",\"outcome\":\"希望弹窗提示“Cart is empty. Please add items before checking out.”\"}],\"keywords\":[\"cart\",\"checkout\",\"empty\",\"shopping cart\",\"empty cart\",\"checkout page\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在购物车 /cart 页面保持购物车为空，点击 Checkout",
+            "outcome": "希望弹窗提示“Cart is empty. Please add items before checking out.”"
+          }
+        ],
+        "keywords": [
+          "cart",
+          "checkout",
+          "empty",
+          "shopping cart",
+          "empty cart",
+          "checkout page"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "9e4545b02d3ad352449fe87a75295b2d246b035a17f82049bc29a81b21ebff24",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 507,
+      "output": 38,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"Cart is empty. Please add items before checking out.\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在购物车 /cart 页面保持购物车为空，点击 Checkout",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Cart is empty. Please add items before checking out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "P3",
+      "event": "search",
+      "data": {
+        "terms": [
+          "cart",
+          "checkout",
+          "empty",
+          "shopping cart",
+          "empty cart",
+          "checkout page"
+        ],
+        "matches": [
+          "src/pages/Cart.tsx",
+          "src/context/CartContext.tsx",
+          "src/components/handleAddToCart.tsx",
+          "src/hooks/useCartContent.tsx",
+          "index.html",
+          "src/App.tsx",
+          "src/components/Header.tsx",
+          "src/components/RenderSingleProduct.tsx",
+          "src/routes.tsx",
+          "src/types.ts"
+        ]
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "afbd4ffa3082e0c41101cf474599fb859395605ba37e1f7bc5d0d5c243e63f7d",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "778ec1b63805f098e7712c6ca280fdef2bc1ca51750b600a4ac2eaa9be1e97c6",
+      "input": 1306,
+      "output": 22,
+      "answer": "{\"path\":\"/cart\",\"steps\":[{\"op\":\"click\",\"target\":\"Checkout\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "83fd72bfbc938a064c29e2aa92af6586313cac1addd27bc81e9f583635912d50",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "778ec1b63805f098e7712c6ca280fdef2bc1ca51750b600a4ac2eaa9be1e97c6",
+      "input": 1329,
+      "output": 22,
+      "answer": "{\"path\":\"/cart\",\"steps\":[{\"op\":\"click\",\"target\":\"Checkout\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "83fd72bfbc938a064c29e2aa92af6586313cac1addd27bc81e9f583635912d50",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "778ec1b63805f098e7712c6ca280fdef2bc1ca51750b600a4ac2eaa9be1e97c6",
+      "input": 1329,
+      "output": 22,
+      "answer": "{\"path\":\"/cart\",\"steps\":[{\"op\":\"click\",\"target\":\"Checkout\",\"value\":\"\"}],\"blocked\":\"\"}"
+    }
+  ],
+  "plans": {
+    "P0": {
+      "path": "/cart",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Checkout",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out."
+        }
+      ]
+    },
+    "P3": {
+      "blocked": "No valid agent decision: Not found in code: Checkout. Copy an exact path, control text or #id."
+    }
+  },
+  "sourceHash": "b43ff670f4edd69538045c345e881c2ae054136746510ad2ed8e3ef0051a72ed",
+  "template": {
+    "trigger": "Open /cart and click these buttons in order: \"Checkout\".",
+    "outcome": "The alert should be exactly \"Cart is empty. Please add items before checking out.\"."
+  },
+  "planHash": "8e7a7ffb776977021f26dd1e8feaa318451498cd96ab5cb0c622f07a13e18071"
+}

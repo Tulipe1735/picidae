@@ -32,7 +32,7 @@ export function findChromeExecutable(): string | undefined {
   return undefined
 }
 
-export async function control(page: Page, target: string | undefined, input: boolean): Promise<Locator> {
+async function control(page: Page, target: string | undefined, input: boolean): Promise<Locator> {
   if (typeof target !== 'string' || !target) throw Error('Invalid target')
   const tagOrdinal = target.match(/^(textarea|input|contenteditable)(?::(\d+))?$/i)
   if (tagOrdinal) {
@@ -200,6 +200,7 @@ export async function performStep(
 }
 
 export interface PlaywrightExecutorOptions {
+  headed?: boolean
   bypass?: string | null
   storageState?: string | StorageStateObject
   uploadRoot?: string
@@ -219,7 +220,9 @@ export interface BrowserSession {
   close: () => Promise<void>
 }
 
-export type PlaywrightExecutor = WebExecutor
+export interface PlaywrightExecutor extends WebExecutor {
+  open: (opts: Parameters<WebExecutor['open']>[0]) => Promise<BrowserSession & { page: Page }>
+}
 
 export interface WebExecutor {
   version: string
@@ -236,6 +239,7 @@ export interface WebExecutor {
 // Playwright baseline. Alternative executors (e.g. window-scoped
 // anti-interference CU executors) implement this same session contract.
 export async function createPlaywrightExecutor({
+  headed = false,
   bypass,
   storageState,
   uploadRoot,
@@ -250,7 +254,7 @@ export async function createPlaywrightExecutor({
     throw Error('Chrome/Chromium executable not found. Install google-chrome or set CHROME=/path/to/chrome')
   }
   const browser = await chromium.launch({
-    headless: true,
+    headless: !headed,
     handleSIGINT: !signal,
     handleSIGTERM: !signal,
     chromiumSandbox: true,
@@ -269,6 +273,7 @@ export async function createPlaywrightExecutor({
     version: browser.version(),
     async open({ width, site, row, storageState: nextState = initialState, uploadRoot: root = uploadRoot }) {
       const context = await browser.newContext({
+        baseURL: site.host,
         storageState: loadStorageState(nextState) as any,
         viewport: { width, height: 900 },
         serviceWorkers: 'block',
@@ -305,6 +310,7 @@ export async function createPlaywrightExecutor({
         throw error
       }
       return {
+        page,
         goto: async url => {
           try {
             return await page.goto(url, { timeout: 75000, waitUntil: 'networkidle' })

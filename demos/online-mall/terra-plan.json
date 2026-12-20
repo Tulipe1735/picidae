@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "intent": "在商家登录页 /merchant/login 的“邮箱或手机号”输入框填写 123，在“密码”输入框填写 DemoPass123，点击“登录”。页面必须逐字出现 \"11 位手机号\"，不得发送网络请求。",
+  "revision": "2adee59bdbfa0a44ae2a55265291089ae645fdbd",
+  "snapshot": "d9daa21f299e42b4478cb04403e5d0618c5509ebf9761e75da97b12d016985b1",
+  "cases": [
+    {
+      "trigger": "在商家登录页 /merchant/login 的“邮箱或手机号”输入框填写 123，在“密码”输入框填写 DemoPass123，点击“登录”。",
+      "outcome": "页面必须逐字出现 \"11 位手机号\"，不得发送网络请求。",
+      "scenario": "在商家登录页 /merchant/login 的“邮箱或手机号”输入框填写 123，在“密码”输入框填写 DemoPass123，点击“登录”。",
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "11 位手机号"
+        },
+        {
+          "kind": "noRequest",
+          "target": "",
+          "expected": "",
+          "basis": "不得发送网络请求"
+        }
+      ],
+      "path": "/merchant/login",
+      "steps": [
+        {
+          "op": "fill",
+          "target": "#account",
+          "value": "123"
+        },
+        {
+          "op": "fill",
+          "target": "#password",
+          "value": "DemoPass123"
+        },
+        {
+          "op": "click",
+          "target": "登录",
+          "value": ""
+        }
+      ],
+      "citations": [
+        "src/merchant/router.tsx:83",
+        "src/merchant/pages/LoginPage.tsx:83",
+        "src/merchant/pages/LoginPage.tsx:84",
+        "src/merchant/pages/LoginPage.tsx:93"
+      ]
+    }
+  ],
+  "intentId": "merchant.login.invalid",
+  "intentHash": "1c6d7efe0f0c76b5"
+}

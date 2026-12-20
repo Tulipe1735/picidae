@@ -1,0 +1,570 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "b248802f58c37d3824cc40bcd650ceee9b5b08ae4e84dc351b477d29cecb68ac",
+  "rows": [
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "PASS",
+        "actual": [
+          "Nama aktifitas jangan kosong!"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "PASS",
+          "actual": [
+            "Nama aktifitas jangan kosong!"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Simple Todo List",
+        "Nama aktifitas jangan kosong!",
+        "Tambah"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "FAIL",
+        "actual": [
+          "EditHapus"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "FAIL",
+          "actual": [
+            "EditHapus"
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Simple Todo List",
+        "Tambah",
+        "EditHapus"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "PASS",
+        "actual": [
+          "Nama aktifitas jangan kosong!"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "PASS",
+          "actual": [
+            "Nama aktifitas jangan kosong!"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Simple Todo List",
+        "Nama aktifitas jangan kosong!",
+        "Tambah"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "PASS",
+        "actual": [
+          "Nama aktifitas jangan kosong!"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "PASS",
+          "actual": [
+            "Nama aktifitas jangan kosong!"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Simple Todo List",
+        "Nama aktifitas jangan kosong!",
+        "Tambah"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "PASS",
+        "actual": [
+          "Nama aktifitas jangan kosong!"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "PASS",
+          "actual": [
+            "Nama aktifitas jangan kosong!"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Simple Todo List",
+        "Nama aktifitas jangan kosong!",
+        "Tambah"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "PASS",
+        "actual": [
+          "Nama aktifitas jangan kosong!"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "PASS",
+          "actual": [
+            "Nama aktifitas jangan kosong!"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Simple Todo List",
+        "Nama aktifitas jangan kosong!",
+        "Tambah"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "PASS",
+        "actual": [
+          "Nama aktifitas jangan kosong!"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "PASS",
+          "actual": [
+            "Nama aktifitas jangan kosong!"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Simple Todo List",
+        "Nama aktifitas jangan kosong!",
+        "Tambah"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "FAIL",
+        "actual": [
+          "EditHapus"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "FAIL",
+          "actual": [
+            "EditHapus"
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Simple Todo List",
+        "Tambah",
+        "EditHapus"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "FAIL",
+        "actual": [
+          "EditHapus"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "FAIL",
+          "actual": [
+            "EditHapus"
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Simple Todo List",
+        "Tambah",
+        "EditHapus"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "FAIL",
+        "actual": [
+          "EditHapus"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "FAIL",
+          "actual": [
+            "EditHapus"
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Simple Todo List",
+        "Tambah",
+        "EditHapus"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "FAIL",
+        "actual": [
+          "EditHapus"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "FAIL",
+          "actual": [
+            "EditHapus"
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Simple Todo List",
+        "Tambah",
+        "EditHapus"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Nama aktifitas jangan kosong!",
+        "status": "FAIL",
+        "actual": [
+          "EditHapus"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Nama aktifitas jangan kosong!",
+          "status": "FAIL",
+          "actual": [
+            "EditHapus"
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Simple Todo List",
+        "Tambah",
+        "EditHapus"
+      ],
+      "actual": [
+        "Tambah"
+      ],
+      "received": "xyz",
+      "blur": 0
+    }
+  ]
+}

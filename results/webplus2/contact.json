@@ -1,0 +1,211 @@
+{
+  "id": "contact",
+  "revision": "b65fb31b8dd04d141be7117e255146cc1fa1b828",
+  "snapshot": "2261c2033cf2cebd832162dbbe47e7dc7984fdfa88956c3bd3eee0d12e6903e2",
+  "modelHash": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "fingerprint": "9cb11ebc5d6a42a758223e7b07405cb061c6861f4143236c707e7a2fbe4df140",
+  "intent": "在联系页面保持所有表单字段为空，点击 Send message，页面应该显示“Please enter First Name”。",
+  "trace": [
+    {
+      "stage": "blind",
+      "input": 144,
+      "output": 19,
+      "answer": "{\"kind\": \"exact\", \"target\": \"\", \"expected\": \"Please enter First Name\"}"
+    },
+    {
+      "stage": "P0",
+      "input": 1077,
+      "output": 9,
+      "answer": "{\"targets\":[\"Send message\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "split",
+      "key": "eebfa001bc1e356cdd23c4f9dcce75ec49419bbfd6317480fb61d171cdf0aebd",
+      "fields": [
+        "intent",
+        "correction"
+      ],
+      "input": 379,
+      "output": 52,
+      "answer": "{\"tasks\":[{\"trigger\":\"在联系页面保持所有表单字段为空，点击 Send message，\",\"outcome\":\"页面应该显示“Please enter First Name”。\"}],\"keywords\":[\"contact\",\"form\",\"message\",\"Send message\",\"First Name\",\"empty\"],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "goals",
+      "data": {
+        "tasks": [
+          {
+            "trigger": "在联系页面保持所有表单字段为空，点击 Send message，",
+            "outcome": "页面应该显示“Please enter First Name”。"
+          }
+        ],
+        "keywords": [
+          "contact",
+          "form",
+          "message",
+          "Send message",
+          "First Name",
+          "empty"
+        ],
+        "blocked": ""
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "f2698ede1dc07a4ee67886e57a4d955fbf1692389f7eb927e0b5608a7faa1529",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 500,
+      "output": 35,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"meaning\",\"target\":\"\",\"expected\":\"页面应该显示“Please enter First Name”\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "stage": "oracle",
+      "key": "85fc43df3a85a3a78504163bebade8e3d7b51ebc8ae7fda8d6796285ca0f9edb",
+      "fields": [
+        "outcome",
+        "correction"
+      ],
+      "input": 540,
+      "output": 31,
+      "answer": "{\"network\":{\"policy\":\"unspecified\",\"quote\":\"\"},\"checks\":[{\"kind\":\"appears\",\"target\":\"\",\"expected\":\"Please enter First Name\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "intent",
+      "data": [
+        {
+          "scenario": "在联系页面保持所有表单字段为空，点击 Send message，",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Please enter First Name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "P3",
+      "event": "search",
+      "data": {
+        "terms": [
+          "contact",
+          "form",
+          "message",
+          "Send message",
+          "First Name",
+          "empty"
+        ],
+        "matches": [
+          "src/components/Contact.jsx",
+          "src/App.jsx",
+          "src/components/Home.jsx"
+        ]
+      }
+    },
+    {
+      "arm": "P3",
+      "stage": "actor",
+      "key": "4a686692ef5a331170fc497ba319764c39a34d01769b3d9fa3861fc6e5ab8659",
+      "fields": [
+        "scenario",
+        "source",
+        "correction"
+      ],
+      "sourceHash": "012782b577a95232678b92a56a9ac0d07ef8cf7a928f05bffe4f6d4f05a55d2c",
+      "input": 1214,
+      "output": 34,
+      "answer": "{\"path\":\"/contact\",\"steps\":[{\"op\":\"click\",\"target\":\"contact\",\"value\":\"\"},{\"op\":\"click\",\"target\":\"Send message\",\"value\":\"\"}],\"blocked\":\"\"}"
+    },
+    {
+      "arm": "P3",
+      "event": "bind",
+      "data": {
+        "path": "/contact",
+        "steps": [
+          {
+            "op": "click",
+            "target": "contact",
+            "value": ""
+          },
+          {
+            "op": "click",
+            "target": "Send message",
+            "value": ""
+          }
+        ],
+        "blocked": ""
+      }
+    }
+  ],
+  "plans": {
+    "P0": {
+      "path": "/contact",
+      "steps": [
+        {
+          "op": "click",
+          "target": "Send message",
+          "value": ""
+        }
+      ],
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "Please enter First Name"
+        }
+      ]
+    },
+    "P3": {
+      "version": 1,
+      "intent": "在联系页面保持所有表单字段为空，点击 Send message，页面应该显示“Please enter First Name”。",
+      "revision": "b65fb31b8dd04d141be7117e255146cc1fa1b828",
+      "snapshot": "2261c2033cf2cebd832162dbbe47e7dc7984fdfa88956c3bd3eee0d12e6903e2",
+      "cases": [
+        {
+          "trigger": "在联系页面保持所有表单字段为空，点击 Send message，",
+          "outcome": "页面应该显示“Please enter First Name”。",
+          "scenario": "在联系页面保持所有表单字段为空，点击 Send message，",
+          "checks": [
+            {
+              "kind": "appears",
+              "target": "",
+              "expected": "Please enter First Name"
+            }
+          ],
+          "path": "/contact",
+          "steps": [
+            {
+              "op": "click",
+              "target": "contact",
+              "value": ""
+            },
+            {
+              "op": "click",
+              "target": "Send message",
+              "value": ""
+            }
+          ],
+          "citations": [
+            "src/components/Home.jsx:80",
+            "src/components/Home.jsx:80",
+            "src/components/Contact.jsx:48"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceHash": "3d9267abb59a491ed6c88af99afde8b944a409b09ca99c09b13393c4a672f06a",
+  "template": {
+    "trigger": "Open /contact and click these buttons in order: \"Send message\".",
+    "outcome": "The displayed result text should be exactly \"Please enter First Name\"."
+  },
+  "planHash": "6e8954b53f8347abd4b8517f40ae4c56e27c725d1c2f0ff263f8626b6ccd1072"
+}

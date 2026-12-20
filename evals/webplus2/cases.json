@@ -1,0 +1,66 @@
+[
+  {
+    "id": "vue-expense",
+    "repo": "bradtraversy/vue-expense-tracker",
+    "build": "vite",
+    "fixed": "525a9f8f213955cf801da53f26972f5cfbca8803",
+    "parent": "6121cf95e6753b0d64bc5fd26c592dc0701f2476",
+    "clicks": [
+      "Add transaction"
+    ],
+    "witness": "body",
+    "expected": "Both fields must be filled.",
+    "intent": "在记账应用首页保持交易文本和金额为空，点击 Add transaction，页面应该显示“Both fields must be filled.”。",
+    "sources": [
+      "index.html",
+      "src/main.js",
+      "src/App.vue",
+      "src/components/AddTransaction.vue",
+      "src/components/Balance.vue",
+      "src/components/IncomeExpenses.vue",
+      "src/components/TransactionList.vue"
+    ]
+  },
+  {
+    "id": "employees",
+    "repo": "Abdullah-Alharbi-Archived-Projects/employees-app-vue",
+    "build": "vue-cli",
+    "fixed": "278aae70fe4737a1c5bf9f856348941b682203fa",
+    "parent": "b5f44f55fb7192490b7920d077dcce62b6542a62",
+    "clicks": [
+      "Add Employee"
+    ],
+    "witness": "body",
+    "expected": "❗ Please fill out all required fields",
+    "intent": "在员工管理页面保持姓名和邮箱为空，点击 Add Employee，页面应该显示“❗ Please fill out all required fields”。",
+    "sources": [
+      "public/index.html",
+      "src/main.js",
+      "src/App.vue",
+      "src/components/EmployeeForm.vue",
+      "src/components/EmployeeTable.vue"
+    ]
+  },
+  {
+    "id": "contact",
+    "repo": "Cheeh1/zuri-first-task",
+    "build": "vite",
+    "entry": "contact",
+    "fixed": "28d05d9f090013438934b13ab1b3023ec2b1a31a",
+    "parent": "b65fb31b8dd04d141be7117e255146cc1fa1b828",
+    "clicks": [
+      "Send message"
+    ],
+    "witness": "body",
+    "expected": "Please enter First Name",
+    "intent": "在联系页面保持所有表单字段为空，点击 Send message，页面应该显示“Please enter First Name”。",
+    "sources": [
+      "index.html",
+      "src/main.jsx",
+      "src/App.jsx",
+      "src/routes/Router.jsx",
+      "src/components/Contact.jsx",
+      "src/components/Footer.jsx"
+    ]
+  }
+]

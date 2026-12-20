@@ -1,0 +1,86 @@
+{
+  "calls": [
+    {
+      "mode": "locate",
+      "model": "codex/gpt-6.1-terra",
+      "data": {
+        "op": "fill",
+        "target": "邮箱或手机号"
+      },
+      "input": 4868,
+      "output": 17,
+      "served": "codex/gpt-6.1-terra",
+      "answer": {
+        "x": 500,
+        "y": 443
+      },
+      "ms": 1785
+    },
+    {
+      "mode": "locate",
+      "model": "codex/gpt-6.1-terra",
+      "data": {
+        "op": "fill",
+        "target": "密码"
+      },
+      "input": 4866,
+      "output": 17,
+      "served": "codex/gpt-6.1-terra",
+      "answer": {
+        "x": 499,
+        "y": 573
+      },
+      "ms": 2904
+    },
+    {
+      "mode": "locate",
+      "model": "codex/gpt-6.1-terra",
+      "data": {
+        "op": "click",
+        "target": "登录"
+      },
+      "input": 4866,
+      "output": 17,
+      "served": "codex/gpt-6.1-terra",
+      "answer": {
+        "x": 500,
+        "y": 699
+      },
+      "ms": 2997
+    }
+  ],
+  "checks": [
+    {
+      "kind": "appears",
+      "target": "",
+      "expected": "11 位手机号",
+      "status": "PASS",
+      "actual": [
+        "没有登录成功",
+        "请填写店员邮箱，或申请开店用的 11 位手机号。"
+      ]
+    },
+    {
+      "kind": "noRequest",
+      "target": "",
+      "expected": "",
+      "basis": "不得发送网络请求",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "row": {
+    "startup": [],
+    "requests": [],
+    "errors": [],
+    "started": true
+  },
+  "fg": {
+    "text": "import { test, expect } from '@playwright/test'\n\ntest('reject a short phone number', async ({ page }) => {\n  await page.goto('/merchant/login')\n\n  const account = page.locator('#account')\n  const password = page.locator('#password')\n\n  await account.fill('123')\n  await password.fill('DemoPass123')\n  await page.getByRole('button').click()\n\n ",
+    "lost": 0,
+    "focus": true
+  },
+  "sent": "import { test, expect } from '@playwright/test'\n\ntest('reject a short phone number', async ({ page }) => {\n  await page.goto('/merchant/login')\n\n  const account = page.locator('#account')\n  const password = page.locator('#password')\n\n  await account.fill('123')\n  await password.fill('DemoPass123')\n  await page.getByRole('button').click()\n\n ",
+  "intact": true,
+  "verdict": "PASS"
+}

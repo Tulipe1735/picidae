@@ -16,7 +16,7 @@ import { healPlan } from './heal.ts'
 import type { IntentEntry } from './intents.ts'
 import { buildGrillingBrief, parseIntentCatalog, reconcileIntents } from './intents.ts'
 import { modelClient } from './model.ts'
-import { findRustNativeBinary, nativePlatform, openNativeWindow, parseAxMode } from './native.ts'
+import { findRustNativeBinary, openNativeWindow } from './native.ts'
 import { evaluate } from './oracle.ts'
 import { runWebReplay } from './replay.ts'
 import { renderHtmlReport } from './report_html.ts'
@@ -53,7 +53,7 @@ export function initProject(repoDir: string) {
           plansDir: 'verification/plans',
           target: 'web',
           web: { localUrl: 'http://127.0.0.1:3000', startCommand: '', storageState: '' },
-          desktop: { platform: nativePlatform(), overlay: false, routing: 'tiered' },
+          desktop: { platform: process.platform === 'win32' ? 'win32' : 'x11', overlay: false, routing: 'tiered' },
           privacy: 'local-only',
         },
         null,
@@ -97,26 +97,15 @@ export function runDoctor() {
   } catch {
     gitVersion = null
   }
-  const platform = nativePlatform()
-  const activeRust = findRustNativeBinary(platform)
+  const rustLinux = findRustNativeBinary('x11')
+  const rustWin32 = findRustNativeBinary('win32')
   let rustCapabilities: unknown = null
-  let nativeIssue: string | null = 'Rust binary missing (run `npm run native:build`)'
+  const activeRust = process.platform === 'win32' ? rustWin32 : rustLinux
   if (activeRust) {
-    nativeIssue = 'Rust binary did not report valid capabilities'
     const res = spawnSync(activeRust, ['capabilities'], { encoding: 'utf8', timeout: 3000 })
     if (res.status === 0 && res.stdout.trim()) {
       try {
-        const caps = JSON.parse(res.stdout)
-        rustCapabilities = caps
-        if (!Array.isArray(caps?.platforms) || !caps.platforms.includes(platform)) {
-          nativeIssue = `Rust binary does not support ${platform}`
-        } else if (platform === 'macos' && caps.semantic !== true) {
-          nativeIssue = 'macOS AX actions unavailable'
-        } else if (platform === 'macos' && caps.accessibility !== true) {
-          nativeIssue = 'macOS Accessibility permission required for the native worker'
-        } else {
-          nativeIssue = null
-        }
+        rustCapabilities = JSON.parse(res.stdout)
       } catch {
         rustCapabilities = res.stdout.trim()
       }
@@ -147,11 +136,9 @@ export function runDoctor() {
       executablePath: chrome ?? (process.platform === 'win32' ? 'channel:chrome' : null),
     },
     nativeRust: {
-      ok: nativeIssue === null,
-      issue: nativeIssue,
-      linuxBinary: platform === 'x11' ? activeRust : null,
-      macosBinary: platform === 'macos' ? activeRust : null,
-      win32Binary: platform !== 'win32' && process.env.PICIDAE_NATIVE_BIN ? null : findRustNativeBinary('win32'),
+      ok: Boolean(activeRust),
+      linuxBinary: rustLinux,
+      win32Binary: rustWin32,
       capabilities: rustCapabilities,
       rustc: rustcVersion,
     },
@@ -187,7 +174,7 @@ async function runDesktopPlan({
   opts: Record<string, any>
   config: PicidaeConfig
 }): Promise<VerificationReport> {
-  const platform = opts.platform || config.desktop?.platform || nativePlatform()
+  const platform = opts.platform || config.desktop?.platform || (process.platform === 'win32' ? 'win32' : 'x11')
   const routing = opts.routing || config.desktop?.routing || 'tiered'
   const overlay = Boolean(opts.overlay ?? config.desktop?.overlay)
   const pid = Number(opts.pid || 0)
@@ -195,14 +182,8 @@ async function runDesktopPlan({
   const titlePattern = opts['title-pattern'] || config.desktop?.titlePattern
   const processName = opts['process-name'] || config.desktop?.processName
   const cdpEndpoint = opts['cdp-endpoint'] || config.desktop?.cdpEndpoint
-  const axMode = parseAxMode(opts['ax-mode'])
-  if (axMode !== 'standard') {
-    if (cdpEndpoint) throw Error('--ax-mode swiftui/electron cannot be used with CDP')
-    if (!pid || !/^[0-9]+$/.test(opts.pid))
-      throw Error('--ax-mode swiftui/electron requires an explicit positive --pid')
-  }
-  if (!cdpEndpoint && !pid && !title && !titlePattern && !processName) {
-    throw Error('Desktop run requires --pid, --window, --title-pattern, --process-name, or --cdp-endpoint')
+  if (!cdpEndpoint && !title && !titlePattern && !processName) {
+    throw Error('Desktop run requires --window, --title-pattern, --process-name, or --cdp-endpoint')
   }
   const locate =
     !cdpEndpoint && opts['cu-model']
@@ -218,14 +199,13 @@ async function runDesktopPlan({
   const session = cdpEndpoint
     ? await openCdpWindow({
         endpoint: cdpEndpoint,
-        platform,
         title,
         titlePattern,
         url: opts['cdp-url'],
         uploadRoot: opts['upload-root'] || config.web?.uploadRoot,
         takeoverGuard: true,
       })
-    : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, axMode, overlay, trace })
+    : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, overlay, trace })
   const started = new Date().toISOString()
   const results: ReportRow[] = []
   try {
@@ -244,34 +224,26 @@ async function runDesktopPlan({
       try {
         const before = await session.read()
         for (const step of testCase.steps) {
-          const receipt = await session.perform(step)
-          if (cdpEndpoint)
-            trace.push({ op: step.op, target: step.target, track: 'cdp', decision: receipt.decision as string })
+          await session.perform(step)
         }
         const after = await session.read()
         row.observation = { intent: plan.intent, before: before.text, after: after.text, fields: after.fields }
         for (const check of testCase.checks) {
           row.checks.push(await evaluate(check, row.observation, judge))
-          if ('signal' in session) session.signal.throwIfAborted()
         }
       } catch (error) {
         row.errors.push(error instanceof Error ? error.message : String(error))
-        if (error instanceof Error && 'code' in error && error.code === 'ENV_BLOCKED') row.errorCode = error.code
       }
       row.trace = trace.slice(beforeOffset)
-      const uncertainAx = row.trace.some(t => t.track === 'ax' && t.delivery === 'uncertain')
       row.elapsedMs = Math.round(performance.now() - start)
-      row.status = uncertainAx
-        ? 'REVIEW'
-        : row.errors.length
-          ? 'BLOCKED'
-          : row.checks.some(c => c.status === 'FAIL')
-            ? 'FAIL'
-            : row.checks.some(c => c.status === 'REVIEW')
-              ? 'REVIEW'
-              : 'PASS'
+      row.status = row.errors.length
+        ? 'BLOCKED'
+        : row.checks.some(c => c.status === 'FAIL')
+          ? 'FAIL'
+          : row.checks.some(c => c.status === 'REVIEW')
+            ? 'REVIEW'
+            : 'PASS'
       results.push(row)
-      if (uncertainAx || row.errorCode === 'ENV_BLOCKED' || ('signal' in session && session.signal.aborted)) break
     }
   } finally {
     await session.close()
@@ -285,7 +257,7 @@ async function runDesktopPlan({
     privacyAudit: locate?.privacyAudit ? { ...locate.privacyAudit } : null,
     started,
     results,
-    verified: results.length === plan.cases.length && results.every(r => r.status === 'PASS'),
+    verified: results.every(r => r.status === 'PASS'),
   }
 }
 
@@ -302,7 +274,8 @@ async function runWebPlan({
 }): Promise<VerificationReport> {
   const local = !opts.dist && !opts.origin ? opts.local || config.web?.localUrl : undefined
   return runWebReplay({
-    webBackend: opts['web-backend'] ?? config.web?.backend,
+    webBackend: opts['web-backend'] ?? (opts.headed ? 'playwright' : config.web?.backend),
+    headed: opts.headed,
     recheck: opts.recheck,
     plan: planPath,
     out: outDir,
@@ -390,6 +363,7 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     mocks: { type: 'string' },
     widths: { type: 'string' },
     'web-backend': { type: 'string' },
+    headed: { type: 'boolean', default: false },
     recheck: { type: 'string' },
     window: { type: 'string' },
     'title-pattern': { type: 'string' },
@@ -398,7 +372,6 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     'cdp-url': { type: 'string' },
     pid: { type: 'string' },
     platform: { type: 'string' },
-    'ax-mode': { type: 'string' },
     routing: { type: 'string' },
     'cu-model': { type: 'string' },
     'cu-endpoint': { type: 'string' },
@@ -428,9 +401,7 @@ Usage:
   peck grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]
   peck sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]
   peck heal --plan FILE [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]
-  peck run --plan FILE --out DIR [--target web|desktop] [--web-backend ego|playwright] [--recheck FILE] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed] [--json]
-  peck run --plan FILE --out DIR --platform macos --pid PID --window TITLE [--ax-mode standard|swiftui|electron]
-    swiftui allows in-app field focus. electron requests AXManualAccessibility. Neither requests app activation.
+  peck run --plan FILE --out DIR [--target web|desktop] [--web-backend ego|playwright] [--headed] [--recheck FILE] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed] [--json]
   peck report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]
 `)
 }
@@ -470,7 +441,9 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       console.log(`Git:      ${result.checks.git.version || 'MISSING'}`)
       console.log(`Ego:      ${result.checks.ego.version ?? 'MISSING (use --web-backend playwright for the baseline)'}`)
       console.log(`Chrome:   ${result.checks.chrome.executablePath || 'MISSING'}`)
-      console.log(`Native:   ${result.checks.nativeRust.issue ?? 'Rust binary ready'}`)
+      console.log(
+        `Native:   ${result.checks.nativeRust.ok ? 'Rust binary ready' : 'Rust binary missing (run `npm run native:build`)'}`,
+      )
     }
     return result.ok ? 0 : 1
   }
@@ -590,12 +563,10 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     const intentEntry = findIntentEntry(intentFile, plan)
     const target =
       opts.target ||
-      (opts['cdp-endpoint'] || opts.pid || opts.window || opts['title-pattern'] || opts['process-name'] || plan.window
+      (opts['cdp-endpoint'] || opts.window || opts['title-pattern'] || opts['process-name'] || plan.window
         ? 'desktop'
         : config.target || 'web')
-    if (target !== 'desktop' && parseAxMode(opts['ax-mode']) !== 'standard') {
-      throw Error('--ax-mode swiftui/electron requires a native desktop target and an explicit positive --pid')
-    }
+    if (target === 'desktop' && opts.headed) throw Error('--headed is for Web replay only')
     const outDir = resolve(opts.out)
     let report =
       target === 'desktop'
@@ -609,13 +580,7 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     let triage = triageReport(report, { plan, intentEntry })
     let healResult: HealResult | null = null
 
-    // 桌面重跑会再次执行整份计划。已派发、接管或结果未知时禁止自动重放。
-    const canReplay =
-      target !== 'desktop' ||
-      (!triage.counts.ENV_BLOCKED &&
-        !triage.counts.NEEDS_REVIEW &&
-        !report.results?.some(row => row.trace?.some(t => t.decision === 'dispatched' || t.delivery === 'uncertain')))
-    if (opts.heal && triage.overall === 'PLAN_STALE' && canReplay) {
+    if (opts.heal && triage.overall === 'PLAN_STALE') {
       const call = opts.model ? modelClient(opts) : null
       healResult = await healPlan({ plan, repoDir, intentEntry, call })
       if (healResult.changes.length) {

@@ -1,0 +1,198 @@
+{
+  "browser": "157.0.8103.78",
+  "planHash": "31c5314606dd8d25d0e8b1ca5c3b03fd7e0017cd0e42ae48b416335cc480d9f7",
+  "rows": [
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')"
+      ],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "BLOCKED",
+      "observed": "0.3333333333333333",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')"
+      ],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "BLOCKED",
+      "observed": "0.33",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')"
+      ],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "BLOCKED",
+      "observed": "0.33",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "D",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')",
+        "Cannot read properties of null (reading 'click')"
+      ],
+      "dialogs": [],
+      "sent": "xyzxyzxyzxyz",
+      "focusLoss": 4,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "input:1",
+        "expected": "0.33",
+        "status": "FAIL",
+        "actual": []
+      },
+      "verdict": "BLOCKED",
+      "observed": "0.3333333333333333",
+      "actual": [
+        "1",
+        "C",
+        "÷",
+        "3",
+        "C",
+        "="
+      ],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

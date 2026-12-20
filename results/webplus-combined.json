@@ -1,0 +1,174 @@
+{
+  "P0": {
+    "n": 15,
+    "totals": {
+      "global": {
+        "strict": 10,
+        "intact": 0,
+        "joint": 0
+      },
+      "directed": {
+        "strict": 11,
+        "intact": 11,
+        "joint": 8
+      },
+      "paired": {
+        "directed_vs_global": {
+          "aOnly": 8,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 7,
+          "p": 0.007813
+        }
+      }
+    },
+    "locatorExtensionsOnly": {
+      "n": 6,
+      "totals": {
+        "strict": 5,
+        "intact": 3,
+        "joint": 3
+      }
+    },
+    "blocks": {
+      "original": {
+        "global": {
+          "strict": 5,
+          "intact": 0,
+          "joint": 0
+        },
+        "directed": {
+          "strict": 6,
+          "intact": 8,
+          "joint": 5
+        }
+      },
+      "firstExtension": {
+        "global": {
+          "strict": 3,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 3
+        },
+        "directed": {
+          "strict": 3,
+          "intact": 1,
+          "joint": 1,
+          "confirmed": 3
+        },
+        "locator": {
+          "strict": 3,
+          "intact": 1,
+          "joint": 1,
+          "confirmed": 3
+        }
+      },
+      "secondExtension": {
+        "global": {
+          "strict": 2,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 2
+        },
+        "directed": {
+          "strict": 2,
+          "intact": 2,
+          "joint": 2,
+          "confirmed": 2
+        },
+        "locator": {
+          "strict": 2,
+          "intact": 2,
+          "joint": 2,
+          "confirmed": 2
+        }
+      }
+    }
+  },
+  "P3": {
+    "n": 15,
+    "totals": {
+      "global": {
+        "strict": 8,
+        "intact": 0,
+        "joint": 0
+      },
+      "directed": {
+        "strict": 8,
+        "intact": 10,
+        "joint": 7
+      },
+      "paired": {
+        "directed_vs_global": {
+          "aOnly": 7,
+          "bOnly": 0,
+          "both": 0,
+          "neither": 8,
+          "p": 0.015625
+        }
+      }
+    },
+    "locatorExtensionsOnly": {
+      "n": 6,
+      "totals": {
+        "strict": 4,
+        "intact": 3,
+        "joint": 3
+      }
+    },
+    "blocks": {
+      "original": {
+        "global": {
+          "strict": 4,
+          "intact": 0,
+          "joint": 0
+        },
+        "directed": {
+          "strict": 4,
+          "intact": 7,
+          "joint": 4
+        }
+      },
+      "firstExtension": {
+        "global": {
+          "strict": 2,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 2
+        },
+        "directed": {
+          "strict": 2,
+          "intact": 1,
+          "joint": 1,
+          "confirmed": 2
+        },
+        "locator": {
+          "strict": 2,
+          "intact": 1,
+          "joint": 1,
+          "confirmed": 2
+        }
+      },
+      "secondExtension": {
+        "global": {
+          "strict": 2,
+          "intact": 0,
+          "joint": 0,
+          "confirmed": 2
+        },
+        "directed": {
+          "strict": 2,
+          "intact": 2,
+          "joint": 2,
+          "confirmed": 2
+        },
+        "locator": {
+          "strict": 2,
+          "intact": 2,
+          "joint": 2,
+          "confirmed": 2
+        }
+      }
+    }
+  }
+}

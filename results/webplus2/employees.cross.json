@@ -1,0 +1,606 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "bf12d1f1d31f55035549846361a6706097527cb82c700705c82f65d6719c5ae1",
+  "rows": [
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "PASS",
+        "actual": [
+          "Employee nameEmployee Email",
+          "❗ Please fill out all required fields",
+          "Add Employee"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "PASS",
+          "actual": [
+            "Employee nameEmployee Email",
+            "❗ Please fill out all required fields",
+            "Add Employee"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee Email",
+        "❗ Please fill out all required fields",
+        "Add Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee EmailAdd Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee EmailAdd Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "PASS",
+        "actual": [
+          "Employee nameEmployee Email",
+          "❗ Please fill out all required fields",
+          "Add Employee"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "PASS",
+          "actual": [
+            "Employee nameEmployee Email",
+            "❗ Please fill out all required fields",
+            "Add Employee"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee Email",
+        "❗ Please fill out all required fields",
+        "Add Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee EmailAdd Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "PASS",
+        "actual": [
+          "Employee nameEmployee Email",
+          "❗ Please fill out all required fields",
+          "Add Employee"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "PASS",
+          "actual": [
+            "Employee nameEmployee Email",
+            "❗ Please fill out all required fields",
+            "Add Employee"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee Email",
+        "❗ Please fill out all required fields",
+        "Add Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "PASS",
+        "actual": [
+          "Employee nameEmployee Email",
+          "❗ Please fill out all required fields",
+          "Add Employee"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "PASS",
+          "actual": [
+            "Employee nameEmployee Email",
+            "❗ Please fill out all required fields",
+            "Add Employee"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee Email",
+        "❗ Please fill out all required fields",
+        "Add Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee EmailAdd Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "PASS",
+        "actual": [
+          "Employee nameEmployee Email",
+          "❗ Please fill out all required fields",
+          "Add Employee"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "PASS",
+          "actual": [
+            "Employee nameEmployee Email",
+            "❗ Please fill out all required fields",
+            "Add Employee"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee Email",
+        "❗ Please fill out all required fields",
+        "Add Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "PASS",
+        "actual": [
+          "Employee nameEmployee Email",
+          "❗ Please fill out all required fields",
+          "Add Employee"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "exact",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "PASS",
+          "actual": [
+            "Employee nameEmployee Email",
+            "❗ Please fill out all required fields",
+            "Add Employee"
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee Email",
+        "❗ Please fill out all required fields",
+        "Add Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee EmailAdd Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    },
+    {
+      "arm": "P3",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [],
+      "sent": "xyz",
+      "focusLoss": 0,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "❗ Please fill out all required fields",
+        "status": "FAIL",
+        "actual": []
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "❗ Please fill out all required fields",
+          "status": "FAIL",
+          "actual": []
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": [
+        "Employees",
+        "Employee nameEmployee EmailAdd Employee",
+        "Employee name\tEmployee emailRichard Hendricks\trichard@piedpiper.com",
+        "Bertram Gilfoyle\tgilfoyle@piedpiper.com",
+        "Dinesh Chugtai\tdinesh@piedpiper.com"
+      ],
+      "actual": [
+        "Add Employee"
+      ],
+      "received": "xyz",
+      "blur": 0
+    }
+  ]
+}

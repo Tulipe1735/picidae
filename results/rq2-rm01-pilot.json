@@ -1,0 +1,174 @@
+[
+  {
+    "rawSha256": "8b5726b26f6cbaaffd8df6706cb306fce92ce2d1cd6a36f1ff28d5b456a367ed",
+    "designHash": "0024d30dd96024c92172eb8af45c885812bf6af51af5a01b1cf025eb68e78c3b",
+    "revision": "2adee59bdbfa0a44ae2a55265291089ae645fdbd",
+    "updatedAt": "2026-12-20T07:26:36.031Z",
+    "model": "codex/gpt-6.2-sol",
+    "judgeModel": "codex/gpt-6.2-sol",
+    "browser": "153.0.8010.52",
+    "seed": 42,
+    "width": 1440,
+    "retrievalMode": "pinned",
+    "mutant": "RM01-register-wrong-phone-copy",
+    "order": [
+      "E1",
+      "E4",
+      "E2",
+      "E3"
+    ],
+    "sourceHash": "aa107d515de2b041",
+    "totalActualBrowserReplays": 8,
+    "transport": null,
+    "arms": {
+      "E1": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "06f04c71e6c9266ca4d1553156e2705b4a223a8da892253d93f93c189dc20724"
+      },
+      "E4": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "06f04c71e6c9266ca4d1553156e2705b4a223a8da892253d93f93c189dc20724"
+      },
+      "E2": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "06f04c71e6c9266ca4d1553156e2705b4a223a8da892253d93f93c189dc20724"
+      },
+      "E3": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "BLOCKED",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [
+          "Model HTTP 502"
+        ],
+        "planSha256": "06f04c71e6c9266ca4d1553156e2705b4a223a8da892253d93f93c189dc20724"
+      }
+    }
+  },
+  {
+    "rawSha256": "8fe9985061434a3c7b108059f5ef2461264c82812cb45c1eb6fb8e4eff05fe60",
+    "designHash": "0024d30dd96024c92172eb8af45c885812bf6af51af5a01b1cf025eb68e78c3b",
+    "revision": "2adee59bdbfa0a44ae2a55265291089ae645fdbd",
+    "updatedAt": "2026-12-20T07:28:43.473Z",
+    "model": "codex/gpt-6.2-sol",
+    "judgeModel": "codex/gpt-6.2-sol",
+    "browser": "153.0.8010.52",
+    "seed": 42,
+    "width": 1440,
+    "retrievalMode": "pinned",
+    "mutant": "RM01-register-wrong-phone-copy",
+    "order": [
+      "E1",
+      "E4",
+      "E2",
+      "E3"
+    ],
+    "sourceHash": "aa107d515de2b041",
+    "totalActualBrowserReplays": 6,
+    "transport": null,
+    "arms": {
+      "E1": {
+        "cleanVerdict": "BLOCKED",
+        "buggyVerdict": "BLOCKED",
+        "genError": "Model HTTP 502",
+        "planSha256": null
+      },
+      "E4": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "ca68ca25bba802bb240c705b1c6b92b6c66e70afa8eb38d1df6e19129f98c70c"
+      },
+      "E2": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "ca68ca25bba802bb240c705b1c6b92b6c66e70afa8eb38d1df6e19129f98c70c"
+      },
+      "E3": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "ca68ca25bba802bb240c705b1c6b92b6c66e70afa8eb38d1df6e19129f98c70c"
+      }
+    }
+  },
+  {
+    "rawSha256": "fc4149fa34890962995e020b428cba3286e66abed3572d7e9cf58b1abf75b9e9",
+    "designHash": "6dba6d619e574dffb88ed0cb2a02dc18184d74762b8ed5df54def3cbe2af4bbe",
+    "revision": "2adee59bdbfa0a44ae2a55265291089ae645fdbd",
+    "updatedAt": "2026-12-20T07:31:49.989Z",
+    "model": "codex/gpt-6.2-sol",
+    "judgeModel": "codex/gpt-6.2-sol",
+    "browser": "153.0.8010.52",
+    "seed": 42,
+    "width": 1440,
+    "retrievalMode": "pinned",
+    "mutant": "RM01-register-wrong-phone-copy",
+    "order": [
+      "E1",
+      "E4",
+      "E2",
+      "E3"
+    ],
+    "sourceHash": "aa107d515de2b041",
+    "totalActualBrowserReplays": 8,
+    "transport": {
+      "requests": 14,
+      "retries": 0,
+      "failures": []
+    },
+    "arms": {
+      "E1": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "c6dd6974fc8ef18e42bf08dc31a4c397b9c87c62110f091a8a359664ad16fd4b"
+      },
+      "E4": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "c6dd6974fc8ef18e42bf08dc31a4c397b9c87c62110f091a8a359664ad16fd4b"
+      },
+      "E2": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "c6dd6974fc8ef18e42bf08dc31a4c397b9c87c62110f091a8a359664ad16fd4b"
+      },
+      "E3": {
+        "cleanVerdict": "PASS",
+        "buggyVerdict": "FAIL",
+        "genError": null,
+        "cleanErrors": [],
+        "buggyErrors": [],
+        "planSha256": "c6dd6974fc8ef18e42bf08dc31a4c397b9c87c62110f091a8a359664ad16fd4b"
+      }
+    }
+  }
+]

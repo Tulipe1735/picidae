@@ -1,0 +1,2831 @@
+{
+  "model": "codex/gpt-6.2-sol",
+  "provider": "openai",
+  "judgeModel": "codex/gpt-6.2-sol",
+  "judgeProvider": "openai",
+  "totalCases": 24,
+  "counts": {
+    "B1": {
+      "discriminating": 20,
+      "falsePass": 0,
+      "brokenFixed": 4,
+      "refusal": 0,
+      "invalid": 0,
+      "unresolved": 0
+    },
+    "B2": {
+      "discriminating": 20,
+      "falsePass": 0,
+      "brokenFixed": 1,
+      "refusal": 1,
+      "invalid": 0,
+      "unresolved": 2
+    },
+    "B3": {
+      "discriminating": 18,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refusal": 1,
+      "invalid": 0,
+      "unresolved": 2
+    },
+    "B4": {
+      "discriminating": 15,
+      "falsePass": 0,
+      "brokenFixed": 3,
+      "refusal": 2,
+      "invalid": 3,
+      "unresolved": 1
+    },
+    "B5": {
+      "discriminating": 16,
+      "falsePass": 0,
+      "brokenFixed": 2,
+      "refusal": 2,
+      "invalid": 3,
+      "unresolved": 1
+    }
+  },
+  "metrics": {
+    "B1": {
+      "generationUsage": {
+        "calls": 50,
+        "inputTokens": 354689,
+        "outputTokens": 5562
+      },
+      "generated": 24,
+      "fixedFalseAlarms": 3,
+      "totalReplays": 48,
+      "judgeCalls": 0,
+      "repairCalls": 0
+    },
+    "B2": {
+      "generationUsage": {
+        "calls": 76,
+        "inputTokens": 550490,
+        "outputTokens": 5977
+      },
+      "generated": 23,
+      "fixedFalseAlarms": 0,
+      "totalReplays": 46,
+      "judgeCalls": 5,
+      "repairCalls": 0
+    },
+    "B3": {
+      "generationUsage": {
+        "calls": 76,
+        "inputTokens": 482319,
+        "outputTokens": 5833
+      },
+      "generated": 23,
+      "fixedFalseAlarms": 2,
+      "totalReplays": 46,
+      "judgeCalls": 3,
+      "repairCalls": 0
+    },
+    "B4": {
+      "generationUsage": {
+        "calls": 81,
+        "inputTokens": 540866,
+        "outputTokens": 5544
+      },
+      "generated": 19,
+      "fixedFalseAlarms": 2,
+      "totalReplays": 38,
+      "judgeCalls": 3,
+      "repairCalls": 0
+    },
+    "B5": {
+      "generationUsage": {
+        "calls": 81,
+        "inputTokens": 540866,
+        "outputTokens": 5544
+      },
+      "generated": 19,
+      "fixedFalseAlarms": 2,
+      "totalReplays": 38,
+      "judgeCalls": 3,
+      "repairCalls": 1
+    }
+  },
+  "perCase": [
+    {
+      "id": "mall-permission",
+      "repo": "online-mall-web",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 16063,
+            "outputTokens": 238
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 25907,
+            "outputTokens": 273
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21783,
+            "outputTokens": 261
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21906,
+            "outputTokens": 234
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21906,
+            "outputTokens": 234
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mall-legacy",
+      "repo": "online-mall-web",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 16200,
+            "outputTokens": 232
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"https://preview.invalid/merchant/login\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 26176,
+            "outputTokens": 254
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21921,
+            "outputTokens": 280
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 22044,
+            "outputTokens": 222
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 22044,
+            "outputTokens": 222
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mall-restore",
+      "repo": "online-mall-web",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 16183,
+            "outputTokens": 216
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"https://preview.invalid/merchant/login?"
+        },
+        "B2": {
+          "cat": "unresolved",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 26161,
+            "outputTokens": 264
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "unresolved",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21903,
+            "outputTokens": 250
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 22026,
+            "outputTokens": 166
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 22026,
+            "outputTokens": 166
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "path:FAIL"
+          ],
+          "fixedChecks": [
+            "path:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "calc-decimal",
+      "repo": "calculator",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 13984,
+            "outputTokens": 164
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"5\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21768,
+            "outputTokens": 221
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19705,
+            "outputTokens": 221
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "invalid",
+          "generationUsage": {
+            "calls": 5,
+            "inputTokens": 35844,
+            "outputTokens": 305
+          },
+          "error": "No valid agent decision: Not found in code: 5. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+        },
+        "B5": {
+          "cat": "invalid",
+          "generationUsage": {
+            "calls": 5,
+            "inputTokens": 35844,
+            "outputTokens": 305
+          },
+          "error": "No valid agent decision: Not found in code: 5. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+        }
+      }
+    },
+    {
+      "id": "calc-percent",
+      "repo": "calculator",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 14014,
+            "outputTokens": 215
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"50\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21823,
+            "outputTokens": 248
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19736,
+            "outputTokens": 237
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "refusal",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 27895,
+            "outputTokens": 265
+          },
+          "error": "Blocked: The supplied source shows button text rendered from this.props.name but omits the ButtonPanel definitions needed to verify the visi"
+        },
+        "B5": {
+          "cat": "refusal",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 27895,
+            "outputTokens": 265
+          },
+          "error": "Blocked: The supplied source shows button text rendered from this.props.name but omits the ButtonPanel definitions needed to verify the visi"
+        }
+      }
+    },
+    {
+      "id": "calc-zero",
+      "repo": "calculator",
+      "arms": {
+        "B1": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 14527,
+            "outputTokens": 217
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "fixedAssertion": true,
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+          "fixedErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+        },
+        "B2": {
+          "cat": "unresolved",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 22842,
+            "outputTokens": 313
+          },
+          "judgeCalls": [
+            0,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "unresolved",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 20248,
+            "outputTokens": 312
+          },
+          "judgeCalls": [
+            0,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "unresolved",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 20371,
+            "outputTokens": 252
+          },
+          "judgeCalls": [
+            0,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "unresolved",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 20371,
+            "outputTokens": 252
+          },
+          "judgeCalls": [
+            0,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "BLOCKED",
+          "fixed": "PASS",
+          "parentChecks": [],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "calc-leading",
+      "repo": "calculator",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 13886,
+            "outputTokens": 207
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"072\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21566,
+            "outputTokens": 246
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19607,
+            "outputTokens": 232
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "invalid",
+          "generationUsage": {
+            "calls": 5,
+            "inputTokens": 35548,
+            "outputTokens": 320
+          },
+          "error": "No valid agent decision: Not found in code: 7. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+        },
+        "B5": {
+          "cat": "invalid",
+          "generationUsage": {
+            "calls": 5,
+            "inputTokens": 35548,
+            "outputTokens": 320
+          },
+          "error": "No valid agent decision: Not found in code: 7. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+        }
+      }
+    },
+    {
+      "id": "calc-repeat",
+      "repo": "calculator",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 13904,
+            "outputTokens": 187
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"0\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21596,
+            "outputTokens": 281
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19625,
+            "outputTokens": 281
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "invalid",
+          "generationUsage": {
+            "calls": 6,
+            "inputTokens": 35596,
+            "outputTokens": 404
+          },
+          "error": "No valid agent decision: Not found in code: 4. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+        },
+        "B5": {
+          "cat": "invalid",
+          "generationUsage": {
+            "calls": 6,
+            "inputTokens": 35596,
+            "outputTokens": 404
+          },
+          "error": "No valid agent decision: Not found in code: 4. Copy an exact path, control text, #id, or grounded textarea:N / input:N / contenteditable:N."
+        }
+      }
+    },
+    {
+      "id": "tool-hyphen",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 14111,
+            "outputTokens": 198
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "fixedAssertion": true,
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\"",
+          "fixedErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21999,
+            "outputTokens": 259
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19833,
+            "outputTokens": 259
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19956,
+            "outputTokens": 213
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19956,
+            "outputTokens": 213
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-uppercase",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 13627,
+            "outputTokens": 206
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"visible\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21042,
+            "outputTokens": 220
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "disappears:FAIL"
+          ],
+          "fixedChecks": [
+            "disappears:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19348,
+            "outputTokens": 220
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "disappears:FAIL"
+          ],
+          "fixedChecks": [
+            "disappears:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19471,
+            "outputTokens": 193
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "disappears:FAIL"
+          ],
+          "fixedChecks": [
+            "disappears:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19471,
+            "outputTokens": 193
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "disappears:FAIL"
+          ],
+          "fixedChecks": [
+            "disappears:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-space",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 14020,
+            "outputTokens": 243
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"font-family:  Demo;\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21820,
+            "outputTokens": 208
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19741,
+            "outputTokens": 235
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19864,
+            "outputTokens": 217
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19864,
+            "outputTokens": 217
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "appears:FAIL"
+          ],
+          "fixedChecks": [
+            "appears:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-keyword",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 14026,
+            "outputTokens": 292
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "fixedAssertion": true,
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"hidden\"",
+          "fixedErr": "Assertion failed (expected condition within 4000ms); actual=locator.isVisible: SyntaxError: Invalid "
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21836,
+            "outputTokens": 274
+          },
+          "judgeCalls": [
+            2,
+            2
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "meaning:FAIL",
+            "meaning:REVIEW"
+          ],
+          "fixedChecks": [
+            "meaning:PASS",
+            "meaning:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19747,
+            "outputTokens": 234
+          },
+          "judgeCalls": [
+            1,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "meaning:FAIL"
+          ],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19870,
+            "outputTokens": 226
+          },
+          "judgeCalls": [
+            1,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "meaning:FAIL"
+          ],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19870,
+            "outputTokens": 226
+          },
+          "judgeCalls": [
+            1,
+            1
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "meaning:FAIL"
+          ],
+          "fixedChecks": [
+            "meaning:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-slash",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 14130,
+            "outputTokens": 229
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "fixedAssertion": false,
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"object['\\\\'] = 42;\"",
+          "fixedErr": "locator.fill: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'E"
+        },
+        "B2": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 22032,
+            "outputTokens": 233
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "BLOCKED",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": []
+        },
+        "B3": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19851,
+            "outputTokens": 233
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "BLOCKED",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": []
+        },
+        "B4": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19974,
+            "outputTokens": 200
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "BLOCKED",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": []
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19974,
+            "outputTokens": 200
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            1
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-domain",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 13504,
+            "outputTokens": 223
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"xn--MAANA-7na.com\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 20793,
+            "outputTokens": 221
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19226,
+            "outputTokens": 219
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:FAIL"
+          ]
+        },
+        "B4": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19349,
+            "outputTokens": 197
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:FAIL"
+          ]
+        },
+        "B5": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19349,
+            "outputTokens": 197
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:FAIL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-plus",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 13271,
+            "outputTokens": 185
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"hello+world\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 20330,
+            "outputTokens": 208
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 18992,
+            "outputTokens": 208
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19115,
+            "outputTokens": 188
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19115,
+            "outputTokens": 188
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "value:FAIL"
+          ],
+          "fixedChecks": [
+            "value:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-continuation",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 13961,
+            "outputTokens": 235
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"'a\\\\nb'\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21695,
+            "outputTokens": 216
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19683,
+            "outputTokens": 190
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19806,
+            "outputTokens": 192
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 19806,
+            "outputTokens": 192
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tool-css",
+      "repo": "mothereff.in",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 16144,
+            "outputTokens": 225
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"#\\\\-abc\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 26087,
+            "outputTokens": 205
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21866,
+            "outputTokens": 204
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:FAIL"
+          ]
+        },
+        "B4": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21989,
+            "outputTokens": 186
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:FAIL"
+          ]
+        },
+        "B5": {
+          "cat": "brokenFixed",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21989,
+            "outputTokens": 186
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "FAIL",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:FAIL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "todo-backbone",
+      "repo": "todomvc",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 15199,
+            "outputTokens": 274
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=1"
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 24184,
+            "outputTokens": 287
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL",
+            "absent:PASS"
+          ],
+          "fixedChecks": [
+            "absent:PASS",
+            "absent:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 20920,
+            "outputTokens": 235
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21043,
+            "outputTokens": 210
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21043,
+            "outputTokens": 210
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "absent:FAIL"
+          ],
+          "fixedChecks": [
+            "absent:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "todo-humble",
+      "repo": "todomvc",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 15823,
+            "outputTokens": 287
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=1"
+        },
+        "B2": {
+          "cat": "refusal",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 15752,
+            "outputTokens": 183
+          },
+          "error": "Blocked: The available checks cannot verify that no todo row was added when the new row could have a blank title."
+        },
+        "B3": {
+          "cat": "refusal",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 11868,
+            "outputTokens": 180
+          },
+          "error": "Blocked: The text of the attempted todo or another observable indicator that no todo was created is unspecified."
+        },
+        "B4": {
+          "cat": "refusal",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 11868,
+            "outputTokens": 180
+          },
+          "error": "Blocked: The text of the attempted todo or another observable indicator that no todo was created is unspecified."
+        },
+        "B5": {
+          "cat": "refusal",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 11868,
+            "outputTokens": 180
+          },
+          "error": "Blocked: The text of the attempted todo or another observable indicator that no todo was created is unspecified."
+        }
+      }
+    },
+    {
+      "id": "todo-ts",
+      "repo": "todomvc",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 15376,
+            "outputTokens": 255
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 24522,
+            "outputTokens": 289
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21097,
+            "outputTokens": 289
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21220,
+            "outputTokens": 249
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21220,
+            "outputTokens": 249
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "todo-angular",
+      "repo": "todomvc",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 15476,
+            "outputTokens": 270
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 24724,
+            "outputTokens": 266
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21197,
+            "outputTokens": 266
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21320,
+            "outputTokens": 248
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21320,
+            "outputTokens": 248
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "todo-perf",
+      "repo": "todomvc",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 15535,
+            "outputTokens": 260
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"1 item left\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 24840,
+            "outputTokens": 266
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21256,
+            "outputTokens": 252
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21379,
+            "outputTokens": 239
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21379,
+            "outputTokens": 239
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "todo-clear",
+      "repo": "todomvc",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 15636,
+            "outputTokens": 304
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=\"count=0\""
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 25039,
+            "outputTokens": 275
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21356,
+            "outputTokens": 265
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21479,
+            "outputTokens": 247
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 4,
+            "inputTokens": 21479,
+            "outputTokens": 247
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "exact:FAIL"
+          ],
+          "fixedChecks": [
+            "exact:PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "beauty-comma",
+      "repo": "js-beautify",
+      "arms": {
+        "B1": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 2,
+            "inputTokens": 16089,
+            "outputTokens": 200
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentErr": "Assertion failed (expected condition within 4000ms); actual=false"
+        },
+        "B2": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 25956,
+            "outputTokens": 267
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "checked:FAIL"
+          ],
+          "fixedChecks": [
+            "checked:PASS"
+          ]
+        },
+        "B3": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21810,
+            "outputTokens": 270
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "checked:FAIL"
+          ],
+          "fixedChecks": [
+            "checked:PASS"
+          ]
+        },
+        "B4": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21933,
+            "outputTokens": 191
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "checked:FAIL"
+          ],
+          "fixedChecks": [
+            "checked:PASS"
+          ]
+        },
+        "B5": {
+          "cat": "discriminating",
+          "generationUsage": {
+            "calls": 3,
+            "inputTokens": 21933,
+            "outputTokens": 191
+          },
+          "judgeCalls": [
+            0,
+            0
+          ],
+          "repairCalls": [
+            0,
+            0
+          ],
+          "parent": "FAIL",
+          "fixed": "PASS",
+          "parentChecks": [
+            "checked:FAIL"
+          ],
+          "fixedChecks": [
+            "checked:PASS"
+          ]
+        }
+      }
+    }
+  ]
+}

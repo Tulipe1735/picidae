@@ -1,0 +1,224 @@
+{
+  "base": "51a0671e80f1bda3e900aae939c2ded122a31d9a2869f7432c7a9e91578e0825",
+  "roles": [
+    {
+      "name": "handleDigit",
+      "next": "operate",
+      "issue": "Ignore repeated decimal points within an operand. Each operand can have one decimal point. Keep other input behavior."
+    },
+    {
+      "name": "operate",
+      "next": "display",
+      "issue": "Round arithmetic results to two fractional digits instead of one, omitting trailing zeros. Preserve chaining and input behavior."
+    }
+  ],
+  "cases": [
+    {
+      "id": "input",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "3"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "4"
+        }
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "2.34"
+      }
+    },
+    {
+      "id": "precision",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1"
+        },
+        {
+          "op": "click",
+          "target": "/"
+        },
+        {
+          "op": "click",
+          "target": "3"
+        },
+        {
+          "op": "click",
+          "target": "="
+        }
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "0.33"
+      }
+    },
+    {
+      "id": "joint",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "2"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "3"
+        },
+        {
+          "op": "click",
+          "target": "+"
+        },
+        {
+          "op": "click",
+          "target": "0"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "0"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "4"
+        },
+        {
+          "op": "click",
+          "target": "="
+        }
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "1.27"
+      }
+    },
+    {
+      "id": "chain",
+      "steps": [
+        {
+          "op": "click",
+          "target": "1"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "2"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "3"
+        },
+        {
+          "op": "click",
+          "target": "+"
+        },
+        {
+          "op": "click",
+          "target": "0"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "0"
+        },
+        {
+          "op": "click",
+          "target": "."
+        },
+        {
+          "op": "click",
+          "target": "4"
+        },
+        {
+          "op": "click",
+          "target": "+"
+        },
+        {
+          "op": "click",
+          "target": "1"
+        },
+        {
+          "op": "click",
+          "target": "="
+        }
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "2.27"
+      }
+    },
+    {
+      "id": "unchanged",
+      "steps": [
+        {
+          "op": "click",
+          "target": "2"
+        },
+        {
+          "op": "click",
+          "target": "+"
+        },
+        {
+          "op": "click",
+          "target": "3"
+        },
+        {
+          "op": "click",
+          "target": "="
+        }
+      ],
+      "check": {
+        "kind": "exact",
+        "target": "",
+        "expected": "5"
+      }
+    }
+  ],
+  "model": "codex/gpt-6.2-sol"
+}

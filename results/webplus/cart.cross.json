@@ -1,0 +1,276 @@
+{
+  "browser": "143.0.7499.40",
+  "planHash": "8e7a7ffb776977021f26dd1e8feaa318451498cd96ab5cb0c622f07a13e18071",
+  "rows": [
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Congratulations! You successfully bought the products."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Cart is empty. Please add items before checking out.",
+        "status": "FAIL",
+        "actual": [
+          "Congratulations! You successfully bought the products."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out.",
+          "status": "FAIL",
+          "actual": [
+            "Congratulations! You successfully bought the products."
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "Congratulations! You successfully bought the products.",
+      "actual": [
+        "Checkout"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Congratulations! You successfully bought the products."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Cart is empty. Please add items before checking out.",
+        "status": "FAIL",
+        "actual": [
+          "Congratulations! You successfully bought the products."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out.",
+          "status": "FAIL",
+          "actual": [
+            "Congratulations! You successfully bought the products."
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "Congratulations! You successfully bought the products.",
+      "actual": [
+        "Checkout"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "parent",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Congratulations! You successfully bought the products."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Cart is empty. Please add items before checking out.",
+        "status": "FAIL",
+        "actual": [
+          "Congratulations! You successfully bought the products."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out.",
+          "status": "FAIL",
+          "actual": [
+            "Congratulations! You successfully bought the products."
+          ]
+        }
+      ],
+      "verdict": "FAIL",
+      "observed": "Congratulations! You successfully bought the products.",
+      "actual": [
+        "Checkout"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "global",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Cart is empty. Please add items before checking out."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Cart is empty. Please add items before checking out.",
+        "status": "PASS",
+        "actual": [
+          "Cart is empty. Please add items before checking out."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out.",
+          "status": "PASS",
+          "actual": [
+            "Cart is empty. Please add items before checking out."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Cart is empty. Please add items before checking out.",
+      "actual": [
+        "Checkout"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "directed",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Cart is empty. Please add items before checking out."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Cart is empty. Please add items before checking out.",
+        "status": "PASS",
+        "actual": [
+          "Cart is empty. Please add items before checking out."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out.",
+          "status": "PASS",
+          "actual": [
+            "Cart is empty. Please add items before checking out."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Cart is empty. Please add items before checking out.",
+      "actual": [
+        "Checkout"
+      ],
+      "received": "",
+      "blur": 0
+    },
+    {
+      "arm": "P0",
+      "side": "fixed",
+      "route": "locator",
+      "load": "typing",
+      "errors": [],
+      "dialogs": [
+        "Cart is empty. Please add items before checking out."
+      ],
+      "sent": "xyz",
+      "focusLoss": 1,
+      "geometry": [
+        4,
+        87,
+        1082,
+        869
+      ],
+      "check": {
+        "kind": "appears",
+        "target": "",
+        "expected": "Cart is empty. Please add items before checking out.",
+        "status": "PASS",
+        "actual": [
+          "Cart is empty. Please add items before checking out."
+        ]
+      },
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Cart is empty. Please add items before checking out.",
+          "status": "PASS",
+          "actual": [
+            "Cart is empty. Please add items before checking out."
+          ]
+        }
+      ],
+      "verdict": "PASS",
+      "observed": "Cart is empty. Please add items before checking out.",
+      "actual": [
+        "Checkout"
+      ],
+      "received": "",
+      "blur": 0
+    }
+  ]
+}

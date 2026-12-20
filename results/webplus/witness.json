@@ -1,0 +1,28 @@
+[
+  {
+    "id": "todo",
+    "parent": "",
+    "fixed": "Por favor ingresa una tarea.",
+    "eligible": true
+  },
+  {
+    "id": "cart",
+    "parent": "Congratulations! You successfully bought the products.",
+    "fixed": "Cart is empty. Please add items before checking out.",
+    "eligible": true
+  },
+  {
+    "id": "inline",
+    "parent": [
+      "Simple Todo List",
+      "Tambah",
+      "EditHapus"
+    ],
+    "fixed": [
+      "Simple Todo List",
+      "Nama aktifitas jangan kosong!",
+      "Tambah"
+    ],
+    "eligible": true
+  }
+]

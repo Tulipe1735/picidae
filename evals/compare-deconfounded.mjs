@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { setTimeout as wait } from 'node:timers/promises'
 import { ask, list, modelClient, object, oneOf, str } from '../src/model.ts'
 import { repository, sha } from '../src/source.ts'
 import { execFileSync } from 'node:child_process'
@@ -379,6 +380,24 @@ export function fileSensitivity(blocks, contrast) {
   return { n, byFile: Object.fromEntries(groups), delta: total / n, p: extreme / 2 ** groups.size }
 }
 
+export function gatewayRetry(client, transport, stage, arm = null, sleep = wait) {
+  return async (...args) => {
+    const request = ++transport.requests
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await client(...args)
+      } catch (error) {
+        if (!/^Model HTTP 50[234]$/.test(error.message)) throw error
+        const delayMs = attempt < 3 ? 2000 * attempt : 0
+        transport.failures.push({ request, stage, arm, attempt, error: error.message, delayMs, at: new Date().toISOString() })
+        if (!delayMs) throw error
+        await sleep(delayMs)
+        transport.retries++
+      }
+    }
+  }
+}
+
 async function runLive(opts) {
   const webRepo = opts.repo || resolve(projectRoot, '../online-mall/web')
   const mutantsFile = resolve(projectRoot, opts.mutants || 'evals/mall-mutants-24.json')
@@ -492,6 +511,7 @@ async function runLive(opts) {
       completedBlocks: blocks.length,
       mutatedLineVisibleBlocks: `${visibleCount}/${blocks.length}`,
       totalGenerationTrials: totalGenTrials,
+      gatewayRetries: blocks.reduce((n, b) => n + b.transport.retries, 0),
       totalActualBrowserReplays: totalBrowserReplays,
       summary,
       pairedTests: computePairs(),
@@ -514,11 +534,12 @@ async function runLive(opts) {
         const cleanSite = makeSite({ dist: cleanBuild.distDir, mocks: mocksPath })
         const buggySite = makeSite({ dist: mutantBuild.distDir, mocks: mocksPath })
 
+        const transport = { requests: 0, retries: 0, failures: [] }
         // Shared Stage 0
         let goals
         let stage0Error = null
         try {
-          goals = await extractSharedStage0({ intent: mutant.intent, call })
+          goals = await extractSharedStage0({ intent: mutant.intent, call: gatewayRetry(call, transport, 'analyst') })
           if (goals.blocked) stage0Error = 'Needs clarification: ' + goals.blocked
           else if (goals.tasks?.length !== 1) stage0Error = 'No valid agent decision: expected one task'
         } catch (e) {
@@ -539,7 +560,8 @@ async function runLive(opts) {
         const sharedOracle = { checks: null, calls: 0, error: null }
         if (!stage0Error && arms.some(a => DECONFOUNDED_ARMS[a]?.oracleMode === 'shared_isolated')) {
           try {
-            const countedOracleCall = async (...args) => { sharedOracle.calls++; return call(...args) }
+            const oracleCall = gatewayRetry(call, transport, 'sharedOracle')
+            const countedOracleCall = async (...args) => { sharedOracle.calls++; return oracleCall(...args) }
             const ans = await ask(countedOracleCall, oracleIsolatedPrompt, { outcome: task.outcome }, uniformOracleSchema, verifyUniformOracle)
             if (ans.blocked) {
               sharedOracle.error = 'Blocked: ' + ans.blocked
@@ -562,6 +584,7 @@ async function runLive(opts) {
           order,
           contextMeta,
           sharedOracleChecks: sharedOracle.checks,
+          transport,
           results: {},
         }
 
@@ -594,8 +617,8 @@ async function runLive(opts) {
               task,
               source,
               sharedOracle,
-              call,
-              judge,
+              call: gatewayRetry(call, transport, 'generation', arm),
+              judge: gatewayRetry(judge, transport, 'judge', arm),
               executor,
               cleanSite,
               buggySite,
