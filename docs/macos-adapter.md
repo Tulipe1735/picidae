@@ -129,7 +129,7 @@ node src/cli.ts run --target desktop --platform macos --routing semantic \
 
 - Typist 在独立管道发布窗口、编辑器及应用激活事件。只记录测试角色和系统组件分类，外部普通应用不留标识。启动确认到 AX 准备之间也要核对失焦。M4 仅允许有明确触发且有独立证据的测试窗口切换，切回前须确认目标仍在前台。M5 自动组失焦或输入发生器报错后立即调用 `session.cancel(error)`，取消未完成的定位，后续切回不会复用旧会话。
 - 生产适配器保留针对目标应用的 AXObserver。需要保护另外一个特定编辑器时，由调用方提供该编辑器的可信失焦信号并请求取消。生产代码不订阅其他程序的输入或抢回前台。一次取消不能保证已进入系统的写调用没有副作用。
-- 中止时先锁存取消、记录 `interrupt` 并发出 JSONL 终态。随后停止 SCStream 并唤醒读线程。初始化锁和停止回调分别限等 500 ms，剩余只读桥调用再限等 250 ms，不再派发业务。审计的 `captureInFlight` 和 Node 的 `workerExit` 可区分取消时间与进程退出时间。
+- 中止时先锁存取消、记录 `interrupt` 并发出 JSONL 终态。随后停止 SCStream 并唤醒读线程。停止回调限等 500 ms，剩余只读桥调用再限等 250 ms，不再派发业务。审计的 `captureInFlight` 和 Node 的 `workerExit` 可区分取消时间与进程退出时间。
 - 初次绑定显式 PID 时，如读窗口标题遇到失效对象，整批丢弃，核对启动时间后只读重枚举一次。已绑定对象失效不得重新选择。`inspect_ax` 的 `enabledDenial` 区分明确禁用、未实现属性、无值和类型异常。只有明确启用才允许写入。
 
 [首批失败审计](../results/cu/macos-failure-audit.md) · [失焦复测与限制](../results/cu/macos-focus.md)
@@ -153,6 +153,37 @@ node src/cli.ts run --target desktop --platform macos --routing semantic \
 node evals/cu/macos/summary.mjs runs/my-trial > runs/my-summary.json
 ```
 
+## P0 冻结构建与发布核验
+
+[交付报告](../results/cu/macos-release.md) · [逐项结果](../results/cu/macos-release/metrics.md)
+
+冻结清单锁定同一个 worker、普通及扩展夹具、计划、测试源码和参数。每轮重新校验 SHA-256。归档记录构建开始时的 Git 基线。请在已授权的独立 Apple Terminal 中从仓库根目录串行运行。批次会激活自有测试窗口。
+
+```sh
+npm run native:build
+base=$(mktemp -d "$PWD/runs/p0-XXXXXX")
+node evals/cu/macos/release.mjs freeze "$base"
+node evals/cu/macos/release.mjs check "$base"
+~/.local/bin/picidae-terra exec node evals/cu/macos/release.mjs run "$base" auto
+```
+
+自动组包含原 42 个基础场景、启动取消、真实 Terra 三框架业务、SwiftUI 和 Electron 的早期、中段、提交前、连续打字接管与两种输入负载。任何系统预警、权限或停流异常都应先排查再继续。非零退出可表示某个试次未通过。重新发起同一自动批次时跳过已有报告。
+
+真人组逐轮征得参与者同意后单独运行。末尾的试次名依次可用 `swiftui-human`、`electron-human`、`swiftui-ime`、`electron-ime`。看到「开始」按钮可用时点击，等「请手打」提示再输入。中文组逐词选字，手打期间不得另起其他前台试次。
+
+```sh
+~/.local/bin/picidae-terra exec node evals/cu/macos/release.mjs run "$base" swiftui-human
+# 收齐清单后再归档，目标目录必须是新目录
+node evals/cu/macos-release-report.mjs --collect "$base/archive" "$base"
+node evals/cu/macos-release-report.mjs --check "$base/archive"
+```
+
+如需单独补测，经参与者确认后把 `bin/` 和 `frozen.json` 原样复制到新目录。只运行明确授权的真人项。归档时在原始目录之后追加补测目录，例如 `node evals/cu/macos-release-report.mjs --collect "$base/archive" "$base" "$extra"`。补测保存在 `manual-supplement.json`，不改主表。
+
+证据包括编辑器本地按键数、合成数、粘贴和拖入尝试、组字区间、最近一次编辑与 AX 调用边界的距离。真人输入提示在空白基线完成后启用。自动组 AXPress 调用内编辑标准不变。中文组还需闭合组字区间及两次派发之间的组字更新。打字接管组在程序切入 B 前停发并核实完整前缀，不按接收数回填发送数。
+
+跨屏时保持 PID、标题和窗口号不变，重新核实过滤器比例。换流会使旧决策过期。用户停止采集后禁止自动重启。启动和停止不持有宿主锁等待系统回调。退出码 2 表示收尾未确认。启动期取消探针使用 `--scenario m3 --fault stream-start`，按请求、原生中止和启动回调三个时刻判断覆盖。
+
 ## 开发与验收边界
 
 | 实验 | 本轮已覆盖 | 后续验证 |
@@ -160,8 +191,8 @@ node evals/cu/macos/summary.mjs runs/my-trial > runs/my-summary.json
 | M1 | 表单、列表、菜单发现、复选及开关、负例 | 菜单安全操作、SwiftUI 文本区启用状态 |
 | M2 | 独立清单、冷读、热读、重建、截断与分组统计 | 大列表、断权、更多系统版本 |
 | M3 | 模拟和真实 Terra、单窗、视觉后 AX、过期阻断 | 真机多屏与 1×、瞬态变化漏检 |
-| M4 | 在途、提交前、慢查询、隐藏、最小化、关闭与重开 | 真人随机接管、更大样本 |
-| M5 | 视觉并发输入、合成组字、AppKit 英文真人 | 失焦归因、真实中文组字、扩大样本 |
+| M4 | 启流期间、推理中、提交前、打字接管、慢查询、隐藏、最小化、关闭与重开 | 真人随机接管、更大样本 |
+| M5 | 视觉并发打字、合成组字、SwiftUI 和 Electron 的真人英文与中文输入法 | 短 AXPress 的并发覆盖、扩大样本 |
 
 当前范围不包括三端运行时重构。保留前台输入、目标状态和非目标文档三方证据，单独统计 AX、视觉后 AX、定向输入和拒绝。不能用 AX 结果推断 CGEvent 的后台行为。
 

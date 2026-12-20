@@ -36,12 +36,13 @@ export function classifyInterference(r) {
     reason: 'Missing or invalid measurement interval',
     strictPassed: false,
     recordingWarning: 'unknown',
+    outsideWarnings: 0,
     counts,
     events,
   }
   if (start === null || end === null || end <= start) return output
   const inside = at => at !== null && at > start && at < end
-  const evidence = r.recordingWarnings ?? []
+  const evidence = r.recordingWarnings === undefined ? [] : r.recordingWarnings
   const confirmations = new Map()
   let invalidEvidence = !Array.isArray(evidence)
   if (!invalidEvidence)
@@ -55,15 +56,20 @@ export function classifyInterference(r) {
         at === null
       ) {
         invalidEvidence = true
-      } else if (inside(at)) {
+      } else if (!inside(at)) {
+        output.outsideWarnings++
+      } else {
         const category = entry.category ?? 'unspecified'
         if (confirmations.has(entry.atNs) && confirmations.get(entry.atNs) !== category) invalidEvidence = true
         confirmations.set(entry.atNs, category)
       }
     }
-  for (const [atNs, category] of confirmations) events.push({ atNs, kind: 'confirmed_warning', category })
-  if (confirmations.size) output.recordingWarning = 'confirmed'
-  if (!invalidEvidence && confirmations.size) counts.confirmedWarnings = confirmations.size
+  // 同一时点的互斥标注无法由顺序裁断。保留未知状态，原始标注继续留在侧车文件。
+  if (!invalidEvidence && confirmations.size) {
+    for (const [atNs, category] of confirmations) events.push({ atNs, kind: 'confirmed_warning', category })
+    output.recordingWarning = 'confirmed'
+    counts.confirmedWarnings = confirmations.size
+  }
 
   // 无法确定起始持焦、事件乱序或历史截断时，不把缺失的观察写成零。
   const timeline = t.timeline
@@ -132,7 +138,7 @@ export function classifyInterference(r) {
   events.sort((a, b) => (a.atNs === b.atNs ? 0 : stamp(a.atNs) < stamp(b.atNs) ? -1 : 1))
   output.complete = !invalidEvidence && !counts.unknownActivations && !counts.unknownLosses
   output.reason = invalidEvidence ? 'Invalid human evidence' : output.complete ? '' : 'Unknown foreground ownership'
-  if (!confirmations.size)
+  if (!invalidEvidence && !confirmations.size)
     output.recordingWarning = counts.notificationCenterActivations
       ? 'proxy_only'
       : output.complete
@@ -151,13 +157,16 @@ export function classifyInterference(r) {
 }
 
 export function summarizeInterference(rows) {
+  return summarizeClassifications(rows.map(classifyInterference))
+}
+
+export function summarizeClassifications(results) {
   const counts = filled(0)
   const observedTrials = filled(0)
   const warningStates = { confirmed: 0, proxy_only: 0, unconfirmed: 0, unknown: 0 }
   let completeTrials = 0
   let strictPasses = 0
-  for (const row of rows) {
-    const result = classifyInterference(row)
+  for (const result of results) {
     warningStates[result.recordingWarning]++
     if (result.complete) completeTrials++
     if (result.strictPassed) strictPasses++
@@ -168,7 +177,7 @@ export function summarizeInterference(rows) {
       }
   }
   for (const k of counters) if (!observedTrials[k]) counts[k] = null
-  return { trials: rows.length, completeTrials, strictPasses, warningStates, counts, observedTrials }
+  return { trials: results.length, completeTrials, strictPasses, warningStates, counts, observedTrials }
 }
 
 // 通知代理已足以暂停批次，但不能单凭它判定通知的具体内容。

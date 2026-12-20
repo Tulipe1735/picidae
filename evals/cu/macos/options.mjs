@@ -124,6 +124,13 @@ export function parseOptions(args) {
         routing === 'semantic' &&
         values.typing === 'sustained'
       ) &&
+      !(
+        fault === 'stream-start' &&
+        visualTrial &&
+        framework === 'appkit' &&
+        routing === 'vision' &&
+        locator === 'mock'
+      ) &&
       !(fault === 'late' && takeover && phase !== 'between' && phase !== 'slow')) ||
     (phase === 'slow' && (framework !== 'appkit' || (values.trigger ?? 'focus') !== 'focus')) ||
     (fault === 'rebuild' && framework !== 'appkit') ||
@@ -148,9 +155,11 @@ export function parseOptions(args) {
     throw Error('Burst requires Terra vision')
   if (
     !['m2', 'm3', 'm4', 'm5', 'probe', 'control'].includes(values.scenario) ||
-    !['local', 'stress', 'human', 'composition', 'sustained', 'ime', 'burst'].includes(values.typing) ||
+    !['local', 'stress', 'human', 'composition', 'sustained', 'ime', 'burst', 'takeover'].includes(values.typing) ||
+    (values.typing === 'takeover' && !(takeover && trigger === 'focusB' && phase === 'mid' && fault === 'none')) ||
     (values.scenario !== 'm5' &&
       values.typing !== 'local' &&
+      values.typing !== 'takeover' &&
       !(control && !trigger && values.typing === 'sustained')) ||
     (takeover
       ? !['focus', 'focusB', 'closeA', 'reopen', 'hide', 'minimize'].includes(trigger)

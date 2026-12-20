@@ -258,11 +258,49 @@ private final class Editor: NSTextView {
     private var events: [Record] = []
     private var losses = 0
     private var composingAt: [String] = []
+    private var markedTransitions: [Record] = []
+    private var lastMarked = false
+    private var localKeyDowns = 0
+    private var transferAttempts = 0
     var onResign: (() -> Void)?
+
+    // 仅统计本编辑器收到的事件，不读键码、剪贴板和拖放载荷。
+    override func keyDown(with event: NSEvent) {
+        localKeyDowns += 1
+        super.keyDown(with: event)
+        observeMarkedText()
+    }
+
+    override func paste(_ sender: Any?) { transferAttempts += 1 }
+    override func pasteAsPlainText(_ sender: Any?) { transferAttempts += 1 }
+    override func pasteAsRichText(_ sender: Any?) { transferAttempts += 1 }
+    override func performDragOperation(_ sender: any NSDraggingInfo) -> Bool {
+        transferAttempts += 1
+        return false
+    }
+
+    // 更新通知和起止边界分开保留。没有结束事件的区间不能推断组字已经提交。
+    private func observeMarkedText() {
+        let active = hasMarkedText()
+        guard active != lastMarked else { return }
+        lastMarked = active
+        markedTransitions.append(["atNs": uptime(), "active": active])
+    }
 
     override func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
         super.setMarkedText(string, selectedRange: selectedRange, replacementRange: replacementRange)
+        observeMarkedText()
         if hasMarkedText() { composingAt.append(uptime()) }
+    }
+
+    override func unmarkText() {
+        super.unmarkText()
+        observeMarkedText()
+    }
+
+    override func insertText(_ string: Any, replacementRange: NSRange) {
+        super.insertText(string, replacementRange: replacementRange)
+        observeMarkedText()
     }
 
     override func becomeFirstResponder() -> Bool {
@@ -279,7 +317,10 @@ private final class Editor: NSTextView {
         return true
     }
 
-    var evidence: Record { ["editorFocusLosses": losses, "editorFocusEvents": events, "composingAt": composingAt] }
+    var evidence: Record {
+        ["editorFocusLosses": losses, "editorFocusEvents": events, "composingAt": composingAt,
+         "markedTransitions": markedTransitions, "localKeyDowns": localKeyDowns, "transferAttempts": transferAttempts]
+    }
 }
 
 @MainActor
@@ -293,6 +334,9 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
     private var editor: Editor?
     private var started = false
     private var prompt: NSTextField?
+    private var startButton: NSButton?
+    private var typingReadyAt: String?
+    private var generatedKeyDowns = 0
     private var changes: [Record] = []
     private var focusEvents: [Record] = []
     private var focusLosses = 0
@@ -389,14 +433,15 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
             var editorBounds = content.bounds
             if let phrase {
                 // 提示内容独立于编辑框，避免把预期文本计入实际输入。
-                let language = phrase.utf8.count == phrase.count ? "英文" : "中文"
-                let hint = NSTextField(wrappingLabelWithString: "切换到" + language + "输入法后点「开始」\n" + phrase)
+                let hint = NSTextField(wrappingLabelWithString: "正在准备测试窗口，请稍候\n" + phrase)
                 hint.font = .monospacedSystemFont(ofSize: 14, weight: .regular)
                 hint.frame = NSRect(x: 12, y: content.bounds.height - 72,
                                     width: content.bounds.width - 108, height: 64)
                 content.addSubview(hint)
                 prompt = hint
                 let start = NSButton(title: "开始", target: self, action: #selector(beginTyping(_:)))
+                start.isEnabled = false
+                startButton = start
                 start.frame = NSRect(x: content.bounds.width - 90, y: content.bounds.height - 50,
                                      width: 80, height: 34)
                 content.addSubview(start)
@@ -432,12 +477,12 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
     }
 
     @objc private func beginTyping(_ sender: NSButton) {
-        guard let phrase, let editor, let typist, !started else { return }
+        guard phrase != nil, let editor, let typist, !started, sender.isEnabled, isForeground else { return }
         editor.isEditable = true
         guard typist.makeFirstResponder(editor) else { return }
         started = true
         sender.isHidden = true
-        prompt?.stringValue = "请手打下方文字，无需回车\n" + phrase
+        prompt?.stringValue = "正在确认编辑焦点，请等输入提示"
     }
 
     private func focus(document: String) {
@@ -496,6 +541,7 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
                                                windowNumber: typist.windowNumber, context: nil, characters: text,
                                                charactersIgnoringModifiers: text, isARepeat: false, keyCode: UInt16(code))
             else { return "Cannot construct local key event" }
+            if kind == .keyDown { generatedKeyDowns += 1 }
             NSApp.sendEvent(event)
         }
         return nil
@@ -511,6 +557,20 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
         }
         switch command {
         case "status": break
+        case "enableStart":
+            guard let startButton, let phrase, !started else { return reply(["error": "Manual input unavailable"]) }
+            let language = phrase.utf8.count == phrase.count ? "英文" : "中文"
+            prompt?.stringValue = "切换到" + language + "输入法后点「开始」\n请等输入提示，再手打下方文字\n" + phrase
+            startButton.isEnabled = true
+        case "readyForTyping":
+            // 基线快照完成后才提示真人输入，避免将首字误判为试验前输入。
+            guard let phrase, let typist, let editor, started, typingReadyAt == nil,
+                  isForeground, typist.isKeyWindow, typist.firstResponder === editor,
+                  editor.string.isEmpty, !editor.hasMarkedText(), changes.isEmpty
+            else { return reply(["error": "Invalid manual input baseline"]) }
+            typingReadyAt = uptime()
+            let hint = phrase.utf8.count == phrase.count ? "请手打，保持连续输入" : "请手打，分词组字并逐次选词"
+            prompt?.stringValue = hint + "，无需回车\n" + phrase
         case "watchWorker" where role == "typist":
             workerPID = request["worker"] as? Int32
             note("watch")
@@ -630,6 +690,8 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
             row["timeline"] = timeline
             row["front"] = owner(NSWorkspace.shared.frontmostApplication)
             row["started"] = started
+            row["typingReadyAt"] = typingReadyAt as Any? ?? NSNull()
+            row["generatedKeyDowns"] = generatedKeyDowns
             row["marked"] = marked
             row["composing"] = editor.hasMarkedText()
             row["title"] = typist.title

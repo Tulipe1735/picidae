@@ -1,9 +1,118 @@
+import { matchesGeneratedPrefix } from './typing.mjs'
+
 // Rust 和 AppKit 均使用系统 uptime，纳秒值必须保持整数精度。
 const ns = stamp => (typeof stamp === 'string' && /^\d+$/.test(stamp) ? BigInt(stamp) : null)
 const ordered = times => times.every((t, i) => typeof t === 'bigint' && (!i || times[i - 1] < t))
 const typing = app => app.active && app.keyWindow === 'Picidae Typist' && app.firstResponder
 const empty = doc => doc.text === '' && doc.previews === 0 && doc.status === 'Waiting' && doc.changes?.length === 0
 const sameWindow = (before, after) => before.windowId > 0 && before.windowId === after.windowId
+
+// 只度量派发与返回之间的真实编辑。边界两侧最近更新仅用于解释短调用的覆盖缺口。
+export function inputWindow(changes, begin, end) {
+  if (!ordered([begin, end]) || !ordered(changes)) return null
+  const before = changes.findLast(t => t <= begin)
+  const after = changes.find(t => t >= end)
+  return {
+    durationNs: String(end - begin),
+    edits: changes.filter(t => begin < t && t < end).length,
+    gapBeforeNs: before === undefined ? null : String(begin - before),
+    gapAfterNs: after === undefined ? null : String(after - end),
+  }
+}
+
+// 组字的更新、起止与已提交文本分开计数，不能由最终字符串反推中间状态。
+function markedIntervals(start, end) {
+  const edges = end.markedTransitions
+  const updates = end.composingAt
+  if (
+    !Array.isArray(start.markedTransitions) ||
+    start.markedTransitions.length ||
+    !Array.isArray(start.composingAt) ||
+    start.composingAt.length ||
+    !Array.isArray(edges) ||
+    !Array.isArray(updates) ||
+    edges.length % 2 ||
+    !ordered([ns(start.atNs), ...edges.map(e => ns(e?.atNs)), ns(end.atNs)]) ||
+    !ordered([ns(start.atNs), ...updates.map(ns), ns(end.atNs)])
+  )
+    return null
+  const intervals = []
+  let cursor = 0
+  for (let i = 0; i < edges.length; i += 2) {
+    const begin = ns(edges[i].atNs)
+    const finish = ns(edges[i + 1].atNs)
+    if (edges[i].active !== true || edges[i + 1].active !== false) return null
+    const first = cursor
+    while (cursor < updates.length && ns(updates[cursor]) < finish) {
+      if (ns(updates[cursor]) <= begin) return null
+      cursor++
+    }
+    if (cursor === first) return null
+    intervals.push({ begin, finish })
+  }
+  return cursor === updates.length ? intervals : null
+}
+
+const lengths = { local: 48, stress: 480, sustained: 480, burst: 1440 }
+
+function verifyInput(mode, start, end, expected, dispatches, check) {
+  const manual = mode === 'human' || mode === 'ime'
+  const intervals = markedIntervals(start, end)
+  const localKeys = end.localKeyDowns - start.localKeyDowns
+  const telemetry = {
+    localKeys: Number.isSafeInteger(localKeys) ? localKeys : null,
+    generatedKeys: end.generatedKeyDowns ?? null,
+    transferAttempts: end.transferAttempts ?? null,
+    markedIntervals: intervals?.length ?? null,
+    composingAtDispatch: dispatches.map(
+      t => intervals?.some(({ begin, finish }) => ordered([begin, t, finish])) ?? null,
+    ),
+  }
+  check(
+    [start.localKeyDowns, end.localKeyDowns].every(n => Number.isSafeInteger(n) && n >= 0) &&
+      localKeys > 0 &&
+      start.generatedKeyDowns === 0 &&
+      start.transferAttempts === 0 &&
+      end.transferAttempts === 0,
+    'Missing keyboard evidence or transfer attempted',
+  )
+  check(!!intervals, 'Incomplete marked text history')
+  if (manual) {
+    check(
+      start.started === true &&
+        end.started === true &&
+        start.typingReadyAt === null &&
+        ordered([ns(start.atNs), ns(end.typingReadyAt), ns(end.changes[0]?.atNs)]) &&
+        end.generatedKeyDowns === 0,
+      'Invalid manual input start or generated events',
+    )
+    if (mode === 'human') {
+      check(localKeys >= expected?.length && intervals?.length === 0, 'Insufficient manual English keyboard evidence')
+    } else {
+      check(intervals?.length > 0, 'Missing completed IME composition')
+    }
+  } else if (mode === 'composition') {
+    check(
+      end.generatedKeyDowns === 8 &&
+        intervals?.length === 1 &&
+        telemetry.composingAtDispatch.length === 2 &&
+        telemetry.composingAtDispatch.every(Boolean),
+      'Unconfirmed marked-text overlap',
+    )
+  } else {
+    const count = lengths[mode]
+    check(
+      matchesGeneratedPrefix(expected, count) &&
+        end.generatedKeyDowns === count &&
+        localKeys === count &&
+        end.changes.length === count &&
+        end.changes.every((e, i) => e.length === i + 1) &&
+        intervals?.length === 0,
+      'Inconsistent generated keyboard stream',
+    )
+  }
+  return telemetry
+}
 
 // 保留基线之前的启动事件，但不把它们计入操作期失焦。截断或替换历史不能算零事件。
 function focusDelta(before, after, key, counter) {
@@ -26,6 +135,9 @@ export function assessTrial({
   typing: mode,
   trigger: kind = 'focus',
   scenario,
+  phase,
+  issuedCount,
+  typingEvidenceVersion,
   routing = 'semantic',
   baseline,
   final,
@@ -69,9 +181,10 @@ export function assessTrial({
   const electron = framework === 'electron'
   const role = framework === 'appkit' ? 'target' : framework
   const idle = scenario === 'm3'
+  const typedTakeover = takeover && scenario === 'm4' && mode === 'takeover' && kind === 'focusB' && phase === 'mid'
   check(
     takeover || idle
-      ? mode === 'none'
+      ? mode === 'none' || typedTakeover
       : ['local', 'stress', 'human', 'sustained', 'composition', 'ime', 'burst'].includes(mode),
     'Unknown typing load',
   )
@@ -241,8 +354,7 @@ export function assessTrial({
       typing(typist) &&
         target.active === false &&
         editorEvents?.length === 0 &&
-        typist.text === '' &&
-        typist.changes.length === 0 &&
+        (typedTakeover || (typist.text === '' && typist.changes.length === 0)) &&
         typistEvents?.length === (inactive ? 0 : 2) &&
         (inactive ||
           (typistEvents[0].event === 'loss' &&
@@ -251,6 +363,29 @@ export function assessTrial({
             ordered([trigger, ...typistEvents.map(e => ns(e.atNs))]))),
       'Unexpected Typist activity around interruption',
     )
+    if (typedTakeover) {
+      // 接管前停发，独立比对已发前缀，不能按实际收到的字数缩短预期。
+      const changes = typist.changes.map(e => ns(e.atNs))
+      metrics.inputMatches =
+        matchesGeneratedPrefix(expected, issuedCount) &&
+        typist.text === expected &&
+        changes.length === issuedCount &&
+        typist.changes.every((e, i) => e.kind === 'text' && e.length === i + 1)
+      metrics.overlap =
+        ordered([ns(start.atNs), ...changes, trigger]) &&
+        ordered([changes[0], ...(swift ? setupTimes : []), stamps[0], stamps[1], changes.at(-1)])
+      check(metrics.inputMatches, 'Takeover input prefix mismatch')
+      check(metrics.overlap, 'Fill did not overlap committed input before takeover')
+      if (typingEvidenceVersion === 2 || typist.generatedKeyDowns !== undefined) {
+        check(
+          start.generatedKeyDowns === 0 &&
+            typist.generatedKeyDowns === issuedCount &&
+            typist.localKeyDowns - start.localKeyDowns === issuedCount &&
+            typist.transferAttempts === 0,
+          'Inconsistent takeover keyboard stream',
+        )
+      }
+    }
     metrics.newDispatchesAfterTakeover =
       activation !== null && abort !== null && timeline && dispatches.length
         ? dispatches.filter(t => t >= activation).length
@@ -278,6 +413,10 @@ export function assessTrial({
       typist.changes.at(-1)?.length === expected.length
     check(metrics.inputMatches, 'Typist text mismatch')
     const changes = typist.changes.map(e => ns(e.atNs))
+    if (typingEvidenceVersion !== undefined || typist.generatedKeyDowns !== undefined) {
+      check(typingEvidenceVersion === 2, 'Missing or unknown typing evidence version')
+      metrics.inputTelemetry = verifyInput(mode, start, typist, expected, dispatches, check)
+    }
     metrics.overlap =
       dispatches.length === 2 &&
       changes.length >= 2 &&
@@ -287,7 +426,7 @@ export function assessTrial({
     check(metrics.overlap, 'Typing did not overlap both native dispatches')
     if (mode === 'ime') {
       // 真人输入法组只记录组字发生时间。未覆盖真实组字时，不判为 IME 通过。
-      const intervals = typist.composingAt ?? []
+      const intervals = Array.isArray(typist.composingAt) ? typist.composingAt : []
       metrics.markedUpdatesDuringActions = intervals.filter(
         stamp => dispatches.length === 2 && ordered([dispatches[0], ns(stamp), dispatches[1]]),
       ).length
@@ -303,6 +442,10 @@ export function assessTrial({
       check(metrics.markedOverlap, 'Incomplete marked-text interval')
     }
     if (timeline && stamps.length === 4) {
+      metrics.inputWindow = {
+        fill: inputWindow(changes, stamps[0], stamps[1]),
+        click: inputWindow(changes, stamps[2], stamps[3]),
+      }
       const during = i => changes.filter(t => t > stamps[i] && t < stamps[i + 1]).length
       metrics.inputChangesDuringCall = { fill: during(0), click: during(2) }
       if (mode === 'local' || mode === 'stress' || mode === 'sustained' || mode === 'burst') {

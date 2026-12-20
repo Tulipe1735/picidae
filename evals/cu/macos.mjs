@@ -8,6 +8,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { inspectForeground, observeLoss, requireTypist, verifyLossCancellation } from './macos/foreground.mjs'
 import { classifyInterference } from './macos/interference.mjs'
 import { parseOptions } from './macos/options.mjs'
+import { typeUntilTakeover, interruptStartup, startupProof } from './macos/preemption.mjs'
 import { typeDuringActions } from './macos/typing.mjs'
 import { fileURLToPath } from 'node:url'
 import { findRustNativeBinary, openNativeWindow } from '../../src/native.ts'
@@ -52,11 +53,15 @@ if (electron && !existsSync(electronBin))
   throw Error('Run bash evals/cu/macos/setup-electron.sh or specify --electron PATH')
 const out = values.out ? resolve(values.out) : mkdtempSync(join(runs, framework + '-'))
 if (values.out) mkdirSync(out, { mode: 0o700 })
-const exe = join(out, 'Fixture')
+const exe = process.env.PICIDAE_FROZEN_FIXTURE || join(out, 'Fixture')
 const log = join(out, 'actions.jsonl')
 const streamLog = join(out, 'stream.jsonl')
 const plan = JSON.parse(readFileSync(new URL('./plan.json', import.meta.url), 'utf8'))
 const { steps, checks } = plan.cases[0]
+const typingTakeover = values.typing === 'takeover'
+const startup = fault === 'stream-start'
+const startMarker = join(out, 'start.ns')
+let stopInput
 const burst = values.typing === 'burst'
 const quietControl = control && !sustained
 const expected =
@@ -76,7 +81,12 @@ const report = {
   electronAX,
   scenario: values.scenario,
   trigger,
-  typing: takeover || visualTrial || discovery || probe || quietControl ? 'none' : values.typing,
+  typingEvidenceVersion: values.scenario === 'm5' ? 2 : undefined,
+  typing: typingTakeover
+    ? 'takeover'
+    : takeover || visualTrial || discovery || probe || quietControl
+      ? 'none'
+      : values.typing,
   returnMs: Number(values['return-ms'] ?? 0),
   routing,
   locator,
@@ -244,7 +254,7 @@ try {
   }
   const fixture = join(root, 'evals/cu/macos/Fixture.swift')
   const sources = [fixture]
-  if (discovery || probe) {
+  if (!process.env.PICIDAE_FROZEN_FIXTURE && (discovery || probe)) {
     const main = join(out, 'main.swift')
     writeFileSync(main, readFileSync(fixture))
     sources.splice(
@@ -256,9 +266,11 @@ try {
       join(root, probe ? 'evals/cu/macos/EventLab.swift' : 'evals/cu/macos/Catalog.swift'),
     )
   }
-  execFileSync('xcrun', ['swiftc', '-swift-version', '6', ...sources, '-o', exe], {
-    stdio: 'inherit',
-  })
+  if (!process.env.PICIDAE_FROZEN_FIXTURE)
+    execFileSync('xcrun', ['swiftc', '-swift-version', '6', ...sources, '-o', exe], {
+      stdio: 'inherit',
+    })
+  report.version.fixtureSha256 = createHash('sha256').update(readFileSync(exe)).digest('hex')
   execFileSync(exe, ['--wait-for-idle'], { stdio: 'inherit' })
   target = await launch(framework === 'appkit' ? 'target' : framework)
   report.initialB = await waitFor(
@@ -300,6 +312,7 @@ try {
       await typist.request('switchTestWindow')
       return
     }
+    if (typingTakeover) await stopInput()
     const origin = await typist.status()
     requireTypist(origin, report.acquired)
     if (kind === 'slow') {
@@ -316,6 +329,7 @@ try {
       return
     }
     report.triggerNs = origin.atNs
+    if (typingTakeover) watchInput = false
     await target.request(trigger, { typist: typist.pid })
     if (trigger === 'focus' || trigger === 'focusB') {
       const title = trigger === 'focusB' ? 'Picidae B' : 'Picidae A'
@@ -356,20 +370,29 @@ try {
   } else await runNative()
   async function runNative() {
     if (locator) report.locatorClock = calibrateNode()
-    const locate = makeLocator(report, values, intervene)
+    const locate = startup
+      ? async () => {
+          throw Error('Missed startup interval')
+        }
+      : makeLocator(report, values, intervene)
     // 定位器已在内存创建请求头，不将认证传给 worker。
     delete process.env.CU_API_KEY
     const opts = { axMode, pid: target.pid, title: 'Picidae A', platform: 'macos', routing, trace, locate }
     // 只给这一轮新启动的 Rust 子进程传入独立日志路径。
     const coldStart = performance.now()
+    const priorMarker = process.env.PICIDAE_STREAM_START_MARKER
     const priorStream = process.env.PICIDAE_STREAM_AUDIT
     const prior = process.env.PICIDAE_AX_AUDIT
     try {
       process.env.PICIDAE_AX_AUDIT = log
       process.env.PICIDAE_STREAM_AUDIT = streamLog
+      if (startup) process.env.PICIDAE_STREAM_START_MARKER = startMarker
+      else delete process.env.PICIDAE_STREAM_START_MARKER
       if (invalidInput) throw invalidInput
       session = openNativeWindow(opts)
     } finally {
+      if (priorMarker === undefined) delete process.env.PICIDAE_STREAM_START_MARKER
+      else process.env.PICIDAE_STREAM_START_MARKER = priorMarker
       if (priorStream === undefined) delete process.env.PICIDAE_STREAM_AUDIT
       else process.env.PICIDAE_STREAM_AUDIT = priorStream
       if (prior === undefined) delete process.env.PICIDAE_AX_AUDIT
@@ -406,7 +429,8 @@ try {
       'Changed focus during AX setup',
     )
     if (human) {
-      console.log('Click Start in Picidae Typist and type the displayed phrase. No Return needed.')
+      await typist.request('enableStart')
+      console.log('Click Start in Picidae Typist and wait for the typing prompt. No Return needed.')
       await waitFor(
         typist.status,
         r => r.started && r.active && r.firstResponder,
@@ -437,6 +461,11 @@ try {
         !report.baseline.target.B.changes.length,
       'Unexpected input before trial',
     )
+    if (human) await typist.request('readyForTyping')
+    if (startup) {
+      await interruptStartup(session, steps[0], startMarker, report)
+      return
+    }
     const observeFill = () =>
       waitFor(
         target.status,
@@ -461,6 +490,15 @@ try {
         await session.perform(click)
       }
     } else if (takeover) {
+      if (typingTakeover) {
+        watchInput = true
+        stopInput = typeUntilTakeover(typist, report, cancelInput)
+        await waitFor(
+          () => report.issuedCount,
+          n => n >= 4,
+          'No input before takeover',
+        )
+      }
       await session.perform(steps[0])
       await observeFill()
       if (phase === 'between') await intervene(phase)
@@ -512,6 +550,7 @@ try {
   }
   // 把停流和进程退出纳入独立前台观察区间，防止漏记收尾时出现的通知。
   if (locator) await session?.close()
+  if (stopInput) await stopInput()
   report.settleMs = takeover || locator ? 1000 : 250
   await delay(report.settleMs)
   report.final = await snapshot()
@@ -525,6 +564,7 @@ try {
     check(end.source === report.locatorClock.source && drift > -1000000n && drift < 1000000n, 'Node clock drift')
   }
 } catch (error) {
+  if (stopInput) await stopInput().catch(() => {})
   report.error = (invalidInput ?? error).message
   if (target && typist) {
     // 失败也等待迟到的应用回调并保留终态，避免把焦点瞬间切回误判成正常。
@@ -537,6 +577,7 @@ try {
   await session?.close().catch(() => {})
   if (session) {
     report.workerExit = session.workerExit?.()
+    if (report.workerExit?.code === 2) report.error ??= 'Incomplete SCStream shutdown'
     if (report.workerExit?.atNs) {
       if (report.locatorClock)
         report.workerExit.atNs = String(BigInt(report.workerExit.atNs) - BigInt(report.locatorClock.offsetNs))
@@ -649,6 +690,9 @@ try {
     )
   } else if (discovery) {
     report.metrics = scoreDiscovery(report)
+    report.passed = !report.error && report.metrics.passed
+  } else if (startup) {
+    report.metrics = startupProof(report)
     report.passed = !report.error && report.metrics.passed
   } else if (report.final && report.baseline) {
     report.metrics = negative ? assessRejection(report) : assessTrial({ ...report, takeover })

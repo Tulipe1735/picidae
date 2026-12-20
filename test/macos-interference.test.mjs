@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readRows } from '../evals/cu/macos/focus-review.mjs'
-import { classifyInterference, summarizeInterference, pauseForCapture } from '../evals/cu/macos/interference.mjs'
+import { classifyInterference, pauseForCapture, summarizeInterference } from '../evals/cu/macos/interference.mjs'
 
 const time = i => String(10n ** 17n + BigInt(i))
 const proxy = i => ({
@@ -161,4 +161,29 @@ test('first authorization and frequent recording warnings remain separate, eithe
     classifyInterference({ ...report, recordingWarnings: [human(5), ...report.recordingWarnings] }).complete,
     false,
   )
+})
+
+test('conflicting confirmations stay unknown and never select a category by input order', () => {
+  const markers = [
+    { ...human(5), category: 'initial_authorization' },
+    { ...human(5), category: 'frequent' },
+  ]
+  const r = { ...sample(proxy(4)), recordingWarnings: markers }
+  const result = classifyInterference(r)
+  assert.deepEqual(result, classifyInterference({ ...r, recordingWarnings: markers.toReversed() }))
+  assert.equal(result.recordingWarning, 'unknown')
+  assert.equal(result.strictPassed, false)
+  assert.equal(result.counts.confirmedWarnings, null)
+  assert.equal(result.counts.initialAuthorizations, null)
+  assert.equal(result.counts.frequentWarnings, null)
+  assert.equal(result.counts.notificationCenterActivations, 1)
+  assert.equal(
+    result.events.some(e => e.kind === 'confirmed_warning'),
+    false,
+  )
+  const totals = summarizeInterference([sample(), r])
+  assert.equal(totals.trials, 2)
+  assert.equal(totals.strictPasses, 1)
+  assert.equal(totals.observedTrials.confirmedWarnings, 1)
+  assert.equal(totals.warningStates.unknown, 1)
 })

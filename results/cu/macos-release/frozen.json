@@ -1,0 +1,455 @@
+{
+  "hashes": {
+    "picidae-native": "d81ca95abe5b86e63093aba933e431b0bdbd1ff2fbb7562047933e86e5f2b150",
+    "Fixture": "17df47dc5f3ca212440b5eee773fce391391eb31c602f7c536a978b33f10a6a4",
+    "Catalog": "bce14ea5cf1f8f55d063c6f5218a47dcc1df9eb5ff096466963cf860c1f9ee6b"
+  },
+  "inputs": {
+    "crates/picidae-native/Cargo.lock": "d8e5e11612ee4893377a8f09a00b848128f0bad28deda62e862ad07fda12bbab",
+    "crates/picidae-native/Cargo.toml": "f84e0104eee41618595f92d9e28b591cac44caeea47e870cd9707615ec15dc56",
+    "crates/picidae-native/build.rs": "f0b8c0f7d0a25520b01e7dd4dff91a73f4b6300d7c572e0756335c50a07b3086",
+    "crates/picidae-native/src/change_gate.rs": "a46a73adc67e5971a05778c9b2c9984e7407a8c4574b5fa1a572db72393acdc2",
+    "crates/picidae-native/src/macos/Capture.swift": "ddf5cd9b3940009ad18513d9fb36e8fa878852974527e2f5c6d13fb96a8885f5",
+    "crates/picidae-native/src/macos/ax.rs": "90c9e6310f5e033892b169c518577316d2ffb73fbff61b5f3c8f816b0a2cdb82",
+    "crates/picidae-native/src/macos/guard.rs": "c2096e3c28cf04647a082c32580d083ecd55ad678b1b39049036dee9e0d06e1c",
+    "crates/picidae-native/src/macos/mod.rs": "fef6e68dfebac10ffdbff0c847b1c42fe384a7b40c4ff5e0bebea01c79cf0dbc",
+    "crates/picidae-native/src/macos/tree.rs": "fa415997c09baabe85f5645ec9de8bf1b1c2de909715f58bd92351a4fedf7146",
+    "crates/picidae-native/src/macos/vision.rs": "49ebc20578b05ba5a5154fb09ebf462e72f2d7d2e552301abfcb37bff39d6a33",
+    "crates/picidae-native/src/main.rs": "019fd64ff57f01fbd906d2154b43b1ec84d7526facc99737f2983d493708dd83",
+    "crates/picidae-native/src/protocol.rs": "fa1e5f10f432c00e81d58e6bf0085783d983b91ac1b74d9dffd36f5fb86e3c7b",
+    "crates/picidae-native/src/win32/mod.rs": "7adac5ed7e5e0c4a7ecc6e5d483f9ee0245bef979bb9e6fb6ba8557ee1880c6d",
+    "crates/picidae-native/src/win32/overlay.rs": "6d4e4e1cda030b008fe585412402209e046b5d228a7264e083466be5f303ff24",
+    "crates/picidae-native/src/win32/pixel.rs": "afb41d69f2e8f57f22ce59cbbe8a20964520b0a26a7e1317bcdcd829d43836a0",
+    "crates/picidae-native/src/win32/uia.rs": "49182d863da76038a5217a31d535982af28940f544e282dcf33ac45630ed92b4",
+    "crates/picidae-native/src/worker.rs": "f4bd8fef222bb9868e43401feb92bec578e76651b5a0644ff7e48d0949b26ef3",
+    "crates/picidae-native/src/x11/atspi.rs": "e2ef9ed4b8caf8d7252d20cf4beffa6812c26ee64527300f2b4d0ba32d26e9c1",
+    "crates/picidae-native/src/x11/mod.rs": "6b029944052f516c050f7f2a6582517d52767706c051c94b54eae2fb8936563a",
+    "crates/picidae-native/src/x11/pixel.rs": "70c1faa9278ae31e37eb57985ab0395d96c98402ce07c3aca94eddf1f6a62748",
+    "evals/cu/macos.mjs": "22c337dc9424a199842b3611702c8eeb3646c7b547c546751a6796dc63931de7",
+    "evals/cu/macos/Catalog.swift": "8d16698329d4a8d4dea3fa066989672f29bb88e2394bd00b642c64d481f2a4b6",
+    "evals/cu/macos/EventLab.swift": "9c644a524e72e90d65ea0f45a12f2d55832eea8c49f16f5fbec3a023a03cbe3d",
+    "evals/cu/macos/Fixture.swift": "889f90096be4d23033ec5c338a9d6ee4971ef91d6f948666cd63ddff23f1e37c",
+    "evals/cu/macos/analyze.mjs": "df8a9e19282aed32847a3759a15289bc88bf229cecc5fdc7372bacb611eb682d",
+    "evals/cu/macos/discovery.mjs": "78a6752f6a1a9734d7ae1e523fa2fc8c195bd9ebd338f2a05e0fd31f0c8cd496",
+    "evals/cu/macos/electron/document.html": "d7f720d418fcb55cf86d4fb596fe231d6fd40321d8fc5f28c10cd457e70d874f",
+    "evals/cu/macos/electron/document.js": "607504eddceac4c43a2d292d120ded6d66db5b4cff731e3bf7ac394d344e8f55",
+    "evals/cu/macos/electron/main.cjs": "f4c3a36446d1f68cbc87f9483206b5936620211709bcafe255064b59ed391616",
+    "evals/cu/macos/electron/preload.cjs": "7101b37eb7742694139606166de0423e4e7f04b5c083fcac0dd839d73f748214",
+    "evals/cu/macos/evidence.mjs": "253a1c2f55b9c9f490f6c1dc46e3c85763b90e044bd8355fed9d688f33692b66",
+    "evals/cu/macos/failure-audit.mjs": "3ff2493bb6934c8553afc8dcf992489317e7ce13becfee79c0a8378f528f31ed",
+    "evals/cu/macos/focus-matrix.json": "cae0dea153f6b6fe796a3d447a4c99cfbe5e8b7e416c97930dc883697202adc4",
+    "evals/cu/macos/focus-review.mjs": "bdb0e06cb2c51360d993fc78c5d20fc1e2e2f6cf8d21ebcd39114846cbf6f2e2",
+    "evals/cu/macos/foreground.mjs": "2e6017c4c5917d6a804c6e69899790f44efa1b26b0dc60bdf9f6784071198fae",
+    "evals/cu/macos/interference.mjs": "35db73a34bcccc61832f31e356c5b34ec36065717e83e1fab48e3815f2261845",
+    "evals/cu/macos/manifest.json": "229c8dc8e2bb8e3380d2dc0500c77a57d4805eb948c9098580e425a31610278b",
+    "evals/cu/macos/matrix.json": "d0dc86df461ac06a5c4c08341e45deb1cec095dacce947017f88ea9217a613e7",
+    "evals/cu/macos/matrix.mjs": "f0ee8c165fdd36053cc4ea5dee2b1c357b4313c506abccb89bee2d0b5ebc897e",
+    "evals/cu/macos/methods.md": "38ee1d2a5c6bb54ee4bb780561a1363b86422cb5eec29c70c9443d141663073f",
+    "evals/cu/macos/options.mjs": "42e0a83f3c51283ed9acf0f414a9154164d8c93d07263e31050e9005741fead5",
+    "evals/cu/macos/preemption.mjs": "1c6833e7a2e2c8e08d112fe12677d6ac45b69693ca7c6868687c9ff24f7b5f8b",
+    "evals/cu/macos/release.mjs": "7f5129c43ddd7ae26431d04b64c9dceb5f36ccb3d4002215fb7ef97c198e62ae",
+    "evals/cu/macos/setup-electron.sh": "a06cfbd18ad31f1b613f35b30c4fef759a3d83d898a0eb94c40624a6bb13dd85",
+    "evals/cu/macos/stream-report.mjs": "12e6df6315824802071596de2959aef32d132f20de1a8313bca8463cea2baf69",
+    "evals/cu/macos/stream-trials.mjs": "373ca8a337f814c88e95c30cbccfa2cf8e6f427fa47c780ca8c9b74d5e8952c5",
+    "evals/cu/macos/summary.mjs": "d02a93a0a4e90f5a5a721324a0708fed697ef525c88183be5416e5690220744e",
+    "evals/cu/macos/typing.mjs": "d94555964c30e5c34318906f83d88afa0d4e73474ced98d4ddfa0df88141f3e2",
+    "evals/cu/macos/vision.mjs": "828a8d2180ee65649b6f8b3b2c3a46d37e5f9e67d580fe94f629dda3f3f47f51",
+    "evals/cu/plan.json": "5a6a6a9c5a8738c430418b9342e61c7bc216333ad62a53445f99a83fe60f9ebf",
+    "package-lock.json": "c65458824f7b8ec2a9e3fbfcd879c3d1981ee416f631e91948472297fd39c70e",
+    "src/agent.ts": "67c8925ef8e942e9bcab738acb74c81444a94d9515399ec5aa7a66881ddfb2f5",
+    "src/cdp.ts": "b76bc6c4e9fe065c57d80763c7f1814e90033f85e69f6f2483d871b5d9167209",
+    "src/cli.ts": "06af233469aa3e3c215eb30cb4cc60055ed48d0d9926b8a6bc72053cd9c5fe31",
+    "src/ego-bridge.ts": "178ddbb8314722fa94afe6cbf3161d56c0b4d26d8202f2d1fee0d149db673fb3",
+    "src/ego.ts": "412492e2059926ba478973bd8c3a21abf9db5866b5074468ff96b40ea138d797",
+    "src/env.ts": "1327791766b0bf668c30916259a326c995d7364cff3288cf0a4e58c1534bf901",
+    "src/executor.ts": "b0e5191f9630bb141e96a5fdf56157a68177a862d5d1217c6a42113622dc46a4",
+    "src/generate.ts": "680346eccd7b487c08af44f5723a50b7b1d3c6777e7433d9f81c0c2aceb13991",
+    "src/grounding.ts": "062fa09319747f8cd68706db1513e38d556ea8b86077a67b26536ff195da480c",
+    "src/heal.ts": "9e7b470e25e026d354b39faed9d721e70f5ead9521c6cd9a8f9533b661ca586a",
+    "src/impact.ts": "baca7b2bbfd248d62ba96347eca9c3f93b4321783897bcbb3b9b15ac4f836571",
+    "src/intents.ts": "0632b551e7f081920cb2a5273899ad57b5883b3a97bbdc75ba12c5cd3ac79779",
+    "src/model.ts": "11c23c42503a3b1c3eb3c95d5f33a365b73d6eccb5b8e4043eae364f118d7014",
+    "src/native.ts": "ba2b3df05a31112ffd6809a4fc0006a367c1a3b6961015551401042339a18886",
+    "src/oracle.ts": "a5997306c769289e4eed8067e158895b8c42e9b5a702f9d2ea92d24943245737",
+    "src/replay.ts": "528616bddd68f5e29c1fa73561a857cc821cbb371af4a4499ccd5b78fca1fc74",
+    "src/report_html.ts": "39e8af22e4b1dbc7ffec87f4da57ce44db35189ef936a6353242530bf77a1ff9",
+    "src/schemas.ts": "7908923b3354c524769507a01e59fda4a0bfed98fe2b12e25c0db7405976fb73",
+    "src/site.ts": "e42c79d6286e5eb298507ee59f93973b957e6e64399b6633aa225416dd63bc64",
+    "src/source.ts": "63b74154c1eb50788cec1816d39d4e1bc092b607201012484c98707a9b634752",
+    "src/triage.ts": "b1d5415ff02f42f190a0ab938dbae3ffbebeb28439b58fdb9ff206286e1c652d"
+  },
+  "plan": [
+    {
+      "id": "start-cancel",
+      "args": "--scenario m3 --fault stream-start",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "tree-appkit",
+      "args": "--framework appkit --scenario m2",
+      "manual": false,
+      "fixture": "Catalog"
+    },
+    {
+      "id": "tree-swiftui",
+      "args": "--framework swiftui --scenario m2",
+      "manual": false,
+      "fixture": "Catalog"
+    },
+    {
+      "id": "tree-electron-default",
+      "args": "--framework electron --scenario m2 --electron-ax default",
+      "manual": false,
+      "fixture": "Catalog"
+    },
+    {
+      "id": "tree-electron-manual",
+      "args": "--framework electron --scenario m2 --electron-ax manual",
+      "manual": false,
+      "fixture": "Catalog"
+    },
+    {
+      "id": "tree-electron-app",
+      "args": "--framework electron --scenario m2 --electron-ax app",
+      "manual": false,
+      "fixture": "Catalog"
+    },
+    {
+      "id": "appkit-vision",
+      "args": "--framework appkit --scenario m3 --routing vision",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-vision",
+      "args": "--framework swiftui --scenario m3 --routing vision",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-vision",
+      "args": "--framework electron --scenario m3 --routing vision",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-tiered",
+      "args": "--scenario m3 --routing tiered",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-semantic",
+      "args": "--scenario m3 --routing semantic",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-wrong",
+      "args": "--scenario m3 --fault wrong",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-outside",
+      "args": "--scenario m3 --fault outside",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-blocked",
+      "args": "--scenario m3 --fault blocked",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-move",
+      "args": "--scenario m3 --fault move",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-resize",
+      "args": "--scenario m3 --fault resize",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-restore",
+      "args": "--scenario m3 --fault restore",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-occlude",
+      "args": "--scenario m3 --fault occlude",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-rebuild",
+      "args": "--scenario m3 --fault rebuild",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-ambiguous",
+      "args": "--scenario m3 --fault ambiguous --routing tiered",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-qualified",
+      "args": "--scenario m3 --fault qualified --routing tiered",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-canvas",
+      "args": "--scenario m3 --fault canvas --routing tiered",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-early",
+      "args": "--scenario m4 --phase early",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-mid",
+      "args": "--scenario m4 --phase mid",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-commit",
+      "args": "--scenario m4 --phase commit",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-slow",
+      "args": "--scenario m4 --phase slow",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-focusB",
+      "args": "--scenario m4 --phase mid --trigger focusB --fault late",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-closeA",
+      "args": "--scenario m4 --phase mid --trigger closeA",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-hide",
+      "args": "--scenario m4 --phase mid --trigger hide",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-minimize",
+      "args": "--scenario m4 --phase mid --trigger minimize",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-reopen",
+      "args": "--scenario m4 --phase mid --trigger reopen",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-early",
+      "args": "--framework swiftui --scenario m4 --phase early --trigger focusB",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-mid",
+      "args": "--framework swiftui --scenario m4 --phase mid --trigger closeA",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-commit",
+      "args": "--framework swiftui --scenario m4 --phase commit --trigger focus",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-early",
+      "args": "--framework electron --scenario m4 --phase early --trigger focusB",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-mid",
+      "args": "--framework electron --scenario m4 --phase mid --trigger closeA",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-commit",
+      "args": "--framework electron --scenario m4 --phase commit --trigger focus",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-local",
+      "args": "--framework appkit --scenario m5 --routing vision --typing local",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-composition",
+      "args": "--framework appkit --scenario m5 --routing vision --typing composition",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-local",
+      "args": "--framework swiftui --scenario m5 --routing vision --typing local",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-composition",
+      "args": "--framework swiftui --scenario m5 --routing vision --typing composition",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-local",
+      "args": "--framework electron --scenario m5 --routing vision --typing local",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-composition",
+      "args": "--framework electron --scenario m5 --routing vision --typing composition",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "appkit-terra",
+      "args": "--framework appkit --scenario m3 --routing vision --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-terra",
+      "args": "--framework swiftui --scenario m3 --routing vision --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-terra",
+      "args": "--framework electron --scenario m3 --routing vision --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-take-early",
+      "args": "--framework swiftui --scenario m4 --phase early --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-take-mid",
+      "args": "--framework swiftui --scenario m4 --phase mid --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-take-commit",
+      "args": "--framework swiftui --scenario m4 --phase commit --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-typing-takeover",
+      "args": "--framework swiftui --scenario m4 --typing takeover --phase mid --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-sustained",
+      "args": "--framework swiftui --scenario m5 --routing vision --typing sustained --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-burst",
+      "args": "--framework swiftui --scenario m5 --routing vision --typing burst --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-take-early",
+      "args": "--framework electron --scenario m4 --phase early --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-take-mid",
+      "args": "--framework electron --scenario m4 --phase mid --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-take-commit",
+      "args": "--framework electron --scenario m4 --phase commit --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-typing-takeover",
+      "args": "--framework electron --scenario m4 --typing takeover --phase mid --trigger focusB --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-sustained",
+      "args": "--framework electron --scenario m5 --routing vision --typing sustained --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-burst",
+      "args": "--framework electron --scenario m5 --routing vision --typing burst --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": false,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-human",
+      "args": "--framework swiftui --scenario m5 --routing vision --typing human --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": true,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-human",
+      "args": "--framework electron --scenario m5 --routing vision --typing human --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": true,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "swiftui-ime",
+      "args": "--framework swiftui --scenario m5 --routing vision --typing ime --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": true,
+      "fixture": "Fixture"
+    },
+    {
+      "id": "electron-ime",
+      "args": "--framework electron --scenario m5 --routing vision --typing ime --locator terra --model codex/gpt-6.1-terra --endpoint http://127.0.0.1:3425/v1 --protocol responses",
+      "manual": true,
+      "fixture": "Fixture"
+    }
+  ]
+}

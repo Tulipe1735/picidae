@@ -1,12 +1,12 @@
 // 按独立终端运行目录归档，仅纳入合成试次，不改写原始报告。
-import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs'
-import { resolve, join } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { archiveTrial, verifyPass } from './analyze.mjs'
-import { classifyInterference, summarizeInterference } from './interference.mjs'
-import { cases } from './stream-trials.mjs'
-import { parseOptions } from './options.mjs'
+import { classifyInterference, summarizeClassifications } from './interference.mjs'
 import { terraOptions } from './matrix.mjs'
+import { parseOptions } from './options.mjs'
+import { cases } from './stream-trials.mjs'
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const archive = fileURLToPath(new URL('../../../results/cu/macos-stream/', import.meta.url))
@@ -38,7 +38,7 @@ function collect(dirs, dest) {
         throw Error('Terminal evidence mismatch ' + id)
       const r = archiveTrial(raw, id)
       plan.push({ id, group: r.locator ?? 'semantic', worker: r.version.workerSha256 })
-      if (confirmed[n]) warnings[id] = confirmed[n]
+      if (Object.hasOwn(confirmed, n)) warnings[id] = confirmed[n]
       rows.push(r)
     }
     if (Object.keys(confirmed).some(n => !names.includes(n))) throw Error('Unknown annotation')
@@ -78,7 +78,7 @@ export function streamEvidence(r, entry, warnings = []) {
   const reject = () => {
     throw Error('Inconsistent stream evidence ' + r.id)
   }
-  if (!Object.hasOwn(cases, name)) reject()
+  if (!Object.hasOwn(cases, name) || typeof r.passed !== 'boolean' || r.id !== entry.id) reject()
   const args = cases[name] + (/^(swiftui|electron)/.test(name) ? ' ' + terraOptions : '')
   const opts = parseOptions(args.split(' '))
   if (
@@ -137,11 +137,14 @@ export function streamEvidence(r, entry, warnings = []) {
     )
   )
     reject()
-  const evidence = classifyInterference({ ...r, recordingWarnings: warnings })
+  // 先用原始证据复核在线通过。即使有人工补录，错窗、缺少回执或伪造的通过仍须拒绝归档。
+  const online = classifyInterference(r)
   if (r.passed) {
     if (
       !r.auditComplete ||
-      !evidence.strictPassed ||
+      !online.strictPassed ||
+      r.interference?.strictPassed === false ||
+      r.metrics?.passed !== true ||
       r.workerExit?.code !== 0 ||
       r.workerExit.signal ||
       (r.scenario === 'm5' &&
@@ -157,6 +160,10 @@ export function streamEvidence(r, entry, warnings = []) {
       reject()
     verifyPass(r)
   }
+  // 补录是独立证据，不能替换在线标记或提升判定。非数组标记保留为未知。
+  const original = r.recordingWarnings === undefined ? [] : r.recordingWarnings
+  const merged = Array.isArray(original) && Array.isArray(warnings) ? [...original, ...warnings] : null
+  const evidence = classifyInterference({ ...r, recordingWarnings: merged })
   return {
     id: r.id,
     group: entry.group,
@@ -169,9 +176,30 @@ export function streamEvidence(r, entry, warnings = []) {
       'n',
     ),
     observed: r.trace.reduce((n, t) => n + (t.observed ?? 0), 0),
+    onlinePassed: r.passed,
+    strictPassed: evidence.strictPassed,
     evidence,
     r,
   }
+}
+
+function verdictFor({ r, onlinePassed, strictPassed, evidence }) {
+  const c = evidence.counts
+  const labels = []
+  if (c.initialAuthorizations) labels.push('首次授权')
+  if (c.frequentWarnings) labels.push('录屏预警')
+  if (c.confirmedWarnings > c.initialAuthorizations + c.frequentWarnings) labels.push('录屏提示类别未指定')
+  if (evidence.recordingWarning === 'unknown') labels.push('确认冲突或证据不足')
+  if (onlinePassed && !strictPassed) labels.unshift('在线通过，复核未通过')
+  else if (!labels.length && c.notificationCenterActivations) labels.push('通知待核实')
+  else if (strictPassed) labels.push(r.scenario === 'm4' ? '通过，中止' : '通过')
+  else if (!labels.length || !c.notificationCenterActivations) {
+    labels.unshift(
+      r.metrics?.failures?.includes('No foreground text change during AXPress') ? '覆盖不足' : (r.error ?? '失败'),
+    )
+  }
+  if (evidence.outsideWarnings) labels.push('忽略区间外标记 ' + evidence.outsideWarnings + ' 条')
+  return labels.join('，')
 }
 
 export function renderStream(rows, plan, warnings) {
@@ -180,6 +208,7 @@ export function renderStream(rows, plan, warnings) {
     !rows.length ||
     rows.length !== byId.size ||
     plan.length !== rows.length ||
+    plan.some(t => !byId.has(t.id)) ||
     new Set(plan.map(t => t.id)).size !== plan.length ||
     Object.keys(warnings).some(id => !byId.has(id))
   )
@@ -194,11 +223,13 @@ export function renderStream(rows, plan, warnings) {
   for (const group of groups) {
     const part = all.filter(row => row.group === group)
     if (!part.length) continue
-    const s = summarizeInterference(part.map(({ r }) => ({ ...r, recordingWarnings: warnings[r.id] ?? [] })))
+    const s = summarizeClassifications(part.map(e => e.evidence))
+    const online = part.filter(e => e.onlinePassed).length
     lines.push(
       '## ' + { terra: '真实 Terra', mock: '模拟定位', semantic: '纯 AX' }[group],
       '',
-      '严格通过 ' +
+      (online === s.strictPasses ? '' : '在线通过 ' + online + '/' + s.trials + '，') +
+        '严格通过 ' +
         s.strictPasses +
         '/' +
         s.trials +
@@ -207,12 +238,13 @@ export function renderStream(rows, plan, warnings) {
         ' 条流，定位 ' +
         sum(part, 'calls') +
         ' 次。系统通知激活 ' +
-        s.counts.notificationCenterActivations +
+        (s.counts.notificationCenterActivations ?? '未知') +
         ' 次，人工确认首次授权 ' +
-        s.counts.initialAuthorizations +
+        (s.counts.initialAuthorizations ?? '未知') +
         ' 次，频繁录屏提醒 ' +
-        s.counts.frequentWarnings +
-        ' 次。',
+        (s.counts.frequentWarnings ?? '未知') +
+        ' 次。' +
+        (s.warningStates.unknown ? '录屏提示证据未知 ' + s.warningStates.unknown + ' 轮。' : ''),
       '',
       '| 轮次 | 流 | 带图回调 | 字节重复 | 向 Rust 拷贝 | 定位 | 派发 | 接管后 | 非预期失焦 | 输入 | 按压内编辑 | 严格结果 |',
       '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|',
@@ -222,19 +254,6 @@ export function renderStream(rows, plan, warnings) {
         r,
         evidence: { counts: c },
       } = e
-      const verdict = c.initialAuthorizations
-        ? '首次授权'
-        : c.frequentWarnings
-          ? '录屏预警'
-          : c.notificationCenterActivations
-            ? '通知待核实'
-            : r.passed
-              ? r.scenario === 'm4'
-                ? '通过，中止'
-                : '通过'
-              : r.metrics?.failures?.includes('No foreground text change during AXPress')
-                ? '覆盖不足'
-                : (r.error ?? '失败')
       lines.push(
         '| ' +
           [
@@ -249,7 +268,7 @@ export function renderStream(rows, plan, warnings) {
             c.keyLosses == null ? null : Math.max(0, c.keyLosses - c.expectedTakeovers),
             r.scenario === 'm5' ? r.final?.typist.chars : null,
             r.metrics?.inputChangesDuringCall?.click,
-            verdict,
+            verdictFor(e),
           ]
             .map(n => n ?? '—')
             .join(' | ') +

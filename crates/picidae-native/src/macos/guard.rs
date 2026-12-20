@@ -47,12 +47,14 @@ pub(super) fn capture(f: impl FnOnce() -> i32) -> i32 {
 }
 
 // 终态已写出且业务取消已锁存。只等已进入桥的只读采图，不等待 AX 调用或发起下一帧。
-pub(crate) fn finish_capture() {
-    let _ = super::vision::close_stream(true);
+pub(crate) fn finish_capture() -> bool {
+    let closed = super::vision::close_stream(true);
     let deadline = std::time::Instant::now() + Duration::from_millis(250);
     while CAPTURING.load(Ordering::SeqCst) && std::time::Instant::now() < deadline {
         thread::sleep(Duration::from_millis(2));
     }
+    // 中止回执之后仍须核实资源收尾，超时不能记录为正常退出。
+    closed && !CAPTURING.load(Ordering::SeqCst)
 }
 
 static CANCELLED: AtomicBool = AtomicBool::new(false);

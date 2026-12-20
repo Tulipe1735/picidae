@@ -121,7 +121,9 @@ fn interrupt(reason: &str) -> ! {
     });
     // 先通知上层取消推理，再允许已有的单窗采集完成清理。
     #[cfg(target_os = "macos")]
-    macos::finish_capture();
+    if !macos::finish_capture() {
+        process::exit(2)
+    }
     process::exit(0)
 }
 
@@ -184,7 +186,12 @@ fn run() -> Result<()> {
             let input = worker::commands();
             worker::Worker::new(desktop, change_gate::ChangeGate::new(mad, roi)).run(input)?;
             #[cfg(target_os = "macos")]
-            macos::finish_capture();
+            if !macos::finish_capture() {
+                let _ = emit(&Response::Error {
+                    error: "SCStream shutdown incomplete".into(),
+                });
+                process::exit(2)
+            }
         }
         _ => bail!("Expected worker, overlay, capabilities or --version"),
     }
@@ -205,7 +212,9 @@ fn main() {
         }
         let _ = emit(&Response::Error { error });
         #[cfg(target_os = "macos")]
-        macos::finish_capture();
+        if !macos::finish_capture() {
+            process::exit(2)
+        }
         process::exit(1)
     }
 }

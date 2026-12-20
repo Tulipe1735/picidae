@@ -1,5 +1,34 @@
 import { setTimeout as delay } from 'node:timers/promises'
 
+const sample = 'abcdefgh12345678ijklmnop23456789qrstuvwx34567890'
+
+// 接管前的前缀和固定负载使用同一序列。计数不依赖已收到的字符。
+export function matchesGeneratedPrefix(expected, issued) {
+  return (
+    typeof expected === 'string' &&
+    Number.isSafeInteger(issued) &&
+    issued > 0 &&
+    expected.length === issued &&
+    expected === sample.repeat(Math.ceil(issued / sample.length)).slice(0, issued)
+  )
+}
+
+export function manualProgress(row) {
+  if (
+    !row.started ||
+    !row.typingReadyAt ||
+    !row.active ||
+    !row.firstResponder ||
+    row.keyWindow !== 'Picidae Typist' ||
+    row.front !== 'typist'
+  )
+    throw Error('Manual input lost focus or not ready')
+  if (row.transferAttempts !== 0 || row.generatedKeyDowns !== 0)
+    throw Error('Unexpected transfer or generated input during manual trial')
+  // 组字时 string 可能已有待选文字，只看正式的编辑通知。
+  return row.composing ? 0 : (row.changes.at(-1)?.length ?? 0)
+}
+
 export async function typeDuringActions({
   human,
   stress,
@@ -23,6 +52,7 @@ export async function typeDuringActions({
   const input = (async () => {
     if (human) return
     for (let i = 0; i < expected.length && !stopTyping; ) {
+      session?.signal?.throwIfAborted()
       // 独立负载组只改变 Typist 频率，不暂停模型、提交或 AXPress。
       const fast = stress || (burst && accelerate())
       const batch = fast ? 8 : 1
@@ -47,10 +77,7 @@ export async function typeDuringActions({
       async () => {
         if (typingError) throw typingError
         if (!human) return count
-        const row = await typist.status()
-        if (row.changes.length) check(row.active && row.firstResponder, 'Manual input lost focus')
-        // 只使用已落盘到观察时间线的编辑事件，不能用输入法组合中的字符串提前触发。
-        return row.composing ? 0 : (row.changes.at(-1)?.length ?? 0)
+        return manualProgress(await typist.status())
       },
       n => n >= length,
       'Typing timed out',

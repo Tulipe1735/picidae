@@ -98,9 +98,10 @@ node evals/cu/macos/analyze.mjs
 node evals/cu/macos/failure-audit.mjs
 node evals/cu/macos/focus-review.mjs --check
 node evals/cu/macos/stream-report.mjs --check
+node evals/cu/macos-release-report.mjs --check
 ```
 
-[单窗流与录屏预警实测](results/cu/macos-stream.md) · [失焦排查与真实模型复测](results/cu/macos-focus.md) · [23 条失败逐条审计](results/cu/macos-failure-audit.md) · [本轮 M1–M5 报告](results/cu/macos-p0.md) · [逐项统计](results/cu/macos-p0/metrics.md) · [模拟与真实 Terra 复现](evals/cu/macos/methods.md)
+[单窗流与录屏预警实测](results/cu/macos-stream.md) · [P0 冻结构建与交付核验](results/cu/macos-release.md) · [失焦排查与真实模型复测](results/cu/macos-focus.md) · [23 条失败逐条审计](results/cu/macos-failure-audit.md) · [本轮 M1–M5 报告](results/cu/macos-p0.md) · [逐项统计](results/cu/macos-p0/metrics.md) · [模拟与真实 Terra 复现](evals/cu/macos/methods.md)
 
 [适配指南与真人输入步骤](docs/macos-adapter.md) · [AppKit 首轮报告](results/cu/macos.md) · [SwiftUI 和 Electron 的 M4/M5 实测](results/cu/macos-frameworks.md)
 

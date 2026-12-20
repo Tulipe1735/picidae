@@ -47,6 +47,33 @@ pub(super) struct Visual {
     started: Cell<Option<Instant>>,
 }
 
+impl Visual {
+    // 即使首帧尺寸已过期，也不能在重试时重新按标题选择窗口。
+    fn bind_id(&self, id: u32, status: i32) -> Result<()> {
+        if id == 0 {
+            ensure!(
+                status != 0 && status != 8 && self.id.get().is_none(),
+                "Missing SCStream window id"
+            );
+        } else {
+            ensure!(
+                self.id.get().is_none_or(|old| old == id),
+                "SCStream window changed"
+            );
+            self.id.set(Some(id));
+        }
+        Ok(())
+    }
+}
+
+// 任何身份或尺寸异常都要释放 Swift 桥分配的像素。
+struct Pixels(*mut u8);
+impl Drop for Pixels {
+    fn drop(&mut self) {
+        unsafe { libc::free(self.0.cast()) };
+    }
+}
+
 enum Sample {
     Idle,
     Geometry,
@@ -142,6 +169,8 @@ impl Window {
                 i32::from(poll),
             )
         });
+        let data = Pixels(data);
+        self.visual.bind_id(id, status)?;
         match status {
             0 => {}
             1 => bail!("ScreenCaptureKit needs macOS 14.2 and screen recording permission"),
@@ -158,9 +187,13 @@ impl Window {
             _ => bail!("Invalid SCStream frame or stream error ({status})"),
         }
         // Swift 桥返回紧密排列的 BGRA，转为 worker 的 RGB 后立即释放。
-        ensure!(!data.is_null(), "Missing capture buffer");
+        ensure!(!data.0.is_null(), "Missing capture buffer");
         let [w, h, skipped] = size;
-        let bgra = unsafe { std::slice::from_raw_parts(data, (w * h * 4) as usize) };
+        ensure!(
+            (1..=16384).contains(&w) && (1..=16384).contains(&h) && w * h <= 16_777_216,
+            "Invalid capture dimensions"
+        );
+        let bgra = unsafe { std::slice::from_raw_parts(data.0, (w * h * 4) as usize) };
         let mut image = RgbImage::new(w, h);
         for (rgb, src) in image
             .as_mut()
@@ -171,9 +204,8 @@ impl Window {
         {
             *rgb = [src[2], src[1], src[0]];
         }
-        unsafe { libc::free(data.cast()) };
+        drop(data);
         self.verify()?;
-        self.visual.id.set(Some(id));
         if self.window.rect()? != rect || epoch != guard::geometry_epoch() {
             return Ok(Sample::Geometry);
         }
@@ -301,6 +333,17 @@ impl Window {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn retain_first_identity_even_when_geometry_requires_retry() {
+        let v = Visual::default();
+        assert!(v.bind_id(0, 0).is_err());
+        v.bind_id(37, 4).unwrap();
+        assert_eq!(v.id.get(), Some(37));
+        assert!(v.bind_id(99, 0).is_err());
+        assert!(v.bind_id(0, 4).is_err());
+        assert!(v.bind_id(37, 0).is_ok());
+    }
+
     #[test]
     fn retina_negative_origin_and_half_open_edges() {
         for scale in [1, 2] {
