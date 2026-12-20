@@ -57,7 +57,7 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 |---|---|---|
 | Linux X11 | AT-SPI2 | XComposite 单窗截图，匹配控件或按窗口定向派发 X11 事件 |
 | Windows | UI Automation | PrintWindow 单窗截图，匹配控件或向目标 HWND 发送消息 |
-| [macOS](docs/macos-adapter.md) | AXUIElement，已验证 AppKit 文本框与按钮 | 暂未支持，无法安全定位时阻断 |
+| [macOS](docs/macos-adapter.md) | AXUIElement，已在 AppKit、SwiftUI 和 Electron 双窗口应用验证填写与点击 | 暂未支持，无法安全定位时阻断 |
 
 Tier 1 命中时无需截图和模型调用。Linux X11 和 Windows 在需要视觉消歧时可使用 [Terra](src/grounding.ts)，并在提交前校验窗口和目标是否仍然有效。
 
@@ -76,9 +76,9 @@ Tier 1 命中时无需截图和模型调用。Linux X11 和 Windows 在需要视
 
 自绘窗口两次成功运行的四个动作均有稳定视觉反馈，派发前后指针坐标相同。轨道 B 依赖目标应用接受核心 X11 合成事件。本机 GTK 3 DrawingArea 默认忽略合成按下事件，在目标进程设置 `GDK_CORE_DEVICE_EVENTS=1` 后收到。[实验入口](evals/cu/native.sh)和[实测报告、兼容性探针与复现命令](results/cu/native.md)提供逐步记录。
 
-### macOS AppKit 双窗口实验
+### macOS 双窗口实验
 
-[macOS 后端](crates/picidae-native/src/macos/mod.rs)通过 AX 向后台文档 A 填写 Title、按下 Preview，并检查同进程文档 B 和前台编辑器是否受到干扰。目标进程激活或目标窗口关闭时，执行器中止当前会话。
+[macOS 后端](crates/picidae-native/src/macos/mod.rs)通过 AX 向后台文档 A 填写 Title、按下 Preview，并检查同进程文档 B 和前台编辑器是否受到干扰。目标进程激活或目标窗口关闭时，执行器中止当前会话。用 `--framework appkit|swiftui|electron` 选择测试应用。SwiftUI 实验允许应用内聚焦，可能改变文档 B 的编辑焦点。Electron 通过原生 AX 操作，渲染进程独立回报事件。
 
 完成依赖安装和原生构建后运行以下命令。两条实验命令会短暂激活自有测试窗口，结束后自动关闭。检查 `doctor` 输出中的 `checks.nativeRust.ok` 和 `capabilities.accessibility`。
 
@@ -88,7 +88,7 @@ node evals/cu/macos.mjs --scenario m4 --trigger focus
 node evals/cu/macos.mjs --scenario m5 --typing local
 ```
 
-[适配指南与真人输入步骤](docs/macos-adapter.md) · [M4/M5 实测报告](results/cu/macos.md) · [脱敏数据](results/cu/macos-appkit.json)
+[适配指南与真人输入步骤](docs/macos-adapter.md) · [AppKit 首轮报告](results/cu/macos.md) · [SwiftUI 和 Electron 的 M4/M5 实测](results/cu/macos-frameworks.md)
 
 ### Windows 11 与独立虚拟光标
 

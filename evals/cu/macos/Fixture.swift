@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 
 private typealias Record = [String: Any]
 
@@ -18,7 +19,15 @@ private func makeWindow(_ title: String, right: Bool = false, lower: Bool = fals
 }
 
 @MainActor
-private final class Document: NSObject, NSTextFieldDelegate {
+private protocol TargetDocument: AnyObject {
+    var window: NSWindow { get }
+    func focusField()
+    func close()
+    func state() -> Record
+}
+
+@MainActor
+private final class Document: NSObject, NSTextFieldDelegate, TargetDocument {
     let window: NSWindow
     let field = NSTextField(string: "")
     private let result = NSTextField(labelWithString: "Waiting")
@@ -48,6 +57,8 @@ private final class Document: NSObject, NSTextFieldDelegate {
         for view in [label, field, button, result] { content.addSubview(view) }
         window.initialFirstResponder = field
     }
+
+    func focusField() { window.makeFirstResponder(field) }
 
     // AX 写值不一定产生编辑通知，读状态和预览时也核对实际值。
     private func observeText(_ source: String) -> String {
@@ -87,6 +98,86 @@ private final class Document: NSObject, NSTextFieldDelegate {
     }
 }
 
+// 每个文档独立保存 SwiftUI 绑定值，避免用 AX 回读结果替代实际业务状态。
+@MainActor
+@Observable
+private final class SwiftForm {
+    var text = "" {
+        didSet {
+            guard oldValue != text else { return }
+            changes.append(["kind": "text", "source": "binding", "atNs": uptime(), "length": text.count])
+        }
+    }
+    var status = "Waiting"
+    var focusRequest = 0
+    @ObservationIgnored private(set) var previews = 0
+    @ObservationIgnored private(set) var changes: [Record] = []
+
+    func preview() {
+        previews += 1
+        changes.append(["kind": "preview", "atNs": uptime(), "length": text.count])
+        status = "Ready " + text
+    }
+}
+
+private struct SwiftFormView: View {
+    @Bindable var form: SwiftForm
+    @FocusState private var editing: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            TextField("Title", text: $form.text)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityLabel("Title")
+                .accessibilityIdentifier("Title")
+                .focused($editing)
+                .onChange(of: form.focusRequest, initial: true) {
+                    if form.focusRequest > 0 { editing = true }
+                }
+            HStack(spacing: 18) {
+                Button("Preview", action: form.preview)
+                    .accessibilityIdentifier("Preview")
+                Text(form.status)
+                    .accessibilityIdentifier("Status")
+                    .accessibilityValue(Text(form.status))
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+}
+
+@MainActor
+private final class SwiftDocument: TargetDocument {
+    let window: NSWindow
+    private let form = SwiftForm()
+    private let originalNumber: Int
+    private var closedAt: String?
+
+    init(_ name: String) {
+        window = makeWindow("Picidae " + name, lower: name == "B")
+        originalNumber = window.windowNumber
+        window.contentView = NSHostingView(rootView: SwiftFormView(form: form))
+    }
+
+    func focusField() { form.focusRequest += 1 }
+
+    func close() {
+        closedAt = uptime()
+        window.close()
+    }
+
+    func state() -> Record {
+        // 标题是此窗口唯一的可编辑控件。以真实编辑器为准，不能把聚焦请求当作成功。
+        let editor = window.firstResponder as? NSTextView
+        let focused = editor?.window === window && editor?.isEditable == true
+        return ["title": window.title, "windowId": originalNumber, "text": form.text,
+                "closedAt": closedAt as Any? ?? NSNull(), "visible": window.isVisible,
+                "firstResponder": focused, "previews": form.previews, "status": form.status,
+                "changes": form.changes]
+    }
+}
+
 // 仅观察焦点，输入和文本编辑仍走 NSTextView 的标准响应链。
 @MainActor
 private final class Editor: NSTextView {
@@ -114,7 +205,7 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
     let role: String
     private let phrase: String?
     private let pid = ProcessInfo.processInfo.processIdentifier
-    private var documents: [String: Document] = [:]
+    private var documents: [String: any TargetDocument] = [:]
     private var typist: NSWindow?
     private var editor: Editor?
     private var started = false
@@ -129,9 +220,9 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if role == "target" {
+        if role == "target" || role == "swiftui" {
             for name in ["A", "B"] {
-                let doc = Document(name)
+                let doc: any TargetDocument = role == "swiftui" ? SwiftDocument(name) : Document(name)
                 documents[name] = doc
                 doc.window.delegate = self
                 doc.window.orderFront(nil)
@@ -192,17 +283,13 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
     }
 
     private func focus(document: String) {
-        let window: NSWindow
-        let responder: NSView
         if let doc = documents[document] {
-            window = doc.window
-            responder = doc.field
+            doc.window.makeKeyAndOrderFront(nil)
+            doc.focusField()
         } else if let typist, let editor {
-            window = typist
-            responder = editor
+            typist.makeKeyAndOrderFront(nil)
+            typist.makeFirstResponder(editor)
         } else { return }
-        window.makeKeyAndOrderFront(nil)
-        window.makeFirstResponder(responder)
         // 先指定正确的 key window，避免重新激活进程时临时回到文档 B。
         NSApp.activate(ignoringOtherApps: true)
     }
@@ -255,10 +342,20 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
         switch command {
         case "status": break
         case "focus": focus(document: "A")
-        case "focusB" where role == "target": focus(document: "B")
-        case "closeA" where role == "target": documents["A"]?.close()
+        case "focusB" where documents["B"] != nil: focus(document: "B")
+        case "closeA" where documents["A"] != nil: documents["A"]?.close()
         case "type":
             if let error = type(request["text"] as? String ?? "") { return reply(["error": error]) }
+        case "typeBurst":
+            // 高频组逐键经过正常编辑器，批量确认，避免把不断增长的历史记录重复传输。
+            guard let editor, let text = request["text"] as? String, (1...8).contains(text.utf8.count) else {
+                return reply(["error": "Invalid burst"])
+            }
+            for char in text {
+                if let error = type(String(char)) { return reply(["error": error]) }
+            }
+            return write(["role": role, "pid": pid, "composing": editor.hasMarkedText(),
+                          "length": changes.last?["length"] as? Int ?? 0])
         case "close":
             reply()
             NSApp.terminate(nil)
@@ -288,6 +385,10 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
         row["focusLosses"] = focusLosses
         row["focusEvents"] = focusEvents
         row["atNs"] = uptime()
+        write(row)
+    }
+
+    private func write(_ row: Record) {
         do {
             var data = try JSONSerialization.data(withJSONObject: row)
             data.append(0x0a)
@@ -297,11 +398,30 @@ private final class Fixture: NSObject, NSApplicationDelegate, NSWindowDelegate, 
 }
 
 let arguments = CommandLine.arguments
+// 不同 libuv 版本可能选择包含休眠时长的时钟。为测试程序提供成对的 Darwin 时钟采样。
+if arguments == [arguments[0], "--clock"] {
+    let begin = DispatchTime.now().uptimeNanoseconds
+    let raw = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)
+    let end = DispatchTime.now().uptimeNanoseconds
+    print("\(begin) \(raw) \(end)")
+    exit(0)
+}
+// 只在测试进程启动前等候，避免抢走正在使用的键盘。试验期间持续输入不受此限制。
+if arguments == [arguments[0], "--wait-for-idle"] {
+    for _ in 0..<120 {
+        if CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown) > 1.5 {
+            exit(0)
+        }
+        Thread.sleep(forTimeInterval: 0.25)
+    }
+    FileHandle.standardError.write(Data("Test windows not opened: keyboard is busy\n".utf8))
+    exit(1)
+}
 guard arguments.count == 3 || arguments.count == 5,
-      arguments[1] == "--role", ["target", "typist"].contains(arguments[2]),
+      arguments[1] == "--role", ["target", "swiftui", "typist"].contains(arguments[2]),
       arguments.count == 3 || (arguments[2] == "typist" && arguments[3] == "--phrase" && !arguments[4].isEmpty)
 else {
-    FileHandle.standardError.write(Data("Usage: Fixture --role target|typist [--phrase TEXT]\n".utf8))
+    FileHandle.standardError.write(Data("Usage: Fixture --role target|swiftui|typist [--phrase TEXT]\n".utf8))
     exit(2)
 }
 let app = NSApplication.shared

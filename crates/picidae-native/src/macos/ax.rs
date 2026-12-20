@@ -138,19 +138,35 @@ impl Element {
         }))
     }
 
-    pub fn writable(&self) -> Result<bool> {
+    pub fn writable(&self, name: &str) -> Result<bool> {
         let mut settable = 0;
         check(
             unsafe {
                 AXUIElementIsAttributeSettable(
                     self.raw(),
-                    CFString::new("AXValue").as_concrete_TypeRef(),
+                    CFString::new(name).as_concrete_TypeRef(),
                     &mut settable,
                 )
             },
             "writable",
         )?;
         Ok(settable != 0)
+    }
+
+    pub fn enable(&self, attribute: &str) -> Result<()> {
+        let name = CFString::new(attribute);
+        let value = CFBoolean::true_value();
+        super::guard::check_cancelled();
+        check(
+            unsafe {
+                AXUIElementSetAttributeValue(
+                    self.raw(),
+                    name.as_concrete_TypeRef(),
+                    value.as_CFTypeRef(),
+                )
+            },
+            attribute,
+        )
     }
 
     // 在最后的焦点核验之前准备好 CF 对象，尽量缩短检查与调用之间的间隔。

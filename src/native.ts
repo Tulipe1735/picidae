@@ -12,7 +12,13 @@ const REPO_ROOT = dirname(SRC_DIR)
 
 export type NativePlatform = 'x11' | 'win32' | 'macos'
 export type NativeRouting = 'tiered' | 'semantic' | 'vision'
+export type NativeAxMode = 'standard' | 'swiftui' | 'electron'
 export type NativeLocateFn = (input: LocateInput) => Promise<NativePoint | LocateResult>
+
+export function parseAxMode(mode: unknown = 'standard'): NativeAxMode {
+  if (mode === 'standard' || mode === 'swiftui' || mode === 'electron') return mode
+  throw Error('Invalid --ax-mode. Expected standard, swiftui or electron')
+}
 
 export function nativePlatform(host: NodeJS.Platform = process.platform): NativePlatform {
   if (host === 'darwin') return 'macos'
@@ -32,6 +38,7 @@ export interface NativeWindowOptions {
   locate?: NativeLocateFn | null
   routing?: NativeRouting | string
   platform?: NativePlatform | string
+  axMode?: NativeAxMode
   overlay?: boolean
   trace?: TraceEntry[]
 }
@@ -98,11 +105,19 @@ export function openNativeWindow({
   locate,
   routing = 'tiered',
   platform = nativePlatform(),
+  axMode = 'standard',
   overlay = false,
   trace = [],
 }: NativeWindowOptions): NativeSession {
   validateRouting(routing, locate)
   if (platform !== 'x11' && platform !== 'win32' && platform !== 'macos') throw Error('Unknown native platform')
+  // 增强模式可能改变应用内焦点或启用辅助功能，必须由调用方显式指定进程。
+  if (parseAxMode(axMode) !== 'standard') {
+    if (platform !== 'macos') throw Error('--ax-mode swiftui/electron requires --platform macos')
+    if (!Number.isSafeInteger(pid) || pid <= 0 || pid > 0x7fffffff) {
+      throw Error('--ax-mode swiftui/electron requires an explicit positive --pid')
+    }
+  }
   let patternStr = ''
   if (titlePattern instanceof RegExp) {
     if (/[^ims]/.test(titlePattern.flags)) throw Error('Unsupported native titlePattern flags')
@@ -138,6 +153,7 @@ export function openNativeWindow({
       patternStr,
       '--process-name',
       processName,
+      ...(axMode === 'standard' ? [] : ['--ax-mode', axMode]),
     ],
     { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
   )

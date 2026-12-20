@@ -1,4 +1,4 @@
-//! AppKit 首版只对后台窗口进行语义操作。未实现的路径不投递全局输入。
+//! 只向已绑定的后台窗口发送 AX 操作，禁止自动切换到全局输入。
 mod ax;
 mod guard;
 use crate::{
@@ -19,6 +19,27 @@ use std::{
     mem::{MaybeUninit, size_of},
     time::{Duration, Instant},
 };
+
+// 两个增强选项都可能改变目标应用的内部状态，必须显式选择并指定 PID。
+#[derive(Clone, Copy, Default, PartialEq, Debug)]
+pub(crate) enum AxMode {
+    #[default]
+    Standard,
+    SwiftUI,
+    Electron,
+}
+
+impl std::str::FromStr for AxMode {
+    type Err = anyhow::Error;
+    fn from_str(s: &str) -> Result<Self> {
+        match s {
+            "standard" => Ok(Self::Standard),
+            "swiftui" => Ok(Self::SwiftUI),
+            "electron" => Ok(Self::Electron),
+            _ => bail!("Invalid macOS AX mode"),
+        }
+    }
+}
 
 pub fn capabilities(mut caps: serde_json::Value) -> serde_json::Value {
     caps["accessibility"] = unsafe { AXIsProcessTrusted() }.into();
@@ -60,6 +81,7 @@ pub struct Window {
     app: Element,
     window: Element,
     uncertain: Cell<bool>,
+    mode: AxMode,
 }
 
 struct Control {
@@ -96,6 +118,10 @@ fn local([x, y, w, h]: Rect, [left, top, width, height]: Rect) -> Option<Rect> {
 
 impl Window {
     pub fn open(selector: Selector) -> Result<Self> {
+        ensure!(
+            selector.ax_mode == AxMode::Standard || selector.pid != 0,
+            "Explicit PID required for AX mode"
+        );
         ensure!(
             unsafe { AXIsProcessTrusted() },
             "Accessibility permission required"
@@ -138,6 +164,7 @@ impl Window {
                         app: app.clone(),
                         window,
                         uncertain: Cell::new(false),
+                        mode: selector.ax_mode,
                         title,
                     })
                 }
@@ -147,6 +174,13 @@ impl Window {
         bound.verify()?;
         guard::watch(bound.pid, bound.title.clone())?;
         bound.verify()?;
+        if bound.mode == AxMode::Electron {
+            guard::record("manual_ax", None)?;
+            bound.app.enable("AXManualAccessibility")?;
+            guard::record("manual_ax_returned", None)?;
+            bound.wait_for_renderer()?;
+            bound.verify()?;
+        }
         Ok(bound)
     }
 
@@ -184,6 +218,44 @@ impl Window {
                 guard::check_cancelled();
                 Ok(())
             }
+        }
+    }
+
+    // Electron 启用 AX 后可能先返回只有标题栏的外壳。等待本窗口的渲染树挂载。
+    fn wait_for_renderer(&self) -> Result<()> {
+        let deadline = Instant::now() + Duration::from_secs(4);
+        loop {
+            self.verify()?;
+            let mut stack = vec![self.window.clone()];
+            let mut remaining = 2000;
+            while let Some(el) = stack.pop() {
+                guard::check_cancelled();
+                ensure!(Instant::now() < deadline, "Electron AX renderer not ready");
+                let children = el.children("AXChildren", remaining)?;
+                if !children.is_empty() && el.string("AXRole")?.as_deref() == Some("AXWebArea") {
+                    return Ok(());
+                }
+                remaining -= children.len();
+                stack.extend(children);
+            }
+            std::thread::sleep(Duration::from_millis(40));
+        }
+    }
+
+    // Chromium 可能先返回 AX 调用，再由渲染进程发布新值。只轮询原对象，绝不重发动作。
+    fn value_reached(&self, el: &Element, expected: &str) -> bool {
+        let deadline = Instant::now() + Duration::from_millis(250);
+        loop {
+            guard::check_cancelled();
+            match el.string("AXValue") {
+                Ok(Some(value)) if value == expected => return true,
+                Err(_) => return false,
+                _ => {}
+            }
+            if Instant::now() >= deadline || self.verify().is_err() {
+                return false;
+            }
+            std::thread::sleep(Duration::from_millis(10));
         }
     }
 
@@ -285,7 +357,7 @@ impl Desktop for Window {
         }
         let el = control.el;
         let text = match op {
-            Op::Fill if el.writable()? => Some(value.context("Missing field value")?),
+            Op::Fill if el.writable("AXValue")? => Some(value.context("Missing field value")?),
             Op::Click
                 if !target.ends_with('…') && !target.ends_with("...") && el.can_press()? =>
             {
@@ -304,6 +376,27 @@ impl Desktop for Window {
         {
             return Ok(Semantic::Unsafe("Inactive or changed AX control"));
         }
+        if self.mode == AxMode::SwiftUI && op == Op::Fill {
+            // 后台 TextField 直接写值可能只改显示文本。仅在明确允许时切换应用内编辑器。
+            if !el.writable("AXFocused")? {
+                return Ok(Semantic::Unsafe("AX field focus unavailable"));
+            }
+            self.verify()?;
+            guard::record("field_focus", Some(op))?;
+            el.enable("AXFocused")?;
+            guard::record("field_focus_returned", Some(op))?;
+            // 焦点变化可触发 SwiftUI 重绘。复核原对象，禁止按同名新控件继续写入。
+            self.verify()?;
+            if el.element("AXWindow")?.as_ref() != Some(&self.window)
+                || el.pid()? != self.pid
+                || label(&el)? != target
+                || el.flag("AXEnabled")? != Some(true)
+                || !el.writable("AXValue")?
+                || local(el.rect()?, self.window.rect()?) != Some(rect)
+            {
+                return Ok(Semantic::Unsafe("AX field changed during focus"));
+            }
+        }
         let send = el.prepare(text);
         self.verify()?;
         guard::record("dispatch", Some(op))?;
@@ -313,9 +406,7 @@ impl Desktop for Window {
         let elapsed = ms(start);
         guard::record("returned", Some(op))?;
         // AX 超时也可能已经生效，绝不能再次补发。
-        if code != kAXErrorSuccess
-            || text.is_some_and(|s| el.string("AXValue").ok().flatten().as_deref() != Some(s))
-        {
+        if code != kAXErrorSuccess || text.is_some_and(|s| !self.value_reached(&el, s)) {
             self.uncertain.set(true);
             return Ok(Semantic::Uncertain(rect, elapsed));
         }

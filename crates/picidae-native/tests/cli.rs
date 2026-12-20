@@ -62,3 +62,26 @@ fn unsupported_platform_and_invalid_selector_fail_before_connecting() {
         (false, json!({"error":"Invalid native window selector"}))
     );
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn enhanced_ax_modes_require_pid_before_accessibility_lookup() {
+    for (mode, expected) in [
+        ("swiftui", "Explicit PID required for AX mode"),
+        ("electron", "Explicit PID required for AX mode"),
+        ("invalid", "Invalid macOS AX mode"),
+    ] {
+        assert_eq!(
+            run(&[
+                "worker",
+                "--platform",
+                "macos",
+                "--title",
+                "Picidae A",
+                "--ax-mode",
+                mode
+            ]),
+            (false, json!({"error":expected}))
+        );
+    }
+}

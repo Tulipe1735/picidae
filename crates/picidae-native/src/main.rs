@@ -55,6 +55,8 @@ struct Selector {
     title: String,
     pattern: Option<Regex>,
     process: String,
+    #[cfg(target_os = "macos")]
+    ax_mode: macos::AxMode,
 }
 
 impl Selector {
@@ -145,6 +147,8 @@ fn run() -> Result<()> {
                     "--title-pattern" if value.is_empty() => selector.pattern = None,
                     "--title-pattern" => selector.pattern = Some(Regex::new(&value)?),
                     "--process-name" => selector.process = value,
+                    #[cfg(target_os = "macos")]
+                    "--ax-mode" => selector.ax_mode = value.parse()?,
                     "--mad-threshold" => mad = value.parse()?,
                     "--roi-threshold" => roi = value.parse()?,
                     _ => bail!("Unknown worker option"),

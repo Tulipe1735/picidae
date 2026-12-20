@@ -28,6 +28,13 @@ The resulting executable is `target/x86_64-pc-windows-gnu/release/picidae-native
 
 On macOS use `worker --platform macos --pid PID --title "Window title"`. The worker needs Accessibility permission. Check `capabilities` for `accessibility`, `semantic` and `vision`. This stage supports only background AX reads, clicks and fills. An ambiguous or disabled control is blocked. A failed mutation may have taken effect, so an uncertain receipt disables further writes. Activating any window in the target process ends the session. Visual commands are unsupported. AX boxes use window-local points, with no screenshot or overlay.
 
+The default `--ax-mode standard` keeps the original AX behavior. Two opt-in modes require a positive `--pid` and a unique background window. Both use the native worker without CDP.
+
+- `--ax-mode swiftui` requests AXFocused on the selected editable field, checks its identity and geometry again, then writes the value. This can move the editor focus between documents in the background process. An AX value alone does not prove SwiftUI received the binding update.
+- `--ax-mode electron` requests AXManualAccessibility in the target process and waits up to four seconds for an AXWebArea with children. This setting may persist in that process. A delayed value update is checked by polling the original element without repeating the write.
+
+In experiment logs, `field_focus` or `manual_ax` and the corresponding `*_returned` events identify preparation. Only `dispatch` and `returned` count as the plan's write and click. See [SwiftUI and Electron results](../../results/cu/macos-frameworks.md).
+
 The [macOS adapter guide](../../docs/macos-adapter.md) covers setup, CLI options and troubleshooting. The [AppKit trials](../../results/cu/macos.md) exercise two same-process documents and a separate foreground editor. The optional `PICIDAE_AX_AUDIT` path is created exclusively for one worker and holds action timing without text. Run tests on a dedicated interactive desktop.
 
 ## Worker protocol

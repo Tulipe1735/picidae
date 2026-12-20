@@ -2,15 +2,38 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+function pressDuration(audit) {
+  const pair = audit.filter(e => e.op === 'click' && ['dispatch', 'returned'].includes(e.event))
+  if (pair.length !== 2 || pair[0].event !== 'dispatch' || pair[1].event !== 'returned') return undefined
+  return Number(BigInt(pair[1].atNs) - BigInt(pair[0].atNs)) / 1e6
+}
+
 function summarize(directory) {
   const r = JSON.parse(readFileSync(join(directory, 'report.json'), 'utf8'))
-  if (r.backend !== 'macos' || !['m4', 'm5'].includes(r.scenario)) throw Error('Expected an AppKit report')
+  if (r.backend !== 'macos' || !['m4', 'm5'].includes(r.scenario)) throw Error('Expected a macOS trial report')
   const m = r.metrics ?? {}
   const changed = r.final?.typist?.changes ?? []
   const target = r.final?.target
   const attempts = r.audit.filter(e => e.event === 'dispatch')
   const lengths = attempts.map(e => changed.filter(t => BigInt(t.atNs) < BigInt(e.atNs)).at(-1)?.length ?? 0)
   return {
+    ...(r.framework && {
+      framework: r.framework,
+      axMode: r.axMode,
+      electronAX: r.electronAX,
+      electron: r.initialB?.electron,
+      rendererAXAtLaunch: r.initialB?.accessibilitySupportEnabled,
+      rendererAX: r.baseline?.target.accessibilitySupportEnabled ?? target?.accessibilitySupportEnabled,
+      clock: r.clock?.source,
+      initialComposition: r.baseline?.typist?.composing,
+      finalComposition: r.final?.typist?.composing,
+      setupFocus: r.setupFocus,
+      pressDurationMs: pressDuration(r.audit),
+      preparation: r.audit.filter(e => ['field_focus', 'manual_ax'].includes(e.event)).map(e => e.event),
+      textSource: target?.A.changes.find(e => e.kind === 'text')?.source,
+      previewTrusted: target?.A.changes.find(e => e.kind === 'preview')?.trusted,
+      siblingEditorChanged: m.siblingEditorChanged,
+    }),
     scenario: r.scenario,
     trigger: r.trigger,
     typing: r.typing,

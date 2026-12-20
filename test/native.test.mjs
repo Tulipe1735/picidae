@@ -1,5 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { runCli } from '../src/cli.ts'
 import { visualLocator } from '../src/grounding.ts'
 import { nativePlatform, openNativeWindow, windowPerformer } from '../src/native.ts'
 import { triageRow } from '../src/triage.ts'
@@ -238,6 +243,66 @@ test('native platform and routing validation precede worker creation', () => {
   for (const platform of ['x11', 'win32', 'macos']) {
     assert.throws(() => openNativeWindow({ platform, routing: 'unknown' }), /routing/)
     assert.throws(() => openNativeWindow({ platform, routing: 'vision' }), /locator/)
+  }
+})
+
+test('enhanced AX modes require an explicit positive macOS pid before spawning', () => {
+  for (const axMode of ['', 'manual', 'SwiftUI', null]) {
+    assert.throws(() => openNativeWindow({ platform: 'macos', pid: 99, axMode }), /Invalid --ax-mode/)
+  }
+  for (const axMode of ['swiftui', 'electron']) {
+    for (const platform of ['x11', 'win32']) {
+      assert.throws(() => openNativeWindow({ platform, pid: 99, axMode }), /--platform macos/)
+    }
+    for (const pid of [undefined, 0, -1, 1.5, NaN, 2 ** 31]) {
+      assert.throws(() => openNativeWindow({ platform: 'macos', title: 'Picidae A', pid, axMode }), /positive --pid/)
+    }
+  }
+})
+
+test('CLI rejects unknown AX mode, invalid pid, web and configured or explicit CDP', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-ax-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const run = (...args) => runCli(['run', '--repo', dir, '--plan', 'evals/cu/plan.json', '--out', dir, '--platform', 'macos', ...args])
+  await assert.rejects(run('--ax-mode', 'invalid'), /Invalid --ax-mode/)
+  await assert.rejects(run('--ax-mode', 'swiftui', '--window', 'Doc'), /positive --pid/)
+  await assert.rejects(run('--ax-mode', 'electron', '--pid', '0'), /positive --pid/)
+  await assert.rejects(run('--ax-mode', 'swiftui', '--pid', '1e2'), /positive --pid/)
+  await assert.rejects(run('--ax-mode', 'electron', '--pid', '99', '--target', 'web'), /native desktop/)
+  await assert.rejects(run('--ax-mode', 'swiftui', '--pid', '99', '--cdp-endpoint', 'invalid'), /cannot be used with CDP/)
+  writeFileSync(join(dir, 'picidae.config.json'), JSON.stringify({ desktop: { cdpEndpoint: 'invalid' } }))
+  await assert.rejects(run('--ax-mode', 'electron', '--pid', '99'), /cannot be used with CDP/)
+})
+
+test('CLI forwards only opted-in AX modes to the native worker', { skip: process.platform === 'win32' }, t => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-ax-args-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const worker = join(dir, 'worker.mjs')
+  writeFileSync(worker, `#!/usr/bin/env node
+import { writeFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
+writeFileSync(process.env.ARGS, JSON.stringify(process.argv.slice(2)))
+let done = false
+for await (const line of createInterface({ input: process.stdin })) {
+  const {command, op} = JSON.parse(line)
+  if (op === 'click') done = true
+  console.log(JSON.stringify(command === 'read'
+    ? {hasA11y:true, fields:{Title:done?'Sample':''}, text:done?'Ready Sample':'Waiting'}
+    : {decision:'dispatched', track:'ax'}))
+}`, { mode: 0o755 })
+  for (const mode of [undefined, 'standard', 'swiftui', 'electron']) {
+    const out = join(dir, mode ?? 'default')
+    const extra = mode ? ['--ax-mode', mode] : []
+    const run = spawnSync(process.execPath, [
+      'src/cli.ts', 'run', '--repo', dir, '--plan', 'evals/cu/plan.json', '--out', out,
+      '--platform', 'macos', '--pid', '99', '--window', 'Picidae A', ...extra,
+    ], { encoding: 'utf8', env: { ...process.env, PICIDAE_NATIVE_BIN: worker, ARGS: out + '.json' }, timeout: 8000 })
+    assert.equal(run.status, 0, run.stderr)
+    const args = JSON.parse(readFileSync(out + '.json', 'utf8'))
+    assert.deepEqual(args, [
+      'worker', '--platform', 'macos', '--pid', '99', '--title', 'Picidae A', '--title-pattern', '', '--process-name', '',
+      ...(mode === 'standard' ? [] : extra),
+    ])
   }
 })
 

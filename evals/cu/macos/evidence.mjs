@@ -5,8 +5,24 @@ const typing = app => app.active && app.keyWindow === 'Picidae Typist' && app.fi
 const empty = doc => doc.text === '' && doc.previews === 0 && doc.status === 'Waiting' && doc.changes?.length === 0
 const sameWindow = (before, after) => before.windowId > 0 && before.windowId === after.windowId
 
+// 保留基线之前的启动事件，但不把它们计入操作期失焦。截断或替换历史不能算零事件。
+function focusDelta(before, after, key, counter) {
+  const old = before[key]
+  const all = after[key]
+  if (!old.every((e, i) => e.atNs === all[i]?.atNs && e.event === all[i]?.event && e.window === all[i]?.window))
+    return null
+  const events = all.slice(old.length)
+  if (!ordered([ns(before.atNs), ...events.map(e => ns(e.atNs)), ns(after.atNs)])) return null
+  if (events.some(e => !['loss', 'gain'].includes(e.event))) return null
+  if (counter && events.filter(e => e.event === 'loss').length !== after[counter] - before[counter]) return null
+  return events
+}
+
 export function assessTrial({
   takeover,
+  framework = 'appkit',
+  axMode = framework === 'appkit' ? 'standard' : undefined,
+  electronAX,
   typing: mode,
   trigger: kind = 'focus',
   baseline,
@@ -33,7 +49,12 @@ export function assessTrial({
       trace,
       baseline.target.focusEvents,
       final.target.focusEvents,
+      baseline.typist.focusEvents,
+      final.typist.focusEvents,
+      baseline.typist.editorFocusEvents,
+      final.typist.editorFocusEvents,
       final.target.A.changes,
+      baseline.typist.changes,
       final.typist.changes,
     ].every(rows => Array.isArray(rows) && rows.every(row => row && typeof row === 'object'))
   ) {
@@ -42,6 +63,29 @@ export function assessTrial({
   const { target: initial, typist: start } = baseline
   const { target, typist } = final
   const { A, B } = target
+  const swift = framework === 'swiftui'
+  const electron = framework === 'electron'
+  const role = framework === 'appkit' ? 'target' : framework
+  check(takeover ? mode === 'none' : ['local', 'stress', 'human'].includes(mode), 'Unknown typing load')
+  check(
+    (framework === 'appkit' || swift || electron) &&
+      initial.role === role &&
+      target.role === role &&
+      start.role === 'typist' &&
+      typist.role === 'typist',
+    'Wrong target framework',
+  )
+  if (electron) {
+    check(
+      ['manual', 'default', 'app'].includes(electronAX) &&
+        axMode === (electronAX === 'manual' ? 'electron' : 'standard') &&
+        initial.requestedAX === (electronAX === 'app') &&
+        target.requestedAX === initial.requestedAX,
+      'Wrong Electron accessibility mode',
+    )
+  } else {
+    check(electronAX === undefined && axMode === (swift ? 'swiftui' : 'standard'), 'Wrong accessibility mode')
+  }
   check(
     initial.pid > 0 &&
       initial.pid === target.pid &&
@@ -55,6 +99,10 @@ export function assessTrial({
     'Wrong process or document identity',
   )
   check(initial.active === false && typing(start) && empty(initial.A) && empty(initial.B), 'Invalid initial state')
+  // 老版本 AppKit 未上报 marked text。新框架必须有明确的已提交状态。
+  const committed = editor => editor.composing === false || (framework === 'appkit' && editor.composing === undefined)
+  check(committed(start) && start.text === '' && start.changes.length === 0, 'Input already present at baseline')
+  check(committed(typist), 'Uncommitted text at end of trial')
   check(empty(B), 'Document B changed')
   check(
     A.text === 'Sample' && A.previews === (takeover ? 0 : 1) && A.status === (takeover ? 'Waiting' : 'Ready Sample'),
@@ -62,10 +110,27 @@ export function assessTrial({
   )
 
   // 即使末尾已切回 Typist，也要保留中途获得焦点的证据。
-  const gains = target.focusEvents.slice(initial.focusEvents.length).filter(e => e.event === 'gain')
-  check(target.focusEvents.length >= initial.focusEvents.length, 'Incomplete window focus history')
+  const targetEvents = focusDelta(initial, target, 'focusEvents')
+  const typistEvents = focusDelta(start, typist, 'focusEvents', 'focusLosses')
+  const editorEvents = focusDelta(start, typist, 'editorFocusEvents', 'editorFocusLosses')
+  check(targetEvents && typistEvents && editorEvents, 'Incomplete or inconsistent focus history')
+  const gains = targetEvents?.filter(e => e.event === 'gain') ?? []
   const focusLosses = typist.focusLosses - start.focusLosses
   const editorFocusLosses = typist.editorFocusLosses - start.editorFocusLosses
+  const [update, preview] = A.changes
+  if (swift || electron) {
+    check(initial.B.firstResponder === true && typeof B.firstResponder === 'boolean', 'Unconfirmed sibling editor')
+    check(
+      update?.kind === 'text' &&
+        update.length === 6 &&
+        (swift ? update.source === 'binding' : ['input', 'change', 'snapshot'].includes(update.source)),
+      'Missing model or renderer update',
+    )
+    check(
+      A.changes.length === (takeover ? 1 : 2) && (takeover || (preview?.kind === 'preview' && preview.length === 6)),
+      'Unexpected preview events',
+    )
+  }
   const ops = takeover ? ['fill'] : ['fill', 'click']
   const sent = trace.filter(e => e.decision === 'dispatched')
   check(
@@ -77,15 +142,39 @@ export function assessTrial({
   // 原生尝试与返回必须逐项配对，不能用 JS 收到的回执推断中止前后是否发过动作。
   const sequence = ops.flatMap(op => ['dispatch ' + op, 'returned ' + op])
   if (takeover) sequence.push('interrupt')
+  // AX 手动启用发生在基线前，字段内部聚焦则必须在填值前发生，均须成对记录。
+  const preparation = swift ? 'field_focus' : electron && electronAX === 'manual' ? 'manual_ax' : null
+  const setup = audit.slice(0, preparation ? 2 : 0)
+  const setupTimes = setup.map(e => ns(e.atNs))
+  audit = audit.slice(setup.length)
   const events = audit.map(e => (e.event === 'interrupt' ? e.event : e.event + ' ' + e.op))
   const stamps = audit.map(e => ns(e.atNs))
-  const timeline = ordered([ns(initial.atNs), ...stamps, ns(target.atNs)])
+  const timeline =
+    ordered([ns(initial.atNs), ...stamps, ns(target.atNs)]) && ordered([ns(start.atNs), ...stamps, ns(typist.atNs)])
+  if (preparation) {
+    check(
+      setup[0]?.event === preparation &&
+        setup[1]?.event === preparation + '_returned' &&
+        setup.every(e => (swift ? e.op === 'fill' : e.op == null)) &&
+        (swift
+          ? ordered([ns(initial.atNs), ...setupTimes, stamps[0]]) && ordered([ns(start.atNs), ...setupTimes])
+          : ordered([...setupTimes, ns(initial.atNs)])),
+      'Missing or out-of-order AX preparation',
+    )
+  }
   check(
     events.length === sequence.length && events.every((e, i) => e === sequence[i]) && timeline,
     'Incomplete or out-of-order native audit',
   )
   const dispatches = audit.filter(e => e.event === 'dispatch').map(e => ns(e.atNs))
   const metrics = { dispatches: dispatches.length, focusLosses, editorFocusLosses, targetGains: gains.length }
+  if (swift || electron) {
+    // 应用内编辑焦点可单独变化，不能将它混作前台 Typist 的失焦。
+    metrics.siblingEditorChanged = initial.B.firstResponder !== B.firstResponder
+    check(ordered([stamps[0], ns(update?.atNs), ns(target.atNs)]), 'Invalid target update timing')
+    if (!takeover)
+      check(ordered([ns(update?.atNs), stamps[2], ns(preview?.atNs), ns(target.atNs)]), 'Invalid preview timing')
+  }
   if (takeover) {
     const trigger = ns(triggerNs)
     const closed = kind === 'closeA'
@@ -95,12 +184,32 @@ export function assessTrial({
     // 进程外的 AX 通知和应用内的 key window 回调不保证先后次序。
     const filled = ns(A.changes.find(e => e.kind === 'text')?.atNs)
     check(
-      interrupted === (closed ? 'Window disappeared' : 'User takeover') &&
-        (!closed || (A.visible === false && gains.length === 0)) &&
+      ['focus', 'focusB', 'closeA'].includes(kind) &&
+        interrupted === (closed ? 'Window disappeared' : 'User takeover') &&
+        (closed
+          ? A.visible === false && targetEvents?.length === 0
+          : targetEvents?.length === 2 &&
+            targetEvents[0].event === 'gain' &&
+            targetEvents[1].event === 'loss' &&
+            targetEvents.every(e => e.window === wanted)) &&
         ordered([stamps[1], trigger, abort]) &&
         ordered([stamps[0], filled, trigger, activation, ns(target.atNs)]) &&
         gains.every(e => ns(e.atNs) > trigger),
       'Missing independent interruption evidence after fill',
+    )
+    check(
+      typing(typist) &&
+        target.active === false &&
+        editorEvents?.length === 0 &&
+        typist.text === '' &&
+        typist.changes.length === 0 &&
+        typistEvents?.length === (closed ? 0 : 2) &&
+        (closed ||
+          (typistEvents[0].event === 'loss' &&
+            typistEvents[1].event === 'gain' &&
+            typistEvents.every(e => e.window === 'Picidae Typist') &&
+            ordered([trigger, ...typistEvents.map(e => ns(e.atNs))]))),
+      'Unexpected Typist activity around interruption',
     )
     metrics.newDispatchesAfterTakeover =
       activation !== null && timeline && dispatches.length ? dispatches.filter(t => t >= activation).length : null
@@ -110,25 +219,32 @@ export function assessTrial({
       !interrupted &&
         typing(typist) &&
         target.active === false &&
-        focusLosses === 0 &&
-        editorFocusLosses === 0 &&
-        gains.length === 0,
+        typistEvents?.length === 0 &&
+        editorEvents?.length === 0 &&
+        targetEvents?.length === 0,
       'Foreground input lost focus',
     )
     metrics.inputMatches =
-      typeof expected === 'string' && expected.length > 0 && start.text === '' && typist.text === expected
+      typeof expected === 'string' &&
+      expected.length > 0 &&
+      committed(typist) &&
+      typist.text === expected &&
+      typist.changes.at(-1)?.length === expected.length
     check(metrics.inputMatches, 'Typist text mismatch')
     const changes = typist.changes.map(e => ns(e.atNs))
     metrics.overlap =
       dispatches.length === 2 &&
       changes.length >= 2 &&
+      typist.changes.every(e => e.kind === 'text' && Number.isSafeInteger(e.length) && e.length >= 0) &&
       ordered([ns(start.atNs), ...changes, ns(typist.atNs)]) &&
-      ordered([changes[0], ...dispatches, changes.at(-1)])
+      ordered([changes[0], ...(swift ? setupTimes : []), ...dispatches, changes.at(-1)])
     check(metrics.overlap, 'Typing did not overlap both native dispatches')
-    if (mode === 'local' && timeline && stamps.length === 4) {
+    if (timeline && stamps.length === 4) {
       const during = i => changes.filter(t => t > stamps[i] && t < stamps[i + 1]).length
       metrics.inputChangesDuringCall = { fill: during(0), click: during(2) }
-      check(metrics.inputChangesDuringCall.click > 0, 'No foreground text change during AXPress')
+      if (mode === 'local' || mode === 'stress') {
+        check(metrics.inputChangesDuringCall.click > 0, 'No foreground text change during AXPress')
+      }
     }
   }
   return { passed: failures.length === 0, failures, ...metrics }

@@ -16,7 +16,7 @@ import { healPlan } from './heal.ts'
 import type { IntentEntry } from './intents.ts'
 import { buildGrillingBrief, parseIntentCatalog, reconcileIntents } from './intents.ts'
 import { modelClient } from './model.ts'
-import { findRustNativeBinary, nativePlatform, openNativeWindow } from './native.ts'
+import { findRustNativeBinary, nativePlatform, openNativeWindow, parseAxMode } from './native.ts'
 import { evaluate } from './oracle.ts'
 import { runWebReplay } from './replay.ts'
 import { renderHtmlReport } from './report_html.ts'
@@ -195,6 +195,12 @@ async function runDesktopPlan({
   const titlePattern = opts['title-pattern'] || config.desktop?.titlePattern
   const processName = opts['process-name'] || config.desktop?.processName
   const cdpEndpoint = opts['cdp-endpoint'] || config.desktop?.cdpEndpoint
+  const axMode = parseAxMode(opts['ax-mode'])
+  if (axMode !== 'standard') {
+    if (cdpEndpoint) throw Error('--ax-mode swiftui/electron cannot be used with CDP')
+    if (!pid || !/^[0-9]+$/.test(opts.pid))
+      throw Error('--ax-mode swiftui/electron requires an explicit positive --pid')
+  }
   if (!cdpEndpoint && !pid && !title && !titlePattern && !processName) {
     throw Error('Desktop run requires --pid, --window, --title-pattern, --process-name, or --cdp-endpoint')
   }
@@ -219,7 +225,7 @@ async function runDesktopPlan({
         uploadRoot: opts['upload-root'] || config.web?.uploadRoot,
         takeoverGuard: true,
       })
-    : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, overlay, trace })
+    : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, axMode, overlay, trace })
   const started = new Date().toISOString()
   const results: ReportRow[] = []
   try {
@@ -392,6 +398,7 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     'cdp-url': { type: 'string' },
     pid: { type: 'string' },
     platform: { type: 'string' },
+    'ax-mode': { type: 'string' },
     routing: { type: 'string' },
     'cu-model': { type: 'string' },
     'cu-endpoint': { type: 'string' },
@@ -422,6 +429,8 @@ Usage:
   peck sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]
   peck heal --plan FILE [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]
   peck run --plan FILE --out DIR [--target web|desktop] [--web-backend ego|playwright] [--recheck FILE] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed] [--json]
+  peck run --plan FILE --out DIR --platform macos --pid PID --window TITLE [--ax-mode standard|swiftui|electron]
+    swiftui allows in-app field focus. electron requests AXManualAccessibility. Neither requests app activation.
   peck report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]
 `)
 }
@@ -584,6 +593,9 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       (opts['cdp-endpoint'] || opts.pid || opts.window || opts['title-pattern'] || opts['process-name'] || plan.window
         ? 'desktop'
         : config.target || 'web')
+    if (target !== 'desktop' && parseAxMode(opts['ax-mode']) !== 'standard') {
+      throw Error('--ax-mode swiftui/electron requires a native desktop target and an explicit positive --pid')
+    }
     const outDir = resolve(opts.out)
     let report =
       target === 'desktop'
