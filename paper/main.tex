@@ -1,53 +1,15 @@
-\documentclass[10pt]{article}
-
-\usepackage[margin=0.95in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{amsmath,amssymb}
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
 \usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{array}
-\usepackage{tabularx}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
-\usepackage{listings}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-\usepackage{enumitem}
-\usepackage{cite}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 
-\definecolor{picBlue}{HTML}{1D4ED8}
-\definecolor{picTeal}{HTML}{0F766E}
-\definecolor{picAmber}{HTML}{B45309}
-\definecolor{picSlate}{HTML}{334155}
-\definecolor{picLightBlue}{HTML}{EFF6FF}
-\definecolor{picLightTeal}{HTML}{F0FDFA}
-\definecolor{picLightAmber}{HTML}{FFFBEB}
-\definecolor{picLightGray}{HTML}{F8FAFC}
-
-\lstset{
-  basicstyle=\ttfamily\footnotesize,
-  breaklines=true,
-  frame=single,
-  rulecolor=\color{picSlate!35},
-  backgroundcolor=\color{picLightGray},
-  keywordstyle=\color{picBlue}\bfseries,
-  stringstyle=\color{picTeal},
-  commentstyle=\color{picSlate!70}\itshape,
-  columns=fullflexible,
-  keepspaces=true,
-  showstringspaces=false
-}
-
-\newcommand{\picidae}{\textsc{Picidae}}
-\newcommand{\peck}{\texttt{peck}}
-\newcommand{\egob}{\texttt{ego-browser}}
-
-\title{Picidae: Intent-Driven End-to-End Verification for Multi-Agent Software Engineering}
+\title{Picidae: Replaying Intent-Driven GUI Tests on a Shared Desktop\\
+\large (Revised Abstract, Introduction, Section 6.4, and Conclusion)}
 \author{Minghan Wang}
 \date{}
 
@@ -55,684 +17,94 @@
 \maketitle
 
 \begin{abstract}
-Software development is increasingly delegated to coding agents that modify implementations faster than developers can maintain specifications and regression tests. This widens the semantic gap between user intent, maintained specifications, and evolving code. The problem becomes more pronounced in multi-agent development, where independently generated changes require concurrent end-to-end (E2E) verification, yet conventional computer-use agents compete for shared screens, input devices, and window focus.
+Software development is increasingly delegated to coding agents that modify implementations faster than developers can maintain specifications and regression tests. This widens the semantic gap between user intent, maintained specifications, and evolving code. The problem becomes acute during iterative background end-to-end (E2E) verification on a shared developer desktop, where conventional computer-use agents compete with foreground work for the screen, input devices, and window focus.
 
-We present Picidae, an intent-driven E2E verification framework that treats natural-language intent as the primary verification artifact, without manually maintaining test scripts or formal specifications. From a version-controlled \texttt{intent.md}, Picidae decouples oracle generation from source-grounded action binding and freezes both into a declarative verification plan. These frozen plans support reproducible re-verification, explicit reconciliation of intent and implementation changes, and rule-based locator repair without modifying assertions.
+We present \textsc{Picidae}, an intent-driven E2E verification framework that treats natural-language intent as the primary verification artifact, without manually maintaining test scripts or formal specifications. From a version-controlled \texttt{intent.md}, \textsc{Picidae} decouples oracle generation from source-grounded action binding and freezes both into a declarative verification plan. These frozen plans support reproducible re-verification, explicit reconciliation of intent and implementation changes, and rule-based locator repair without modifying assertions. Crucially, isolating the oracle from source code acts as an architectural guardrail that enables compact, locally deployable models to resist copying faulty implementation logic.
 
-To realize intent-driven verification in multi-agent workflows, Picidae introduces an execution runtime designed for concurrent computer use. A unified executor session routes Web replay to isolated browser TaskSpaces (via Page API/CDP) and native execution to a Rust backend that performs accessibility-first grounding (with window-local vision fallback), checks for conflicting events and stale UI states, and sends actions through semantic APIs or directly to the target window. This keeps concurrent tasks from competing for the shared desktop while avoiding repeated visual reasoning.
+To support non-intrusive verification on a shared desktop, \textsc{Picidae} introduces an execution runtime designed for isolated background replay. A unified executor session routes Web replay to isolated browser TaskSpaces (via Page API/CDP) and native execution to a Rust backend that performs accessibility-first grounding (with window-local vision fallback), checks for conflicting events and stale UI states, and dispatches actions through semantic APIs or directly to the target window. This keeps background verification from interrupting foreground user activity while avoiding repeated visual reasoning.
 
-Across 24 historical Web defects, Picidae detects 20 defects under a strict paired criterion, compared with 21 for directly generated Playwright scripts. On 12 baseline-passing behavior-preserving changes, it incurs no false positives (vs.\ 6/13 for Playwright), and it repairs 4 of 6 UI-drift cases without additional LLM calls. On 15 desktop mutation tasks, Picidae achieves interference-free paired detection on 15/15 tasks under both evaluated models, compared with 0/15 for global-input baselines, while cutting runtime VLM input tokens by approximately 70\% relative to closed-loop agents. Finally, on nine previously unused Web repositories, switching from global to directed clicks raises interference-free detection from 0/9 to 5/9 under concurrent foreground typing.
+Across 24 historical Web defects, \textsc{Picidae} detects 20 defects under a strict paired criterion, compared with 21 for directly generated Playwright scripts. On 12 baseline-passing behavior-preserving changes, it incurs no false positives (vs.\ 6/13 for Playwright), and it repairs 4 of 6 UI-drift cases without additional LLM calls; these numbers reflect the end-to-end system difference (including semantic assertions and rule-based repair) rather than source isolation alone. In controlled source-isolation experiments on 24 mutations, frontier models achieve 22--23/24 across configurations, whereas source-blind isolation raises a local 8B model from 3/24 to 11--12/24 ($p=0.0039$). On 15 desktop mutation tasks, \textsc{Picidae} achieves interference-free paired detection on 15/15 tasks under both evaluated models, compared with 0/15 for global-input baselines, while cutting runtime VLM input tokens by approximately 70\% relative to closed-loop agents. Under concurrent foreground typing, switching from global to directed clicks raises interference-free joint detection from 0/15 to 8/15 on 15 held-out Web repositories (P0; two-sided exact McNemar $p=0.0078$) and from 0/15 to 7/15 on 15 additional repositories after prompt adaptation (P3; $p=0.0156$), while preserving foreground input in 11/15 (P0) and 10/15 (P3) cases versus 0/15 under global clicks.
 \end{abstract}
 
-% ============================================================================
 \section{Introduction}
-\label{sec:intro}
-% ============================================================================
+\setcounter{section}{4}
+\section{Experimental Design (Scope Clarification)}
 
-Autonomous coding agents such as SWE-agent~\cite{yang2024sweagent}, AutoCodeRover~\cite{zhang2024autocoderover}, and multi-agent development workflows~\cite{hong2024metagpt} now synthesize, refactor, and patch application code at a pace that far exceeds manual test maintenance. While unit tests guard isolated functions, user-visible regressions in Web and desktop software frequently span UI controls, client-side validation, routing, asynchronous network side effects, and persistence layers. Keeping end-to-end (E2E) verification aligned with developer intent requires either continuously hand-maintaining brittle test scripts or trusting agents to inspect and verify their own edits.
+\paragraph{What Global measures.}
+Global \texttt{xdotool} dispatches screen-coordinate clicks to a visible browser window. It is designed solely to isolate the input-dispatch step of a visual computer-use agent operating on a shared desktop, rather than to benchmark full end-to-end agents such as OSWorld or SeeClick. We hold the Web target resolver fixed so that any difference in foreground interference is attributable to the dispatch route. This comparison applies to visible, shared-desktop sessions and makes no claim that headless Playwright steals desktop focus.
 
-Both alternatives break down under rapid multi-agent software engineering. First, when a test-generation agent inspects both the natural-language requirement and a potentially defective codebase at once, two structural failure modes arise: (i) \emph{oracle contamination}, where the generated assertion copies incidental or buggy implementation literals (causing false passes on defects or brittle false alarms when UI copy is legitimately rephrased), and (ii) \emph{premature refusal}, where a frontier reasoning model detects a conflict between the requirement and the buggy code and refuses to emit an executable test altogether. Even when static code inspection locally flags a defective line, our control study shows that static review fails to certify 58.3\%--83.3\% of matched clean fixes and produces zero reusable regression artifacts. Conversely, directly generated Playwright scripts couple assertions verbatim to baseline source copy and offer no mechanism to repair drifted locators without risking assertion weakening.
+\setcounter{section}{5}
+\section{Results (Excerpt)}
 
-Second, executing E2E verification across concurrent coding agents exposes a systems-level bottleneck. Conventional computer-use (CU) agents~\cite{xie2024osworld,cheng2024seeclick,teoh2026webtestpilot} operate by capturing full-desktop screenshots, invoking a vision-language model (VLM) at every step, and dispatching global mouse and keyboard events. In a multi-agent or human-in-the-loop workstation, global dispatch immediately steals window focus, corrupts concurrent foreground typing, and collides with simultaneous UI tasks; meanwhile, closed-loop visual reasoning repeats expensive VLM calls across every regression run and still confuses visual completion with behavioral correctness.
+\setcounter{subsection}{1}
+\subsection{RQ2. Which changes cause false alarms? (Tightened Scope)}
 
-We present \picidae{}, an intent-driven E2E verification framework built around two orthogonal, complementary architectural layers:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Concurrent Multi-Agent Execution Runtime (Execution Foundation):} A unified executor contract routes Web replay to isolated browser \emph{TaskSpaces} via \egob{} Page API and Chrome DevTools Protocol (CDP) interception (alongside a Playwright baseline), and routes native desktop replay to a compiled Rust worker (\texttt{picidae-native}) implementing \emph{accessibility-first tiered routing} (AT-SPI on Linux X11; COM \texttt{IUIAutomation2} with \texttt{AutoSetFocus=false} on Windows), window-local vision fallback (\texttt{XComposite}/\texttt{PrintWindow}), a 64$\times$64 thumbnail and 80$\times$80 region-of-interest staleness gate (\texttt{ChangeGate} + \texttt{FrameRing}), window-directed pixel dispatch (\texttt{XSendEvent}/\texttt{PostMessage}) that never moves the global pointer or steals focus, and asynchronous event-driven user-takeover preemption via \texttt{AbortSignal}.
-  \item \textbf{Intent-Driven Declarative Verification (Testing Contribution):} Treating a version-controlled \texttt{intent.md} as the single source of truth, \picidae{} separates synthesis into a source-blind (or interface-schema-scoped) \emph{Oracle Designer} and an outcome-blind, source-grounded \emph{Actor Binder}, freezing both into a declarative \texttt{plan.json} bound by \texttt{intentHash}, \texttt{planSha256}, source \texttt{citations}, and a SHA-256 \texttt{checksChecksum}. Frozen plans enable deterministic multi-channel replay (DOM text, form values, URL paths, dialogs, and intercepted HTTP requests), reproducible post-fix verification (\texttt{--recheck}), six-class deterministic triage, and rule-based 0-LLM locator repair (\texttt{healPlan}) that cryptographically guarantees assertions are never modified.
-\end{enumerate}
+Across all three evolution strata (structural refactorings, synonymous copy edits, and UI drift), 16 cases passed both baselines; eight favored repaired D and none favored Playwright B1 ($p=0.0078$). Because B1 relies on literal script assertions without a semantic judge or automated locator repair, this comparison measures end-to-end system resilience under our framework rather than isolating the effect of source blindness alone. The false-alarm rates ($0/12$ vs.\ $6/13$) also have different eligible denominators; we therefore report both the conditioned rates and the paired outcome on the common baseline-passing subset.
 
-Framing the concurrent execution runtime as the \emph{foundation} and the intent-driven frozen verification contract as the \emph{landing point} aligns directly with our empirical audit: our held-out cross-experiments show zero super-additive interaction between generation-side isolation and execution-side direction (difference-in-differences $= 0$), confirming that the two layers solve orthogonal problems that compose cleanly into end-to-end, interference-free verification.
+\setcounter{subsection}{3}
+\subsection{RQ4. When does isolation matter?}
 
-\paragraph{Contributions.} This paper makes four contributions grounded in executable artifacts across Web and native desktop environments:
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Decoupled Intent-Driven Verification \& Cryptographically Locked Self-Healing (\S\ref{sec:intent}):} A three-stage plan synthesis pipeline, an interface-only schema extraction mechanism satisfying byte-exact non-interference across 14/14 underspecified-intent mutants, a declarative verification DSL with verbatim-quote semantic judging, six-class triage, and deterministic 0-LLM locator repair (\texttt{healPlan}) locked by SHA-256 \texttt{checksChecksum}.
-  \item \textbf{Non-Intrusive Tiered Execution Runtime (\S\ref{sec:runtime}):} A unified Web/native runtime combining isolated \egob{} TaskSpaces with a cross-platform Rust native worker (\texttt{picidae-native}) that eliminates foreground interference, validates UI freshness before dispatch, and preempts in-flight visual inference upon user takeover.
-  \item \textbf{Multi-Dimensional Empirical Evaluation (\S\ref{sec:eval}):} Comprehensive studies spanning 24 historical Web bugs across five repositories, a head-to-head evaluation against WebTestPilot~\cite{teoh2026webtestpilot}, a 20-case refactoring and UI-drift benchmark, deconfounded $2\times 2$ causal and Level-2 boundary studies across frontier and local 8B models, a 15-task desktop CU mutation benchmark (180 main trials + 4-arm ablation + $N=36$ randomized takeover stress test + 3 unmodified Ubuntu apps + Rust vs.\ Python performance), a 70-trial Windows~11 native ablation, and two separate held-out Web cross-evaluation cohorts (18 distinct historical calculator repositories plus \egob{} TaskSpace parity).
-  \item \textbf{Transparent Empirical Boundaries (\S\ref{sec:discussion}):} An audited analysis separating what current evidence establishes from honest engineering and statistical boundaries, including toolkit constraints (GTK3 \texttt{XSendEvent} filtering, Electron self-activation, non-standard AT-SPI roles), small-sample statistical limits, and the distinction between local 8B models and frontier models under prompt-only vs.\ architectural isolation.
-\end{itemize}
+\paragraph{Unlocking local models under controlled retrieval.}
+We held the retrieved code excerpt fixed across configurations on 24 \texttt{online-mall} mutants. E1 and E2 share a source-blind oracle; the strict actor sees the outcome in E1 and cannot see it in E2. The Prompt baseline exposes repository source directly to the oracle alongside explicit instructions to resist copying faulty behavior.
 
-% ============================================================================
-\section{Background and Problem Formulation}
-\label{sec:background}
-% ============================================================================
+As shown in Table~\ref{tab:rq4_isolation}, frontier models (Sol and Gemini) detect 22--23/24 mutants across all three configurations, confirming that top-tier models can largely follow strict anti-copying instructions even when given faulty source. However, relying on frontier models for every regression cycle is costly and often impractical in local or privacy-sensitive CI workflows. On the local Qwen3-VL 8B model, exposing source to the oracle causes detection to collapse to 3/24. Isolating the oracle from source code recovers performance to 12/24 under E1 and 11/24 under E2---more than tripling fault detection. Specifically, E2 won nine discordant pairs and lost one against Prompt ($p=0.0215$), while E1 won nine and lost none ($p=0.0039$).
 
-Consider an application evolving across revisions $R_0, R_1, \dots, R_t$ under concurrent edits by human developers and coding agents, governed by a set of natural-language behavioral intents $\mathcal{I} = \{I_1, \dots, I_k\}$ maintained in \texttt{intent.md}. Each intent $I$ specifies a user-triggerable interaction scenario and expected observable outcomes (UI text, field values, navigation routes, dialogs, and allowed or prohibited network requests). Given a target revision $R$, E2E verification aims to execute $I$ against a live build of $R$ and produce an audited verdict without disrupting concurrent tasks sharing the same workstation.
-
-\subsection{Failure Mode 1: Oracle Contamination and Premature Refusal}
-The classical test oracle problem~\cite{barr2015oracle} takes a sharper form in LLM-driven test synthesis. Suppose a generator receives both an intent $I$ and source code from a buggy revision $R_{\text{bug}}$. Two distinct failure modes emerge:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Oracle Contamination (Direct and Retrieval-Mediated):} When the oracle synthesizer observes $R_{\text{bug}}$, it may copy buggy literal messages or weakened conditions directly into assertions, yielding a \emph{false pass} (\textsc{Pass} on $R_{\text{bug}}$). Even more subtly, under dynamic lexical retrieval, a defect that alters a heading or route token can push the relevant file out of the retrieval window, causing a code-dependent oracle to weaken its check (\emph{retrieval-mediated contamination}).
-  \item \textbf{Premature Refusal vs.\ Fix Certification Asymmetry:} When a capable reasoning model sees both the expected outcome and contradictory source lines during action synthesis, it frequently aborts test generation with an explanation of the bug rather than producing an executable test. Although this resembles static code review, static inspection suffers from a fundamental asymmetry: local falsification of a visible buggy line is easy, whereas certifying that a repaired revision $R_{\text{fix}}$ actually satisfies the requirement end-to-end across helper modules, state hooks, and HTTP transport leaves static reviewers \textsc{Uncertain} on the majority of clean builds and produces zero runnable regression tests.
-\end{enumerate}
-
-\subsection{Failure Mode 2: Assertion Brittleness and Unsafe Self-Healing}
-Conversely, generating free-form Playwright scripts directly from a clean revision $R_{\text{clean}}$ couples both selectors and assertions to incidental source details. When a coding agent later rephrases a validation banner synonymously (preserving user intent), hardcoded literal assertions trigger false alarms. When a refactor renames a button label, input \texttt{\#id}, or route path, free-form scripts break completely. Naive LLM-based test repair risks silently weakening assertions to make a failing test pass---violating regression soundness.
-
-\subsection{Failure Mode 3: Desktop Contention and Visual Overhead}
-In multi-agent environments where a human developer or sibling agent actively uses the desktop or browser, executing E2E verification through global OS input (\texttt{xdotool}, global pointer warps, window activation) creates three operational hazards: (i) \emph{foreground interference}, stealing keyboard focus and dropping user keystrokes; (ii) \emph{stale visual dispatch}, clicking outdated coordinates when a background window resizes or shifts during VLM inference; and (iii) \emph{unsafe user takeover}, dispatching synthetic actions after a human deliberately activates the target window. Furthermore, invoking closed-loop VLM reasoning at every step incurs high token and latency costs on every regression replay, even for standard accessibility-enabled widgets that require no visual inference.
-
-% ============================================================================
-\section{Intent-Driven Verification and Frozen Plans}
-\label{sec:intent}
-% ============================================================================
-
-\begin{figure*}[t]
+\begin{table}[h]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  box/.style={draw=picSlate!70, rounded corners=3pt, align=center, inner sep=5pt, minimum height=22pt},
-  layer/.style={draw=picSlate!40, dashed, rounded corners=5pt, inner sep=8pt},
-  arr/.style={-{Stealth[length=5pt]}, thick, draw=picSlate!80},
-  barrier/.style={draw=picAmber, very thick, densely dashed}
-]
-  % Layer 1: Intent & Decoupled Synthesis
-  \node[box, fill=picLightAmber, text width=2.2cm] (intent) {\textbf{\texttt{intent.md}}\\Versioned NL\\+ \texttt{intentHash}};
-  \node[box, fill=white, right=0.6cm of intent, text width=2.3cm] (stage0) {\textbf{Stage 0: Split}\\Extract verbatim\\(\emph{trigger}, \emph{outcome})};
-
-  \node[box, fill=picLightBlue, above right=0.35cm and 0.75cm of stage0, text width=3.1cm] (oraclegen) {\textbf{Stage 1: Oracle Designer}\\Source-blind (or \texttt{uiSchema} $S$)\\Schema-validated \texttt{checks}};
-  \node[box, fill=picLightBlue, below right=0.35cm and 0.75cm of stage0, text width=3.1cm] (actorgen) {\textbf{Stage 2: Actor Binder}\\Outcome-blind + \texttt{repo.search}\\Source-cited \texttt{path}, \texttt{steps}};
-
-  \node[box, fill=picLightAmber, right=0.9cm of stage0, xshift=3.25cm, text width=2.7cm, minimum height=48pt] (plan) {\textbf{Frozen \texttt{plan.json}}\\Declarative DSL\\\texttt{planSha256}\\\texttt{checksChecksum}\\\texttt{citations}};
-
-  % Barrier line between Oracle and Actor
-  \draw[barrier] ($(oraclegen.south west)+(-0.1,-0.17)$) -- ($(oraclegen.south east)+(0.1,-0.17)$)
-    node[midway, fill=white, inner sep=1.5pt, font=\sffamily\scriptsize\bfseries, text=picAmber] {Two-Way Information Barrier};
-
-  % Arrows in Layer 1
-  \draw[arr] (intent) -- (stage0);
-  \draw[arr] (stage0.east) -- ++(0.3,0) |- node[pos=0.75, above, font=\sffamily\scriptsize] {\emph{outcome}} (oraclegen.west);
-  \draw[arr] (stage0.east) -- ++(0.3,0) |- node[pos=0.75, below, font=\sffamily\scriptsize] {\emph{trigger} + code} (actorgen.west);
-  \draw[arr] (oraclegen.east) -- ++(0.3,0) |- (plan.160);
-  \draw[arr] (actorgen.east) -- ++(0.3,0) |- (plan.200);
-
-  % Layer 2: Unified Concurrent Execution Runtime
-  \node[box, fill=picLightTeal, below=1.45cm of stage0, xshift=0.35cm, text width=3.8cm] (webexec) {\textbf{Web Runtime (\texttt{WebExecutor})}\\\egob{} Isolated TaskSpaces\\Page API + CDP \texttt{Fetch} Intercept\\(or Playwright Baseline)};
-  \node[box, fill=picLightTeal, right=0.8cm of webexec, text width=4.6cm] (nativeexec) {\textbf{Native Rust Runtime (\texttt{picidae-native})}\\Tier 1: AT-SPI / COM UIA (\texttt{AutoSetFocus=false})\\Tier 2: \texttt{XComposite}/\texttt{PrintWindow} + VLM\\+\,\texttt{ChangeGate}/\texttt{FrameRing} + Track B + \texttt{AbortSignal}};
-
-  \node[box, fill=picLightGray, right=0.8cm of nativeexec, text width=3.1cm] (verify) {\textbf{Oracle, Triage \& Heal}\\Independent Evaluator\\6-Class \texttt{triageReport}\\0-LLM \texttt{healPlan} (locked)\\Reproducible \texttt{--recheck}};
-
-  % Connecting Layer 1 -> Layer 2 -> Verification
-  \draw[arr] (plan.south) -- ++(0,-0.45) -| (webexec.north);
-  \draw[arr] (plan.south) -- ++(0,-0.45) -| (nativeexec.north);
-  \draw[arr] (webexec.south) -- ++(0,-0.32) -| (verify.south);
-  \draw[arr] (nativeexec.east) -- (verify.west);
-  \draw[arr, dashed, draw=picTeal] (verify.north) -- node[right, font=\sffamily\scriptsize, text=picTeal] {0-LLM repair} (plan.south east);
-
-  % Background boxes
-  \begin{scope}[on background layer]
-    \node[layer, fill=picLightBlue!25, fit=(intent)(stage0)(oraclegen)(actorgen)(plan), label={[font=\sffamily\scriptsize\bfseries, text=picBlue]above left:Layer 1: Intent-Driven Plan Synthesis \& Frozen Contract (\S\ref{sec:intent})}] {};
-    \node[layer, fill=picLightTeal!25, fit=(webexec)(nativeexec)(verify), label={[font=\sffamily\scriptsize\bfseries, text=picTeal]below left:Layer 2: Unified Concurrent Multi-Agent Execution Runtime \& Post-Execution Reconciliation (\S\ref{sec:runtime})}] {};
-  \end{scope}
-\end{tikzpicture}%
-}
-\caption{Overview of the \picidae{} two-layer architecture. Layer~1 transforms versioned natural-language intent (\texttt{intent.md}) through a decoupled Oracle/Actor synthesis pipeline into a cryptographically checksummed declarative \texttt{plan.json}. Layer~2 executes the frozen plan without desktop interference via isolated browser TaskSpaces or the tiered Rust native worker, feeding multi-channel observations into an independent oracle, deterministic six-class triage, and 0-LLM locator repair.}
-\label{fig:arch}
-\end{figure*}
-
-Figure~\ref{fig:arch} depicts the overall architecture of \picidae{}. We first detail Layer~1: how \picidae{} synthesizes, freezes, evaluates, triages, and safely heals declarative verification plans from natural-language intent.
-
-\subsection{Versioned Intent Registry and Three-Stage Decoupled Synthesis}
-Rather than authoring imperative test scripts, developers maintain structured entries in a version-controlled \texttt{intent.md}, each carrying a stable identifier (\texttt{intentId}) and content digest (\texttt{intentHash}). Given an intent $I$ and target repository snapshot, \texttt{generate()} (\texttt{src/agent.ts}) executes three contract-validated stages:
-
-\paragraph{Stage 0: Verbatim Span Extraction.}
-An analyst call partitions $I$ into independent tasks $\{(\tau_i, \omega_i)\}$ and short repository search keywords without inspecting any source code. A deterministic contract validator enforces that every trigger span $\tau_i$ and outcome span $\omega_i$ is a contiguous verbatim substring of $I$, preventing silent intent rewriting.
-
-\paragraph{Stage 1: Source-Blind Oracle Design (and Interface-Only Extension).}
-For each outcome span $\omega_i$, the Oracle Designer synthesizes a typed list of \texttt{PlanCheck} items and a network policy (\texttt{unspecified} or \texttt{none}) while receiving \emph{only} $\omega_i$ (zero application source code). The output JSON schema dynamically restricts permissible check kinds based on syntactic cues in $\omega_i$: \texttt{meaning} is always permitted; \texttt{appears}, \texttt{disappears}, \texttt{value}, and \texttt{checked} unlock only when $\omega_i$ contains quoted literals; \texttt{path} unlocks on slash-delimited paths; and \texttt{request} unlocks on explicit \texttt{METHOD /path} patterns. Deterministic post-validation enforces that (i) every quoted literal in $\omega_i$ is covered by a literal/field check rather than downgraded to \texttt{meaning}, (ii) a \texttt{noRequest} policy cites a verbatim negation span from $\omega_i$ and cannot co-occur with \texttt{request}, and (iii) compound outcomes specifying both a network request and subsequent UI/route feedback emit checks for both.
-
-For \emph{Level-2 underspecified intents}---colloquial user descriptions that omit exact route paths or DOM labels---strict blindness can induce a \emph{grounding deficit} (e.g., checking semantic text for an unchanged URL because the route path is unknown). To resolve this grounding--contamination tradeoff without exposing implementation logic, \picidae{} supports an \emph{Interface-Only Schema} (\texttt{S} / \texttt{extractInterfaceSchema}) that strips all comments, event handlers, validation rules, alert/heading copy, \texttt{required}/\texttt{disabled} attributes, and API/database logic, exposing only static route paths and interactive control labels/IDs. By construction, any behavioral, copy, or logic defect $M_i$ satisfies the byte-exact non-interference invariant:
-\begin{equation}
-\text{InterfaceSchema}(R_{\text{clean}}) \equiv \text{InterfaceSchema}(R_{M_i}).
-\label{eq:noninterference}
-\end{equation}
-
-\paragraph{Stage 2: Outcome-Blind, Source-Grounded Action Binding.}
-Separately, deterministic static indexing (\texttt{repo.search} and \texttt{repo.bindings}) gathers up to 5,300 characters of route definitions and UI control bindings (plus up to one bounded \texttt{read}/\texttt{search} fallback if blocked). The Actor Binder receives only the trigger span $\tau_i$ and grounded source lines---never $\omega_i$ or the Stage-1 checks---and binds an entry route \texttt{path} and a bounded sequence of typed steps. Every route and non-\texttt{press} control target is verified by \texttt{cite()} against the retrieved source slice, recording exact \texttt{file:line} \texttt{citations} in the plan and rejecting invented selectors or unspecified typed inputs.
-
-\subsection{Declarative Verification Plan DSL and Independent Oracle}
-The output of synthesis is a frozen, JSON-Schema-validated \texttt{plan.json} (\texttt{src/schemas.ts}) containing zero executable code. Listing~\ref{lst:plan} illustrates its structure. Steps draw from seven declarative operations (\texttt{click}, \texttt{fill}, \texttt{press}, \texttt{select}, \texttt{scroll}, \texttt{wait}, \texttt{upload}) using visible labels, \texttt{\#id} targets, or tag-ordinal selectors (\texttt{textarea:N}, \texttt{input:N}, \texttt{contenteditable:N}) for unlabeled controls. Checks span ten typed kinds: nine deterministic checks (\texttt{appears}, \texttt{disappears}, \texttt{absent}, \texttt{exact}, \texttt{path}, \texttt{value}, \texttt{checked}, \texttt{request}, \texttt{noRequest}) plus one semantic check (\texttt{meaning}).
-
-\begin{lstlisting}[caption={Excerpt of a frozen declarative \texttt{plan.json} showing decoupled \texttt{steps}, \texttt{checks}, source \texttt{citations}, and cryptographic checksum metadata.},label={lst:plan}]
-{
-  "version": 1, "intentId": "merchant-login-empty",
-  "intentHash": "sha256:9f3a...", "revision": "2adee59",
-  "cases": [{
-    "scenario": "On merchant staff login, click Sign In with empty account",
-    "path": "/merchant/login",
-    "steps": [{ "op": "click", "target": "#staff-login-submit" }],
-    "checks": [
-      { "kind": "meaning", "target": "",
-        "expected": "Prompts user to enter staff email or 11-digit phone" },
-      { "kind": "noRequest", "target": "", "expected": "",
-        "basis": "must not send any login request" }
-    ],
-    "citations": ["src/router.tsx:42", "src/pages/LoginPage.tsx:118"]
-  }]
-}
-\end{lstlisting}
-
-During replay, the executor captures an \texttt{Observation} tuple $(\text{before}, \text{after}, \text{path}, \text{requests}, \text{fields})$---where \texttt{after} appends any captured native \texttt{window.alert}/\texttt{confirm} dialog text---and passes it to an independent oracle (\texttt{src/oracle.ts}). Deterministic checks evaluate directly in zero LLM calls: \texttt{appears} checks multiset newly added lines \texttt{addedLines(before, after)}; \texttt{exact} checks whole-line equality; \texttt{request} enforces exactly one matching \texttt{METHOD /path} in the post-action window; \texttt{noRequest} enforces zero requests. For \texttt{meaning} checks, an isolated judge receives only the intent, required meaning, and \texttt{addedLines} (never source code) and must return a verbatim \texttt{quote} present in \texttt{addedLines} to emit \textsc{Pass}; missing or contradicted evidence returns \textsc{Fail}, while ambiguity yields \textsc{Review}.
-
-\subsection{Reproducible Re-Verification, Triage, Impact Analysis, and 0-LLM Self-Healing}
-Freezing verification plans unlocks four lifecycle capabilities unavailable to ad-hoc agent runs:
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Reproducible \texttt{--recheck}:} Post-fix verification checks that the plan digest (\texttt{planSha256}), mock digest, origin, viewport list, backend, and judge model match the failing baseline report before marking failed cases as \texttt{recovered}, rejecting mismatched configurations deterministically.
-  \item \textbf{Six-Class Deterministic Triage (\texttt{src/triage.ts}):} Every report row is classified into \texttt{INTENT\_EVOLVED} (\texttt{intentHash} mismatch against \texttt{intent.md}), \texttt{PASS}, \texttt{APP\_BUG} (failed frozen check or uncaught runtime error, emitting a structured \texttt{agentHandoff} that explicitly forbids weakening \texttt{plan.json}), \texttt{ENV\_BLOCKED} (network/auth/takeover preemption), \texttt{PLAN\_STALE} (missing/ambiguous control or broken citation, flagged \texttt{healable: true}), or \texttt{NEEDS\_REVIEW}.
-  \item \textbf{Citation-Based Impact Analysis (\texttt{src/impact.ts}):} Given a Git diff, \texttt{analyzeImpact} maps changed files against each plan's \texttt{citations} to prioritize affected plans, flag missing or out-of-range line references, and enumerate uncovered page modules.
-  \item \textbf{Cryptographically Locked 0-LLM Locator Repair (\texttt{src/heal.ts}):} When UI controls or routes drift (\texttt{PLAN\_STALE}), \texttt{healPlan} (Algorithm~\ref{alg:heal}) first verifies that \texttt{intentHash} has not evolved and snapshots the SHA-256 digest $h_0 = \texttt{checksChecksum}(\mathcal{P})$ over all check arrays. It then deterministically scores missing routes and step targets against the repository's current control inventory using Dice bigram and substring similarity with kind/file/ID bonuses, accepting unambiguous matches above confidence and margin thresholds. Before returning, it asserts $\texttt{checksChecksum}(\mathcal{P}') = h_0$ as a hard runtime invariant, recording every binding update in \texttt{healHistory}. Ambiguous controls fail closed (or optionally invoke an assertion-blind LLM re-binder) without ever weakening an oracle check.
-\end{itemize}
-
-\begin{algorithm}[t]
-\caption{Deterministic 0-LLM \texttt{healPlan} with Cryptographic Check Invariance}
-\label{alg:heal}
-\begin{algorithmic}[1]
-\Require Frozen plan $\mathcal{P}$, repository $\mathcal{R}$, optional intent entry $E$, threshold $\theta = 0.58$
-\Ensure Repaired plan $\mathcal{P}'$ with $\texttt{checksChecksum}(\mathcal{P}') \equiv \texttt{checksChecksum}(\mathcal{P})$
-\If{$E \neq \bot \land \mathcal{P}.\text{intentHash} \neq E.\text{hash}$}
-  \State \textbf{throw} \texttt{INTENT\_EVOLVED} \Comment{Require \texttt{peck sync}; never auto-heal evolved intent}
-\EndIf
-\State $h_0 \gets \text{SHA256}(\text{JSON}(\{c.\text{checks} \mid c \in \mathcal{P}.\text{cases}\}))$; \quad $\mathcal{P}' \gets \text{DeepClone}(\mathcal{P})$
-\State $(\text{Routes}, \text{Controls}) \gets \mathcal{R}.\text{inventory}()$
-\ForAll{case $c \in \mathcal{P}'.\text{cases}$}
-  \If{$c.\text{path} \notin \text{Routes}$}
-    \State Find top two routes $(r_1, r_2)$ by $\text{sim}(c.\text{path}, r)$
-    \If{$\text{sim}(r_1) \ge 0.60 \land (\text{sim}(r_1) - \text{sim}(r_2) \ge 0.12)$}
-      \State $c.\text{path} \gets r_1$; record deterministic route change
-    \EndIf
-  \EndIf
-  \ForAll{step $s \in c.\text{steps}$ with $s.\text{op} \in \{\text{click, fill, select}\}$ and $s.\text{target} \notin \text{Controls}$}
-    \State Score each control $u \in \text{Controls}$: $\text{score}(u) \gets \min(1, \text{sim}(s.\text{target}, u) + 0.08\,\mathbb{I}_{\text{kind}} + 0.12\,\mathbb{I}_{\text{routeFile}} + 0.10\,\mathbb{I}_{\text{\#id}})$
-    \State Let $u_1$ be top control and $u_2$ top distinct element (excluding same \texttt{file:line} aliases)
-    \If{$\text{score}(u_1) \ge \theta \land (\text{score}(u_1) - \text{score}(u_2) \ge 0.08)$}
-      \State $s.\text{target} \gets u_1.\text{target}$; record deterministic step change
-    \Else
-      \State Mark $s$ as \texttt{unresolved} \Comment{Fail closed in 0-LLM mode}
-    \EndIf
-  \EndFor
-\EndFor
-\State \textbf{assert} $\text{SHA256}(\text{JSON}(\{c.\text{checks} \mid c \in \mathcal{P}'.\text{cases}\})) = h_0$ \Comment{Cryptographic assertion lock}
-\State \Return $(\mathcal{P}', \text{changes}, \text{unresolved}, h_0)$
-\end{algorithmic}
-\end{algorithm}
-
-% ============================================================================
-\section{Concurrent Multi-Agent Execution Runtime}
-\label{sec:runtime}
-% ============================================================================
-
-To execute frozen plans safely while humans or sibling agents actively work on the same machine, \picidae{} implements a unified execution runtime spanning isolated Web TaskSpaces and a cross-platform Rust native backend.
-
-\subsection{Unified Web Session Contract and Isolated Browser TaskSpaces}
-Web replay defines a backend-agnostic \texttt{WebExecutor}/\texttt{BrowserSession} contract (\texttt{src/executor.ts}) exposing \texttt{goto}, \texttt{text}, \texttt{perform}, \texttt{settle}, \texttt{readFields}, \texttt{path}, \texttt{screenshot}, and \texttt{close}. Alongside the Playwright baseline, \picidae{} defaults Web replay to \egob{} (\texttt{src/ego.ts}), which allocates a dedicated browser \emph{TaskSpace} per verification run. Within each TaskSpace:
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Deterministic Environment \& Network Interception:} CDP commands enforce fixed viewports (\texttt{Emulation.setDeviceMetricsOverride}), reduced motion, disabled HTTP cache, bypassed service workers, blocked WebSockets, and request interception via \texttt{Fetch.enable}/\texttt{Fetch.requestPaused}, fulfilling static bundles and offline fixtures identically to Playwright while auditing all post-action HTTP traffic.
-  \item \textbf{Scoped Page-API Dispatch:} Controls are resolved inside the TaskSpace DOM by ordinal tag, \texttt{\#id}, accessible label/role, or exact visible leaf text, and invoked through \egob{} Page APIs (\texttt{click}, \texttt{fill}, \texttt{selectOption}, \texttt{setInputFiles}, \texttt{key}, \texttt{dismissDialog}) without issuing OS-global pointer or keyboard events. Multiple TaskSpaces therefore execute concurrently with zero cross-space focus loss or keystroke leakage.
-\end{itemize}
-
-\subsection{Rust Native Backend (\texttt{picidae-native}) for Concurrent Desktop Execution}
-For native desktop applications (GTK3, WinForms, Electron, custom-drawn Canvas), \picidae{} spawns a persistent Rust worker process (\texttt{crates/picidae-native}) managed by \texttt{openNativeWindow} and \texttt{windowPerformer} (\texttt{src/native.ts}) over newline-delimited JSON IPC supporting four commands: \texttt{Read}, \texttt{ActSemantic}, \texttt{Prepare}, and \texttt{Commit}. Figure~\ref{fig:native} illustrates its tiered routing and preemptible commit lifecycle.
-
-\begin{figure*}[t]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  node distance=0.55cm and 0.65cm,
-  blk/.style={draw=picSlate!75, rounded corners=3pt, align=center, inner sep=4.5pt, minimum height=22pt},
-  dec/.style={draw=picBlue, diamond, aspect=2.1, align=center, inner sep=2pt, fill=picLightBlue},
-  arr/.style={-{Stealth[length=5pt]}, thick, draw=picSlate!80},
-  guard/.style={draw=red!70!black, fill=red!6, rounded corners=3pt, align=center, inner sep=4.5pt}
-]
-  \node[blk, fill=picLightGray] (step) {\textbf{Frozen Step}\\(\texttt{op}, \texttt{target}, \texttt{val})};
-  \node[blk, fill=picLightTeal, right=0.55cm of step] (t1) {\textbf{Tier 1: \texttt{ActSemantic}}\\AT-SPI / COM UIA\\(\texttt{AutoSetFocus=false})};
-  \node[dec, right=0.55cm of t1] (hit1) {Unique\\\& safe?};
-  \node[blk, fill=picTeal!18, above right=0.45cm and 0.65cm of hit1] (tracka) {\textbf{Track A Dispatch}\\Semantic Invoke/Value\\0 VLM calls, 0 capture};
-
-  \node[blk, fill=picLightBlue, below right=0.35cm and 0.55cm of hit1] (prep) {\textbf{Tier 2: \texttt{Prepare}}\\Single-Window Capture\\(\texttt{XComposite}/\texttt{PrintWindow})};
-  \node[blk, fill=white, right=0.55cm of prep] (vlm) {\textbf{Window-Local VLM}\\+ 50\,ms \texttt{FrameRing}\\background polling};
-  \node[blk, fill=picLightAmber, right=0.55cm of vlm] (gate) {\textbf{\texttt{Commit} Gate}\\Window/rev check\\80$\times$80 ROI MAD};
-  \node[dec, right=0.5cm of gate] (stale) {Stale?};
-  \node[blk, fill=picTeal!18, right=0.6cm of stale] (trackb) {\textbf{Track A / Track B}\\Point-to-A11y or\\Window-Directed Pixel\\+ Visual Settle};
-
-  \node[guard, below=0.75cm of vlm, text width=5.6cm] (takeover) {\textbf{Async Takeover Guard (\texttt{FocusIn} / \texttt{SetWinEventHook})}\\Target activated / hidden / destroyed $\Rightarrow$ emit \texttt{interrupted} $\Rightarrow$ \texttt{AbortSignal} cancels in-flight VLM \& closes session (0 dispatches)};
-
-  \draw[arr] (step) -- (t1);
-  \draw[arr] (t1) -- (hit1);
-  \draw[arr] (hit1.north) |- node[pos=0.75, above, font=\sffamily\scriptsize] {Yes} (tracka.west);
-  \draw[arr] (hit1.south) |- node[pos=0.75, below, font=\sffamily\scriptsize] {Fallback} (prep.west);
-  \draw[arr] (prep) -- (vlm);
-  \draw[arr] (vlm) -- (gate);
-  \draw[arr] (gate) -- (stale);
-  \draw[arr] (stale.east) -- node[above, font=\sffamily\scriptsize] {No} (trackb.west);
-  \draw[arr, dashed, draw=picAmber] (stale.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\sffamily\scriptsize, text=picAmber] {Yes (retry $\le 1$ before dispatch)} (prep.south);
-
-  \draw[arr, draw=red!70!black] (takeover.north) -- (vlm.south);
-  \draw[arr, draw=red!70!black] (takeover.east) -| (gate.south);
-  \draw[arr, draw=red!70!black] (takeover.west) -| (t1.south);
-\end{tikzpicture}%
-}
-\caption{Tiered desktop routing, \texttt{ChangeGate} staleness verification, and asynchronous user-takeover preemption in \texttt{picidae-native}. Tier~1 dispatches accessibility-enabled controls directly without screenshots or VLM calls; Tier~2 crops only the target window, continuously polls a 50\,ms \texttt{FrameRing} during VLM inference, rejects stale frames before dispatch, and aborts immediately upon target focus takeover.}
-\label{fig:native}
-\end{figure*}
-
-\paragraph{Window Binding and Asynchronous Takeover Guard.}
-Each native worker binds uniquely to a target window by PID, process creation time, and title/pattern. On Linux X11, a dedicated event watcher monitors \texttt{FocusIn}, \texttt{UnmapNotify}, and \texttt{DestroyNotify}; on Windows~11, a message thread registers \texttt{SetWinEventHook} for foreground, hide, and destroy events. Because these hooks fire only when the \emph{target} window is activated or removed, normal user activity in other foreground windows proceeds uninterrupted. The moment the user clicks into or activates the target window, the worker emits an asynchronous \texttt{interrupted} event; Node immediately triggers an \texttt{AbortController} (\texttt{AbortSignal}), canceling any in-flight VLM HTTP request and terminating the session before any dispatch can occur.
-
-\paragraph{Tier 1 Accessibility-First Fast Path (Track A).}
-In default \texttt{tiered} routing, every step first calls \texttt{ActSemantic}. On Linux, the worker resolves unique accessible controls via AT-SPI; on Windows, a persistent COM \texttt{IUIAutomation2} client explicitly disables automatic focus stealing via \texttt{put\_AutoSetFocus(false)} and invokes \texttt{ValuePattern}, \texttt{InvokePattern}, \texttt{TogglePattern}, or \texttt{SelectionItemPattern}. For Electron applications exposing a DevTools endpoint, Tier~1 routes standard DOM controls through CDP guarded by the same takeover watcher. When Tier~1 succeeds, \picidae{} executes zero screenshots, zero \texttt{ChangeGate} frames, and zero VLM calls.
-
-\paragraph{Tier 2 Window-Local Vision, \texttt{ChangeGate}, and \texttt{FrameRing}.}
-When a target lacks an accessibility tree (e.g., custom Canvas) or has unnamed controls, \texttt{ActSemantic} returns \texttt{Fallback}, triggering \texttt{Prepare}. The worker captures \emph{only} the target window (\texttt{XComposite} on X11; \texttt{PrintWindow(PW\_RENDERFULLCONTENT)} on Windows), pushes the frame into a bounded capacity-8 \texttt{FrameRing} (\texttt{change\_gate.rs}), encodes the cropped PNG, and sends it to the VLM (keeping typed input values strictly local). While awaiting the VLM coordinate prediction, the worker polls the window every 50\,ms through \texttt{ChangeGate}:
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Whole-Window Revision Tracking:} Each frame is downsampled via a fixed-point luma triangle filter to a $64\times 64$ thumbnail. A frame advances \texttt{revision} if its window dimensions change or thumbnail mean absolute difference (MAD) reaches $\tau_{\text{win}} = 1.2$, tolerating minor cursor/indicator blinks without spurious retries while catching transient resize-and-restore changes.
-  \item \textbf{Local ROI Verification:} Upon \texttt{Commit}, the worker verifies window identity, confirms \texttt{frame.revision} matches the prepared frame, and checks an $80\times 80$ pixel region of interest ($\pm 40$\,px) around the predicted point $p$ against $\tau_{\text{roi}} = 3.0$. On Windows, this check repeats after any UIA provider walk. Stale frames are rejected before dispatch and retried at most once; frames are immediately released from memory after \texttt{Commit}.
-\end{itemize}
-
-\paragraph{Track B Window-Directed Pixel Dispatch and Visual Settling.}
-If \texttt{Commit} passes freshness checks, the worker first attempts a coordinate-based semantic hit-test at $p$ (bridging unnamed accessible widgets to Track~A). If no accessible node covers $p$, it falls back to Track~B window-directed pixel dispatch: resolving the deepest visible child window covering $p$ and posting synthetic mouse/edit events directly to that window (\texttt{XSendEvent} with propagation disabled on X11; \texttt{PostMessage} mouse/\texttt{EM\_SETSEL}/\texttt{WM\_CHAR} on Win32) after upfront ASCII keymap validation. Track~B never sets OS focus, never warps the global cursor, and never touches the clipboard. After dispatch, the worker records whether the global pointer remained unchanged (\texttt{pointerUnchanged}) and observes the window for up to 200--250\,ms: a visual reaction followed by two consecutive stable frames records \texttt{confirmed\_visual}, whereas silent or unstable updates record \texttt{uncertain} (never retrying post-dispatch to avoid duplicate side effects). Final pass/fail verdicts always rely on the independent oracle.
-
-% ============================================================================
-\section{Experimental Setup}
-\label{sec:setup}
-% ============================================================================
-
-We evaluate \picidae{} across five research questions designed to assess both the intent-driven verification layer and the concurrent execution runtime:
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item \textbf{RQ1 (Historical Defect Detection \& System Baselines):} How effectively does \picidae{} detect real historical Web defects compared with directly generated Playwright scripts and an agentic E2E baseline (WebTestPilot~\cite{teoh2026webtestpilot}), and does it generalize to full-stack Next.js/PostgreSQL and cross-repository frontends?
-  \item \textbf{RQ2 (Causal Effect of Information Isolation \& Level-2 Boundary):} Under deconfounded controls, what are the distinct causal roles of hiding code from the oracle and hiding expected outcomes from the actor across frontier and local 8B models, and how does \texttt{InterfaceSchema} resolve the Level-2 grounding--contamination tradeoff?
-  \item \textbf{RQ3 (Refactoring Resilience \& 0-LLM Self-Healing):} How resilient are frozen \picidae{} plans to behavior-preserving refactorings, synonymous UI copy updates, and UI locator drift compared with Playwright scripts, and does 0-LLM \texttt{healPlan} recover drift without weakening assertions?
-  \item \textbf{RQ4 (Concurrent Desktop Execution, Safety \& Efficiency):} How effectively does \picidae{}'s tiered native runtime achieve interference-free desktop verification, reduce VLM token cost, preempt user takeovers, and perform across Linux X11 (including unmodified Ubuntu apps) and Windows~11?
-  \item \textbf{RQ5 (Held-Out Generation--Execution Cross-Evaluation):} On previously unseen Web repositories under concurrent foreground typing, how do generation-side isolation and execution-side directed/TaskSpace dispatch contribute individually and jointly?
-\end{itemize}
-
-\paragraph{Models and Environments.}
-We evaluate five models spanning cloud frontier models and local open-weight models: \texttt{codex/gpt-6.2-sol}, \texttt{antigravity/gemini-4-hydrogen-sonar}, \texttt{codex/gpt-6.1-terra} (vision grounding), local 8B \texttt{qwen3-vl:8b} (via Ollama), and local 4B \texttt{Qwen3-4B Q4\_K\_M}. Experiments run on isolated Linux X11/Xvfb+Openbox virtual desktops (Ubuntu~24.04, Chrome~143/153, GTK~3.24, Node~24, Rust~1.94/1.100), Windows~11 (WinForms/WPF, Chrome~159, \egob{}~0.6.5.39 with Chromium~158), and real embedded PostgreSQL~16.16.
-
-\paragraph{Statistical Rigor and Audit Discipline.}
-Following our repository submission audit (\texttt{results/issta-evidence.md}), all statistical inferences use the independent \emph{task} or \emph{repository} as the primary unit (never treating correlated retries or repeated trials as independent samples). We report exact two-sided McNemar tests~\cite{mcnemar1947note} for paired binary outcomes, exact two-sided Wilcoxon signed-rank tests~\cite{wilcoxon1945individual} for paired latency/memory distributions, and exact 95\% Clopper--Pearson~\cite{clopper1934use} or Wilson confidence intervals. All $p$-values are exploratory and unadjusted for multiple comparisons; cohorts with different generation protocols (P0 vs.\ P3) are reported strictly separately and never merged.
-
-% ============================================================================
-\section{Evaluation Results}
-\label{sec:eval}
-% ============================================================================
-
-\subsection{RQ1: Historical Web Defect Detection and Baseline Comparisons}
-\label{sec:rq1}
-
-\paragraph{24 Verified Historical Web Defects Across 5 Repositories.}
-We evaluated \picidae{} (\texttt{D}) on 24 witness-verified real upstream bug-fix pairs spanning five open-source Web repositories: \texttt{online-mall-web} (3), \texttt{tastejs/todomvc} (6), \texttt{mathiasbynens/mothereff.in} (9), \texttt{beautifier/js-beautify} (1), and \texttt{ahfarmer/calculator} (5), using \texttt{gemini-4-hydrogen-sonar} under 100\% dynamic sub-app retrieval with identical source snapshots across all arms (\texttt{D}, \texttt{Prompt}, and free-form Playwright \texttt{B1}). Upgrading retrieval scoping and DSL expressiveness (\texttt{absent}, \texttt{exact}, tag-ordinal locators, and native \texttt{dialog} capture) from v1 to v2 lifted \texttt{D}'s strict paired detection (\textsc{Fail} on parent, \textsc{Pass} on fix) from 12/24 (50.0\%) to \textbf{20/24 (83.3\%)} (8 wins, 0 losses, exact McNemar $p=0.0078$), and to \textbf{21/24 (87.5\%)} when crediting the verified uncaught parent crash on \texttt{calc-zero} (\texttt{[big.js] Division by zero} on parent vs.\ \texttt{PASS} capturing \texttt{window.alert("Divide by 0 error")} on fix; 9 wins, 0 losses, $p=0.0039$). Table~\ref{tab:rq1} summarizes per-repository detection and the head-to-head comparison against Playwright \texttt{B1} and WebTestPilot~\cite{teoh2026webtestpilot}.
-
-Under the strict criterion, \texttt{D} v2 detects 20/24 vs.\ 21/24 for \texttt{B1} (\texttt{D} uniquely catches \texttt{mall-restore}; \texttt{B1} uniquely catches \texttt{calc-leading} and \texttt{calc-repeat} by guessing ungrounded button selectors when \texttt{ButtonPanel.js} fell below lexical token floors; $p=1.0$), while incurring \textbf{0/24 false passes} and half the broken-fixed rate (1/24 vs.\ 2/24). Notably, the single shared failure \texttt{tool-slash} occurred because the upstream bugfix commit simultaneously renamed the form \texttt{<label>} from ``Enter an attribute value:'' to ``Enter a property name:'', directly motivating \texttt{healPlan} (\S\ref{sec:rq3}). We note transparently that v2 was engineered after inspecting v1 failures on these 24 cases and that intents derived from commit histories do not simulate blind zero-knowledge bug discovery; unseen-repository generalization is evaluated separately in \S\ref{sec:rq5}.
-
-\begin{table*}[t]
-\centering
-\caption{RQ1: Historical Web defect detection across 24 verified upstream pairs (5 repositories, \texttt{gemini-4-hydrogen-sonar}) and head-to-head comparison against WebTestPilot~\cite{teoh2026webtestpilot} on 12 \texttt{online-mall} pairs (\texttt{gpt-6.2-sol}).}
-\label{tab:rq1}
-\small
-\begin{tabularx}{\textwidth}{@{}lXcrrrrr@{}}
+\caption{Paired detections out of 24 with fixed retrieval. E1 and E2 share a source-blind oracle and differ only in the actor's access to outcomes.}
+\label{tab:rq4_isolation}
+\begin{tabular}{lccc}
 \toprule
-\textbf{Benchmark / Arm} & \textbf{Scope} & \textbf{Pairs} & \textbf{Strict Det.} & \textbf{False Pass} & \textbf{Broken Fix/Clean} & \textbf{Blocked} & \textbf{Notes / Cost} \\
+Generator & Prompt (source-aware) & E1 (visible outcome) & E2 (hidden outcome) \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Part A: 24 Real Upstream Historical Web Bugs (5 Repositories; identical dynamic retrieval)}} \\
-\picidae{} \texttt{D} (v1 baseline) & 5 repos & 24 & 12/24 (50.0\%) & 0/24 & 2/24 & 10/24 & Pre-upgrade DSL/retrieval \\
-\picidae{} \texttt{D} (v2) & 5 repos & 24 & \textbf{20/24} (83.3\%)$^\dagger$ & \textbf{0/24} & \textbf{1/24} & 2/24 & $+8$ strict vs.\ v1 ($p=0.0078$) \\
-\texttt{Prompt} (v2) & 5 repos & 24 & 20/24 (83.3\%)$^\dagger$ & 0/24 & 1/24 & 2/24 & Identical 20 detected as \texttt{D} \\
-Playwright \texttt{B1} (v2) & 5 repos & 24 & 21/24 (87.5\%) & 0/24 & 2/24 & 1/24 & Ungrounded selector guess \\
-\midrule
-\multicolumn{8}{@{}l}{\textit{Part B: Head-to-Head vs.\ WebTestPilot (FSE'26) on 12 \texttt{online-mall} Pairs (24 Chrome runs each)}} \\
-WebTestPilot 0.1.5 (Playwright cfg.) & 12 mutants & 12 & 3/12 (25.0\%) & 2/12 (16.7\%) & 7/12$^\ddagger$ & 0/12 & 6.71 runtime calls / 48.6\,s \\
-\picidae{} \texttt{D} (pinned R2) & 12 mutants & 12 & \textbf{12/12 (100\%)} & \textbf{0/12 (0.0\%)} & \textbf{0/12} & 0/12 & \textbf{0.46} runtime calls / 2.6\,s \\
-\bottomrule
-\end{tabularx}
-\vspace{2pt}
-\parbox{\textwidth}{\footnotesize $^\dagger$21/24 (87.5\%) if crediting the verified uncaught parent crash \texttt{calc-zero} (\texttt{[big.js] Division by zero} $\to$ \textsc{Pass}, $p=0.0039$ vs.\ v1). $^\ddagger$WebTestPilot \texttt{broken\_test} comprises 3 broken-on-clean pairs and 4 clean-\textsc{Pass}/buggy-exception pairs (1 spurious discrimination on RM12). Timing reflects recorded runs with different instrumentation, not a controlled speedup benchmark.}
-\end{table*}
-
-\paragraph{Head-to-Head Against WebTestPilot (FSE'26).}
-On 12 \texttt{online-mall} mutant pairs (\texttt{RM01}--\texttt{RM09}, \texttt{RM11}, \texttt{RM12}, \texttt{RM22}) using \texttt{codex/gpt-6.2-sol} and the public WebTestPilot~0.1.5 Playwright code-generation configuration (Table~\ref{tab:rq1}, Part~B), \picidae{} \texttt{D} discriminated \textbf{12/12} pairs with \textbf{0} false passes and \textbf{0.46} runtime LLM calls/run (11 semantic judge calls across 24 runs), whereas WebTestPilot discriminated \textbf{3/12} pairs (one spuriously on \texttt{RM12} via an unrelated precondition failure) and incurred \textbf{2/12} false passes (\texttt{RM02}: silent prohibited \texttt{POST} unobservable without a network ledger; \texttt{RM09}: regenerated postcondition dropped the quoted heading check on the buggy build) plus 7 broken pairs from schema/Python runtime exceptions, averaging 6.71 runtime LLM calls/run.
-
-\paragraph{Full-Stack Next.js + PostgreSQL~16.16 and Cross-Repository Grounding.}
-To test external validity beyond SPA frontends, we evaluated \picidae{} on \texttt{prisma-examples/orm/nextjs} (Next.js~15 App Router, Server Actions, Prisma~7, real PostgreSQL~16.16 reset via \texttt{TRUNCATE ... RESTART IDENTITY} before each replay). Executing the same frozen plan (\texttt{planSha256} verified, 0 semantic judge calls) across clean $\to$ fault-injected (\texttt{PM03}) $\to$ restored builds recorded \textsc{Pass} $\to$ \textsc{Fail} $\to$ \textsc{Pass} with \texttt{--recheck} marking \texttt{verified: true} and independent SQL queries confirming row~4 title state. Across six Server Action mutations (\texttt{PM01}--\texttt{PM06}), \texttt{D} achieved \textbf{6/6} paired discrimination on both \texttt{gpt-6.2-sol} and \texttt{gemini-4-hydrogen-sonar} (vs.\ \texttt{0/6} and \texttt{4/6} for coupled arm \texttt{A} due to action-binding refusals), auditing 41/41 \texttt{next-action} \texttt{POST} requests while filtering Next.js RSC prefetch traffic. On 11 historical Next.js auth fixes from Cal.com and Dub.co, \texttt{D} produced 7/11 valid source-cited plans vs.\ 1/11 for \texttt{A}; on 3 historical \texttt{online-mall} fixes and 3 WebTestBench apps, \texttt{D} discriminated 6/6 paired Chrome runs vs.\ 2/6 for \texttt{A}.
-
-\subsection{RQ2: Causal Analysis of Information Isolation and the Level-2 Tradeoff}
-\label{sec:rq2}
-
-To disentangle pure information-flow isolation from prompt-wording confounds, we executed a deconfounded $2\times 2$ Actor study (\texttt{E1}--\texttt{E4}, sharing identical Stage-1 isolated oracles) plus prompt-only isolation (\texttt{P\_only}) and equalized code-seeing oracle (\texttt{C\_strict}) across all 24 \texttt{online-mall} mutants under pinned retrieval (\texttt{R2}, 24/24 mutated lines visible) on three models (Table~\ref{tab:rq2}), alongside an \texttt{R1} dynamic retrieval counterfactual, a 96-trial LLM static code review control, and an equalized Level-2 underspecified-intent study.
-
-\begin{table*}[t]
-\centering
-\caption{RQ2: Deconfounded causal study on 24 \texttt{online-mall} mutants (\texttt{R2 pinned}, 144 generation trials/model), LLM static code review control, and equalized Level-2 underspecified-intent study ($N=10$ distinct tasks, \texttt{gemini-4-hydrogen-sonar}).}
-\label{tab:rq2}
-\small
-\begin{tabularx}{\textwidth}{@{}lXcrrrr@{}}
-\toprule
-\textbf{Study / Arm} & \textbf{Information Exposure / Policy} & \textbf{Model} & \textbf{Discrim. $\uparrow$} & \textbf{False Pass $\downarrow$} & \textbf{True PR / Uncert.} & \textbf{Broken Clean} \\
-\midrule
-\multicolumn{7}{@{}l}{\textit{Part A: Deconfounded Actor 2$\times$2 \& Prompt-Only Isolation (24 mutants; shared isolated Stage-1 Oracle in E1--E4)}} \\
-\texttt{E1} (Out=Y, Strict) & Actor sees outcome; strict bind-only & GPT-6.2 / Gem-4 & 23/24 / 23/24 & 0 / 0 & 0 / 0 & 0 / 0 \\
-\texttt{E2} (Out=N, Strict) & Actor blind; strict bind-only & GPT-6.2 / Gem-4 & 22/24 / 23/24 & 0 / 0 & 0 / 0 & 0 / 0 \\
-\texttt{E3} (Out=Y, Perm.) & Actor sees outcome; permissive refusal & GPT-6.2 / Gem-4 & 3/24 / 15/24 & 0 / 0 & \textbf{20/24} / \textbf{8/24} & 0 / 0 \\
-\texttt{E4} (Out=N, Perm.) & Actor blind; permissive refusal & GPT-6.2 / Gem-4 & \textbf{20/24} / \textbf{23/24} & 0 / 0 & \textbf{1/24} / \textbf{0/24} & 0 / 0 \\
-\texttt{P\_only} / \texttt{C\_strict} & Full info + anti-contam / Equalized code oracle & GPT-6.2 / Gem-4 & 23--22 / 23--23 & 0 / 0 & 0 / 0 & 0 / 0 \\
-\midrule
-\multicolumn{7}{@{}l}{\textit{Part B: Local 8B Model Replication (\texttt{qwen3-vl:8b} generator, \texttt{gemini-4} semantic judge, 24 mutants)}} \\
-\texttt{E1} / \texttt{E2} (Oracle=Blind) & Source-blind Oracle; Strict Actor & Qwen3-VL 8B & \textbf{12/24} / \textbf{11/24} & 0 / 0 & 0 / 0 & 11 / 13 \\
-\texttt{P\_only} / \texttt{C\_strict} (Oracle=Code) & Code-seeing Oracle (even w/ anti-contam) & Qwen3-VL 8B & 3/24 / 3/24 & 0 / 0 & 0 / 0 & 16 / 16 \\
-\midrule
-\multicolumn{7}{@{}l}{\textit{Part C: Static Code Review Asymmetry Control (24 Clean + 24 Buggy = 48 reviews/model)}} \\
-LLM Static Code Review & Exact same \texttt{R2} excerpt; no execution & GPT-6.2 / Gem-4 & 4/24 / 10/24 & 0 / 0 & \textbf{20/24} / \textbf{14/24}$^\dagger$ & 0 exec.\ tests \\
-\midrule
-\multicolumn{7}{@{}l}{\textit{Part D: Equalized Level-2 Underspecified Intents ($N=10$ distinct \texttt{online-mall} tasks, 1 draw/task)}} \\
-\texttt{C\_eq} (Code Oracle) & Full code in Oracle; strict Actor & Gemini-4 & 5/10 & \textbf{1/10} (\texttt{H06}) & 0/10 & 3/10 \\
-\texttt{D\_eq} (Full-Blind Oracle) & Zero code/schema in Oracle & Gemini-4 & 1/10 & 1/10 (\texttt{H05}) & 0/10 & \textbf{7/10} \\
-\texttt{S\_eq} (\texttt{InterfaceSchema}) & Static routes/labels only (non-interfering) & Gemini-4 & \textbf{5/10} & 1/10 (\texttt{H05}) & 0/10 & 3/10 \\
-\texttt{P\_only} (Prompt-Only) & Full code + explicit anti-contam prompt & Gemini-4 & 6/10 & 0/10 & 0/10 & 4/10 \\
-\bottomrule
-\end{tabularx}
-\vspace{2pt}
-\parbox{\textwidth}{\footnotesize $^\dagger$For LLM Static Code Review, the column reports Clean \textsc{Uncertain} (unable to certify the clean fix despite catching 24/24 buggy builds locally). Note: historical \texttt{E3} vs.\ \texttt{E4} wording varied slightly in header clauses (see \S\ref{sec:discussion}). On Qwen3-VL 8B, \texttt{E2} vs.\ \texttt{P\_only} is 9--1 ($p=0.0215$) and \texttt{E1} vs.\ \texttt{P\_only} is 9--0 ($p=0.0039$).}
-\end{table*}
-
-Four causal findings emerge cleanly from Table~\ref{tab:rq2}:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Interaction of Refusal Policy and Actor Isolation on Frontier Models:} Under permissive executability wording (\texttt{E3} $\to$ \texttt{E4}), hiding outcomes from the Actor slashes audited true premature refusal from 20/24 to 1/24 on \texttt{gpt-6.2-sol} ($p=0.00004$) and from 8/24 to 0/24 on \texttt{gemini-4} ($p=0.0078$). Conversely, under strict bind-only instructions on explicit Level-1 intents, frontier models match architectural isolation via prompt discipline alone (\texttt{E1}/\texttt{E2}/\texttt{P\_only}: 22--23/24, $p=1.0$).
-  \item \textbf{Architectural Oracle Isolation Is Decisive on Small Local Models and Dynamic Retrieval:} On local \texttt{qwen3-vl:8b}, prompt-only anti-contamination fails: exposing code to the oracle (\texttt{P\_only} and \texttt{C\_strict}) collapses detection to 3/24 (copying buggy strings and emitting spurious placeholder assertions, with 5/24 contract failures), whereas source-blind oracles (\texttt{E1}/\texttt{E2}) improve detection over $3\times$ to 11--12/24 (\texttt{E2} vs.\ \texttt{P\_only}: 9--1, $p=0.0215$; \texttt{E1} vs.\ \texttt{P\_only}: 9--0, $p=0.0039$). Under \texttt{R1} dynamic retrieval on \texttt{gemini-4}, a mutation that erased a heading term (\texttt{RM09}) caused retrieval-mediated false passes in both \texttt{A} and \texttt{C}, while \texttt{D} remained immune (0/24 false pass).
-  \item \textbf{Static Falsification vs.\ Runtime Certification Asymmetry:} Using the exact same \texttt{R2} source budget, LLM static code review caught 24/24 buggy builds locally yet returned \textsc{Uncertain} on \textbf{20/24 (83.3\%)} of clean builds on GPT-6.2 and \textbf{14/24 (58.3\%)} on Gemini-4 because helper modules, hooks, and HTTP layers lie outside local excerpts, achieving only 4/24 and 10/24 paired discrimination vs.\ 22/24 and 23/24 for executable \picidae{} plans.
-  \item \textbf{Level-2 Grounding--Contamination Tradeoff:} Across 14 colloquial Level-2 intents (\texttt{H01}--\texttt{H10} on \texttt{online-mall}, \texttt{H11}--\texttt{H14} on \texttt{prisma-examples}), code-seeing \texttt{C} suffered 6/6 oracle contamination on \texttt{H06} (copying a plausible ``pending owner approval'' buggy banner verbatim or weakening the check), while full-blind \texttt{D} suffered severe grounding deficits (dropping to 1/10 in the equalized study due to unknown routes and checkbox labels). \texttt{InterfaceSchema} (\texttt{S}) satisfied Eq.~\eqref{eq:noninterference} byte-for-byte across \textbf{14/14 mutants}, improving \texttt{S\_eq} over \texttt{D\_eq} 4--0 on equalized \texttt{online-mall} tasks (5/10 vs.\ 1/10, task-level $p=0.125$; 0 contamination on \texttt{H06}), while exposing a relational-assertion boundary on \texttt{H12} where standalone \texttt{appears("Alice")} matched a seeded post.
-\end{enumerate}
-
-\subsection{RQ3: Refactoring Resilience, False Positives, and 0-LLM Self-Healing}
-\label{sec:rq3}
-
-To test whether frozen declarative plans are brittle under benign code evolution, we constructed a 20-case benchmark on \texttt{online-mall/web} (\texttt{gemini-4-hydrogen-sonar}, headless Chrome~153) spanning three strata: \emph{Stratum A} (8 behavior-preserving refactorings: renames, helper extraction, JSX/Tailwind layout changes, 200--250\,ms async delays), \emph{Stratum B} (6 synonymous Chinese UI copy rewrites), and \emph{Stratum C} (6 UI control label, \texttt{\#id}, and route drifts, each paired with a real mutant from \texttt{mall-mutants-24.json}). Every frozen \picidae{} \texttt{D} plan and Playwright \texttt{B1} script was generated on the unmodified clean baseline and replayed unmodified on the changed build.
-
-\begin{table*}[t]
-\centering
-\caption{RQ3: Clean/refactoring false positive rate (FPR), 0-LLM \texttt{healPlan} drift recovery, and paired bug preservation across 20 \texttt{online-mall} evolution cases (\texttt{gemini-4-hydrogen-sonar}).}
-\label{tab:rq3}
-\small
-\begin{tabularx}{\textwidth}{@{}lXccccc@{}}
-\toprule
-\textbf{Stratum} & \textbf{Arm} & \textbf{Base.\ PASS} & \textbf{Mod.\ PASS} & \textbf{Frozen-Test FPR (95\% CI)} & \textbf{Heal / Hash Lock} & \textbf{Paired Bug Catch} \\
-\midrule
-A: Refactoring ($n=8$) & \picidae{} \texttt{D} & 7/8$^*$ & 7/8 & \textbf{0/7 (0.0\%)} [0.0, 41.0] & --- & --- \\
- & Playwright \texttt{B1} & 7/8$^\dagger$ & 7/8 & 0/7 (0.0\%) [0.0, 41.0] & --- & --- \\
-\midrule
-B: Synonymous Copy ($n=6$) & \picidae{} \texttt{D} & 5/6$^*$ & 5/6 & \textbf{0/5 (0.0\%)} [0.0, 52.2] & --- & --- \\
- & Playwright \texttt{B1} & 6/6 & 0/6 & \textbf{6/6 (100\%)} [54.1, 100] & --- & --- \\
-\midrule
-\textbf{Combined A+B ($n=14$)} & \picidae{} \texttt{D} & 12/14 & 12/14 & \textbf{0/12 (0.0\%)} [0.0, 26.5] & --- & --- \\
- & Playwright \texttt{B1} & 13/14 & 7/14 & \textbf{6/13 (46.2\%)} [19.2, 74.9] & --- & --- \\
-\midrule
-C: UI Drift ($n=6$) & \picidae{} + 0-LLM \texttt{healPlan} & 6/6 & \textbf{4/6} & 0 false pass (2 fail-closed) & \textbf{6/6 SHA-256} (88\,ms) & \textbf{4/4 (100\%)} \\
- & Playwright \texttt{B1} (unhealed) & 5/6 & 0/6 & 5/5 broken (0\% repair) & 0/6 & --- \\
-\midrule
-\textbf{All 20 Cases (E2E)} & \picidae{} \texttt{D} + \texttt{healPlan} & 18/20 & \textbf{16/20 (80.0\%)} & \multicolumn{3}{l}{Unconditional McNemar vs.\ \texttt{B1}: 10--1, \textbf{$p=0.0117$}} \\
- & Playwright \texttt{B1} & 18/20 & 7/20 (35.0\%) & \multicolumn{3}{l}{Jointly baseline-passing ($N=16$): 14/16 vs.\ 6/16 (8--0, \textbf{$p=0.0078$})} \\
-\bottomrule
-\end{tabularx}
-\vspace{2pt}
-\parbox{\textwidth}{\footnotesize $^*$Two \texttt{D} cases (\texttt{RN07}, \texttt{RN11}) failed closed during baseline generation due to the 5,300-char binding cap before emitting a plan. $^\dagger$\texttt{B1} failed on unmodified baseline \texttt{RN03} (and \texttt{RN15}) due to over-tight regexes.}
-\end{table*}
-
-As shown in Table~\ref{tab:rq3}, source-blind oracle generation delivers a \emph{double dividend}: across the 12 baseline-passing behavior-preserving cases (Strata~A+B), \picidae{} \texttt{D} incurred \textbf{0/12 false positives (0.0\% FPR)}, whereas code-seeing Playwright \texttt{B1} suffered \textbf{6/13 false positives (46.2\% FPR; 6/6 = 100\% on synonymous copy)} because \texttt{B1} hardcoded verbatim baseline error strings into \texttt{getByText}/\texttt{toContainText}. On Stratum~C, running 0-LLM \texttt{healPlan} preserved byte-identical SHA-256 \texttt{checksChecksum} on \textbf{6/6 cases}, repaired \textbf{4/6} cases (\texttt{RN15}--\texttt{RN18}) in an average of \textbf{88\,ms} with zero LLM calls, and all \textbf{4/4} healed plans caught their paired real defects on the drifted buggy builds. The two unrecovered cases (\texttt{RN19} non-substring route move + short 3-char link collision; \texttt{RN20} multi-line JSX ternary button) failed closed with zero false passes. End-to-end across all 20 cases, \picidae{} + 0-LLM \texttt{healPlan} achieved \textbf{80.0\% (16/20)} resilience vs.\ \textbf{35.0\% (7/20)} for \texttt{B1} (exact McNemar $p=0.0117$; jointly baseline-passing 14/16 vs.\ 6/16, $p=0.0078$).
-
-Complementing healing, retrospective citation-based impact analysis across 33 consecutive commits of \texttt{online-mall/web} (9 frozen plans, 297 commit--plan pairs) skipped 77.1\% (229/297) of runs, flagged 8/8 historical out-of-range references and 16/16 uncovered new page modules, but achieved 42.9\% micro-recall (63.2\% excluding one cross-cutting UUID utility fix)---showing that file-level citation impact is valuable for triage prioritization and coverage auditing, though unsafe as a sole regression gate.
-
-\subsection{RQ4: Desktop Concurrent Execution, Ablation, Safety, and Efficiency}
-\label{sec:rq4}
-
-\paragraph{15-Task Desktop Semantic Mutation Benchmark (180 Main Trials).}
-We evaluated desktop execution on 15 Clean/Mutant pairs spanning three distinct GUI stacks---5 GTK3 form/workflow tasks (Class~A), 5 Electron TodoMVC tasks (Class~B), and 5 custom-drawn Canvas 2048 tasks lacking an accessibility tree (Class~C)---across two models (\texttt{qwen3-vl:8b} and \texttt{codex/gpt-6.1-terra}) with a concurrent foreground \texttt{Notes} typist receiving 3-character bursts (\texttt{xyz}) after every click. We compared three execution regimes: (i) \emph{Closed-Loop VLM} (step-by-step full-screen visual reasoning + global input), (ii) \emph{Global Visual} (frozen plan + full-screen VLM grounding + global \texttt{xdotool}), and (iii) \emph{\picidae{} Full (\texttt{CU3})} (frozen plan + tiered AT-SPI/CDP/window-local vision + \texttt{ChangeGate} + window-directed dispatch).
-
-\begin{table*}[t]
-\centering
-\caption{RQ4: Main desktop CU semantic mutation benchmark (15 Clean/Mutant pairs $\times$ 2 models = 180 trials, Linux X11). Joint zero-interference detection requires paired detection (Clean \textsc{Pass} \& Mutant \textsc{Fail}) with 0 dropped foreground characters and 0 focus losses.}
-\label{tab:rq4-main}
-\small
-\begin{tabularx}{\textwidth}{@{}lXrrrrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Arm} & \textbf{Paired Det.} & \textbf{False Pass} & \textbf{Joint Zero-Int.} & \textbf{VLM Calls} & \textbf{Input Tokens} & \textbf{Mean (s)} & \textbf{Lost Chars / Focus} \\
-\midrule
-\multirow{3}{*}{\texttt{qwen3-vl:8b}} & Closed-Loop VLM & 3/15 & 11/15 & 0/15 & 97 & 125,645 & 8.45 & 192/192 \; / \; 68 \\
- & Global Visual (\texttt{CU0}) & 15/15 & 0/15 & 0/15 & 64 & 73,428 & 4.61 & 180/180 \; / \; 64 \\
- & \textbf{\picidae{} Full (\texttt{CU3})} & \textbf{15/15} & \textbf{0/15} & \textbf{15/15} & \textbf{32} & \textbf{38,068} & \textbf{2.55} & \textbf{0/180 \; / \; 0} \\
-\midrule
-\multirow{3}{*}{\texttt{gpt-6.1-terra}} & Closed-Loop VLM & 14/15 & 0/15 & 0/15 & 101 & 513,401 & 10.55 & 204/204 \; / \; 72 \\
- & Global Visual (\texttt{CU0}) & 10/15 & 0/15 & 0/15 & 64 & 316,820 & 6.08 & 180/180 \; / \; 64 \\
- & \textbf{\picidae{} Full (\texttt{CU3})} & \textbf{15/15} & \textbf{0/15} & \textbf{15/15} & \textbf{32} & \textbf{145,538} & \textbf{3.17} & \textbf{0/180 \; / \; 0} \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-Table~\ref{tab:rq4-main} and Figure~\ref{fig:tokens} show the results. \picidae{} Full achieved \textbf{15/15} interference-free paired detection under both models (\textbf{0/180} dropped foreground characters and \textbf{0} focus losses), whereas both Closed-Loop VLM and Global Visual achieved \textbf{0/15} zero-interference detection (losing 100\% of foreground bursts and stealing focus 64--72 times). On \texttt{qwen3-vl:8b}, Closed-Loop VLM also suffered \textbf{11/15 (73.3\%)} false passes by misjudging buggy screenshots visually; on \texttt{gpt-6.1-terra}, Global Visual missed 5/15 clean builds due to full-desktop coordinate error. Tiered routing eliminated 100\% of VLM calls on GTK (22/22 AT-SPI) and 50\% on Electron (10/20 CDP), cutting runtime VLM input tokens by \textbf{69.7\%} on Qwen (125,645 $\to$ 38,068) and \textbf{71.7\%} on Terra (513,401 $\to$ 145,538) relative to Closed-Loop VLM, with a \textbf{3.3$\times$} mean wall-clock speedup (8.45\,s $\to$ 2.55\,s; 10.55\,s $\to$ 3.17\,s). Because one-time plan freezing consumed 209,599 tokens across all 15 tasks while saving 183,932 Terra tokens per regression round (367,863 per clean+mutant pair), the upfront freeze cost amortizes within \textbf{two regression runs}.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[font=\sffamily\footnotesize]
-  % Left panel: Token comparison (k tokens)
-  \begin{scope}[xshift=0cm]
-    \node[font=\sffamily\footnotesize\bfseries] at (2.7, 3.35) {(a) Runtime VLM Input Tokens (k)};
-    \draw[->] (0,0) -- (5.5,0);
-    \draw[->] (0,0) -- (0,3.05);
-    \foreach \y/\lbl in {0.55/100, 1.1/200, 1.65/300, 2.2/400, 2.75/500} {
-      \draw[picSlate!20] (0,\y) -- (5.4,\y);
-      \node[left, font=\sffamily\scriptsize] at (0,\y) {\lbl};
-    }
-    % Qwen bars (scale: 100k = 0.55cm -> 1k = 0.0055cm)
-    \fill[picAmber!75] (0.5,0) rectangle (1.0, 0.69);
-    \node[above, font=\sffamily\scriptsize] at (0.75, 0.69) {126k};
-    \fill[picBlue!65] (1.1,0) rectangle (1.6, 0.40);
-    \node[above, font=\sffamily\scriptsize] at (1.35, 0.40) {73k};
-    \fill[picTeal!85] (1.7,0) rectangle (2.2, 0.21);
-    \node[above, font=\sffamily\scriptsize\bfseries, text=picTeal] at (1.95, 0.21) {38k};
-    \node[below, font=\sffamily\scriptsize] at (1.35, -0.05) {\texttt{qwen3-vl:8b}};
-
-    % Terra bars
-    \fill[picAmber!75] (3.1,0) rectangle (3.6, 2.82);
-    \node[above, font=\sffamily\scriptsize] at (3.35, 2.82) {513k};
-    \fill[picBlue!65] (3.7,0) rectangle (4.2, 1.74);
-    \node[above, font=\sffamily\scriptsize] at (3.95, 1.74) {317k};
-    \fill[picTeal!85] (4.3,0) rectangle (4.8, 0.80);
-    \node[above, font=\sffamily\scriptsize\bfseries, text=picTeal] at (4.55, 0.80) {146k};
-    \node[below, font=\sffamily\scriptsize] at (3.95, -0.05) {\texttt{gpt-6.1-terra}};
-  \end{scope}
-
-  % Right panel: Mean Latency (seconds)
-  \begin{scope}[xshift=7.0cm]
-    \node[font=\sffamily\footnotesize\bfseries] at (2.7, 3.35) {(b) Mean Trial Latency (s)};
-    \draw[->] (0,0) -- (5.5,0);
-    \draw[->] (0,0) -- (0,3.05);
-    \foreach \y/\lbl in {0.5/2, 1.0/4, 1.5/6, 2.0/8, 2.5/10} {
-      \draw[picSlate!20] (0,\y) -- (5.4,\y);
-      \node[left, font=\sffamily\scriptsize] at (0,\y) {\lbl};
-    }
-    % Qwen latency (scale: 1s = 0.25cm)
-    \fill[picAmber!75] (0.5,0) rectangle (1.0, 2.11);
-    \node[above, font=\sffamily\scriptsize] at (0.75, 2.11) {8.45};
-    \fill[picBlue!65] (1.1,0) rectangle (1.6, 1.15);
-    \node[above, font=\sffamily\scriptsize] at (1.35, 1.15) {4.61};
-    \fill[picTeal!85] (1.7,0) rectangle (2.2, 0.64);
-    \node[above, font=\sffamily\scriptsize\bfseries, text=picTeal] at (1.95, 0.64) {2.55};
-    \node[below, font=\sffamily\scriptsize] at (1.35, -0.05) {\texttt{qwen3-vl:8b}};
-
-    % Terra latency
-    \fill[picAmber!75] (3.1,0) rectangle (3.6, 2.64);
-    \node[above, font=\sffamily\scriptsize] at (3.35, 2.64) {10.55};
-    \fill[picBlue!65] (3.7,0) rectangle (4.2, 1.52);
-    \node[above, font=\sffamily\scriptsize] at (3.95, 1.52) {6.08};
-    \fill[picTeal!85] (4.3,0) rectangle (4.8, 0.79);
-    \node[above, font=\sffamily\scriptsize\bfseries, text=picTeal] at (4.55, 0.79) {3.17};
-    \node[below, font=\sffamily\scriptsize] at (3.95, -0.05) {\texttt{gpt-6.1-terra}};
-  \end{scope}
-
-  % Shared Legend
-  \fill[picAmber!75] (2.2, -0.85) rectangle (2.55, -0.65);
-  \node[right, font=\sffamily\scriptsize] at (2.6, -0.75) {Closed-Loop VLM};
-  \fill[picBlue!65] (5.1, -0.85) rectangle (5.45, -0.65);
-  \node[right, font=\sffamily\scriptsize] at (5.5, -0.75) {Global Visual (\texttt{CU0})};
-  \fill[picTeal!85] (8.3, -0.85) rectangle (8.65, -0.65);
-  \node[right, font=\sffamily\scriptsize\bfseries] at (8.7, -0.75) {\picidae{} Full (\texttt{CU3})};
-\end{tikzpicture}
-\caption{Desktop CU efficiency across all 15 tasks (30 runs/arm): \picidae{} Full cuts runtime VLM input tokens by 69.7\%--71.7\% and achieves a 3.3$\times$ wall-clock speedup relative to Closed-Loop VLM while preserving 100\% foreground input.}
-\label{fig:tokens}
-\end{figure}
-
-\paragraph{4-Arm Mechanism Ablation and Unmodified Real Ubuntu Applications.}
-To isolate each mechanism, Table~\ref{tab:rq4-ablation} steps through \texttt{CU0} (full-screen global) $\to$ \texttt{CU1} (single-window crop + global) $\to$ \texttt{CU2} (single-window crop + directed + \texttt{ChangeGate}, no Tier~1) $\to$ \texttt{CU2-pixel} (disabling AT-SPI point commit on GTK) $\to$ \texttt{CU3} (\picidae{} Full). Three structural insights emerge: (i) single-window cropping alone (\texttt{CU0} $\to$ \texttt{CU1}) recovers Terra's localization misses (A+B paired 9/10 $\to$ 10/10; C1--C2 1/2 $\to$ 2/2) while leaving interference at 100\%; (ii) disabling Tier~1 (\texttt{CU2}) eliminates interference on GTK and Canvas (0 focus loss) but exposes why Tier~1 is \emph{structurally necessary} rather than merely an optimization: on Electron (\texttt{B1}--\texttt{B5}), direct \texttt{XSendEvent} causes Chromium to self-activate and trip the takeover guard (10/10 blocked), while disabling AT-SPI point resolution on GTK (\texttt{CU2-pixel}) drops clean passes from 5/5 to 0/5 because GTK3 ignores pure synthetic \texttt{XSendEvent}; (iii) adding Tier~1 (\texttt{CU3}) restores 15/15 paired detection and cuts GTK mean latency by 7.6$\times$--9.4$\times$ (0.67\,s).
-
-On three completely unmodified Ubuntu~24.04 \texttt{.deb} packages (20 trials, \texttt{gpt-6.1-terra}), \picidae{} achieved zero-interference passes (0 dropped chars, 0 focus loss) on \texttt{mate-calc} (0 VLM calls in \texttt{semantic}; 4 in \texttt{vision}), \texttt{mousepad tabs} (0 VLM calls in \texttt{semantic}; 2 in \texttt{vision}), and \texttt{mousepad edit} (unnamed GtkSourceView blocked pure \texttt{semantic}, recovered via Tier~2 visual-to-AT-SPI point commit in \texttt{vision} and via \texttt{GDK\_CORE\_DEVICE\_EVENTS=1} in \texttt{core}). Conversely, \texttt{galculator} exposed two clear compatibility boundaries: non-standard AT-SPI \texttt{toggle button} roles (not yet in the push-button allowlist) and VLM misclicks on dense small keypads.
-
-\begin{table*}[t]
-\centering
-\caption{RQ4: 4-arm Linux desktop mechanism ablation (\texttt{qwen3-vl:8b} complete 120/120; pre-quota \texttt{gpt-6.1-terra} complete on A+B 10/10 plus GTK \texttt{CU2-pixel}).}
-\label{tab:rq4-ablation}
-\small
-\begin{tabularx}{\textwidth}{@{}llXrrrrrr@{}}
-\toprule
-\textbf{Subset / Model} & \textbf{Arm} & \textbf{Active Mechanisms} & \textbf{Paired} & \textbf{Blocked} & \textbf{VLM} & \textbf{Tokens} & \textbf{Mean (s)} & \textbf{Focus Loss} \\
-\midrule
-\multirow{4}{*}{All 15 (\texttt{qwen3-vl:8b})} & \texttt{CU0} & Full desktop + global \texttt{xdotool} & 15/15 & 0 & 64 & 73,428 & 4.92 & 64 \\
- & \texttt{CU1} & Single-window crop + global & 15/15 & 0 & 64 & 75,884 & 5.58 & 64 \\
- & \texttt{CU2} & Crop + directed + \texttt{ChangeGate} (no T1) & 10/15 & 10 (B) & 62 & 73,450 & 5.06 & 10 (B) \\
- & \textbf{\texttt{CU3}} & \textbf{Full Tier 1 (AT-SPI/CDP) + Tier 2} & \textbf{15/15} & \textbf{0} & \textbf{32} & \textbf{38,068} & \textbf{2.56} & \textbf{0} \\
-\midrule
-\multirow{4}{*}{A+B 10 (\texttt{terra})} & \texttt{CU0} & Full desktop + global & 9/10 & 0 & 42 & 207,918 & 6.15 & 42 \\
- & \texttt{CU1} & Single-window crop + global & 10/10 & 0 & 42 & 187,966 & 5.90 & 42 \\
- & \texttt{CU2} & Crop + directed + \texttt{ChangeGate} & 5/10 & 10 (B) & 40 & 179,284 & 4.89 & 10 (B) \\
- & \textbf{\texttt{CU3}} & \textbf{Full Tier 1 + Tier 2} & \textbf{10/10} & \textbf{0} & \textbf{10} & \textbf{43,412} & \textbf{1.75} & \textbf{0} \\
-\midrule
-A GTK 5 (\texttt{terra}) & \texttt{CU2-pixel} & \texttt{CU2} w/o AT-SPI (pure \texttt{XSendEvent}) & 0/5 & 0 & 22 & 99,422 & 5.27 & 0 \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\paragraph{Randomized Takeover Stress Test ($N=36$) and Rust Worker Performance ($N=15$).}
-To bound takeover safety rigorously, we ran 96 seeded paired trials (\texttt{seed=20261218}, \texttt{gpt-6.1-terra}) across all four stacks (\texttt{A3} GTK AT-SPI, \texttt{B1} Quick-actions Vision, \texttt{B5} Electron CDP Guard, \texttt{C1} Canvas Vision) spanning \texttt{early}, \texttt{mid}, and \texttt{commit} takeover windows (36 takeovers + 12 non-takeover window-move controls per arm). Table~\ref{tab:rq4-safety} summarizes both the stress test and the $N=15$ paired Rust vs.\ legacy Python native worker benchmark. \picidae{} \texttt{CU3} recorded \textbf{0/36 misdispatches} and \textbf{0/36 target state mutations} (exact 95\% Clopper--Pearson upper bound \textbf{9.74\%}) vs.\ \textbf{36/36 (100\%)} misdispatches for \texttt{CU0}, with \textbf{0/12 false aborts} (12/12 control actions succeeded despite 5--39\,px window moves, vs.\ 9/12 for \texttt{CU0}). Live in-flight Tier~2 VLM preemption achieved $p_{50}=6.0\text{--}7.5$\,ms ($p_{95}=21.8\text{--}28.5$\,ms), and commit-phase interception achieved $p_{50}=10.2$\,ms (noting that on 9 native commit-phase trials the Rust watcher closed IPC before Node finished writing stdin, surfacing \texttt{EPIPE} with 0/9 state changes). Compared with the legacy Python worker, compiled Rust \texttt{picidae-native} reduced cold-start accessible read latency by \textbf{8.94$\times$} (7.69 vs.\ 68.76\,ms, $p=6.1\times 10^{-5}$), Tier~1 workflow latency by \textbf{1.50$\times$} (7.75 vs.\ 11.60\,ms), peak RSS by \textbf{4.61--6.05$\times$} (4.66--6.73 vs.\ 28.20--31.07\,MiB), and low-level \texttt{FocusIn} $\to$ \texttt{AbortSignal} preemption latency to \textbf{0.30\,ms} median, while preserving 48/48 foreground characters on 45/45 native runs vs.\ median 7/48 characters and 15/15 focus losses for global \texttt{xdotool}.
-
-\begin{table*}[t]
-\centering
-\caption{RQ4: (a) Randomized user-takeover stress test ($N=36$ takeovers + 12 controls, \texttt{gpt-6.1-terra}) and (b) Rust vs.\ legacy Python native worker latency and memory ($N=15$ paired Linux X11 trials, exact two-sided Wilcoxon $p$).}
-\label{tab:rq4-safety}
-\small
-\begin{tabularx}{\textwidth}{@{}lXrrrrr@{}}
-\toprule
-\multicolumn{7}{@{}l}{\textit{Part A: Randomized Takeover Stress Test (96 paired trials across GTK, Electron CDP, and Canvas Vision)}} \\
-\textbf{Arm} & \textbf{Slice} & \textbf{Misdispatch} & \textbf{95\% UB} & \textbf{State Chg.} & \textbf{Abort $p_{50}$ (ms)} & \textbf{Control False Abort} \\
-\midrule
-Global (\texttt{CU0}) & All 4 stacks & 36/36 (100\%) & 100\% & 28/36 & --- & 0/12 (9/12 hit) \\
-\textbf{\picidae{} (\texttt{CU3})} & All 4 stacks & \textbf{0/36 (0.0\%)} & \textbf{9.74\%} & \textbf{0/36} & 18.4 (live T2: \textbf{6.0--7.5}) & \textbf{0/12} (12/12 hit) \\
-\midrule
-\multicolumn{7}{@{}l}{\textit{Part B: Rust vs.\ Legacy Python Native Worker Performance ($N=15$ matched pairs/scenario)}} \\
-\textbf{Scenario} & \textbf{Metric Scope} & \textbf{Rust $p_{50}$} & \textbf{Python $p_{50}$} & \textbf{Speedup / RSS} & \textbf{Rust RSS (MiB)} & \textbf{Wilcoxon $p$} \\
-\midrule
-\texttt{cold-start-read} & Spawn $\to$ first AT-SPI read & \textbf{7.69\,ms} & 68.76\,ms & \textbf{8.94$\times$} / 6.05$\times$ & 4.66 (vs.\ 28.20) & $6.1\times 10^{-5}$ \\
-\texttt{tier1-semantic} & 2-step AT-SPI fill + click & \textbf{7.75\,ms} & 11.60\,ms & \textbf{1.50$\times$} / 6.02$\times$ & 4.70 (vs.\ 28.28) & $6.1\times 10^{-5}$ \\
-\texttt{tier2-noise-gate} & Blinking GTK (MAD 0.79) & 716.9\,ms & 732.8\,ms & 1.02$\times$ / 4.79$\times$ & 6.38 (vs.\ 30.56) & $6.7\times 10^{-3}$ \\
-\texttt{tier2-canvas-restore} & Resize-restore + 1 stale retry & 1006.7\,ms & 1027.9\,ms & 1.02$\times$ / 4.61$\times$ & 6.73 (vs.\ 31.07) & $6.1\times 10^{-5}$ \\
-\texttt{takeover-preempt} & \texttt{FocusIn} $\to$ \texttt{AbortSignal} & \textbf{0.30\,ms} & 0.39\,ms & \textbf{1.31$\times$} / 4.84$\times$ & 6.21 (vs.\ 30.11) & $4.3\times 10^{-4}$ \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\paragraph{Windows~11 Native Executor Ablation.}
-On Windows~11, we ablated four native mechanisms in a 70-trial controlled matrix (5 variants $\times$ 7 conditions $\times$ 2 application states on a WinForms fixture) plus 70 visual-feedback confirmation trials and 40 concurrent-activity trials (Table~\ref{tab:rq4-win}). Removing \texttt{Guard} caused 2/2 takeover misclicks; removing \texttt{Targeting} caused 2/12 occluded-window misdispatches; removing \texttt{Stale Check} caused 2/12 stale clicks after target movement; removing \texttt{Tiered} incurred 2 extra vision calls. Across all 12 executable trials, \texttt{Full} achieved 12/12 completion, 12/12 foreground preservation, 0 dropped characters, 6/6 state detection, and 0/2 takeover misclicks. Separately, 10/12 baseline trials reported \texttt{uncertain} visual delivery despite succeeding in the app, dropping to 0/12 once button color feedback was added---confirming that weak visual feedback still requires an independent oracle. In additional concurrency probes, 36/40 calls overlapped active scripted edits/mouse/window switches (8/8 rounds preserved editing). Live Terra vision localization on Windows was skipped because the local endpoint was unavailable (6/6 blocked before model start).
-
-\begin{table}[t]
-\centering
-\caption{RQ4: Windows~11 native Rust executor ablation (70 main trials on WinForms fixture: 6 paired conditions + 1 takeover condition $\times$ 2 states).}
-\label{tab:rq4-win}
-\small
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-\textbf{Variant} & \textbf{Complete /12} & \textbf{Preserve /12} & \textbf{Lost Chars} & \textbf{Misdisp.\ /12} & \textbf{State Det.\ /6} & \textbf{Takeover Misclick /2} & \textbf{Vision Calls} \\
-\midrule
-\textbf{Full} & \textbf{12} & \textbf{12} & \textbf{0} & \textbf{0} & \textbf{6} & \textbf{0} & \textbf{12} \\
-$-$Tiered & 12 & 12 & 0 & 0 & 6 & 0 & 14 \\
-$-$Guard & 12 & 12 & 0 & 0 & 6 & \textbf{2} & 12 \\
-$-$Targeting & 10 & 10 & 0 & \textbf{2} & 5 & 0 & 12 \\
-$-$Stale Check & 10 & 12 & 0 & \textbf{2} & 5 & 0 & 10 \\
+Sol       & 23 & 23 & 22 \\
+Gemini    & 23 & 23 & 23 \\
+Local 8B  &  3 & 12 & 11 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{RQ5: Held-Out Cross-Evaluation of Generation and Concurrent Web Execution}
-\label{sec:rq5}
+Qualitative inspection confirms the mechanism: in RM01, a source-aware oracle copied the faulty length requirement directly from the buggy handler into its expected text. Another strict configuration with a source-aware oracle also detected only 3/24. Meanwhile, hiding outcomes from the actor (E2 vs.\ E1) added no consistent benefit. Together, these results clarify the practical role of oracle isolation: while frontier models can compensate via prompting, architectural isolation serves as a lightweight guardrail that makes compact, locally deployed models viable for reliable regression verification.
 
-Finally, to test end-to-end composition on previously unused repositories, we conducted two separate held-out Web cross-evaluations---Cohort~\textbf{P0} (9 historical Web calculator repositories, local \texttt{Qwen3-4B}, templated trigger/outcome spans, 70 headless + 312 GUI replays) and Cohort~\textbf{P3} (9 distinct additional calculator repositories + 5 refactoring commits, full \texttt{generate()} from Chinese symptom intents after a pilot formatting-example prompt adjustment, 88 GUI replays)---plus an \egob{} TaskSpace migration study on P0's 9 repositories. Following our audit rules, P0 and P3 are estimated strictly separately at the \emph{project} level (Table~\ref{tab:rq5}).
+\paragraph{Retrieval drift and missing information.}
+Isolation also guards against retrieval drift on frontier models. When retrieval ran independently on each build, RM09 removed a heading term used in search; two source-aware Gemini configurations consequently passed the faulty build, whereas D avoided that false pass.
 
-\begin{table*}[t]
+At the same time, source blindness has a clear boundary. In a separate permissive configuration, Sol refused prematurely on 20/24 visible tasks and 1/24 hidden tasks (though prompt wording regarding outcome verification also differed, preventing attribution to visibility alone). On ten underspecified tasks where route and control details were omitted from the intent, a blind Gemini oracle distinguished only 1/10 pairs; supplying routes and labels recovered 5/10, matching the source-aware oracle, while Prompt distinguished 6/10. Thus, an omitted interface detail can be as limiting as a misleading code literal.
+
+\paragraph{Repository holdouts.}
+We crossed D and V with global and directed dispatch on two expanded cohorts of 15 previously unseen Web repositories each (the original nine calculator projects plus six additional non-calculator Web repositories) outside the development set. Independent scripts established ground-truth display values on both builds prior to generation, and neither generator received the fix or witness selectors. Plans were frozen before switching execution paths.
+
+P0 supplied templates with explicit action sequences and outcome boundaries. P3 used reconstructed natural-language intents and ran the intent splitter. Because all 14 initial P3 pilot tasks blocked at the splitting stage, we added one unrelated library-loan example to the prompt and regenerated all tasks; P3 therefore holds out repositories while including prompt adaptation. Its five refactoring controls are evaluated separately from the fault pairs: D raised one false alarm on these controls and V raised none.
+
+\begin{table}[h]
 \centering
-\caption{RQ5: Held-out generation $\times$ execution cross-evaluation across two separate Web cohorts (P0 and P3; reported strictly separately per audit protocol) and \egob{} TaskSpace migration parity on P0.}
-\label{tab:rq5}
-\small
-\begin{tabularx}{\textwidth}{@{}lXcrrrrr@{}}
+\caption{Concurrent foreground typing load on expanded repository holdouts ($n=15$ per cohort). \emph{Intact} requires preserved foreground input on both builds, even if the plan missed the defect.}
+\label{tab:rq4_holdouts}
+\begin{tabular}{llccc}
 \toprule
-\textbf{Cohort / Study} & \textbf{Arm \& Dispatch Path} & \textbf{Projects} & \textbf{Strict Det.} & \textbf{FG Preserved} & \textbf{Joint Zero-Int.} & \textbf{Chars Recv/Sent} & \textbf{McNemar $p$} \\
+Cohort & Click route & Detected & Intact & Joint \\
 \midrule
-\multirow{2}{*}{\textbf{P0} (9 held-out repos)} & \texttt{D} / \texttt{V} each: Global \texttt{xdotool} & 9 & 5/9 & 0/9 & 0/9 & 0/312 \; (\texttt{V}: 0/210) & \multirow{2}{*}{0.0625} \\
- & \texttt{D} / \texttt{V} each: \textbf{Directed / Semantic} & 9 & \textbf{6/9} & \textbf{5/9}$^\dagger$ & \textbf{5/9} (+55.6\,pp) & 309/312 (\texttt{V}: 207/210) & \\
+P0 & Global   & 10/15 &  0/15 & 0/15 \\
+   & Directed & 11/15 & 11/15 & 8/15 \\
 \midrule
-\multirow{2}{*}{\textbf{P3} (9 additional repos)} & \texttt{D} / \texttt{V} each: Global \texttt{xdotool} & 9 & 4/9 & 0/9 & 0/9 & 0/192 \; (\texttt{V}: 0/222) & \multirow{2}{*}{0.125$^\ddagger$} \\
- & \texttt{D} / \texttt{V} each: \textbf{Directed} & 9 & 4/9 & \textbf{7/9} (+77.8\,pp) & \textbf{4/9} (+44.4\,pp) & \textbf{192/192} (\texttt{V}: 222/222) & \\
-\midrule
-\textbf{P0 \egob{} Space} & \texttt{D} frozen plans in TaskSpace & 9 (18 ver.) & \textbf{6/9} (18/18 parity) & \textbf{9/9} (0 blur/hide) & \textbf{6/9} & \textbf{630/630} & --- \\
+P3 & Global   &  8/15 &  0/15 & 0/15 \\
+   & Directed &  8/15 & 10/15 & 7/15 \\
 \bottomrule
-\end{tabularx}
-\vspace{2pt}
-\parbox{\textwidth}{\footnotesize $^\dagger$In P0, \texttt{div0}'s native \texttt{alert()} stole foreground focus once on both directed and semantic paths (15/18 chars received). $^\ddagger$In P3, foreground preservation lift (0/9 $\to$ 7/9) yields $p=0.0156$; joint detection lift (0/9 $\to$ 4/9) yields $p=0.125$. In P0 headless baseline, \texttt{D}=6/9, \texttt{V}=6/9, \texttt{P}=5/9, \texttt{B1}=3/9. Difference-in-differences between \texttt{D} and \texttt{V} across global vs.\ directed is exactly $0$ in both P0 and P3.}
-\end{table*}
+\end{tabular}
+\end{table}
 
-Two key conclusions emerge from Table~\ref{tab:rq5}:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Directed and TaskSpace Execution Consistently Eliminates Concurrent Typing Interference:} On P0's nine previously unused Web repositories, switching from global to directed clicks lifted interference-free joint detection under concurrent typing from \textbf{0/9 to 5/9} (+55.6\,pp, $p=0.0625$; with 1 residual focus loss caused by \texttt{div0}'s native browser \texttt{alert()}). On P3's nine additional repositories, directed dispatch lifted full foreground preservation from \textbf{0/9 to 7/9} (+77.8\,pp, $p=0.0156$) and joint detection from \textbf{0/9 to 4/9} (+44.4\,pp, $p=0.125$), preserving 192/192 (\texttt{D}) and 222/222 (\texttt{V}) foreground characters (and 48/48 across the 5 P3 refactoring commits). Migrating P0's frozen \texttt{D} plans to isolated \egob{} TaskSpaces achieved \textbf{18/18} verdict/click/witness parity with Playwright, \textbf{6/9} strict detection, \textbf{630/630} intact concurrent characters with zero blur/hide across 63 replays, and 24/24 expected outcomes (plus 8/8 rejected mismatched \texttt{--recheck} inputs) on a dual-viewport synthetic fixture.
-  \item \textbf{Orthogonal Layers with Zero Super-Additive Interaction:} Across both P0 and P3, comparing outcome-hidden \texttt{D} against outcome-visible \texttt{V} yielded identical average strict detection (6/9 vs.\ 6/9 on P0 with 1 unique win each; 4/9 vs.\ 4/9 identical sets on P3; 1/5 vs.\ 0/5 false fails on P3 refactorings) and an exact difference-in-differences of \textbf{0} between generation isolation and execution direction. On small calculator tasks using local 4B models, generation bottlenecks stemmed primarily from substring checks accepting leading zeros (\texttt{zero6}), dropped clicks (\texttt{zero0}, \texttt{pt2}), or missing source citations (\texttt{pt13}, \texttt{dv5}). These results support framing \picidae{}'s execution runtime and intent-driven verification contract as \emph{orthogonal, composable layers} rather than claiming super-additive synergy.
-\end{enumerate}
+Table~\ref{tab:rq4_holdouts} summarizes the concurrent typing results across the expanded cohorts. Because global clicks yielded 0/15 joint detections in both cohorts, every directed joint success forms a discordant pair. On P0, switching from global to directed clicks raises interference-free joint detection from 0/15 to 8/15 (8 wins, 0 losses; two-sided exact McNemar $p=0.0078$) and foreground preservation from 0/15 to 11/15, while strict detection remains comparable (10/15 vs.\ 11/15). On P3, joint detection rises from 0/15 to 7/15 (7 wins, 0 losses; $p=0.0156$) and foreground preservation from 0/15 to 10/15, with strict detection unchanged at 8/15. Across the six newly added repositories in each cohort, a merged locator control achieved 3/6 joint detections on both P0 and P3, matching directed dispatch project-by-project and confirming that the isolation gain stems from the dispatch route rather than target resolution.
 
-% ============================================================================
-\section{Discussion and Threats to Validity}
-\label{sec:discussion}
-% ============================================================================
+\paragraph{Session parity.}
+Each P0 plan from D was replayed in a fresh \texttt{ego-browser} TaskSpace using a headless profile. All 18 version runs matched the archived headless Playwright verdicts, DOM click labels, and witness values, including the errors; both detected 6/9 pairs. Simultaneously, a second TaskSpace received 630/630 characters without a recorded blur or hide event. This establishes behavioral parity on the measured outputs under a unified session interface, though evaluating visible human collaboration remains future work.
 
-In keeping with rigorous empirical software engineering standards, we explicitly document the boundaries and threats to validity surfaced by our audit:
-
-\paragraph{Internal Validity.}
-First, in the historical \texttt{E3}--\texttt{E4} actor study (\S\ref{sec:rq2}), minor header/clause wording differences co-existed with outcome exposure; the revised harness fixes instructions within each policy, and fresh reruns are required for stricter isolation estimates. Second, in the 24-bug v2 benchmark (\S\ref{sec:rq1}), DSL and retrieval upgrades were engineered after inspecting v1 failures on the same 24 cases, and in P3 (\S\ref{sec:rq5}), an unrelated formatting example was added after all 14 pilot tasks blocked at Stage~0; thus neither should be treated as a zero-touch blind holdout. Third, across small cohorts (P0 $N=9$, P3 $N=9$, Level-2 $N=10$), exploratory exact McNemar $p$-values are unadjusted and underpowered for equivalence or non-inferiority claims. Fourth, 21 Terra cells on \texttt{C3}--\texttt{C5} in the desktop ablation hit API quota (\texttt{HTTP 429}) and were excluded cleanly from fresh ablation totals (cross-checked via archived complete \texttt{CU0}/\texttt{CU3} logs), and live Windows Terra trials were blocked by service unavailability.
-
-\paragraph{Construct Validity.}
-Concurrent typing probes use scripted character bursts (\texttt{xyz}) and simulated focus/window events rather than live human typists, IMEs, or physical pointer movements. On self-drawn Canvas 2048 tasks, state is verified via pixel templates, where an off-target click could theoretically cause a template mismatch; independent application state files and DOM witnesses were used wherever available. Furthermore, \egob{} TaskSpace isolation uses random subdomains for static sites and shares profile cookies across Spaces (explicitly rejecting \texttt{storageState} cookie injection in favor of isolated Playwright contexts).
-
-\paragraph{External Validity.}
-Controlled causal, refactoring, and Level-2 benchmarks concentrate heavily on \texttt{online-mall/web} (24 mutants sharing 8 files) and small single-page calculator repositories (P0/P3), with intents reconstructed from historical commits rather than pre-fix user bug reports. Real historical end-to-end defect detection is established on Web applications; native desktop evaluation relies on controlled mutations (GTK3, Electron, Canvas), a WinForms fixture on Windows~11, and three unmodified Linux desktop utilities. Finally, toolkit boundaries remain concrete: GTK3 buttons reject synthetic \texttt{XSendEvent} even with \texttt{GDK\_CORE\_DEVICE\_EVENTS=1}, Electron self-activates under X11 pixel events (requiring Tier~1 CDP), \texttt{galculator}'s \texttt{toggle button} role requires allowlist extension, and local 8B models exhibit high absolute broken-clean rates (11--13/24) despite large relative gains from oracle isolation.
-
-% ============================================================================
-\section{Related Work}
-\label{sec:related}
-% ============================================================================
-
-\paragraph{LLM-Driven and Intent-Based GUI/Web Testing.}
-Recent work applies LLMs to GUI test generation and execution, including QTypist~\cite{liu2023qtypist} for context-aware mobile text inputs, DroidAgent~\cite{yoon2024droidagent} for intent-driven mobile exploration, and AXNav~\cite{taeb2024axnav} for replaying accessibility tests from natural language. Most closely related is WebTestPilot~\cite{teoh2026webtestpilot}, which infers symbolic GUI pre-/post-conditions from natural-language specifications and executes generated Python assertions per step. Whereas WebTestPilot re-synthesizes actions and visual assertions on every build without an HTTP request ledger, \picidae{} decouples oracle synthesis from source-grounded binding, freezes a non-executing declarative plan with network and DOM checks, amortizes planning cost across regression runs, and supports 0-LLM cryptographically locked locator healing.
-
-\paragraph{Computer-Use Agents and Visual Grounding.}
-Multimodal GUI agents and benchmarks such as Mind2Web~\cite{deng2023mind2web}, WebArena~\cite{zhou2024webarena}, OSWorld~\cite{xie2024osworld}, and SeeClick~\cite{cheng2024seeclick} advance generalist visual navigation across Web and desktop environments. However, these agents assume exclusive ownership of the screen, cursor, and keyboard focus, invoking VLMs in a closed loop on every step. \picidae{} targets concurrent multi-agent software engineering by introducing isolated browser TaskSpaces, accessibility-first tiered routing, window-local cropping with \texttt{ChangeGate} staleness checks, window-directed pixel dispatch, and event-driven user-takeover preemption.
-
-\paragraph{Web Test Repair and the Oracle Problem.}
-Automated test-repair techniques such as WATER~\cite{choudhary2011water}, VISTA~\cite{stocco2018vista}, and COLOR~\cite{kirinuki2019color} repair broken locators using DOM attributes, visual matching, or multi-clue heuristics. \picidae{}'s \texttt{healPlan} builds on static source-inventory matching while enforcing a cryptographic SHA-256 \texttt{checksChecksum} invariant so locator repair can never weaken frozen oracles---directly addressing regression soundness under the oracle problem~\cite{barr2015oracle}.
-
-\paragraph{Autonomous and Multi-Agent Software Engineering.}
-Coding-agent frameworks such as SWE-agent~\cite{yang2024sweagent}, AutoCodeRover~\cite{zhang2024autocoderover}, and MetaGPT~\cite{hong2024metagpt}---evaluated primarily via unit-test suites on SWE-bench~\cite{jimenez2024swebench}---accelerate patch generation across concurrent branches. \picidae{} complements code-generation agents by providing an intent-anchored, non-intrusive E2E verification substrate that produces structured \texttt{APP\_BUG} handoffs without monopolizing the developer's desktop.
-
-% ============================================================================
+\setcounter{section}{8}
 \section{Conclusion}
-\label{sec:conclusion}
-% ============================================================================
 
-We presented \picidae{}, an intent-driven end-to-end verification framework tailored for concurrent multi-agent software engineering. By pairing a non-intrusive execution runtime (isolated \egob{} TaskSpaces for Web and a tiered, stale-checked, takeover-preemptible Rust backend for native desktops) with a decoupled, frozen declarative verification contract (\texttt{intent.md} $\to$ \texttt{plan.json}, reproducible \texttt{--recheck}, six-class triage, and SHA-256-locked 0-LLM \texttt{healPlan}), \picidae{} closes the gap between natural-language user intent and rapidly evolving codebases without competing for shared desktop resources.
+On 24 historical Web bugs, the v1-to-v2 upgrade brought \textsc{Picidae} from 12 to 20 strict detections, matching Prompt on the same 20 cases and establishing engineering parity on development tasks. The strongest evidence for frozen, reusable plans comes from zero observed false alarms across 12 eligible behavior-preserving changes (versus 6/13 for Playwright B1 at the system level), four UI-drift repairs completed without LLM calls, and a 14.6-fold reduction in recorded runtime model calls compared with WebTestPilot.
 
-Across 24 historical Web defects, \picidae{} matches the practical detection capability of directly generated Playwright scripts (20/24 strict, 21/24 including verified crash vs.\ 21/24) while eliminating false positives on baseline-passing refactorings and synonymous copy rewrites (0/12 vs.\ 6/13) and repairing 4/6 UI-drift cases in 88\,ms with zero LLM calls and 100\% check invariance. On 15 desktop mutation tasks across two models, \picidae{} achieves 15/15 interference-free paired detection (vs.\ 0/15 for global-input baselines), reduces runtime VLM input tokens by 69.7\%--71.7\%, and prevents 36/36 randomized user-takeover misdispatches. On nine held-out Web repositories, window-directed execution lifts interference-free concurrent detection from 0/9 to 5/9. All verification suites, archived logs, and offline audit scripts (\texttt{node --test test/p0-holdout.test.mjs test/p3.test.mjs}, \texttt{python evals/cu-benchmark/report.py}, and \texttt{node evals/cu-perf/analyze.mjs}) are available in the project repository.
+Our isolation study clarifies when decoupling the oracle from source code matters most: while strictly prompted frontier models already achieve 22--23/24 detections, source-blind isolation yields a more than threefold improvement on a local 8B model (11--12/24 vs.\ 3/24), enabling cost-effective local regression verification without copying buggy implementation logic.
 
-\bibliographystyle{plain}
-\bibliography{references}
+Finally, on shared-desktop replay, window-directed dispatch achieved 15/15 interference-free detections on desktop mutations (vs.\ 0/15 for global input) while cutting VLM input tokens by roughly 70\% relative to closed-loop agents. On the expanded 15-repository Web holdouts under concurrent foreground typing, directed clicks significantly improved interference-free joint detection from 0/15 to 8/15 on P0 ($p=0.0078$) and from 0/15 to 7/15 on prompt-adapted P3 ($p=0.0156$), raising foreground preservation from 0/15 to 11/15 and 10/15, respectively, while maintaining strict detection parity. Together, these results show that decoupling intent-driven plans from shared-desktop execution enables reliable, non-intrusive background verification alongside active developer work.
 
 \end{document}
