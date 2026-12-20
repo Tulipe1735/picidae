@@ -1,0 +1,920 @@
+[
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m4",
+    "trigger": "focus",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 8.412792,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": false,
+    "scenario": "m4",
+    "trigger": "focusB",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 17.905875,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m4",
+    "trigger": "closeA",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "Window disappeared",
+    "triggerToInterruptionMs": 0.7575,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "pressDurationMs": 1.583542,
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m5",
+    "typing": "local",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": false,
+    "reason": "No foreground text change during AXPress",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 48,
+      "received": 48,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        24
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 1,
+        "click": 0
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "pressDurationMs": 0.6575,
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m5",
+    "typing": "stress",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 480,
+      "received": 480,
+      "matched": true,
+      "lengthsAtDispatch": [
+        50,
+        246
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 11,
+        "click": 2
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "pressDurationMs": 0.646708,
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m5",
+    "typing": "stress",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 480,
+      "received": 480,
+      "matched": true,
+      "lengthsAtDispatch": [
+        47,
+        242
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 9,
+        "click": 2
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "pressDurationMs": 0.693583,
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m5",
+    "typing": "stress",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": false,
+    "reason": "No foreground text change during AXPress",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 480,
+      "received": 480,
+      "matched": true,
+      "lengthsAtDispatch": [
+        55,
+        248
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 9,
+        "click": 0
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "swiftui",
+    "axMode": "swiftui",
+    "initialComposition": false,
+    "finalComposition": false,
+    "pressDurationMs": 1.416167,
+    "preparation": [
+      "field_focus"
+    ],
+    "textSource": "binding",
+    "siblingEditorChanged": true,
+    "scenario": "m5",
+    "typing": "human",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 24,
+      "received": 24,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        12
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 0
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "siblingEditorChanged": false,
+    "scenario": "m4",
+    "trigger": "focus",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 16.921585,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "siblingEditorChanged": false,
+    "scenario": "m4",
+    "trigger": "focusB",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 14.652667,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "siblingEditorChanged": false,
+    "scenario": "m4",
+    "trigger": "closeA",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "Window disappeared",
+    "triggerToInterruptionMs": 3.074354,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "pressDurationMs": 2.554709,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "previewTrusted": true,
+    "siblingEditorChanged": false,
+    "scenario": "m5",
+    "typing": "local",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": false,
+    "reason": "No foreground text change during AXPress",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 48,
+      "received": 48,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        24
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 0
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "pressDurationMs": 0.352042,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "previewTrusted": true,
+    "siblingEditorChanged": false,
+    "scenario": "m5",
+    "typing": "stress",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 480,
+      "received": 480,
+      "matched": true,
+      "lengthsAtDispatch": [
+        16,
+        246
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 1
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "pressDurationMs": 0.594583,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "previewTrusted": true,
+    "siblingEditorChanged": false,
+    "scenario": "m5",
+    "typing": "stress",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 480,
+      "received": 480,
+      "matched": true,
+      "lengthsAtDispatch": [
+        9,
+        253
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 1,
+        "click": 2
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "pressDurationMs": 0.440417,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "previewTrusted": true,
+    "siblingEditorChanged": false,
+    "scenario": "m5",
+    "typing": "stress",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 480,
+      "received": 480,
+      "matched": true,
+      "lengthsAtDispatch": [
+        13,
+        244
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 2,
+        "click": 1
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "electron",
+    "axMode": "electron",
+    "electronAX": "manual",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "pressDurationMs": 0.302083,
+    "preparation": [
+      "manual_ax"
+    ],
+    "textSource": "input",
+    "previewTrusted": true,
+    "siblingEditorChanged": false,
+    "scenario": "m5",
+    "typing": "human",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 24,
+      "received": 24,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        12
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 0
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "framework": "electron",
+    "axMode": "standard",
+    "electronAX": "default",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": false,
+    "rendererAX": false,
+    "clock": "monotonic_raw",
+    "finalComposition": false,
+    "preparation": [],
+    "scenario": "m4",
+    "trigger": "focus",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": false,
+    "reason": "Missing initial AX state",
+    "operations": [],
+    "returned": 0,
+    "previewCount": 0,
+    "siblingEdits": 0
+  },
+  {
+    "framework": "electron",
+    "axMode": "standard",
+    "electronAX": "app",
+    "electron": "45.8.1",
+    "rendererAXAtLaunch": true,
+    "rendererAX": true,
+    "clock": "monotonic_raw",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "preparation": [],
+    "textSource": "input",
+    "siblingEditorChanged": false,
+    "scenario": "m4",
+    "trigger": "focus",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 11.815105,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "appkit",
+    "axMode": "standard",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "preparation": [],
+    "textSource": "notification",
+    "scenario": "m4",
+    "trigger": "focus",
+    "typing": "none",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill"
+    ],
+    "returned": 1,
+    "interruption": "User takeover",
+    "triggerToInterruptionMs": 14.469542,
+    "newDispatchesAfterTakeover": 0,
+    "previewCount": 0,
+    "siblingEdits": 0,
+    "focusLosses": 1,
+    "editorFocusLosses": 0
+  },
+  {
+    "framework": "appkit",
+    "axMode": "standard",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "pressDurationMs": 101.375083,
+    "preparation": [],
+    "textSource": "notification",
+    "scenario": "m5",
+    "typing": "local",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 48,
+      "received": 48,
+      "matched": true,
+      "lengthsAtDispatch": [
+        4,
+        24
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 3
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  }
+]

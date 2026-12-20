@@ -1,7 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { runCli } from '../src/cli.ts'
 import { visualLocator } from '../src/grounding.ts'
-import { openNativeWindow, windowPerformer } from '../src/native.ts'
+import { nativePlatform, openNativeWindow, windowPerformer } from '../src/native.ts'
+import { triageRow } from '../src/triage.ts'
 
 const step = { op: 'fill', target: 'Title', value: 'local text' }
 const point = { status: 'visible', x: 42, y: 21 }
@@ -199,11 +205,104 @@ for (const delivery of ['confirmed_visual', 'uncertain']) {
   })
 }
 
+test('uncertain AX writes forbid later steps and automatic retries', async () => {
+  const trace = []
+  const perform = windowPerformer({
+    trace,
+    request: async () => ({ track: 'ax', decision: 'dispatched', delivery: 'uncertain' }),
+    locate: async () => assert.fail('AX may have already changed the target'),
+  })
+  await assert.rejects(perform(step), /uncertain/)
+  await assert.rejects(perform({ op: 'click', target: 'Preview' }), /uncertain/)
+  assert.equal(trace.length, 1)
+  assert.equal(trace[0].decision, 'dispatched')
+  const triage = triageRow({ status: 'PASS', trace })
+  assert.equal(triage.category, 'NEEDS_REVIEW')
+  assert.equal(triage.healable, false)
+})
+
+test('takeover preserves earlier receipts and window changes do not invalidate plans', () => {
+  const trace = [{ op: 'fill', track: 'ax', decision: 'dispatched' }, { op: 'click', decision: 'blocked' }]
+  const stopped = triageRow({ status: 'BLOCKED', errors: ['User takeover'], trace })
+  assert.equal(stopped.category, 'ENV_BLOCKED')
+  assert.match(stopped.headline, /recorded dispatches: 1/)
+  const missing = triageRow({ status: 'BLOCKED', errors: ['User takeover'] })
+  assert.doesNotMatch(missing.headline, /0 dispatch/)
+  for (const reason of ['Native window repeatedly changed', 'Window changed', 'target_roi_changed']) {
+    const row = triageRow({ status: 'BLOCKED', errors: [reason] })
+    assert.equal(row.category, 'ENV_BLOCKED')
+    assert.equal(row.healable, false)
+  }
+})
+
 test('native platform and routing validation precede worker creation', () => {
+  assert.equal(nativePlatform('darwin'), 'macos')
+  assert.equal(nativePlatform('win32'), 'win32')
+  assert.equal(nativePlatform('linux'), 'x11')
   assert.throws(() => openNativeWindow({ platform: 'wayland' }), /platform/)
-  for (const platform of ['x11', 'win32']) {
+  for (const platform of ['x11', 'win32', 'macos']) {
     assert.throws(() => openNativeWindow({ platform, routing: 'unknown' }), /routing/)
     assert.throws(() => openNativeWindow({ platform, routing: 'vision' }), /locator/)
+  }
+})
+
+test('enhanced AX modes require an explicit positive macOS pid before spawning', () => {
+  for (const axMode of ['', 'manual', 'SwiftUI', null]) {
+    assert.throws(() => openNativeWindow({ platform: 'macos', pid: 99, axMode }), /Invalid --ax-mode/)
+  }
+  for (const axMode of ['swiftui', 'electron']) {
+    for (const platform of ['x11', 'win32']) {
+      assert.throws(() => openNativeWindow({ platform, pid: 99, axMode }), /--platform macos/)
+    }
+    for (const pid of [undefined, 0, -1, 1.5, NaN, 2 ** 31]) {
+      assert.throws(() => openNativeWindow({ platform: 'macos', title: 'Picidae A', pid, axMode }), /positive --pid/)
+    }
+  }
+})
+
+test('CLI rejects unknown AX mode, invalid pid, web and configured or explicit CDP', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-ax-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const run = (...args) => runCli(['run', '--repo', dir, '--plan', 'evals/cu/plan.json', '--out', dir, '--platform', 'macos', ...args])
+  await assert.rejects(run('--ax-mode', 'invalid'), /Invalid --ax-mode/)
+  await assert.rejects(run('--ax-mode', 'swiftui', '--window', 'Doc'), /positive --pid/)
+  await assert.rejects(run('--ax-mode', 'electron', '--pid', '0'), /positive --pid/)
+  await assert.rejects(run('--ax-mode', 'swiftui', '--pid', '1e2'), /positive --pid/)
+  await assert.rejects(run('--ax-mode', 'electron', '--pid', '99', '--target', 'web'), /native desktop/)
+  await assert.rejects(run('--ax-mode', 'swiftui', '--pid', '99', '--cdp-endpoint', 'invalid'), /cannot be used with CDP/)
+  writeFileSync(join(dir, 'picidae.config.json'), JSON.stringify({ desktop: { cdpEndpoint: 'invalid' } }))
+  await assert.rejects(run('--ax-mode', 'electron', '--pid', '99'), /cannot be used with CDP/)
+})
+
+test('CLI forwards only opted-in AX modes to the native worker', { skip: process.platform === 'win32' }, t => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-ax-args-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const worker = join(dir, 'worker.mjs')
+  writeFileSync(worker, `#!/usr/bin/env node
+import { writeFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
+writeFileSync(process.env.ARGS, JSON.stringify(process.argv.slice(2)))
+let done = false
+for await (const line of createInterface({ input: process.stdin })) {
+  const {command, op} = JSON.parse(line)
+  if (op === 'click') done = true
+  console.log(JSON.stringify(command === 'read'
+    ? {hasA11y:true, fields:{Title:done?'Sample':''}, text:done?'Ready Sample':'Waiting'}
+    : {decision:'dispatched', track:'ax'}))
+}`, { mode: 0o755 })
+  for (const mode of [undefined, 'standard', 'swiftui', 'electron']) {
+    const out = join(dir, mode ?? 'default')
+    const extra = mode ? ['--ax-mode', mode] : []
+    const run = spawnSync(process.execPath, [
+      'src/cli.ts', 'run', '--repo', dir, '--plan', 'evals/cu/plan.json', '--out', out,
+      '--platform', 'macos', '--pid', '99', '--window', 'Picidae A', ...extra,
+    ], { encoding: 'utf8', env: { ...process.env, PICIDAE_NATIVE_BIN: worker, ARGS: out + '.json' }, timeout: 8000 })
+    assert.equal(run.status, 0, run.stderr)
+    const args = JSON.parse(readFileSync(out + '.json', 'utf8'))
+    assert.deepEqual(args, [
+      'worker', '--platform', 'macos', '--pid', '99', '--title', 'Picidae A', '--title-pattern', '', '--process-name', '',
+      ...(mode === 'standard' ? [] : extra),
+    ])
   }
 })
 

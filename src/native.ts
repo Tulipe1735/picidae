@@ -10,9 +10,20 @@ const ROUTING_MODES = new Set(['tiered', 'semantic', 'vision'])
 const SRC_DIR = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = dirname(SRC_DIR)
 
-export type NativePlatform = 'x11' | 'win32'
+export type NativePlatform = 'x11' | 'win32' | 'macos'
 export type NativeRouting = 'tiered' | 'semantic' | 'vision'
+export type NativeAxMode = 'standard' | 'swiftui' | 'electron'
 export type NativeLocateFn = (input: LocateInput) => Promise<NativePoint | LocateResult>
+
+export function parseAxMode(mode: unknown = 'standard'): NativeAxMode {
+  if (mode === 'standard' || mode === 'swiftui' || mode === 'electron') return mode
+  throw Error('Invalid --ax-mode. Expected standard, swiftui or electron')
+}
+
+export function nativePlatform(host: NodeJS.Platform = process.platform): NativePlatform {
+  if (host === 'darwin') return 'macos'
+  return host === 'win32' ? 'win32' : 'x11'
+}
 
 export interface OverlayController {
   emit: (event: Record<string, unknown>) => void
@@ -27,36 +38,41 @@ export interface NativeWindowOptions {
   locate?: NativeLocateFn | null
   routing?: NativeRouting | string
   platform?: NativePlatform | string
+  axMode?: NativeAxMode
   overlay?: boolean
   trace?: TraceEntry[]
 }
 
 export interface NativeSession {
   backend: 'rust'
+  readonly signal: AbortSignal
+  readonly workerPid?: number
+  readonly workerExit?: () => { code: number | null; signal: NodeJS.Signals | null; atNs?: string }
+  cancel?: (reason: Error) => void
   read: () => Promise<{ hasA11y: boolean; fields: Record<string, string>; text: string }>
+  inspectAx?: (limit?: number) => Promise<Record<string, unknown>>
   perform: (step: PlanStep) => Promise<TraceEntry>
   close: () => Promise<void>
 }
 
-export function findRustNativeBinary(platform: NativePlatform): string | null {
+export function findRustNativeBinary(platform: NativePlatform = nativePlatform()): string | null {
   const envOverride = process.env.PICIDAE_NATIVE_BIN
   if (envOverride && existsSync(envOverride)) return envOverride
+  // Linux 和 macOS 的文件名相同，普通构建目录只能用于当前主机。WSL 可启动 Windows 交叉编译产物。
+  if (platform !== 'win32' && platform !== nativePlatform()) return null
   const binName = platform === 'win32' ? 'picidae-native.exe' : 'picidae-native'
-  const candidates =
+  const target = join(REPO_ROOT, 'crates', 'picidae-native', 'target')
+  const triples =
     platform === 'win32'
-      ? [
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-gnu', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-msvc', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'x86_64-pc-windows-gnu', 'debug', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'debug', binName),
-        ]
-      : [
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'release', binName),
-          join(REPO_ROOT, 'crates', 'picidae-native', 'target', 'debug', binName),
-        ]
-  for (const candidate of candidates) {
-    if (existsSync(candidate)) return candidate
+      ? ['x86_64-pc-windows-gnu', 'x86_64-pc-windows-msvc', '']
+      : platform === 'macos'
+        ? ['', process.arch === 'arm64' ? 'aarch64-apple-darwin' : 'x86_64-apple-darwin']
+        : ['']
+  for (const profile of ['release', 'debug']) {
+    for (const triple of triples) {
+      const candidate = join(target, triple, profile, binName)
+      if (existsSync(candidate)) return candidate
+    }
   }
   return null
 }
@@ -92,13 +108,20 @@ export function openNativeWindow({
   processName = '',
   locate,
   routing = 'tiered',
-  platform = 'x11',
+  platform = nativePlatform(),
+  axMode = 'standard',
   overlay = false,
   trace = [],
 }: NativeWindowOptions): NativeSession {
   validateRouting(routing, locate)
-  if (!['x11', 'win32'].includes(platform)) throw Error('Unknown native platform')
-  const typedPlatform = platform as NativePlatform
+  if (platform !== 'x11' && platform !== 'win32' && platform !== 'macos') throw Error('Unknown native platform')
+  // 增强模式可能改变应用内焦点或启用辅助功能，必须由调用方显式指定进程。
+  if (parseAxMode(axMode) !== 'standard') {
+    if (platform !== 'macos') throw Error('--ax-mode swiftui/electron requires --platform macos')
+    if (!Number.isSafeInteger(pid) || pid <= 0 || pid > 0x7fffffff) {
+      throw Error('--ax-mode swiftui/electron requires an explicit positive --pid')
+    }
+  }
   let patternStr = ''
   if (titlePattern instanceof RegExp) {
     if (/[^ims]/.test(titlePattern.flags)) throw Error('Unsupported native titlePattern flags')
@@ -115,19 +138,17 @@ export function openNativeWindow({
   ) {
     throw Error('Invalid native window selector')
   }
-  const windows = typedPlatform === 'win32'
-  const rustBin = findRustNativeBinary(typedPlatform)
+  const windows = platform === 'win32'
+  const rustBin = findRustNativeBinary(platform)
   if (!rustBin) {
-    throw Error(
-      `Rust native binary not found for ${typedPlatform}. Run \`npm run native:build\` or set PICIDAE_NATIVE_BIN.`,
-    )
+    throw Error(`Rust native binary not found for ${platform}. Run \`npm run native:build\` or set PICIDAE_NATIVE_BIN.`)
   }
   const worker = spawn(
     rustBin,
     [
       'worker',
       '--platform',
-      typedPlatform,
+      platform,
       '--pid',
       String(pid),
       '--title',
@@ -136,6 +157,7 @@ export function openNativeWindow({
       patternStr,
       '--process-name',
       processName,
+      ...(axMode === 'standard' ? [] : ['--ax-mode', axMode]),
     ],
     { stdio: ['pipe', 'pipe', 'inherit'], windowsHide: windows },
   )
@@ -158,6 +180,11 @@ export function openNativeWindow({
     }
   }
 
+  let exitedNs: string | undefined
+  if (platform === 'macos')
+    worker.once('exit', () => {
+      exitedNs = String(process.hrtime.bigint())
+    })
   const closed = new Promise<void>(resolve =>
     worker.once('close', () => {
       stop(Error('Native worker stopped'))
@@ -197,8 +224,30 @@ export function openNativeWindow({
 
   return {
     backend: 'rust',
+    signal,
     read: () => request('read'),
-    perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
+    ...(platform === 'macos' && {
+      workerPid: worker.pid,
+      workerExit() {
+        return { code: worker.exitCode, signal: worker.signalCode, atNs: exitedNs }
+      },
+      // 通知原生读线程锁存中止。正在执行的系统调用可能已经产生副作用。
+      cancel: (reason: Error) => {
+        if (signal.aborted) return
+        if (worker.stdin.writable) worker.stdin.write(JSON.stringify({ command: 'cancel' }) + '\n')
+        stop(reason)
+      },
+      inspectAx: async (limit?: number) => (await request('inspect_ax', { limit })).axTree,
+    }),
+    perform: windowPerformer({
+      request,
+      locate,
+      routing,
+      trace,
+      signal,
+      emitOverlay: display?.emit,
+      discard: platform === 'macos' ? stop : undefined,
+    }),
     async close() {
       stop(Error('Native session closed'))
       await closed
@@ -213,6 +262,7 @@ export interface WindowPerformerOptions {
   trace?: TraceEntry[]
   signal?: AbortSignal
   emitOverlay?: (event: Record<string, unknown>) => unknown
+  discard?: (error: Error) => void
 }
 
 // Tiered router (Tier 1 semantic fast path -> Tier 2 vision slow path).
@@ -224,6 +274,7 @@ export function windowPerformer({
   trace = [],
   signal,
   emitOverlay,
+  discard,
 }: WindowPerformerOptions): (step: PlanStep) => Promise<TraceEntry> {
   validateRouting(routing, locate)
   function emit(event: string, data?: Record<string, unknown>) {
@@ -245,10 +296,19 @@ export function windowPerformer({
     { once: true },
   )
   let busy = false
+  let uncertainAx = false
+  function checkDelivery(entry: TraceEntry) {
+    // AX 的写操作超时仍可能生效。保留原始回执，禁止此会话再写入。
+    if (entry.track === 'ax' && entry.delivery === 'uncertain') {
+      uncertainAx = true
+      throw Error('AX action outcome uncertain')
+    }
+  }
   return async ({ op, target, value }: PlanStep): Promise<TraceEntry> => {
     if (busy) throw Error('Previous action pending')
     if (!['click', 'fill'].includes(op) || !target) throw Error('Unsupported native action')
     signal?.throwIfAborted()
+    if (uncertainAx) throw Error('AX action outcome uncertain')
     busy = true
     function feedback(
       { box, windowRect }: { box?: number[]; windowRect?: number[] },
@@ -270,19 +330,24 @@ export function windowPerformer({
         emit('locate', { tier: 1, op, target })
         const result = await request('act_semantic', { op, target, value: op === 'fill' ? value : undefined })
         Object.assign(fast, result)
+        checkDelivery(fast)
         if (result.decision === 'dispatched') {
           feedback(result, 1)
           return fast
         }
         bind(result.windowRect)
         if (result.decision !== 'fallback' || routing === 'semantic' || !locate) {
+          if (result.track === 'ax') fast.decision = 'blocked'
           throw Error(result.reason || 'Semantic action unavailable')
         }
       }
       for (let attempt = 1; attempt <= 2; attempt++) {
         const event: TraceEntry = { op, target, route: routing, tier: 2, attempt, decision: 'blocked' }
         trace.push(event)
-        const { png, captureMs, ...frame } = await request('prepare', { op, target })
+        const { png, captureMs, ...frame } = await request('prepare', { op, target }).catch(error => {
+          event.reason = error.message
+          throw error
+        })
         bind(frame.windowRect)
         emit('locate', { tier: 2, op, target })
         event.frame = frame
@@ -292,13 +357,24 @@ export function windowPerformer({
         let point: NativePoint
         try {
           point = await locate!({ op, target, width, height, png: Buffer.from(png, 'base64'), signal })
+          signal?.throwIfAborted()
+        } catch (error) {
+          const cause =
+            signal?.aborted && signal.reason instanceof Error
+              ? signal.reason
+              : error instanceof Error
+                ? error
+                : Error(String(error))
+          event.reason = cause.message
+          discard?.(cause)
+          throw cause
         } finally {
           event.modelMs = Math.round(performance.now() - start)
         }
         signal?.throwIfAborted()
         event.point = point
         if (
-          point.status !== 'visible' ||
+          point?.status !== 'visible' ||
           !Number.isInteger(point.x) ||
           !Number.isInteger(point.y) ||
           point.x < 0 ||
@@ -306,10 +382,22 @@ export function windowPerformer({
           point.y < 0 ||
           point.y >= height
         ) {
-          throw Error('Invalid visual target')
+          const error = Error('Invalid visual target')
+          event.reason = error.message
+          discard?.(error)
+          throw error
         }
+        const submit = performance.now()
         const result = await request('commit', { seq: frame.seq, point, value: op === 'fill' ? value : undefined })
+          .catch(error => {
+            event.reason = error.message
+            throw error
+          })
+          .finally(() => {
+            event.requestMs = Math.round(performance.now() - submit)
+          })
         Object.assign(event, result)
+        checkDelivery(event)
         if (result.decision === 'stale') {
           bind(result.windowRect)
           emit('stale', { reason: result.reason })

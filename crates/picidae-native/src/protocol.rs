@@ -16,6 +16,16 @@ pub struct Point {
     pub y: i32,
 }
 
+// 允许原有裸坐标。直接 JSONL 客户端显式提供状态时，拒绝 blocked 或未知值。
+#[cfg(target_os = "macos")]
+fn visible_point<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Point, D::Error> {
+    let raw = serde_json::Value::deserialize(d)?;
+    if raw.get("status").is_some_and(|status| status != "visible") {
+        return Err(serde::de::Error::custom("Invalid visual target"));
+    }
+    serde_json::from_value(raw).map_err(serde::de::Error::custom)
+}
+
 impl Point {
     pub fn inside(self, [x, y, w, h]: Rect) -> bool {
         self.x >= x && self.y >= y && self.x < x.saturating_add(w) && self.y < y.saturating_add(h)
@@ -26,6 +36,13 @@ impl Point {
 #[serde(tag = "command", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Command {
     Read,
+    #[cfg(target_os = "macos")]
+    Cancel,
+    #[cfg(target_os = "macos")]
+    InspectAx {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        limit: Option<usize>,
+    },
     ActSemantic {
         op: Op,
         target: String,
@@ -38,6 +55,7 @@ pub enum Command {
     },
     Commit {
         seq: u64,
+        #[cfg_attr(target_os = "macos", serde(deserialize_with = "visible_point"))]
         point: Point,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         value: Option<serde_json::Value>,
@@ -64,6 +82,7 @@ pub enum Delivery {
 pub enum Track {
     Atspi,
     Uia,
+    Ax,
     X11Pixel,
     Win32Pixel,
 }
@@ -110,6 +129,10 @@ pub enum Decision {
 #[serde(untagged, rename_all_fields = "camelCase")]
 pub enum Response {
     Read(Contents),
+    #[cfg(target_os = "macos")]
+    Inspection {
+        ax_tree: serde_json::Value,
+    },
     Prepared {
         seq: u64,
         revision: u64,
@@ -117,6 +140,9 @@ pub enum Response {
         height: u32,
         capture_ms: u64,
         png: String,
+        #[cfg(target_os = "macos")]
+        #[serde(skip_serializing_if = "Option::is_none")]
+        window_id: Option<u32>,
         #[serde(skip_serializing_if = "Option::is_none")]
         window_rect: Option<Rect>,
     },
@@ -161,6 +187,13 @@ mod tests {
         }
         let commit = json!({"command":"commit","seq":1,"point":{"status":"visible","x":1,"y":2,"output_tokens":3}});
         assert!(serde_json::from_value::<Command>(commit).is_ok());
+        #[cfg(target_os = "macos")]
+        assert!(
+            serde_json::from_value::<Command>(
+                json!({"command":"commit","seq":1,"point":{"status":"blocked","x":1,"y":2}})
+            )
+            .is_err()
+        );
         for invalid in [
             json!({"command":"commit","seq":1,"point":{"x":false,"y":1}}),
             json!({"command":"commit","seq":1,"point":{"x":0.5,"y":1}}),

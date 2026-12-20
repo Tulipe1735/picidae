@@ -1,0 +1,95 @@
+{
+  "plan": [
+    {
+      "id": "1/00-smoke",
+      "group": "mock",
+      "worker": "578eb6cac6f6f7c2c68137e978c2ee12765fcc770f8fcd708d7454d396cadaf6"
+    },
+    {
+      "id": "2/00-smoke",
+      "group": "mock",
+      "worker": "578eb6cac6f6f7c2c68137e978c2ee12765fcc770f8fcd708d7454d396cadaf6"
+    },
+    {
+      "id": "2/01-smoke",
+      "group": "mock",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/02-restore",
+      "group": "mock",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/03-swiftui",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/04-electron",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/05-swiftui-mid",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/06-electron-mid",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/07-swiftui-typing",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/08-electron-typing",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/09-swiftui-burst",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/10-electron-burst",
+      "group": "terra",
+      "worker": "2eb1bb9e52048b331b4c42cf3485cff83aea103a0256aebea1379e378082b10c"
+    },
+    {
+      "id": "2/11-resize",
+      "group": "mock",
+      "worker": "fc865ffb7fb7a329cfdc32cfd6bf5c64cea9b15751845d683db0976a76f7ff72"
+    },
+    {
+      "id": "2/12-semantic",
+      "group": "semantic",
+      "worker": "fc865ffb7fb7a329cfdc32cfd6bf5c64cea9b15751845d683db0976a76f7ff72"
+    },
+    {
+      "id": "2/13-swiftui",
+      "group": "terra",
+      "worker": "fc865ffb7fb7a329cfdc32cfd6bf5c64cea9b15751845d683db0976a76f7ff72"
+    },
+    {
+      "id": "2/14-electron",
+      "group": "terra",
+      "worker": "fc865ffb7fb7a329cfdc32cfd6bf5c64cea9b15751845d683db0976a76f7ff72"
+    }
+  ],
+  "warnings": {
+    "1/00-smoke": [
+      {
+        "atNs": "1214599942658166",
+        "source": "human",
+        "kind": "screen_recording_warning",
+        "category": "initial_authorization",
+        "confirmed": true
+      }
+    ]
+  }
+}

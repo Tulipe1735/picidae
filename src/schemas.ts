@@ -95,7 +95,7 @@ export interface PicidaeConfig {
     uploadRoot?: string
   }
   desktop?: {
-    platform?: 'x11' | 'win32'
+    platform?: 'x11' | 'win32' | 'macos'
     overlay?: boolean
     routing?: 'tiered' | 'semantic' | 'vision'
     titlePattern?: string
@@ -316,7 +316,7 @@ export const configSchema = {
       type: 'object',
       additionalProperties: true,
       properties: {
-        platform: { type: 'string', enum: ['x11', 'win32'] },
+        platform: { type: 'string', enum: ['x11', 'win32', 'macos'] },
         overlay: { type: 'boolean' },
         routing: { type: 'string', enum: ['tiered', 'semantic', 'vision'] },
         titlePattern: { type: 'string' },

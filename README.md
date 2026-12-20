@@ -4,7 +4,7 @@
 
 输入一段自然语言（或 `intent.md`）和一个 Git 仓库。Agent 产出可重放的 Test Case 和独立的 Test Oracle。用例、断言、动作和源码位置写入同一份 `plan.json`。不要求准备规格文件或给 Agent 维护一份 wiki。
 
-[网上商城实测](results/online-mall-web/README.md) · [基准评测集](evals/cases.json) · [生成器](src/agent.ts) · [执行器](src/replay.ts) · [判定器](src/oracle.ts) · [Rust 原生后端](crates/picidae-native/README.md)
+[网上商城实测](results/online-mall-web/README.md) · [基准评测集](evals/cases.json) · [生成器](src/agent.ts) · [执行器](src/replay.ts) · [判定器](src/oracle.ts) · [Rust 原生后端](crates/picidae-native/README.md) · [macOS 适配指南](docs/macos-adapter.md)
 
 [Picidae 端到端交叉实验、真实缺陷与 Windows 消融](results/p3/README.md) · [复现步骤](evals/p3/README.md)
 
@@ -53,10 +53,16 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 
 [CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048（[复现方法](evals/cu-benchmark/README.md)）。[RQ3 Rust vs. Legacy Python N=15 性能分布压测](results/cu-perf/README.md)覆盖 75 对交替试次与 15 次全局点击正对照（[复现说明](evals/cu-perf/methods.md)）。
 
-原生执行器采用“分层路由 + 按需持续感知 + 事件驱动抢占 + 窗口定向派发”架构，与创新点 1 的浏览器回放保持解耦：
+原生桌面通过 [TypeScript 调度器](src/native.ts)调用 [Rust 执行器](crates/picidae-native/README.md)。使用 `npm run native:build` 构建，`npm run native:test` 运行原生测试。宿主默认选择对应的平台，也支持显式指定 `--platform`。
 
-- [分层调度器](src/native.ts)优先走 Tier 1（AT-SPI 或 UIA 语义直达，0 采帧、0 VLM 调用）；无法唯一定位或强制视觉模式时降级到 Tier 2，调用 [Terra 视觉定位](src/grounding.ts) 并在提交前校验窗口与目标有效性。
-- 原生执行后端已收敛至单一 Rust crate [crates/picidae-native](crates/picidae-native/README.md)（支持 `npm run native:build` / `npm run native:test`，自动发现并优先调用 `picidae-native[.exe]`，保留 `backend: 'python'` 以便论文性能对照）：Linux 侧纯 Rust `x11rb` + `zbus`（AT-SPI2），Windows 侧 `windows` crate（UIA + `PrintWindow` + `SetWinEventHook` + BMP `WM_CHAR` + 透明穿透分层光标 Overlay）。
+| 平台 | Tier 1 语义操作 | Tier 2 视觉定位与事件派发 |
+|---|---|---|
+| Linux X11 | AT-SPI2 | XComposite 单窗截图，匹配控件或按窗口定向派发 X11 事件 |
+| Windows | UI Automation | PrintWindow 单窗截图，匹配控件或向目标 HWND 发送消息 |
+| [macOS](docs/macos-adapter.md) | AXUIElement，已在 AppKit、SwiftUI 和 Electron 双窗口应用验证填写与点击 | SCStream 单窗流，Terra 定位后复核同窗 AX 对象，无法安全执行时阻断 |
+
+Tier 1 命中时无需截图和模型调用。Linux X11、Windows 和 macOS 在需要视觉消歧时可使用 [Terra](src/grounding.ts)，并在提交前校验窗口和目标是否仍然有效。
+
 - [X11 后端](crates/picidae-native/src/x11/mod.rs)通过 X11 事件守卫监听 `FocusIn`/`DestroyNotify` 实现用户接管即时抢占（`AbortSignal`），仅在 Tier 2 推理在途期间按需开启 `ChangeGate` 缩略图差分与 `FrameRing` 监测，拒绝过期动作并过滤边角微小闪烁噪声。
 - 轨道 A 优先派发到匹配的 AT-SPI 控件。缺少控件树或没有语义控件覆盖目标时，[轨道 B](crates/picidae-native/src/x11/pixel.rs) 用 XSendEvent 向最深可见子窗口发送点击或可打印 ASCII 输入，比较派发前后的指针位置，再检查整窗与目标局部的变化和稳定性。只有派发前发现过期才允许重定位一次。派发后无视觉反应或未稳定记为 `uncertain`，不重试。
 
@@ -72,9 +78,38 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 
 自绘窗口两次成功运行的四个动作均有稳定视觉反馈，派发前后指针坐标相同。轨道 B 依赖目标应用接受核心 X11 合成事件。本机 GTK 3 DrawingArea 默认忽略合成按下事件，在目标进程设置 `GDK_CORE_DEVICE_EVENTS=1` 后收到。[实验入口](evals/cu/native.sh)和[实测报告、兼容性探针与复现命令](results/cu/native.md)提供逐步记录。
 
+### macOS 双窗口实验
+
+[macOS 后端](crates/picidae-native/src/macos/mod.rs)通过 AX 向后台文档 A 填写 Title、按下 Preview，并检查同进程文档 B 和前台编辑器是否受到干扰。目标进程激活或目标窗口关闭时，执行器中止当前会话。用 `--framework appkit|swiftui|electron` 选择测试应用。SwiftUI 实验允许应用内聚焦，可能改变文档 B 的编辑焦点。Electron 通过原生 AX 操作，渲染进程独立回报事件。
+
+完成依赖安装和原生构建后运行以下命令。两条实验命令会短暂激活自有测试窗口，结束后自动关闭。检查 `doctor` 输出中的 `checks.nativeRust.ok` 和 `capabilities.accessibility`。
+
+```sh
+node src/cli.ts doctor --json
+node evals/cu/macos.mjs --scenario m4 --trigger focus
+node evals/cu/macos.mjs --scenario m5 --typing local
+```
+
+macOS 14.2 及以上可在录屏权限已就绪的环境中运行视觉实验。首次视觉定位按需启动单窗 `SCStream`，同一会话复用，纯 AX 不启流。建议从独立 Terminal 使用[小批次入口](evals/cu/macos/stream-trials.mjs)，遇到系统通知或采集权限异常就停止后续试次。真实模型组只向已配置的回环网关请求定位。实验默认不发送全局事件，不访问剪贴板。独立 AppKit 探针曾把 PID 定向按键送到同一进程的文档 B，生产路径保持禁用。
+
+```sh
+node evals/cu/macos.mjs --framework appkit --scenario m2
+node evals/cu/macos.mjs --scenario m3 --routing vision --locator mock --fault restore
+node evals/cu/macos.mjs --scenario m4 --phase mid --trigger focusB --fault late
+node evals/cu/macos/analyze.mjs
+node evals/cu/macos/failure-audit.mjs
+node evals/cu/macos/focus-review.mjs --check
+node evals/cu/macos/stream-report.mjs --check
+node evals/cu/macos-release-report.mjs --check
+```
+
+[单窗流与录屏预警实测](results/cu/macos-stream.md) · [P0 冻结构建与交付核验](results/cu/macos-release.md) · [失焦排查与真实模型复测](results/cu/macos-focus.md) · [23 条失败逐条审计](results/cu/macos-failure-audit.md) · [本轮 M1–M5 报告](results/cu/macos-p0.md) · [逐项统计](results/cu/macos-p0/metrics.md) · [模拟与真实 Terra 复现](evals/cu/macos/methods.md)
+
+[适配指南与真人输入步骤](docs/macos-adapter.md) · [AppKit 首轮报告](results/cu/macos.md) · [SwiftUI 和 Electron 的 M4/M5 实测](results/cu/macos-frameworks.md)
+
 ### Windows 11 与独立虚拟光标
 
-同一接口 `openNativeWindow({ pid, title, locate, platform: 'win32', overlay: true })` 可从 WSL2 或 Windows 启动。默认仍为 `platform: 'x11'`、`overlay: false`。两端共用 Rust 实现的 [ChangeGate 与 FrameRing](crates/picidae-native/src/change_gate.rs)。[Windows 后端](crates/picidae-native/src/win32/mod.rs) 先走 [UI Automation](crates/picidae-native/src/win32/uia.rs)，需要视觉定位时只用 PrintWindow 采集绑定的窗口。提交时优先匹配 UIA 控件，没有匹配控件且通过守卫才向窗口内的子 HWND [定向投递消息](crates/picidae-native/src/win32/pixel.rs)。前台切换到目标、隐藏或销毁目标均可中止推理。
+同一接口 `openNativeWindow({ pid, title, locate, platform: 'win32', overlay: true })` 可从 WSL2 或 Windows 启动。未显式指定平台时按宿主选择 `x11`、`win32` 或 `macos`，默认关闭 Overlay。Linux X11 与 Windows 共用 Rust 实现的 [ChangeGate 与 FrameRing](crates/picidae-native/src/change_gate.rs)。[Windows 后端](crates/picidae-native/src/win32/mod.rs) 先走 [UI Automation](crates/picidae-native/src/win32/uia.rs)，需要视觉定位时只用 PrintWindow 采集绑定的窗口。提交时优先匹配 UIA 控件，没有匹配控件且通过守卫才向窗口内的子 HWND [定向投递消息](crates/picidae-native/src/win32/pixel.rs)。前台切换到目标、隐藏或销毁目标均可中止推理。
 
 [独立透明光标](crates/picidae-native/src/win32/overlay.rs) 位于独立透明、置顶、可穿透且不激活的分层窗口中。动画展示定位、移动、填写、点击、重定位与接管中止。动作回执触发滑动和反馈，执行器无需等待动画。可在 WSL2 仓库根目录运行以下演示，在 `CU Typist` 的输入框里打字或移动真实鼠标。第一条无需模型，第二条需要可用的本地 Responses 端点。
 
@@ -95,7 +130,7 @@ node evals/cu/win32.mjs --scenario win-canvas-tiered --model codex/gpt-6.1-terra
 
 ## 产品化统一入口（`peck` / `picidae` CLI）
 
-将 Web 回放、桌面原生执行（Linux X11 / Windows 11 + 可选分层光标）、Electron/Chromium 后台 CDP 连接、环境托管、类 i18n 意图共同演化、排障视图与安全自愈收口至统一命令行 [src/cli.ts](src/cli.ts)（`npm link` 后可直接使用 `peck` 或 `picidae`）：
+将 Web 回放、桌面原生执行（Linux X11 / Windows 11 + 可选分层光标 / macOS AX）、Electron/Chromium 后台 CDP 连接、环境托管、类 i18n 意图共同演化、排障视图与安全自愈收口至统一命令行 [src/cli.ts](src/cli.ts)（`npm link` 后可直接使用 `peck` 或 `picidae`）：
 
 ```bash
 peck init --repo /path/to/repo                                        # 初始化 picidae.config.json 与 verification/intent.md

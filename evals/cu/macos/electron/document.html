@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+  <title>Picidae</title>
+  <style>
+    body { margin: 18px 20px; color: #15263a; font: 14px system-ui; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: 5px; margin: 6px 0 18px; }
+    button { margin-right: 20px; padding: 5px 24px; }
+    input, button { font: inherit; }
+  </style>
+  <script defer src="document.js"></script>
+</head>
+<body>
+  <label for="Title">Title</label>
+  <input id="Title" type="text" autofocus autocomplete="off">
+  <button id="preview" type="button">Preview</button>
+  <span id="result">Waiting</span>
+</body>
+</html>

@@ -3,6 +3,7 @@ use std::{collections::VecDeque, sync::Arc};
 use crate::protocol::Point;
 use image::{GrayImage, Rgb, RgbImage};
 
+#[cfg(any(windows, target_os = "linux"))]
 pub fn bgrx(data: &[u8], w: u32, h: u32) -> RgbImage {
     RgbImage::from_fn(w, h, |x, y| {
         let i = ((y * w + x) * 4) as usize;
@@ -106,6 +107,13 @@ impl ChangeGate {
             self.baseline = Some((size, thumb));
             (true, 255.)
         }
+    }
+
+    #[cfg(target_os = "macos")]
+    pub fn stale(&self, before: &RgbImage, after: &RgbImage, p: Point) -> bool {
+        let mut check = Self::new(self.threshold, self.roi_threshold);
+        check.observe(before);
+        check.observe(after).0 || self.roi_changed(before, after, p).0
     }
 
     pub fn roi_changed(&self, before: &RgbImage, after: &RgbImage, p: Point) -> (bool, f64) {

@@ -1,4 +1,6 @@
 mod change_gate;
+#[cfg(target_os = "macos")]
+mod macos;
 mod protocol;
 #[cfg(windows)]
 mod win32;
@@ -22,13 +24,30 @@ use std::{
     sync::atomic::{AtomicBool, Ordering},
 };
 
+#[cfg(target_os = "macos")]
+use macos as host;
 #[cfg(windows)]
 use win32 as host;
 #[cfg(target_os = "linux")]
 use x11 as host;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-const PLATFORM: &str = if cfg!(windows) { "win32" } else { "x11" };
+const PLATFORM: &str = if cfg!(windows) {
+    "win32"
+} else if cfg!(target_os = "macos") {
+    "macos"
+} else {
+    "x11"
+};
+
+fn capabilities() -> serde_json::Value {
+    let caps = serde_json::json!({
+        "os":env::consts::OS,"platforms":[PLATFORM],"overlay":cfg!(windows),"version":VERSION
+    });
+    #[cfg(target_os = "macos")]
+    let caps = macos::capabilities(caps);
+    caps
+}
 
 #[derive(Default)]
 struct Selector {
@@ -36,6 +55,8 @@ struct Selector {
     title: String,
     pattern: Option<Regex>,
     process: String,
+    #[cfg(target_os = "macos")]
+    ax_mode: macos::AxMode,
 }
 
 impl Selector {
@@ -98,6 +119,11 @@ fn interrupt(reason: &str) -> ! {
     let _ = emit(&Response::Interrupted {
         interrupted: reason.into(),
     });
+    // 先通知上层取消推理，再允许已有的单窗采集完成清理。
+    #[cfg(target_os = "macos")]
+    if !macos::finish_capture() {
+        process::exit(2)
+    }
     process::exit(0)
 }
 
@@ -105,10 +131,7 @@ fn run() -> Result<()> {
     let mut args = env::args().skip(1);
     match args.next().as_deref() {
         Some("--version") => println!("picidae-native {VERSION}"),
-        Some("capabilities") => println!(
-            "{}",
-            serde_json::json!({"os":env::consts::OS,"platforms":[PLATFORM],"overlay":cfg!(windows),"version":VERSION})
-        ),
+        Some("capabilities") => println!("{}", capabilities()),
         Some("overlay") => {
             #[cfg(windows)]
             win32::overlay::run()?;
@@ -129,6 +152,8 @@ fn run() -> Result<()> {
                     "--title-pattern" if value.is_empty() => selector.pattern = None,
                     "--title-pattern" => selector.pattern = Some(Regex::new(&value)?),
                     "--process-name" => selector.process = value,
+                    #[cfg(target_os = "macos")]
+                    "--ax-mode" => selector.ax_mode = value.parse()?,
                     "--mad-threshold" => mad = value.parse()?,
                     "--roi-threshold" => roi = value.parse()?,
                     _ => bail!("Unknown worker option"),
@@ -150,11 +175,23 @@ fn run() -> Result<()> {
                 mad.is_finite() && roi.is_finite() && mad >= 0. && roi >= 0.,
                 "Invalid change threshold"
             );
-            worker::Worker::new(
-                host::Window::open(selector)?,
-                change_gate::ChangeGate::new(mad, roi),
-            )
-            .run()?;
+            // macOS 启用 Electron 辅助功能时就必须能够接收取消。
+            #[cfg(target_os = "macos")]
+            let input = {
+                macos::init_audit()?;
+                worker::commands()
+            };
+            let desktop = host::Window::open(selector)?;
+            #[cfg(not(target_os = "macos"))]
+            let input = worker::commands();
+            worker::Worker::new(desktop, change_gate::ChangeGate::new(mad, roi)).run(input)?;
+            #[cfg(target_os = "macos")]
+            if !macos::finish_capture() {
+                let _ = emit(&Response::Error {
+                    error: "SCStream shutdown incomplete".into(),
+                });
+                process::exit(2)
+            }
         }
         _ => bail!("Expected worker, overlay, capabilities or --version"),
     }
@@ -168,9 +205,16 @@ fn main() {
             error.as_str(),
             "User takeover" | "Window disappeared" | "Window hidden"
         ) {
+            #[cfg(target_os = "macos")]
+            macos::stop(&error);
+            #[cfg(not(target_os = "macos"))]
             interrupt(&error)
         }
         let _ = emit(&Response::Error { error });
+        #[cfg(target_os = "macos")]
+        if !macos::finish_capture() {
+            process::exit(2)
+        }
         process::exit(1)
     }
 }

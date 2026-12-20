@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { loadConfig, runCli, runDoctor } from '../src/cli.ts'
+import { initProject, loadConfig, runCli, runDoctor } from '../src/cli.ts'
 import { findChromeExecutable } from '../src/executor.ts'
 import { modelClient, object, str } from '../src/model.ts'
-import { findRustNativeBinary } from '../src/native.ts'
+import { findRustNativeBinary, nativePlatform } from '../src/native.ts'
 import { assertValidConfig, assertValidPlan } from '../src/schemas.ts'
 import { repository } from '../src/source.ts'
 
@@ -36,10 +36,14 @@ test('schemas validate plan.json and picidae.config.json cleanly', () => {
   })
   assert.throws(() => assertValidPlan({ version: 2, intent: 'x', cases: [] }), /Invalid or empty plan/)
   assertValidConfig({ target: 'web', privacy: 'local-only', desktop: { platform: 'x11', routing: 'tiered' } })
+  assertValidConfig({ target: 'desktop', desktop: { platform: 'macos', routing: 'semantic' } })
+  assert.throws(() => assertValidConfig({ desktop: { platform: 'darwin' } }), /Invalid picidae config/)
   assert.throws(() => assertValidConfig({ target: 'mobile' }), /Invalid picidae config/)
 
   const dir = mkdtempSync(join(tmpdir(), 'picidae-cfg-'))
   try {
+    initProject(dir)
+    assert.equal(loadConfig(dir).desktop?.platform, nativePlatform())
     writeFileSync(join(dir, 'picidae.config.json'), JSON.stringify({ target: 'invalid' }))
     assert.throws(() => loadConfig(dir), /Invalid picidae config/)
   } finally {
@@ -122,6 +126,18 @@ test('modelClient supports OpenAI strict json_schema, configurable limits, and u
 })
 
 test('Rust native binary discovery and capabilities contract', () => {
+  if (process.platform === 'darwin') {
+    const macBin = findRustNativeBinary('macos')
+    if (macBin) {
+      const caps = JSON.parse(execFileSync(macBin, ['capabilities'], { encoding: 'utf8' }))
+      assert.equal(caps.os, 'macos')
+      assert.deepEqual(caps.platforms, ['macos'])
+      assert.equal(caps.semantic, true)
+      assert.equal(typeof caps.accessibility, 'boolean')
+      assert.equal(caps.overlay, false)
+      assert.equal(runDoctor().checks.nativeRust.ok, caps.accessibility)
+    }
+  }
   const linuxBin = findRustNativeBinary('x11')
   if (linuxBin && process.platform === 'linux') {
     const caps = JSON.parse(execFileSync(linuxBin, ['capabilities'], { encoding: 'utf8' }))
@@ -130,7 +146,7 @@ test('Rust native binary discovery and capabilities contract', () => {
     assert.equal(typeof caps.version, 'string')
   }
   const winBin = findRustNativeBinary('win32')
-  if (winBin) {
+  if (winBin && (process.platform === 'win32' || !process.env.PICIDAE_NATIVE_BIN)) {
     const res = spawnSync(winBin, ['capabilities'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -142,6 +158,79 @@ test('Rust native binary discovery and capabilities contract', () => {
       assert.deepEqual(caps.platforms, ['win32'])
       assert.equal(caps.overlay, true)
     }
+  }
+})
+
+test('desktop CLI stops on AX uncertainty or takeover and never replays a partial plan', {
+  skip: process.platform === 'win32',
+}, t => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-ax-worker-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const worker = join(dir, 'native.mjs')
+  writeFileSync(
+    worker,
+    `#!/usr/bin/env node
+import { appendFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
+const mode = process.argv[process.argv.indexOf('--title') + 1]
+for await (const line of createInterface({ input: process.stdin })) {
+  const {command, op} = JSON.parse(line)
+  appendFileSync(process.env.LOG, (op ?? command) + '\\n')
+  let result = {hasA11y:true, fields:{}, text:'Waiting'}
+  if (op === 'fill') result = {decision:'dispatched', track:'ax', delivery:mode === 'unknown' ? 'uncertain' : undefined}
+  if (op === 'click') result = mode === 'takeover'
+    ? {interrupted:'User takeover'}
+    : {decision:'fallback', reason:'Missing or ambiguous semantic control'}
+  console.log(JSON.stringify(result))
+}`,
+    { mode: 0o755 },
+  )
+  const plan = join(dir, 'plan.json')
+  const example = JSON.parse(readFileSync(new URL('../evals/cu/plan.json', import.meta.url), 'utf8'))
+  for (const [mode, expected, commands] of [
+    ['takeover', 'ENV_BLOCKED', 'read\nfill\nclick\n'],
+    ['unknown', 'NEEDS_REVIEW', 'read\nfill\n'],
+    ['stale', 'PLAN_STALE', 'read\nfill\nclick\n'],
+  ]) {
+    // 终止事件也要禁止同会话的后续用例。若误入 heal，临时目录并非 Git 库，测试会失败。
+    const cases = mode === 'stale' ? example.cases : [...example.cases, ...example.cases]
+    writeFileSync(plan, JSON.stringify({ ...example, cases }))
+    const out = join(dir, mode)
+    const log = out + '.log'
+    const run = spawnSync(
+      process.execPath,
+      [
+        'src/cli.ts',
+        'run',
+        '--repo',
+        dir,
+        '--window',
+        mode,
+        '--platform',
+        'macos',
+        '--plan',
+        plan,
+        '--out',
+        out,
+        '--json',
+        '--heal',
+      ],
+      {
+        env: { ...process.env, PICIDAE_NATIVE_BIN: worker, LOG: log },
+        encoding: 'utf8',
+        timeout: 8000,
+      },
+    )
+    assert.equal(run.status, 1, run.stderr)
+    const summary = JSON.parse(run.stdout)
+    assert.equal(summary.overall, expected)
+    assert.equal(summary.healed, false)
+    assert.equal(summary.triage.counts.total, 1)
+    assert.equal(readFileSync(log, 'utf8'), commands)
+    const report = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))
+    assert.equal(report.platform, 'macos')
+    assert.equal(report.verified, false)
+    assert.equal(report.results[0].status, mode === 'unknown' ? 'REVIEW' : 'BLOCKED')
   }
 })
 

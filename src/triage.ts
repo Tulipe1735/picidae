@@ -7,13 +7,14 @@ const STALE_PATTERNS = [
   /locator\.|waiting for locator|strict mode violation|resolved to \d+ elements/i,
   /missing or ambiguous|invisible target|control outside window|invalid target/i,
   /target unavailable|does not hit|no semantic control|no matching uia control/i,
-  /stale|repeatedly changed|window changed|target_roi_changed/i,
+  /stale/i,
 ]
 
 const ENV_PATTERNS = [
   /ECONNREFUSED|ERR_CONNECTION_REFUSED|ERR_NAME_NOT_RESOLVED|ENOTFOUND|ETIMEDOUT/i,
   /HTTP 429|HTTP 5\d\d|fetch failed|No complete CU response|timeout \d+ms exceeded/i,
   /User takeover|Window disappeared|Window hidden|Process changed|Native worker stopped/i,
+  /window (?:repeatedly )?changed|window_changed|target_roi_changed/i,
   /pixel_unavailable|No AT-SPI|Unsupported|Unknown foreground window|privacy/i,
   /storageState|auth|401|403/i,
 ]
@@ -88,6 +89,7 @@ export function triageRow(
   const reviewChecks = row.checks.filter(c => c.status === 'REVIEW' || c.status === 'UNSURE')
   const errorText = row.errors.join(' | ')
   const hasUncertainDelivery = row.trace.some(t => t.delivery === 'uncertain')
+  const uncertainAx = row.trace.some(t => t.track === 'ax' && t.delivery === 'uncertain')
 
   // 1. Check intent evolution first when linked to intent.md
   if (intentEntry && plan) {
@@ -104,6 +106,20 @@ export function triageRow(
         errors: row.errors,
         agentHandoff: null,
       }
+    }
+  }
+
+  if (uncertainAx) {
+    return {
+      id: row.id,
+      scenario: row.scenario,
+      category: 'NEEDS_REVIEW',
+      healable: false,
+      headline: 'AX action may have taken effect',
+      nextAction: 'Inspect the target window before any further action',
+      failedChecks,
+      errors: row.errors,
+      agentHandoff: null,
     }
   }
 
@@ -157,18 +173,23 @@ export function triageRow(
   }
 
   // 4. Environment / preemption / backend limitation -> ENV_BLOCKED
-  if (row.errorCode === 'ENV_BLOCKED' || (row.errors.length && ENV_PATTERNS.some(re => re.test(errorText)))) {
+  if (
+    row.errorCode === 'ENV_BLOCKED' ||
+    row.trace.some(t => t.track === 'ax' && t.decision === 'blocked') ||
+    (row.errors.length && ENV_PATTERNS.some(re => re.test(errorText)))
+  ) {
     const isTakeover = /User takeover/i.test(errorText)
+    const receipts = row.trace.filter(t => t.decision === 'dispatched').length
     return {
       id: row.id,
       scenario: row.scenario,
       category: 'ENV_BLOCKED',
       healable: false,
       headline: isTakeover
-        ? 'Aborted safely on user takeover (0 dispatches)'
+        ? `Stopped on user takeover${receipts ? ` (recorded dispatches: ${receipts})` : ''}`
         : `Environment or backend blocked: ${row.errors[0]}`,
       nextAction: isTakeover
-        ? 'Re-run once you finish interacting with the target window'
+        ? 'Check the target state before resuming the test'
         : 'Check dev server, auth storageState, network/endpoint, or backend toolkit support',
       failedChecks: [],
       errors: row.errors,

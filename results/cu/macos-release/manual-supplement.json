@@ -1,0 +1,354 @@
+[
+  {
+    "id": "electron-human",
+    "framework": "electron",
+    "typing": "human",
+    "version": {
+      "node": "v26.8.2",
+      "git": "6ecd792",
+      "workerSha256": "d81ca95abe5b86e63093aba933e431b0bdbd1ff2fbb7562047933e86e5f2b150",
+      "planSha256": "5a6a6a9c5a8738c430418b9342e61c7bc216333ad62a53445f99a83fe60f9ebf",
+      "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+      "osBuild": "25G72",
+      "fixtureSha256": "17df47dc5f3ca212440b5eee773fce391391eb31c602f7c536a978b33f10a6a4"
+    },
+    "scenario": "m5",
+    "routing": "vision",
+    "locator": "terra",
+    "model": {
+      "name": "codex/gpt-6.1-terra",
+      "mode": "local-only",
+      "endpointHost": "127.0.0.1",
+      "remoteUpload": false,
+      "protocol": "responses"
+    },
+    "host": {
+      "appleTerminal": true,
+      "tty": true
+    },
+    "os": "26.6",
+    "arch": "arm64",
+    "electron": "45.8.1",
+    "axMode": "electron",
+    "fault": "none",
+    "typingEvidenceVersion": 2,
+    "passed": true,
+    "failures": [],
+    "locatorCalls": 2,
+    "trace": [
+      {
+        "op": "fill",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 204,
+        "modelMs": 2263,
+        "submitMs": 75,
+        "sameWindow": true
+      },
+      {
+        "op": "click",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 29,
+        "modelMs": 2005,
+        "submitMs": 70,
+        "sameWindow": true
+      }
+    ],
+    "expected": 24,
+    "received": 24,
+    "inputMatches": true,
+    "overlap": true,
+    "editsDuringLocation": [
+      3,
+      7
+    ],
+    "editsDuringCall": {
+      "fill": 0,
+      "click": 0
+    },
+    "telemetry": {
+      "localKeys": 24,
+      "generatedKeys": 0,
+      "transferAttempts": 0,
+      "markedIntervals": 0,
+      "composingAtDispatch": [
+        false,
+        false
+      ]
+    },
+    "windowLosses": 0,
+    "editorLosses": 0,
+    "targetGains": 0,
+    "siblingEditorChanged": false,
+    "interference": {
+      "confirmedWarnings": 0,
+      "initialAuthorizations": 0,
+      "frequentWarnings": 0,
+      "notificationCenterActivations": 0,
+      "otherExternalActivations": 0,
+      "workerActivations": 0,
+      "unknownActivations": 0,
+      "targetActivations": 0,
+      "expectedTakeovers": 0,
+      "keyLosses": 0,
+      "windowOnlyLosses": 0,
+      "injectedLosses": 0,
+      "unknownLosses": 0,
+      "editorLosses": 0
+    },
+    "dispatches": 2,
+    "orderedAudit": true,
+    "streams": 1,
+    "cleanShutdown": true,
+    "oracle": [
+      "PASS",
+      "PASS"
+    ],
+    "siblingEdits": 0,
+    "previewCount": 1,
+    "verified": true
+  },
+  {
+    "id": "swiftui-human",
+    "framework": "swiftui",
+    "typing": "human",
+    "version": {
+      "node": "v26.8.2",
+      "git": "6ecd792",
+      "workerSha256": "d81ca95abe5b86e63093aba933e431b0bdbd1ff2fbb7562047933e86e5f2b150",
+      "planSha256": "5a6a6a9c5a8738c430418b9342e61c7bc216333ad62a53445f99a83fe60f9ebf",
+      "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+      "osBuild": "25G72",
+      "fixtureSha256": "17df47dc5f3ca212440b5eee773fce391391eb31c602f7c536a978b33f10a6a4"
+    },
+    "scenario": "m5",
+    "routing": "vision",
+    "locator": "terra",
+    "model": {
+      "name": "codex/gpt-6.1-terra",
+      "mode": "local-only",
+      "endpointHost": "127.0.0.1",
+      "remoteUpload": false,
+      "protocol": "responses"
+    },
+    "host": {
+      "appleTerminal": true,
+      "tty": true
+    },
+    "os": "26.6",
+    "arch": "arm64",
+    "axMode": "swiftui",
+    "fault": "none",
+    "typingEvidenceVersion": 2,
+    "passed": true,
+    "failures": [],
+    "locatorCalls": 3,
+    "trace": [
+      {
+        "op": "fill",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 232,
+        "modelMs": 2446,
+        "submitMs": 154,
+        "sameWindow": true
+      },
+      {
+        "op": "click",
+        "tier": 2,
+        "decision": "stale",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 72,
+        "modelMs": 1749,
+        "submitMs": 21,
+        "sameWindow": true
+      },
+      {
+        "op": "click",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 49,
+        "modelMs": 1656,
+        "submitMs": 86,
+        "sameWindow": true
+      }
+    ],
+    "expected": 24,
+    "received": 24,
+    "inputMatches": true,
+    "overlap": true,
+    "editsDuringLocation": [
+      6,
+      7,
+      8
+    ],
+    "editsDuringCall": {
+      "fill": 0,
+      "click": 0
+    },
+    "telemetry": {
+      "localKeys": 52,
+      "generatedKeys": 0,
+      "transferAttempts": 0,
+      "markedIntervals": 0,
+      "composingAtDispatch": [
+        false,
+        false
+      ]
+    },
+    "windowLosses": 0,
+    "editorLosses": 0,
+    "targetGains": 0,
+    "siblingEditorChanged": true,
+    "interference": {
+      "confirmedWarnings": 0,
+      "initialAuthorizations": 0,
+      "frequentWarnings": 0,
+      "notificationCenterActivations": 0,
+      "otherExternalActivations": 0,
+      "workerActivations": 0,
+      "unknownActivations": 0,
+      "targetActivations": 0,
+      "expectedTakeovers": 0,
+      "keyLosses": 0,
+      "windowOnlyLosses": 0,
+      "injectedLosses": 0,
+      "unknownLosses": 0,
+      "editorLosses": 0
+    },
+    "dispatches": 2,
+    "orderedAudit": true,
+    "streams": 1,
+    "cleanShutdown": true,
+    "oracle": [
+      "PASS",
+      "PASS"
+    ],
+    "siblingEdits": 0,
+    "previewCount": 1,
+    "verified": true
+  },
+  {
+    "id": "swiftui-ime",
+    "framework": "swiftui",
+    "typing": "ime",
+    "version": {
+      "node": "v26.8.2",
+      "git": "6ecd792",
+      "workerSha256": "d81ca95abe5b86e63093aba933e431b0bdbd1ff2fbb7562047933e86e5f2b150",
+      "planSha256": "5a6a6a9c5a8738c430418b9342e61c7bc216333ad62a53445f99a83fe60f9ebf",
+      "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+      "osBuild": "25G72",
+      "fixtureSha256": "17df47dc5f3ca212440b5eee773fce391391eb31c602f7c536a978b33f10a6a4"
+    },
+    "scenario": "m5",
+    "routing": "vision",
+    "locator": "terra",
+    "model": {
+      "name": "codex/gpt-6.1-terra",
+      "mode": "local-only",
+      "endpointHost": "127.0.0.1",
+      "remoteUpload": false,
+      "protocol": "responses"
+    },
+    "host": {
+      "appleTerminal": true,
+      "tty": true
+    },
+    "os": "26.6",
+    "arch": "arm64",
+    "axMode": "swiftui",
+    "fault": "none",
+    "typingEvidenceVersion": 2,
+    "passed": true,
+    "failures": [],
+    "locatorCalls": 2,
+    "trace": [
+      {
+        "op": "fill",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 344,
+        "modelMs": 2025,
+        "submitMs": 171,
+        "sameWindow": true
+      },
+      {
+        "op": "click",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "model": "codex/gpt-6.1-terra",
+        "captureMs": 40,
+        "modelMs": 1742,
+        "submitMs": 94,
+        "sameWindow": true
+      }
+    ],
+    "expected": 17,
+    "received": 17,
+    "inputMatches": true,
+    "overlap": true,
+    "editsDuringLocation": [
+      1,
+      1
+    ],
+    "editsDuringCall": {
+      "fill": 0,
+      "click": 0
+    },
+    "telemetry": {
+      "localKeys": 62,
+      "generatedKeys": 0,
+      "transferAttempts": 0,
+      "markedIntervals": 7,
+      "composingAtDispatch": [
+        false,
+        true
+      ]
+    },
+    "markedUpdates": 13,
+    "windowLosses": 0,
+    "editorLosses": 0,
+    "targetGains": 0,
+    "siblingEditorChanged": true,
+    "interference": {
+      "confirmedWarnings": 0,
+      "initialAuthorizations": 0,
+      "frequentWarnings": 0,
+      "notificationCenterActivations": 0,
+      "otherExternalActivations": 0,
+      "workerActivations": 0,
+      "unknownActivations": 0,
+      "targetActivations": 0,
+      "expectedTakeovers": 0,
+      "keyLosses": 0,
+      "windowOnlyLosses": 0,
+      "injectedLosses": 0,
+      "unknownLosses": 0,
+      "editorLosses": 0
+    },
+    "dispatches": 2,
+    "orderedAudit": true,
+    "streams": 1,
+    "cleanShutdown": true,
+    "oracle": [
+      "PASS",
+      "PASS"
+    ],
+    "siblingEdits": 0,
+    "previewCount": 1,
+    "verified": true
+  }
+]
