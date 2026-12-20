@@ -109,6 +109,13 @@ impl ChangeGate {
         }
     }
 
+    #[cfg(target_os = "macos")]
+    pub fn stale(&self, before: &RgbImage, after: &RgbImage, p: Point) -> bool {
+        let mut check = Self::new(self.threshold, self.roi_threshold);
+        check.observe(before);
+        check.observe(after).0 || self.roi_changed(before, after, p).0
+    }
+
     pub fn roi_changed(&self, before: &RgbImage, after: &RgbImage, p: Point) -> (bool, f64) {
         if before.dimensions() != after.dimensions() {
             return (true, 255.);

@@ -1,0 +1,102 @@
+[
+  {
+    "framework": "appkit",
+    "axMode": "standard",
+    "initialComposition": false,
+    "finalComposition": false,
+    "setupFocus": {
+      "windowLosses": 0,
+      "editorLosses": 0,
+      "targetEvents": 0
+    },
+    "pressDurationMs": 100.755,
+    "preparation": [],
+    "textSource": "notification",
+    "version": {
+      "node": "v26.8.2",
+      "git": "22139d0",
+      "workerSha256": "a897c680587cb607135e1c24accb52965a846407ad162c40b03aa89fa2ba43b1",
+      "planSha256": "5a6a6a9c5a8738c430418b9342e61c7bc216333ad62a53445f99a83fe60f9ebf",
+      "swift": "Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)",
+      "osBuild": "25G72"
+    },
+    "routing": "vision",
+    "locator": "terra",
+    "model": {
+      "name": "codex/gpt-6.1-terra",
+      "mode": "local-only",
+      "endpointHost": "127.0.0.1",
+      "remoteUpload": false,
+      "protocol": "responses"
+    },
+    "locatorCalls": 2,
+    "trace": [
+      {
+        "op": "fill",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "captureMs": 177,
+        "modelMs": 1650,
+        "requestMs": 109,
+        "dispatchMs": 3,
+        "returnedModel": "codex/gpt-6.1-terra"
+      },
+      {
+        "op": "click",
+        "tier": 2,
+        "track": "ax",
+        "decision": "dispatched",
+        "captureMs": 90,
+        "modelMs": 2209,
+        "requestMs": 248,
+        "dispatchMs": 101,
+        "returnedModel": "codex/gpt-6.1-terra"
+      }
+    ],
+    "editsDuringLocation": [
+      4,
+      4
+    ],
+    "scenario": "m5",
+    "typing": "human",
+    "macOS": "26.6",
+    "arch": "arm64",
+    "passed": true,
+    "reason": "",
+    "operations": [
+      "fill",
+      "click"
+    ],
+    "returned": 2,
+    "previewCount": 1,
+    "siblingEdits": 0,
+    "unexpectedTargetGains": 0,
+    "focusLosses": 0,
+    "editorFocusLosses": 0,
+    "input": {
+      "expected": 24,
+      "received": 24,
+      "matched": true,
+      "lengthsAtDispatch": [
+        8,
+        13
+      ],
+      "overlap": true,
+      "changesDuringCall": {
+        "fill": 0,
+        "click": 0
+      }
+    },
+    "oracle": [
+      {
+        "kind": "value",
+        "status": "PASS"
+      },
+      {
+        "kind": "appears",
+        "status": "PASS"
+      }
+    ]
+  }
+]

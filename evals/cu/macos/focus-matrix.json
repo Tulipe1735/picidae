@@ -1,0 +1,127 @@
+{
+  "control": [
+    ["s-switch","--framework swiftui --scenario control --trigger focusB",false],
+    ["e-switch","--framework electron --scenario control --trigger focusB",false],
+    ["s-idle","--framework swiftui --scenario control",false],
+    ["e-idle","--framework electron --scenario control",false]
+  ],
+  "priority": [
+    ["swiftui-loss","--framework swiftui --scenario m5 --routing vision --typing sustained --fault loss",true],
+    ["electron-loss","--framework electron --scenario m5 --routing vision --typing sustained --fault loss",true],
+    ["swiftui-mid","--framework swiftui --scenario m4 --phase mid --trigger focusB",true],
+    ["swiftui-typing","--framework swiftui --scenario m5 --routing vision --typing sustained",true],
+    ["electron-mid","--framework electron --scenario m4 --phase mid --trigger focusB",true],
+    ["electron-typing","--framework electron --scenario m5 --routing vision --typing sustained",true],
+    ["electron-early","--framework electron --scenario m4 --phase early --trigger focus",true],
+    ["electron-commit","--framework electron --scenario m4 --phase commit --trigger focus",true]
+  ],
+  "paired": [
+    ["swiftui-no-worker","--framework swiftui --scenario control --trigger focusB",false],
+    ["swiftui-typing-control","--framework swiftui --scenario control --typing sustained",false],
+    ["swiftui-wait","--framework swiftui --scenario m4 --phase mid --trigger focusB --return-ms 200",true],
+    ["swiftui-fast","--framework swiftui --scenario m4 --phase mid --trigger focusB",true],
+    ["swiftui-sustained","--framework swiftui --scenario m5 --routing vision --typing sustained",true],
+    ["swiftui-burst","--framework swiftui --scenario m5 --routing vision --typing burst",true],
+    ["electron-no-worker","--framework electron --scenario control --trigger focusB",false],
+    ["electron-typing-control","--framework electron --scenario control --typing sustained",false],
+    ["electron-wait","--framework electron --scenario m4 --phase mid --trigger focusB --return-ms 200",true],
+    ["electron-fast","--framework electron --scenario m4 --phase mid --trigger focusB",true],
+    ["electron-sustained","--framework electron --scenario m5 --routing vision --typing sustained",true],
+    ["electron-burst","--framework electron --scenario m5 --routing vision --typing burst",true]
+  ],
+  "regression": [
+    ["swiftui-loss","--framework swiftui --scenario m5 --routing vision --typing sustained --fault loss",true],
+    ["electron-loss","--framework electron --scenario m5 --routing vision --typing sustained --fault loss",true],
+    ["swiftui-tree","--scenario m2 --framework swiftui",false],
+    ["electron-tree","--scenario m2 --framework electron --electron-ax default",false],
+    ["electron-manual","--scenario m2 --framework electron --electron-ax manual",false],
+    ["appkit-minimize","--framework appkit --scenario m4 --phase mid --trigger minimize",true],
+    ["swiftui-minimize","--framework swiftui --scenario m4 --phase mid --trigger minimize",true],
+    ["electron-minimize","--framework electron --scenario m4 --phase mid --trigger minimize",true],
+    ["move","--scenario m3 --fault move",true],
+    ["resize","--scenario m3 --fault resize",true],
+    ["occlude","--scenario m3 --fault occlude",true],
+    ["qualified","--scenario m3 --fault qualified --routing tiered",true],
+    ["labelled","--scenario m3 --fault labelled --routing tiered",true],
+    ["appkit-local","--framework appkit --scenario m5 --typing local --routing vision",false],
+    ["swiftui-local","--framework swiftui --scenario m5 --typing local --routing vision",false],
+    ["electron-local","--framework electron --scenario m5 --typing local --routing vision",false],
+    ["expired","--scenario m3 --routing vision --fault expired",true]
+  ],
+  "repeatFocus": [
+    ["electron-setup","--framework electron --scenario m5 --typing sustained --fault setup-loss",false],
+    ["swiftui-switch","--framework swiftui --scenario m4 --phase mid --trigger focusB",true],
+    ["swiftui-dense","--framework swiftui --scenario m5 --routing vision --typing burst",true],
+    ["electron-switch","--framework electron --scenario m4 --phase mid --trigger focusB",true],
+    ["electron-dense","--framework electron --scenario m5 --routing vision --typing burst",true],
+    ["electron-app","--framework electron --electron-ax app --scenario m5 --routing vision --typing sustained",true]
+  ],
+  "isolate": [
+    ["swiftui-ax","--framework swiftui --scenario m4 --trigger focusB --phase between",false],
+    ["electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["electron-ax","--framework electron --scenario m4 --trigger focusB --phase between",false],
+    ["swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true]
+  ],
+  "stage": [
+    ["swiftui-between","--framework swiftui --scenario m4 --routing vision --trigger focusB --phase between",true],
+    ["swiftui-mid","--framework swiftui --scenario m4 --routing vision --trigger focusB --phase mid",true],
+    ["electron-between","--framework electron --scenario m4 --routing vision --trigger focusB --phase between",true],
+    ["electron-mid","--framework electron --scenario m4 --routing vision --trigger focusB --phase mid",true]
+  ],
+  "system": [
+    ["swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false]
+  ],
+  "exitCases": [
+    ["swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false]
+  ],
+  "drain": [
+    ["swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["electron-mock2","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["swiftui-terra2","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["electron-terra2","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["swiftui-mock2","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false]
+  ],
+  "ab": [
+    ["pre-swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["post-swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["post-electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["pre-electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["pre-swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["post-swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["post-electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["pre-electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false]
+  ],
+  "compare": [
+    ["pre-swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["post-swiftui-mock","--framework swiftui --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["post-electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["pre-electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["pre-swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["post-swiftui-terra","--framework swiftui --scenario m4 --trigger focusB --phase mid",true],
+    ["post-electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false],
+    ["pre-electron-mock","--framework electron --scenario m4 --trigger focusB --phase mid --delay-ms 1800",false]
+  ],
+  "verify": [
+    ["swiftui-loss","--framework swiftui --scenario m5 --routing vision --typing sustained --fault loss",true],
+    ["swiftui-sustained","--framework swiftui --scenario m5 --routing vision --typing sustained",true],
+    ["swiftui-burst","--framework swiftui --scenario m5 --routing vision --typing burst",true],
+    ["electron-loss","--framework electron --scenario m5 --routing vision --typing sustained --fault loss",true],
+    ["electron-sustained","--framework electron --scenario m5 --routing vision --typing sustained",true],
+    ["electron-burst","--framework electron --scenario m5 --routing vision --typing burst",true]
+  ],
+  "confirm": [
+    ["post-electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true],
+    ["pre-electron-terra","--framework electron --scenario m4 --trigger focusB --phase mid",true]
+  ]
+}

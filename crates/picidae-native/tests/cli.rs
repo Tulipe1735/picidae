@@ -29,7 +29,12 @@ fn capabilities_match_host() {
         let object = actual.as_object_mut().unwrap();
         assert!(object.remove("accessibility").unwrap().is_boolean());
         assert_eq!(object.remove("semantic"), Some(json!(true)));
-        assert_eq!(object.remove("vision"), Some(json!(false)));
+        let vision = object.remove("vision").unwrap();
+        assert!(vision.is_boolean());
+        assert_eq!(object.remove("screenCapture"), Some(vision));
+        assert!(object.remove("screenCaptureKit").unwrap().is_boolean());
+        assert_eq!(object.remove("pixelInput"), Some(json!(false)));
+        assert_eq!(object.remove("captureBackend"), Some(json!("SCStream")));
     }
     assert_eq!(
         (success, actual),

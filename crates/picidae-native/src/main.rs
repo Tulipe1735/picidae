@@ -119,6 +119,9 @@ fn interrupt(reason: &str) -> ! {
     let _ = emit(&Response::Interrupted {
         interrupted: reason.into(),
     });
+    // 先通知上层取消推理，再允许已有的单窗采集完成清理。
+    #[cfg(target_os = "macos")]
+    macos::finish_capture();
     process::exit(0)
 }
 
@@ -170,11 +173,18 @@ fn run() -> Result<()> {
                 mad.is_finite() && roi.is_finite() && mad >= 0. && roi >= 0.,
                 "Invalid change threshold"
             );
-            worker::Worker::new(
-                host::Window::open(selector)?,
-                change_gate::ChangeGate::new(mad, roi),
-            )
-            .run()?;
+            // macOS 启用 Electron 辅助功能时就必须能够接收取消。
+            #[cfg(target_os = "macos")]
+            let input = {
+                macos::init_audit()?;
+                worker::commands()
+            };
+            let desktop = host::Window::open(selector)?;
+            #[cfg(not(target_os = "macos"))]
+            let input = worker::commands();
+            worker::Worker::new(desktop, change_gate::ChangeGate::new(mad, roi)).run(input)?;
+            #[cfg(target_os = "macos")]
+            macos::finish_capture();
         }
         _ => bail!("Expected worker, overlay, capabilities or --version"),
     }
@@ -194,6 +204,8 @@ fn main() {
             interrupt(&error)
         }
         let _ = emit(&Response::Error { error });
+        #[cfg(target_os = "macos")]
+        macos::finish_capture();
         process::exit(1)
     }
 }

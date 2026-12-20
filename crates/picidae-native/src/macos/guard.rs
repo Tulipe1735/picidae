@@ -19,17 +19,46 @@ use std::{
     ptr,
     sync::{
         Mutex, OnceLock,
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
         mpsc,
     },
     thread,
     time::Duration,
 };
 
+static GEOMETRY: AtomicU64 = AtomicU64::new(0);
+
+pub(super) fn geometry_epoch() -> u64 {
+    GEOMETRY.load(Ordering::Acquire)
+}
+
+static CAPTURING: AtomicBool = AtomicBool::new(false);
+
+pub(super) fn capture(f: impl FnOnce() -> i32) -> i32 {
+    CAPTURING.store(true, Ordering::SeqCst);
+    if CANCELLED.load(Ordering::SeqCst) {
+        CAPTURING.store(false, Ordering::SeqCst);
+        check_cancelled();
+    }
+    let status = f();
+    CAPTURING.store(false, Ordering::SeqCst);
+    check_cancelled();
+    status
+}
+
+// 终态已写出且业务取消已锁存。只等已进入桥的只读采图，不等待 AX 调用或发起下一帧。
+pub(crate) fn finish_capture() {
+    let _ = super::vision::close_stream(true);
+    let deadline = std::time::Instant::now() + Duration::from_millis(250);
+    while CAPTURING.load(Ordering::SeqCst) && std::time::Instant::now() < deadline {
+        thread::sleep(Duration::from_millis(2));
+    }
+}
+
 static CANCELLED: AtomicBool = AtomicBool::new(false);
 static AUDIT: OnceLock<Mutex<File>> = OnceLock::new();
 
-pub(super) fn init_audit() -> Result<()> {
+pub(crate) fn init_audit() -> Result<()> {
     if let Some(path) = std::env::var_os("PICIDAE_AX_AUDIT") {
         let file = File::options()
             .write(true)
@@ -59,7 +88,10 @@ pub(super) fn record(event: &str, op: Option<Op>) -> Result<()> {
             "Uptime unavailable"
         );
         let ns = ts.tv_sec as u64 * 1_000_000_000 + ts.tv_nsec as u64;
-        let row = serde_json::json!({"atNs":ns.to_string(),"event":event,"op":op});
+        let mut row = serde_json::json!({"atNs":ns.to_string(),"event":event,"op":op});
+        if event == "interrupt" {
+            row["captureInFlight"] = CAPTURING.load(Ordering::SeqCst).into();
+        }
         writeln!(file, "{row}")?;
     }
     Ok(())
@@ -91,6 +123,10 @@ unsafe extern "C" fn observed(
 ) {
     let name = unsafe { CFString::wrap_under_get_rule(name) };
     let name = name.to_string();
+    if name == kAXMovedNotification || name == kAXResizedNotification {
+        GEOMETRY.fetch_add(1, Ordering::Release);
+        return;
+    }
     if name == kAXApplicationActivatedNotification {
         stop("User takeover")
     }
@@ -132,6 +168,17 @@ pub(super) fn watch(pid: i32, title: String) -> Result<()> {
                         },
                         event,
                     )?;
+                }
+                // 部分提供程序不实现几何通知，采图时仍核对 AX 和 SCWindow 几何。
+                for event in [kAXMovedNotification, kAXResizedNotification] {
+                    let _ = unsafe {
+                        AXObserverAddNotification(
+                            observer,
+                            bound.raw(),
+                            CFString::new(event).as_concrete_TypeRef(),
+                            ptr::null_mut(),
+                        )
+                    };
                 }
                 unsafe {
                     CFRunLoopAddSource(

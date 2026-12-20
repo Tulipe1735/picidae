@@ -1,0 +1,92 @@
+{
+  "series": [
+    ["tree-appkit","--framework appkit --scenario m2"],
+    ["tree-swiftui","--framework swiftui --scenario m2"],
+    ["tree-electron-default","--framework electron --scenario m2 --electron-ax default"],
+    ["tree-electron-manual","--framework electron --scenario m2 --electron-ax manual"],
+    ["tree-electron-app","--framework electron --scenario m2 --electron-ax app"],
+    ["appkit-vision","--framework appkit --scenario m3 --routing vision"],
+    ["swiftui-vision","--framework swiftui --scenario m3 --routing vision"],
+    ["electron-vision","--framework electron --scenario m3 --routing vision"],
+    ["appkit-tiered","--scenario m3 --routing tiered"],
+    ["appkit-semantic","--scenario m3 --routing semantic"],
+    ["appkit-wrong","--scenario m3 --fault wrong"],
+    ["appkit-outside","--scenario m3 --fault outside"],
+    ["appkit-blocked","--scenario m3 --fault blocked"],
+    ["appkit-move","--scenario m3 --fault move"],
+    ["appkit-resize","--scenario m3 --fault resize"],
+    ["appkit-restore","--scenario m3 --fault restore"],
+    ["appkit-occlude","--scenario m3 --fault occlude"],
+    ["appkit-rebuild","--scenario m3 --fault rebuild"],
+    ["appkit-ambiguous","--scenario m3 --fault ambiguous --routing tiered"],
+    ["appkit-qualified","--scenario m3 --fault qualified --routing tiered"],
+    ["appkit-canvas","--scenario m3 --fault canvas --routing tiered"],
+    ["appkit-early","--scenario m4 --phase early"],
+    ["appkit-mid","--scenario m4 --phase mid"],
+    ["appkit-commit","--scenario m4 --phase commit"],
+    ["appkit-slow","--scenario m4 --phase slow"],
+    ["appkit-focusB","--scenario m4 --phase mid --trigger focusB --fault late"],
+    ["appkit-closeA","--scenario m4 --phase mid --trigger closeA"],
+    ["appkit-hide","--scenario m4 --phase mid --trigger hide"],
+    ["appkit-minimize","--scenario m4 --phase mid --trigger minimize"],
+    ["appkit-reopen","--scenario m4 --phase mid --trigger reopen"],
+    ["swiftui-early","--framework swiftui --scenario m4 --phase early --trigger focusB"],
+    ["swiftui-mid","--framework swiftui --scenario m4 --phase mid --trigger closeA"],
+    ["swiftui-commit","--framework swiftui --scenario m4 --phase commit --trigger focus"],
+    ["electron-early","--framework electron --scenario m4 --phase early --trigger focusB"],
+    ["electron-mid","--framework electron --scenario m4 --phase mid --trigger closeA"],
+    ["electron-commit","--framework electron --scenario m4 --phase commit --trigger focus"],
+    ["appkit-local","--framework appkit --scenario m5 --routing vision --typing local"],
+    ["appkit-composition","--framework appkit --scenario m5 --routing vision --typing composition"],
+    ["swiftui-local","--framework swiftui --scenario m5 --routing vision --typing local"],
+    ["swiftui-composition","--framework swiftui --scenario m5 --routing vision --typing composition"],
+    ["electron-local","--framework electron --scenario m5 --routing vision --typing local"],
+    ["electron-composition","--framework electron --scenario m5 --routing vision --typing composition"]
+  ],
+  "recheck": [
+    ["appkit-move","--scenario m3 --fault move"],
+    ["appkit-resize","--scenario m3 --fault resize"],
+    ["appkit-occlude","--scenario m3 --fault occlude"],
+    ["appkit-minimize","--scenario m4 --phase mid --trigger minimize"],
+    ["electron-early","--framework electron --scenario m4 --phase early --trigger focusB"],
+    ["electron-commit","--framework electron --scenario m4 --phase commit --trigger focus"],
+    ["appkit-local","--framework appkit --scenario m5 --routing vision --typing local"],
+    ["swiftui-hide","--framework swiftui --scenario m4 --phase mid --trigger hide"],
+    ["swiftui-minimize","--framework swiftui --scenario m4 --phase mid --trigger minimize"],
+    ["swiftui-reopen","--framework swiftui --scenario m4 --phase mid --trigger reopen"],
+    ["electron-hide","--framework electron --scenario m4 --phase mid --trigger hide"],
+    ["electron-minimize","--framework electron --scenario m4 --phase mid --trigger minimize"],
+    ["electron-reopen","--framework electron --scenario m4 --phase mid --trigger reopen"],
+    ["appkit-delay","--scenario m3 --delay-ms 31000"]
+  ],
+  "terra": [
+    ["appkit","--scenario m3 --framework appkit --routing vision"],
+    ["swiftui","--scenario m3 --framework swiftui --routing vision"],
+    ["electron","--scenario m3 --framework electron --routing vision"],
+    ["appkit-m4","--scenario m4 --phase mid --trigger focusB --routing vision"],
+    ["appkit-qualified","--scenario m3 --routing tiered --fault qualified"],
+    ["appkit-m5","--scenario m5 --routing vision --typing sustained"]
+  ],
+  "terra2": [
+    ["appkit-early","--scenario m4 --phase early --trigger focus"],
+    ["appkit-commit","--scenario m4 --phase commit --trigger focus"],
+    ["appkit-canvas","--scenario m3 --routing tiered --fault canvas"],
+    ["swiftui-m4","--framework swiftui --scenario m4 --phase mid --trigger focusB"],
+    ["swiftui-m5","--framework swiftui --scenario m5 --routing vision --typing sustained"],
+    ["electron-m4","--framework electron --scenario m4 --phase mid --trigger focusB"],
+    ["electron-m5","--framework electron --scenario m5 --routing vision --typing sustained"]
+  ],
+  "minimize": [
+    ["appkit-minimize","--framework appkit --scenario m4 --phase mid --trigger minimize"],
+    ["swiftui-minimize","--framework swiftui --scenario m4 --phase mid --trigger minimize"],
+    ["electron-minimize","--framework electron --scenario m4 --phase mid --trigger minimize"]
+  ],
+  "lab": [
+    ["minimize","--scenario m4 --phase mid --trigger minimize"]
+  ],
+  "terra3": [
+    ["appkit-alias","--scenario m3 --routing tiered --fault alias"],
+    ["swiftui-m5","--framework swiftui --scenario m5 --routing vision --typing sustained"],
+    ["electron-m5","--framework electron --scenario m5 --routing vision --typing sustained"]
+  ]
+}

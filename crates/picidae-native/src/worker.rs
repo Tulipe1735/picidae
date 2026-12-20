@@ -12,6 +12,26 @@ use std::{
     time::{Duration, Instant},
 };
 
+pub fn commands() -> mpsc::Receiver<Result<Command>> {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || {
+        for line in io::stdin().lines() {
+            let command = line
+                .map_err(anyhow::Error::from)
+                .and_then(|s| serde_json::from_str::<Command>(&s).map_err(Into::into));
+            // macOS 取消不排在慢 AX 查询或采图之后，也不能撤销已经提交的动作。
+            #[cfg(target_os = "macos")]
+            if matches!(command, Ok(Command::Cancel)) {
+                crate::macos::stop("Session cancelled");
+            }
+            if tx.send(command).is_err() {
+                break;
+            }
+        }
+    });
+    rx
+}
+
 pub fn ms(start: Instant) -> u64 {
     (start.elapsed().as_secs_f64() * 1000.).round() as u64
 }
@@ -22,6 +42,8 @@ pub enum Semantic {
     Sent(Rect, u64),
     #[cfg(target_os = "macos")]
     Uncertain(Rect, u64),
+    #[cfg(target_os = "macos")]
+    Stale,
 }
 
 pub trait Desktop {
@@ -31,6 +53,10 @@ pub trait Desktop {
         None
     }
     fn read(&self) -> Result<Contents>;
+    #[cfg(target_os = "macos")]
+    fn inspect_ax(&self, _: usize) -> Result<serde_json::Value> {
+        bail!("Unsupported AX inspection")
+    }
     fn capture(&self) -> Result<RgbImage>;
     fn semantic(
         &self,
@@ -39,6 +65,38 @@ pub trait Desktop {
         value: Option<&str>,
         point: Option<Point>,
     ) -> Result<Semantic>;
+    #[cfg(target_os = "macos")]
+    fn begin_visual(&self, _: Op) -> Result<()> {
+        Ok(())
+    }
+    #[cfg(target_os = "macos")]
+    fn poll_visual(&self) -> Result<Option<RgbImage>> {
+        self.capture().map(Some)
+    }
+    #[cfg(target_os = "macos")]
+    fn idle_visual(&self) -> Result<()> {
+        Ok(())
+    }
+    #[cfg(target_os = "macos")]
+    fn capture_id(&self) -> Option<u32> {
+        None
+    }
+    #[cfg(target_os = "macos")]
+    fn geometry_changed(&self) -> bool {
+        false
+    }
+    #[cfg(target_os = "macos")]
+    fn resolve_visual(
+        &self,
+        op: Op,
+        target: &str,
+        value: Option<&str>,
+        point: Point,
+        _: &ChangeGate,
+        _: &RgbImage,
+    ) -> Result<Semantic> {
+        self.semantic(op, target, value, Some(point))
+    }
     fn wait_for_frame(&self, start: Instant, budget: Duration) -> bool {
         if start.elapsed() >= budget {
             return false;
@@ -62,6 +120,8 @@ struct Pending {
     target: String,
     image: Arc<RgbImage>,
     noise: f64,
+    #[cfg(target_os = "macos")]
+    started: Instant,
 }
 
 pub struct Worker<D> {
@@ -69,6 +129,8 @@ pub struct Worker<D> {
     gate: ChangeGate,
     ring: FrameRing,
     pending: Option<Pending>,
+    #[cfg(target_os = "macos")]
+    session: u64,
 }
 
 impl<D: Desktop> Worker<D> {
@@ -80,25 +142,47 @@ impl<D: Desktop> Worker<D> {
             gate,
             ring: FrameRing::new(8),
             pending: None,
+            // 不同 macOS 会话的首帧不能共用序号，保留 JS 安全整数精度。
+            #[cfg(target_os = "macos")]
+            session: if D::TRACK == Track::Ax {
+                u64::from(unsafe { libc::arc4random() }) << 20
+            } else {
+                0
+            },
         }
+    }
+
+    fn sequence(&self, frame: Frame) -> u64 {
+        #[cfg(target_os = "macos")]
+        return self.session + frame.seq;
+        #[cfg(not(target_os = "macos"))]
+        frame.seq
     }
 
     fn observe(&mut self) -> Result<Frame> {
         self.desktop.guard(false)?;
         let image = self.desktop.capture()?;
+        Ok(self.push_frame(image))
+    }
+
+    fn push_frame(&mut self, image: RgbImage) -> Frame {
         let obs = self.gate.observe(&image);
+        #[cfg(target_os = "macos")]
+        let obs = (self.desktop.geometry_changed() || obs.0, obs.1);
         let frame = self.ring.push(image, obs);
         if !frame.changed
             && let Some(p) = &mut self.pending
         {
             p.noise = p.noise.max(frame.mad);
         }
-        Ok(frame)
+        frame
     }
 
     fn prepare(&mut self, op: Op, target: String) -> Result<Response> {
         let start = Instant::now();
         self.desktop.guard(true)?;
+        #[cfg(target_os = "macos")]
+        self.desktop.begin_visual(op)?;
         let frame = self.observe()?;
         let image = self.ring.latest().clone();
         let (width, height) = image.dimensions();
@@ -115,9 +199,13 @@ impl<D: Desktop> Worker<D> {
             target,
             image,
             noise: 0.,
+            #[cfg(target_os = "macos")]
+            started: start,
         });
         Ok(Response::Prepared {
-            seq: frame.seq,
+            seq: self.sequence(frame),
+            #[cfg(target_os = "macos")]
+            window_id: self.desktop.capture_id(),
             revision: frame.revision,
             width,
             height,
@@ -159,8 +247,10 @@ impl<D: Desktop> Worker<D> {
                 dispatch_ms,
                 Some(0),
             ),
-            // macOS 首版只允许 AX，不把禁用、歧义或缺失的控件降级为键鼠输入。
-            Semantic::Absent(reason) | Semantic::Unsafe(reason) if D::TRACK == Track::Ax => (
+            #[cfg(target_os = "macos")]
+            Semantic::Stale => bail!("Unexpected visual result"),
+            // 只有定位失败可升级。禁用、只读、模态和不确定状态始终阻断。
+            Semantic::Unsafe(reason) if D::TRACK == Track::Ax => (
                 Decision::Blocked {
                     reason: reason.into(),
                     track: D::TRACK,
@@ -172,7 +262,7 @@ impl<D: Desktop> Worker<D> {
             Semantic::Absent(reason) | Semantic::Unsafe(reason) => (
                 Decision::Fallback {
                     reason: reason.into(),
-                    track: Self::WINDOWS.then_some(D::TRACK),
+                    track: (Self::WINDOWS || D::TRACK == Track::Ax).then_some(D::TRACK),
                     settle_ms: Self::WINDOWS.then_some(0),
                 },
                 0,
@@ -230,20 +320,32 @@ impl<D: Desktop> Worker<D> {
 
     fn commit(&mut self, seq: u64, point: Point, value: Option<&str>) -> Result<Response> {
         let start = Instant::now();
-        let Some(mut p) = self.pending.take().filter(|p| p.frame.seq == seq) else {
+        let Some(mut p) = self
+            .pending
+            .take()
+            .filter(|p| self.sequence(p.frame) == seq)
+        else {
             bail!("Decision expired or already consumed")
         };
+        #[cfg(target_os = "macos")]
+        ensure!(
+            D::TRACK != Track::Ax || p.started.elapsed() < Duration::from_secs(30),
+            "Visual decision expired"
+        );
         let inside = point.inside([0, 0, p.image.width() as i32, p.image.height() as i32]);
-        ensure!(!Self::WINDOWS || inside, "Point outside window");
+        ensure!(
+            !matches!(D::TRACK, Track::Uia | Track::Ax) || inside,
+            "Point outside window"
+        );
         self.desktop.guard(true)?;
         let mut frame = self.observe()?;
         let mut rect = self.desktop.window_rect();
-        if Self::WINDOWS && !frame.changed {
+        if matches!(D::TRACK, Track::Uia | Track::Ax) && !frame.changed {
             p.noise = p.noise.max(frame.mad);
         }
         let response = |f: Frame, noise, window_rect, gate_ms, result| Response::Action {
             tier: 2,
-            observed: Some(f.seq - seq),
+            observed: Some(f.seq - p.frame.seq),
             revision: Some(f.revision),
             max_noise_mad: Some(rounded(noise)),
             window_rect,
@@ -278,11 +380,31 @@ impl<D: Desktop> Worker<D> {
         if Self::WINDOWS {
             self.desktop.guard(true)?;
         }
+        #[cfg(target_os = "macos")]
+        let outcome = self
+            .desktop
+            .resolve_visual(p.op, &p.target, value, point, &self.gate, &p.image)?;
+        #[cfg(not(target_os = "macos"))]
         let outcome = self.desktop.semantic(p.op, &p.target, value, Some(point))?;
         if Self::WINDOWS {
             self.desktop.guard(false)?;
         }
         match outcome {
+            #[cfg(target_os = "macos")]
+            Semantic::Stale => return Ok(stale(frame, p.noise, None)),
+            Semantic::Absent(reason) if D::TRACK == Track::Ax => {
+                return Ok(response(
+                    frame,
+                    p.noise,
+                    rect,
+                    ms(start),
+                    Decision::Blocked {
+                        reason: reason.into(),
+                        track: Track::Ax,
+                        settle_ms: Some(0),
+                    },
+                ));
+            }
             Semantic::Unsafe(reason) => {
                 return Ok(response(
                     frame,
@@ -297,13 +419,28 @@ impl<D: Desktop> Worker<D> {
                 ));
             }
             #[cfg(target_os = "macos")]
-            Semantic::Uncertain(_, _) => bail!("AX delivery uncertain"),
+            Semantic::Uncertain(bounds, dispatch_ms) => {
+                return Ok(response(
+                    frame,
+                    p.noise,
+                    rect,
+                    ms(start).saturating_sub(dispatch_ms),
+                    Decision::Dispatched {
+                        track: D::TRACK,
+                        bounds: Some(bounds),
+                        dispatch_ms,
+                        settle_ms: 0,
+                        pointer_unchanged: None,
+                        delivery: Some(Delivery::Uncertain),
+                    },
+                ));
+            }
             Semantic::Sent(bounds, dispatch_ms) => {
                 if !Self::WINDOWS {
                     self.desktop.guard(false)?;
                 }
                 let gate_ms = ms(start).saturating_sub(dispatch_ms);
-                let settle_ms = if Self::WINDOWS {
+                let settle_ms = if matches!(D::TRACK, Track::Uia | Track::Ax) {
                     0
                 } else {
                     self.settle(None)?.0
@@ -380,7 +517,23 @@ impl<D: Desktop> Worker<D> {
     }
 
     fn handle(&mut self, command: Command) -> Result<Response> {
+        #[cfg(target_os = "macos")]
+        ensure!(
+            D::TRACK != Track::Ax
+                || self.pending.is_none()
+                || matches!(command, Command::Commit { .. }),
+            "Pending visual action"
+        );
         match command {
+            #[cfg(target_os = "macos")]
+            Command::Cancel => crate::macos::stop("Session cancelled"),
+            #[cfg(target_os = "macos")]
+            Command::InspectAx { limit } => {
+                self.desktop.guard(true)?;
+                let ax_tree = self.desktop.inspect_ax(limit.unwrap_or(2000))?;
+                self.desktop.guard(false)?;
+                Ok(Response::Inspection { ax_tree })
+            }
             Command::Read => {
                 self.desktop.guard(true)?;
                 let contents = self.desktop.read()?;
@@ -399,35 +552,69 @@ impl<D: Desktop> Worker<D> {
         }
     }
 
-    pub fn run(mut self) -> Result<()> {
-        let (tx, rx) = mpsc::channel();
-        thread::spawn(move || {
-            for line in io::stdin().lines() {
-                if tx.send(line).is_err() {
-                    break;
-                }
-            }
-        });
+    pub fn run(mut self, rx: mpsc::Receiver<Result<Command>>) -> Result<()> {
         let period = Duration::from_millis(50);
         let mut next = Instant::now();
+        #[cfg(target_os = "macos")]
+        let mut idle_deadline: Option<Instant> = None;
         loop {
-            let line = if self.pending.is_some() {
+            let message = if self.pending.is_some() {
                 match rx.recv_timeout(next.saturating_duration_since(Instant::now())) {
                     Err(mpsc::RecvTimeoutError::Timeout) => {
+                        #[cfg(target_os = "macos")]
+                        ensure!(
+                            D::TRACK != Track::Ax
+                                || self
+                                    .pending
+                                    .as_ref()
+                                    .is_some_and(|p| p.started.elapsed() < Duration::from_secs(30)),
+                            "Visual decision expired"
+                        );
                         next = Instant::now() + period;
+                        #[cfg(target_os = "macos")]
+                        {
+                            self.desktop.guard(false)?;
+                            // 静态窗口的 idle 回调不是新内容，不增加 FrameRing 版本或重复算 MAD。
+                            if let Some(image) = self.desktop.poll_visual()? {
+                                self.push_frame(image);
+                            }
+                        }
+                        #[cfg(not(target_os = "macos"))]
                         self.observe()?;
                         continue;
                     }
                     Err(mpsc::RecvTimeoutError::Disconnected) => break,
                     Ok(line) => line,
                 }
-            } else if let Ok(line) = rx.recv() {
-                line
             } else {
-                break;
+                #[cfg(target_os = "macos")]
+                if let Some(end) = idle_deadline {
+                    match rx.recv_timeout(end.saturating_duration_since(Instant::now())) {
+                        Ok(line) => line,
+                        Err(mpsc::RecvTimeoutError::Disconnected) => break,
+                        Err(mpsc::RecvTimeoutError::Timeout) => {
+                            self.desktop.idle_visual()?;
+                            idle_deadline = None;
+                            continue;
+                        }
+                    }
+                } else if let Ok(line) = rx.recv() {
+                    line
+                } else {
+                    break;
+                }
+                #[cfg(not(target_os = "macos"))]
+                if let Ok(line) = rx.recv() {
+                    line
+                } else {
+                    break;
+                }
             };
-            let command = serde_json::from_str(&line?)?;
-            let response = self.handle(command)?;
+            let response = self.handle(message?)?;
+            #[cfg(target_os = "macos")]
+            if D::TRACK == Track::Ax && matches!(response, Response::Action { tier: 2, .. }) {
+                idle_deadline = Some(Instant::now() + Duration::from_secs(10));
+            }
             crate::emit(&response)?;
             next = Instant::now() + period;
         }
@@ -602,6 +789,88 @@ mod tests {
         w.handle(prepare(Op::Click)).unwrap();
         assert!(w.handle(commit(2)).is_err());
         assert!(w.pending.is_none() && !w.ring.has_image());
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn ax_decisions_expire_once_and_never_use_pixel_track() {
+        struct Ax;
+        impl Desktop for Ax {
+            const TRACK: Track = Track::Ax;
+            fn guard(&mut self, _: bool) -> Result<()> {
+                Ok(())
+            }
+            fn capture(&self) -> Result<RgbImage> {
+                Ok(image('b'))
+            }
+            fn read(&self) -> Result<Contents> {
+                Ok(Contents::default())
+            }
+            fn semantic(
+                &self,
+                _: Op,
+                target: &str,
+                _: Option<&str>,
+                p: Option<Point>,
+            ) -> Result<Semantic> {
+                Ok(match (target, p) {
+                    ("disabled", _) => Semantic::Unsafe("disabled"),
+                    ("uncertain", Some(_)) => Semantic::Uncertain([0, 0, 10, 10], 250),
+                    _ => Semantic::Absent("no match"),
+                })
+            }
+            fn pointer(&self) -> Result<(i32, i32)> {
+                panic!("system pointer")
+            }
+            fn pixel(&self, _: Op, _: Point, _: Option<&str>) -> Result<Option<&'static str>> {
+                panic!("pixel")
+            }
+        }
+        let mut w = Worker::new(Ax, ChangeGate::new(1.2, 3.));
+        for (target, expected) in [("Title", "fallback"), ("disabled", "blocked")] {
+            let r = w
+                .handle(Command::ActSemantic {
+                    op: Op::Click,
+                    target: target.into(),
+                    value: None,
+                })
+                .unwrap();
+            assert_eq!(serde_json::to_value(r).unwrap()["decision"], expected);
+        }
+        for mode in ["unknown", "expired", "uncertain", "foreign"] {
+            let Response::Prepared { seq, .. } = w
+                .handle(Command::Prepare {
+                    op: Op::Click,
+                    target: mode.into(),
+                })
+                .unwrap()
+            else {
+                panic!()
+            };
+            assert!(seq <= 9_007_199_254_740_991);
+            assert!(w.handle(Command::Read).is_err());
+            if mode == "expired" {
+                w.pending.as_mut().unwrap().started -= Duration::from_secs(31)
+            }
+            let r = w.handle(commit(if mode == "foreign" {
+                seq + (1 << 20)
+            } else {
+                seq
+            }));
+            if matches!(mode, "expired" | "foreign") {
+                assert!(r.is_err());
+            } else {
+                let row = serde_json::to_value(r.unwrap()).unwrap();
+                assert_eq!(row["track"], "ax");
+                assert_eq!(row["tier"], 2);
+                if mode == "uncertain" {
+                    assert_eq!(row["delivery"], "uncertain");
+                } else {
+                    assert_eq!(row["decision"], "blocked");
+                }
+            }
+            assert!(!w.ring.has_image() && w.handle(commit(seq)).is_err());
+        }
     }
 
     #[test]

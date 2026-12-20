@@ -46,7 +46,11 @@ export interface NativeWindowOptions {
 export interface NativeSession {
   backend: 'rust'
   readonly signal: AbortSignal
+  readonly workerPid?: number
+  readonly workerExit?: () => { code: number | null; signal: NodeJS.Signals | null; atNs?: string }
+  cancel?: (reason: Error) => void
   read: () => Promise<{ hasA11y: boolean; fields: Record<string, string>; text: string }>
+  inspectAx?: (limit?: number) => Promise<Record<string, unknown>>
   perform: (step: PlanStep) => Promise<TraceEntry>
   close: () => Promise<void>
 }
@@ -176,6 +180,11 @@ export function openNativeWindow({
     }
   }
 
+  let exitedNs: string | undefined
+  if (platform === 'macos')
+    worker.once('exit', () => {
+      exitedNs = String(process.hrtime.bigint())
+    })
   const closed = new Promise<void>(resolve =>
     worker.once('close', () => {
       stop(Error('Native worker stopped'))
@@ -217,7 +226,28 @@ export function openNativeWindow({
     backend: 'rust',
     signal,
     read: () => request('read'),
-    perform: windowPerformer({ request, locate, routing, trace, signal, emitOverlay: display?.emit }),
+    ...(platform === 'macos' && {
+      workerPid: worker.pid,
+      workerExit() {
+        return { code: worker.exitCode, signal: worker.signalCode, atNs: exitedNs }
+      },
+      // 通知原生读线程锁存中止。正在执行的系统调用可能已经产生副作用。
+      cancel: (reason: Error) => {
+        if (signal.aborted) return
+        if (worker.stdin.writable) worker.stdin.write(JSON.stringify({ command: 'cancel' }) + '\n')
+        stop(reason)
+      },
+      inspectAx: async (limit?: number) => (await request('inspect_ax', { limit })).axTree,
+    }),
+    perform: windowPerformer({
+      request,
+      locate,
+      routing,
+      trace,
+      signal,
+      emitOverlay: display?.emit,
+      discard: platform === 'macos' ? stop : undefined,
+    }),
     async close() {
       stop(Error('Native session closed'))
       await closed
@@ -232,6 +262,7 @@ export interface WindowPerformerOptions {
   trace?: TraceEntry[]
   signal?: AbortSignal
   emitOverlay?: (event: Record<string, unknown>) => unknown
+  discard?: (error: Error) => void
 }
 
 // Tiered router (Tier 1 semantic fast path -> Tier 2 vision slow path).
@@ -243,6 +274,7 @@ export function windowPerformer({
   trace = [],
   signal,
   emitOverlay,
+  discard,
 }: WindowPerformerOptions): (step: PlanStep) => Promise<TraceEntry> {
   validateRouting(routing, locate)
   function emit(event: string, data?: Record<string, unknown>) {
@@ -305,13 +337,17 @@ export function windowPerformer({
         }
         bind(result.windowRect)
         if (result.decision !== 'fallback' || routing === 'semantic' || !locate) {
+          if (result.track === 'ax') fast.decision = 'blocked'
           throw Error(result.reason || 'Semantic action unavailable')
         }
       }
       for (let attempt = 1; attempt <= 2; attempt++) {
         const event: TraceEntry = { op, target, route: routing, tier: 2, attempt, decision: 'blocked' }
         trace.push(event)
-        const { png, captureMs, ...frame } = await request('prepare', { op, target })
+        const { png, captureMs, ...frame } = await request('prepare', { op, target }).catch(error => {
+          event.reason = error.message
+          throw error
+        })
         bind(frame.windowRect)
         emit('locate', { tier: 2, op, target })
         event.frame = frame
@@ -321,13 +357,24 @@ export function windowPerformer({
         let point: NativePoint
         try {
           point = await locate!({ op, target, width, height, png: Buffer.from(png, 'base64'), signal })
+          signal?.throwIfAborted()
+        } catch (error) {
+          const cause =
+            signal?.aborted && signal.reason instanceof Error
+              ? signal.reason
+              : error instanceof Error
+                ? error
+                : Error(String(error))
+          event.reason = cause.message
+          discard?.(cause)
+          throw cause
         } finally {
           event.modelMs = Math.round(performance.now() - start)
         }
         signal?.throwIfAborted()
         event.point = point
         if (
-          point.status !== 'visible' ||
+          point?.status !== 'visible' ||
           !Number.isInteger(point.x) ||
           !Number.isInteger(point.y) ||
           point.x < 0 ||
@@ -335,9 +382,20 @@ export function windowPerformer({
           point.y < 0 ||
           point.y >= height
         ) {
-          throw Error('Invalid visual target')
+          const error = Error('Invalid visual target')
+          event.reason = error.message
+          discard?.(error)
+          throw error
         }
+        const submit = performance.now()
         const result = await request('commit', { seq: frame.seq, point, value: op === 'fill' ? value : undefined })
+          .catch(error => {
+            event.reason = error.message
+            throw error
+          })
+          .finally(() => {
+            event.requestMs = Math.round(performance.now() - submit)
+          })
         Object.assign(event, result)
         checkDelivery(event)
         if (result.decision === 'stale') {

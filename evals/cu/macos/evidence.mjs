@@ -25,6 +25,8 @@ export function assessTrial({
   electronAX,
   typing: mode,
   trigger: kind = 'focus',
+  scenario,
+  routing = 'semantic',
   baseline,
   final,
   expected,
@@ -66,7 +68,13 @@ export function assessTrial({
   const swift = framework === 'swiftui'
   const electron = framework === 'electron'
   const role = framework === 'appkit' ? 'target' : framework
-  check(takeover ? mode === 'none' : ['local', 'stress', 'human'].includes(mode), 'Unknown typing load')
+  const idle = scenario === 'm3'
+  check(
+    takeover || idle
+      ? mode === 'none'
+      : ['local', 'stress', 'human', 'sustained', 'composition', 'ime', 'burst'].includes(mode),
+    'Unknown typing load',
+  )
   check(
     (framework === 'appkit' || swift || electron) &&
       initial.role === role &&
@@ -131,11 +139,26 @@ export function assessTrial({
       'Unexpected preview events',
     )
   }
+  if (!swift && !electron) {
+    check(
+      update?.kind === 'text' &&
+        update.length === 6 &&
+        A.changes.length === (takeover ? 1 : 2) &&
+        (takeover || (preview?.kind === 'preview' && preview.length === 6)),
+      'Unexpected AppKit callbacks',
+    )
+  }
   const ops = takeover ? ['fill'] : ['fill', 'click']
   const sent = trace.filter(e => e.decision === 'dispatched')
   check(
     sent.length === ops.length &&
-      sent.every((e, i) => e.op === ops[i] && e.tier === 1 && e.track === 'ax' && e.delivery !== 'uncertain'),
+      sent.every(
+        (e, i) =>
+          e.op === ops[i] &&
+          (routing === 'tiered' ? [1, 2].includes(e.tier) : e.tier === (routing === 'vision' ? 2 : 1)) &&
+          e.track === 'ax' &&
+          e.delivery !== 'uncertain',
+      ),
     'Unexpected AX trace',
   )
 
@@ -177,21 +200,38 @@ export function assessTrial({
   }
   if (takeover) {
     const trigger = ns(triggerNs)
-    const closed = kind === 'closeA'
+    const closed = kind === 'closeA' || kind === 'reopen'
+    if (kind === 'reopen')
+      check(
+        target.reopened?.title === 'Picidae A' &&
+          target.reopened.visible &&
+          target.reopened.windowId > 0 &&
+          target.reopened.windowId !== A.windowId &&
+          empty(target.reopened),
+        'Missing distinct unchanged replacement window',
+      )
+    const hidden = kind === 'hide' || kind === 'minimize'
+    const inactive = closed || hidden
     const wanted = kind === 'focusB' ? 'Picidae B' : 'Picidae A'
-    const activation = closed ? ns(A.closedAt) : ns(gains.find(e => e.window === wanted)?.atNs)
+    const activation = hidden
+      ? ns(target.invalidatedAt)
+      : closed
+        ? ns(A.closedAt)
+        : ns(gains.find(e => e.window === wanted)?.atNs)
     const abort = ns(audit.find(e => e.event === 'interrupt')?.atNs)
     // 进程外的 AX 通知和应用内的 key window 回调不保证先后次序。
     const filled = ns(A.changes.find(e => e.kind === 'text')?.atNs)
     check(
-      ['focus', 'focusB', 'closeA'].includes(kind) &&
-        interrupted === (closed ? 'Window disappeared' : 'User takeover') &&
-        (closed
-          ? A.visible === false && targetEvents?.length === 0
-          : targetEvents?.length === 2 &&
-            targetEvents[0].event === 'gain' &&
-            targetEvents[1].event === 'loss' &&
-            targetEvents.every(e => e.window === wanted)) &&
+      ['focus', 'focusB', 'closeA', 'reopen', 'hide', 'minimize'].includes(kind) &&
+        interrupted === (hidden ? 'Window hidden' : closed ? 'Window disappeared' : 'User takeover') &&
+        (hidden
+          ? (kind === 'hide' ? target.hidden : target.minimized) && targetEvents?.length === 0
+          : closed
+            ? A.visible === false && targetEvents?.length === 0
+            : targetEvents?.length === 2 &&
+              targetEvents[0].event === 'gain' &&
+              targetEvents[1].event === 'loss' &&
+              targetEvents.every(e => e.window === wanted)) &&
         ordered([stamps[1], trigger, abort]) &&
         ordered([stamps[0], filled, trigger, activation, ns(target.atNs)]) &&
         gains.every(e => ns(e.atNs) > trigger),
@@ -203,8 +243,8 @@ export function assessTrial({
         editorEvents?.length === 0 &&
         typist.text === '' &&
         typist.changes.length === 0 &&
-        typistEvents?.length === (closed ? 0 : 2) &&
-        (closed ||
+        typistEvents?.length === (inactive ? 0 : 2) &&
+        (inactive ||
           (typistEvents[0].event === 'loss' &&
             typistEvents[1].event === 'gain' &&
             typistEvents.every(e => e.window === 'Picidae Typist') &&
@@ -212,7 +252,9 @@ export function assessTrial({
       'Unexpected Typist activity around interruption',
     )
     metrics.newDispatchesAfterTakeover =
-      activation !== null && timeline && dispatches.length ? dispatches.filter(t => t >= activation).length : null
+      activation !== null && abort !== null && timeline && dispatches.length
+        ? dispatches.filter(t => t >= activation).length
+        : null
     metrics.abortMs = ordered([trigger, abort]) ? Number(abort - trigger) / 1e6 : null
   } else {
     check(
@@ -224,6 +266,10 @@ export function assessTrial({
         targetEvents?.length === 0,
       'Foreground input lost focus',
     )
+    if (idle) {
+      check(typist.text === '' && typist.changes.length === 0, 'Unexpected input during idle probe')
+      return { passed: failures.length === 0, failures, ...metrics }
+    }
     metrics.inputMatches =
       typeof expected === 'string' &&
       expected.length > 0 &&
@@ -239,10 +285,27 @@ export function assessTrial({
       ordered([ns(start.atNs), ...changes, ns(typist.atNs)]) &&
       ordered([changes[0], ...(swift ? setupTimes : []), ...dispatches, changes.at(-1)])
     check(metrics.overlap, 'Typing did not overlap both native dispatches')
+    if (mode === 'ime') {
+      // 真人输入法组只记录组字发生时间。未覆盖真实组字时，不判为 IME 通过。
+      const intervals = typist.composingAt ?? []
+      metrics.markedUpdatesDuringActions = intervals.filter(
+        stamp => dispatches.length === 2 && ordered([dispatches[0], ns(stamp), dispatches[1]]),
+      ).length
+      check(metrics.markedUpdatesDuringActions > 0, 'No marked text during IME trial')
+    }
+    if (mode === 'composition') {
+      const pair = typist.marked ?? []
+      metrics.markedOverlap =
+        pair.length === 2 &&
+        pair[0].active &&
+        !pair[1].active &&
+        ordered([ns(pair[0].atNs), ...dispatches, ns(pair[1].atNs)])
+      check(metrics.markedOverlap, 'Incomplete marked-text interval')
+    }
     if (timeline && stamps.length === 4) {
       const during = i => changes.filter(t => t > stamps[i] && t < stamps[i + 1]).length
       metrics.inputChangesDuringCall = { fill: during(0), click: during(2) }
-      if (mode === 'local' || mode === 'stress') {
+      if (mode === 'local' || mode === 'stress' || mode === 'sustained' || mode === 'burst') {
         check(metrics.inputChangesDuringCall.click > 0, 'No foreground text change during AXPress')
       }
     }

@@ -57,9 +57,9 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 |---|---|---|
 | Linux X11 | AT-SPI2 | XComposite 单窗截图，匹配控件或按窗口定向派发 X11 事件 |
 | Windows | UI Automation | PrintWindow 单窗截图，匹配控件或向目标 HWND 发送消息 |
-| [macOS](docs/macos-adapter.md) | AXUIElement，已在 AppKit、SwiftUI 和 Electron 双窗口应用验证填写与点击 | 暂未支持，无法安全定位时阻断 |
+| [macOS](docs/macos-adapter.md) | AXUIElement，已在 AppKit、SwiftUI 和 Electron 双窗口应用验证填写与点击 | SCStream 单窗流，Terra 定位后复核同窗 AX 对象，无法安全执行时阻断 |
 
-Tier 1 命中时无需截图和模型调用。Linux X11 和 Windows 在需要视觉消歧时可使用 [Terra](src/grounding.ts)，并在提交前校验窗口和目标是否仍然有效。
+Tier 1 命中时无需截图和模型调用。Linux X11、Windows 和 macOS 在需要视觉消歧时可使用 [Terra](src/grounding.ts)，并在提交前校验窗口和目标是否仍然有效。
 
 - [X11 后端](crates/picidae-native/src/x11/mod.rs)通过 X11 事件守卫监听 `FocusIn`/`DestroyNotify` 实现用户接管即时抢占（`AbortSignal`），仅在 Tier 2 推理在途期间按需开启 `ChangeGate` 缩略图差分与 `FrameRing` 监测，拒绝过期动作并过滤边角微小闪烁噪声。
 - 轨道 A 优先派发到匹配的 AT-SPI 控件。缺少控件树或没有语义控件覆盖目标时，[轨道 B](crates/picidae-native/src/x11/pixel.rs) 用 XSendEvent 向最深可见子窗口发送点击或可打印 ASCII 输入，比较派发前后的指针位置，再检查整窗与目标局部的变化和稳定性。只有派发前发现过期才允许重定位一次。派发后无视觉反应或未稳定记为 `uncertain`，不重试。
@@ -87,6 +87,20 @@ node src/cli.ts doctor --json
 node evals/cu/macos.mjs --scenario m4 --trigger focus
 node evals/cu/macos.mjs --scenario m5 --typing local
 ```
+
+macOS 14.2 及以上可在录屏权限已就绪的环境中运行视觉实验。首次视觉定位按需启动单窗 `SCStream`，同一会话复用，纯 AX 不启流。建议从独立 Terminal 使用[小批次入口](evals/cu/macos/stream-trials.mjs)，遇到系统通知或采集权限异常就停止后续试次。真实模型组只向已配置的回环网关请求定位。实验默认不发送全局事件，不访问剪贴板。独立 AppKit 探针曾把 PID 定向按键送到同一进程的文档 B，生产路径保持禁用。
+
+```sh
+node evals/cu/macos.mjs --framework appkit --scenario m2
+node evals/cu/macos.mjs --scenario m3 --routing vision --locator mock --fault restore
+node evals/cu/macos.mjs --scenario m4 --phase mid --trigger focusB --fault late
+node evals/cu/macos/analyze.mjs
+node evals/cu/macos/failure-audit.mjs
+node evals/cu/macos/focus-review.mjs --check
+node evals/cu/macos/stream-report.mjs --check
+```
+
+[单窗流与录屏预警实测](results/cu/macos-stream.md) · [失焦排查与真实模型复测](results/cu/macos-focus.md) · [23 条失败逐条审计](results/cu/macos-failure-audit.md) · [本轮 M1–M5 报告](results/cu/macos-p0.md) · [逐项统计](results/cu/macos-p0/metrics.md) · [模拟与真实 Terra 复现](evals/cu/macos/methods.md)
 
 [适配指南与真人输入步骤](docs/macos-adapter.md) · [AppKit 首轮报告](results/cu/macos.md) · [SwiftUI 和 Electron 的 M4/M5 实测](results/cu/macos-frameworks.md)
 

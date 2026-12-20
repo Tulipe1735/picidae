@@ -21,13 +21,14 @@ const focusEvents = []
 
 async function createDocument(name) {
   const title = 'Picidae ' + name
+  const catalog = name === 'A' && process.argv.includes('--catalog')
   const area = screen.getPrimaryDisplay().workArea
   const win = new BrowserWindow({
     title,
     x: area.x + 16,
     y: area.y + (name === 'A' ? 16 : 222),
     width: Math.min(400, Math.floor(area.width / 2) - 32),
-    height: 154,
+    height: catalog ? 494 : 154,
     useContentSize: true,
     resizable: false,
     show: false,
@@ -49,7 +50,7 @@ async function createDocument(name) {
   const state = { title, text: '', previews: 0, changes: [], closedAt: null }
   let pending
   // 独立保存每次变化。AX 写值可能没有派发 input，读取状态时再次对照真实 DOM。
-  function observed(event, { source, text, status, firstResponder, trusted }) {
+  function observed(event, { source, text, status, firstResponder, trusted, controls }) {
     if (event.sender !== page || event.senderFrame !== page.mainFrame) return
     const atNs = uptime()
     if (text !== state.text) state.changes.push({ kind: 'text', atNs, source, length: text.length, trusted })
@@ -57,7 +58,7 @@ async function createDocument(name) {
       state.previews++
       state.changes.push({ kind: 'preview', atNs, length: text.length, trusted })
     }
-    Object.assign(state, { text, status, firstResponder })
+    Object.assign(state, { text, status, firstResponder, controls })
     if (source === 'snapshot') pending?.resolve()
   }
   ipcMain.on('picidae:observed', observed)
@@ -67,7 +68,7 @@ async function createDocument(name) {
     ipcMain.removeListener('picidae:observed', observed)
     pending?.reject(Error('Document closed while reading'))
   })
-  await win.loadFile(join(__dirname, 'document.html'), { query: { title } })
+  await win.loadFile(join(__dirname, 'document.html'), { query: { title, catalog: String(catalog) } })
   win.showInactive()
   // BrowserWindow.id 是 Electron 的序号。保留 macOS 窗口号供 closeA 后核验。
   state.windowId = Number(win.getMediaSourceId().split(':')[1])
@@ -98,6 +99,7 @@ async function run() {
   if (requestedAX) app.accessibilitySupportEnabled = true
   const a = await createDocument('A')
   const b = await createDocument('B')
+  let reopened
   focus(b.win)
 
   async function status() {
@@ -108,8 +110,12 @@ async function run() {
       pid: process.pid,
       electron: process.versions.electron,
       requestedAX,
+      catalog: A.controls,
+      reopened: await reopened?.snapshot(),
       accessibilitySupportEnabled: app.accessibilitySupportEnabled,
       active: !!focused,
+      hidden: app.isHidden(),
+      minimized: !a.win.isDestroyed() && a.win.isMinimized(),
       keyWindow: focused?.getTitle() ?? null,
       A,
       B,
@@ -124,9 +130,13 @@ async function run() {
       const { command } = JSON.parse(line)
       if (command === 'focus') focus(a.win)
       else if (command === 'focusB') focus(b.win)
-      else if (command === 'closeA' && !a.win.isDestroyed()) {
+      else if (command === 'rebuild' && process.argv.includes('--catalog')) a.win.webContents.send('picidae:rebuild')
+      else if (command === 'hide') app.hide()
+      else if (command === 'minimize') a.win.minimize()
+      else if (['closeA', 'reopen'].includes(command) && !a.win.isDestroyed()) {
         await a.snapshot()
         a.win.destroy()
+        if (command === 'reopen') reopened = await createDocument('A')
       } else if (command !== 'status' && command !== 'close') throw Error('Unknown command')
       reply(await status())
       if (command === 'close') break

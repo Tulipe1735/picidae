@@ -5,13 +5,79 @@ use core_foundation::{
     array::CFArray,
     base::{CFType, TCFType},
     boolean::CFBoolean,
+    number::CFNumber,
     string::CFString,
 };
 use std::ptr;
 
+#[derive(Debug)]
+pub(super) struct AxFailure {
+    pub code: AXError,
+    pub operation: String,
+}
+
+impl std::fmt::Display for AxFailure {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "AX {} failed ({})", self.operation, self.code)
+    }
+}
+impl std::error::Error for AxFailure {}
+
 pub(super) fn check(code: AXError, operation: &str) -> Result<()> {
-    ensure!(code == kAXErrorSuccess, "AX {operation} failed ({code})");
+    ensure!(
+        code == kAXErrorSuccess,
+        AxFailure {
+            code,
+            operation: operation.into()
+        }
+    );
     Ok(())
+}
+
+enum Attribute {
+    Unsupported,
+    NoValue,
+    Present(CFType),
+}
+
+// 区分提供程序没有暴露属性、没有值和类型不符。只有明确的 CFBoolean true 能通过。
+#[derive(Debug, PartialEq)]
+pub(super) enum Enabled {
+    Boolean(bool),
+    Unsupported,
+    NoValue,
+    InvalidType,
+}
+
+impl Enabled {
+    fn from_attr(attr: Attribute) -> Self {
+        match attr {
+            Attribute::Unsupported => Self::Unsupported,
+            Attribute::NoValue => Self::NoValue,
+            Attribute::Present(value) => value
+                .downcast::<CFBoolean>()
+                .map(|v| Self::Boolean(v.into()))
+                .unwrap_or(Self::InvalidType),
+        }
+    }
+
+    pub fn value(&self) -> Option<bool> {
+        if let Self::Boolean(value) = self {
+            Some(*value)
+        } else {
+            None
+        }
+    }
+
+    pub fn denial(&self) -> Option<&'static str> {
+        match self {
+            Self::Boolean(true) => None,
+            Self::Boolean(false) => Some("AXEnabled is false"),
+            Self::Unsupported => Some("AXEnabled attribute unsupported"),
+            Self::NoValue => Some("AXEnabled has no value"),
+            Self::InvalidType => Some("AXEnabled is not CFBoolean"),
+        }
+    }
 }
 
 #[derive(Clone, PartialEq)]
@@ -47,18 +113,34 @@ impl Element {
         Ok(pid)
     }
 
-    fn attr(&self, name: &str) -> Result<Option<CFType>> {
+    fn read_attr(&self, name: &str) -> Result<Attribute> {
         let name_cf = CFString::new(name);
         let mut value = ptr::null();
         let result = unsafe {
             AXUIElementCopyAttributeValue(self.raw(), name_cf.as_concrete_TypeRef(), &mut value)
         };
-        if [kAXErrorNoValue, kAXErrorAttributeUnsupported].contains(&result) {
-            return Ok(None);
+        if result == kAXErrorNoValue {
+            return Ok(Attribute::NoValue);
+        }
+        if result == kAXErrorAttributeUnsupported {
+            return Ok(Attribute::Unsupported);
         }
         check(result, name)?;
         ensure!(!value.is_null(), "Empty AX attribute {name}");
-        Ok(Some(unsafe { CFType::wrap_under_create_rule(value) }))
+        Ok(Attribute::Present(unsafe {
+            CFType::wrap_under_create_rule(value)
+        }))
+    }
+
+    fn attr(&self, name: &str) -> Result<Option<CFType>> {
+        Ok(match self.read_attr(name)? {
+            Attribute::Present(value) => Some(value),
+            Attribute::NoValue | Attribute::Unsupported => None,
+        })
+    }
+
+    pub fn enabled(&self) -> Result<Enabled> {
+        Ok(Enabled::from_attr(self.read_attr("AXEnabled")?))
     }
 
     pub fn string(&self, name: &str) -> Result<Option<String>> {
@@ -66,6 +148,22 @@ impl Element {
             .attr(name)?
             .and_then(|v| v.downcast::<CFString>())
             .map(|s| s.to_string()))
+    }
+
+    pub fn scalar(&self) -> Result<Option<serde_json::Value>> {
+        let Some(value) = self.attr("AXValue")? else {
+            return Ok(None);
+        };
+        if let Some(s) = value.downcast::<CFString>() {
+            return Ok(Some(s.to_string().into()));
+        }
+        if let Some(flag) = value.downcast::<CFBoolean>() {
+            return Ok(Some(bool::from(flag).into()));
+        }
+        Ok(value
+            .downcast::<CFNumber>()
+            .and_then(|n| n.to_f64())
+            .map(Into::into))
     }
 
     pub fn flag(&self, name: &str) -> Result<Option<bool>> {
@@ -124,7 +222,7 @@ impl Element {
         ])
     }
 
-    pub fn can_press(&self) -> Result<bool> {
+    pub fn actions(&self) -> Result<Vec<String>> {
         let mut result = ptr::null();
         check(
             unsafe { AXUIElementCopyActionNames(self.raw(), &mut result) },
@@ -132,24 +230,37 @@ impl Element {
         )?;
         ensure!(!result.is_null(), "Missing AX actions");
         let names: CFArray = unsafe { CFArray::wrap_under_create_rule(result) };
-        let press = CFString::new(kAXPressAction);
-        Ok(names.iter().any(|entry| unsafe {
-            core_foundation::base::CFEqual(*entry, press.as_CFTypeRef()) != 0
-        }))
+        names
+            .iter()
+            .map(|entry| {
+                unsafe { CFType::wrap_under_get_rule(*entry) }
+                    .downcast::<CFString>()
+                    .map(|s| s.to_string())
+                    .context("Invalid AX action")
+            })
+            .collect()
+    }
+
+    pub fn can_press(&self) -> Result<bool> {
+        Ok(self
+            .actions()?
+            .iter()
+            .any(|action| action == kAXPressAction))
     }
 
     pub fn writable(&self, name: &str) -> Result<bool> {
         let mut settable = 0;
-        check(
-            unsafe {
-                AXUIElementIsAttributeSettable(
-                    self.raw(),
-                    CFString::new(name).as_concrete_TypeRef(),
-                    &mut settable,
-                )
-            },
-            "writable",
-        )?;
+        let result = unsafe {
+            AXUIElementIsAttributeSettable(
+                self.raw(),
+                CFString::new(name).as_concrete_TypeRef(),
+                &mut settable,
+            )
+        };
+        if result == kAXErrorAttributeUnsupported {
+            return Ok(false);
+        }
+        check(result, "writable")?;
         Ok(settable != 0)
     }
 
@@ -186,6 +297,34 @@ impl Element {
                 ),
                 None => AXUIElementPerformAction(self.raw(), attr.as_concrete_TypeRef()),
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn enabled_requires_explicit_cfboolean_true() {
+        let yes = Enabled::from_attr(Attribute::Present(CFBoolean::true_value().as_CFType()));
+        assert_eq!(yes.value(), Some(true));
+        assert_eq!(yes.denial(), None);
+        let no = Enabled::from_attr(Attribute::Present(CFBoolean::false_value().as_CFType()));
+        assert_eq!(no.value(), Some(false));
+        assert!(no.denial().is_some());
+        for (raw, expected) in [
+            (
+                Attribute::Present(CFNumber::from(1).as_CFType()),
+                Enabled::InvalidType,
+            ),
+            (Attribute::NoValue, Enabled::NoValue),
+            (Attribute::Unsupported, Enabled::Unsupported),
+        ] {
+            let enabled = Enabled::from_attr(raw);
+            assert_eq!(enabled, expected);
+            assert_eq!(enabled.value(), None);
+            assert!(enabled.denial().is_some());
         }
     }
 }
