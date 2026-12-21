@@ -1,14 +1,14 @@
 # Picidae manuscript
 
-Upload `picidae-overleaf.zip` to Overleaf and compile `main.tex` with LuaLaTeX. The archive includes Noto Sans and the four vector figures. References are included in the manuscript.
+Upload `picidae-overleaf.zip` to Overleaf and compile `main.tex` with pdfLaTeX and BibTeX. The archive includes the bibliography and four vector figures.
 
-To build from this directory with TeX Live and Noto Sans installed, run
+To build from this directory with TeX Live and the acmart class installed, run
 
-    latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
+    latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 The included vector figures compile without Python. To redraw them, install Matplotlib and run python3 figures.py. The plotting code adapts the concept and bar chart examples from [figures4papers](https://github.com/ChenLiu-1996/figures4papers/tree/daa2833).
 
-This is a named author copy in A4 single-column article format. Check the venue's anonymity and formatting requirements before submitting.
+This is a named author copy in the two-column ACM conference layout with the nonacm option. Check the venue's anonymity and formatting requirements before submitting.
 
 ## Evidence
 
