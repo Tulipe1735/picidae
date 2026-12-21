@@ -1,110 +1,451 @@
+% !TeX program = lualatex
 \documentclass[11pt, a4paper]{article}
 \usepackage[a4paper, margin=2.5cm]{geometry}
 \usepackage{fontspec}
 \usepackage[english, bidi=basic, provide=*]{babel}
 \babelprovide[import, onchar=ids fonts]{english}
-\babelfont{rm}{Noto Sans}
+\IfFileExists{fonts/NotoSans-Regular.ttf}{%
+  \babelfont{rm}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,
+    BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{NotoSans}%
+}{%
+  \babelfont{rm}{Noto Sans}%
+}
 \usepackage{amsmath}
-\usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Picidae: Bridging the Intent--Spec--Implementation Gap via Oracle--Test Separation and Parallel Computer Use},pdfauthor={Minghan Wang}}
+\setlength{\emergencystretch}{2em}
 
-\title{Picidae: Replaying Intent-Driven GUI Tests on a Shared Desktop\\
-\large (Revised Abstract, Introduction, Section 6.4, and Conclusion)}
+\title{\textbf{Picidae: Bridging the Intent--Spec--Implementation\\
+Gap via Oracle--Test Separation\\
+and Parallel Computer Use}}
 \author{Minghan Wang}
 \date{}
 
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
-Software development is increasingly delegated to coding agents that modify implementations faster than developers can maintain specifications and regression tests. This widens the semantic gap between user intent, maintained specifications, and evolving code. The problem becomes acute during iterative background end-to-end (E2E) verification on a shared developer desktop, where conventional computer-use agents compete with foreground work for the screen, input devices, and window focus.
+Coding agents increasingly bridge user intent, specification, and implementation, yet they often validate their own patches with tests derived from the code they wrote. When the same context supplies both expectations and actions, tests inherit implementation faults, break under superficial UI edits, and---when grounded in real graphical user interfaces (GUIs)---monopolize the developer's desktop through global pointer and keyboard input.
 
-We present \textsc{Picidae}, an intent-driven E2E verification framework that treats natural-language intent as the primary verification artifact, without manually maintaining test scripts or formal specifications. From a version-controlled \texttt{intent.md}, \textsc{Picidae} decouples oracle generation from source-grounded action binding and freezes both into a declarative verification plan. These frozen plans support reproducible re-verification, explicit reconciliation of intent and implementation changes, and rule-based locator repair without modifying assertions. Crucially, isolating the oracle from source code acts as an architectural guardrail that enables compact, locally deployable models to resist copying faulty implementation logic.
+We present \textsc{Picidae}, a framework that narrows the intent--spec--implementation gap by separating the \emph{oracle} from the \emph{test} and executing the resulting plan through concurrent computer use (CU). Given a versioned user intent, an isolated oracle designer derives frozen, cryptographically hashed checks from the requested outcome without reading repository source code. A separate action binder reads the trigger and source code to map steps onto UI controls. When interfaces drift, a deterministic repair procedure updates only the bindings while preserving the original checks. At replay time, \textsc{Picidae} executes plans on a shared desktop where humans and agents operate in parallel: browser replays run in isolated TaskSpaces, while native replays use a cross-platform Rust worker (Linux, Windows, and macOS) that combines accessibility-first dispatch, freshness-checked window-local visual localization, and takeover-aware cancellation.
 
-To support non-intrusive verification on a shared desktop, \textsc{Picidae} introduces an execution runtime designed for isolated background replay. A unified executor session routes Web replay to isolated browser TaskSpaces (via Page API/CDP) and native execution to a Rust backend that performs accessibility-first grounding (with window-local vision fallback), checks for conflicting events and stale UI states, and dispatches actions through semantic APIs or directly to the target window. This keeps background verification from interrupting foreground user activity while avoiding repeated visual reasoning.
+On 24 historical Web defects, \textsc{Picidae} detected 20 faults, comparable to 21 for directly generated Playwright scripts. On six control-drift changes, it repaired four plans without an LLM call or any assertion change. In a controlled 24-mutation study, withholding source code from the oracle raised detection from 3 to 11--12 for a local 8B model, while two frontier models detected 22--23 across configurations. Measuring joint success---fault detection alongside uninterrupted foreground typing on both builds---\textsc{Picidae} achieved 15/15 joint successes on 15 Linux desktop tasks with each of two models, compared with 0/15 for global clicks. In an exploratory Web study of 15 repositories per protocol, directed clicks achieved 8/15 joint successes with explicit steps and 7/15 with reconstructed intents, whereas global clicks achieved none. On macOS, the worker halted further dispatch after user takeover in all five live visual-inference trials, though two recorded extra focus losses.
 
-Across 24 historical Web defects, \textsc{Picidae} detects 20 defects under a strict paired criterion, compared with 21 for directly generated Playwright scripts. On 12 baseline-passing behavior-preserving changes, it incurs no false positives (vs.\ 6/13 for Playwright), and it repairs 4 of 6 UI-drift cases without additional LLM calls; these numbers reflect the end-to-end system difference (including semantic assertions and rule-based repair) rather than source isolation alone. In controlled source-isolation experiments on 24 mutations, frontier models achieve 22--23/24 across configurations, whereas source-blind isolation raises a local 8B model from 3/24 to 11--12/24 ($p=0.0039$). On 15 desktop mutation tasks, \textsc{Picidae} achieves interference-free paired detection on 15/15 tasks under both evaluated models, compared with 0/15 for global-input baselines, while cutting runtime VLM input tokens by approximately 70\% relative to closed-loop agents. Under concurrent foreground typing, switching from global to directed clicks raises interference-free joint detection from 0/15 to 8/15 on 15 held-out Web repositories (P0; two-sided exact McNemar $p=0.0078$) and from 0/15 to 7/15 on 15 additional repositories after prompt adaptation (P3; $p=0.0156$), while preserving foreground input in 11/15 (P0) and 10/15 (P3) cases versus 0/15 under global clicks.
+\medskip
+\noindent\textbf{Keywords:} regression testing, test oracles, GUI automation, computer use, test repair
 \end{abstract}
 
 \section{Introduction}
-\setcounter{section}{4}
-\section{Experimental Design (Scope Clarification)}
 
-\paragraph{What Global measures.}
-Global \texttt{xdotool} dispatches screen-coordinate clicks to a visible browser window. It is designed solely to isolate the input-dispatch step of a visual computer-use agent operating on a shared desktop, rather than to benchmark full end-to-end agents such as OSWorld or SeeClick. We hold the Web target resolver fixed so that any difference in foreground interference is attributable to the dispatch route. This comparison applies to visible, shared-desktop sessions and makes no claim that headless Playwright steals desktop focus.
+Autonomous coding agents are moving from generating code snippets to resolving end-to-end software tasks \cite{yang2024sweagent,zhang2024autocoderover}. In this workflow, a central failure mode is the gap between \emph{intent} (what the user expects), \emph{spec} (how that expectation is encoded as verifiable checks), and \emph{implementation} (the code and interface actually built). When an agent derives tests directly from its own implementation, three failures compound. First, the oracle can mirror faulty code instead of user intent \cite{barr2015oracle}. Second, assertions tied to incidental UI text or selectors break after benign edits. Third, because end-to-end validation must ultimately exercise the real application through computer use (CU), conventional GUI replay hijacks the global pointer and keyboard---turning human--agent collaboration into strict turn-taking where verification stalls the developer's foreground work.
 
-\setcounter{section}{5}
-\section{Results (Excerpt)}
+Consider a shopper submitting an empty order form: the interface should show a validation error and send no order. A test generated from a buggy handler may accept the erroneous request because the handler emits one. A test asserting an exact wording string may raise a false alarm after a copy edit. And even a semantically faithful test interrupts a developer typing in another window if it replays via global desktop clicks.
 
-\setcounter{subsection}{1}
-\subsection{RQ2. Which changes cause false alarms? (Tightened Scope)}
+Existing approaches typically tackle these issues in isolation---either synthesizing oracles with full access to the application state, repairing broken locators without isolating what must remain invariant, or running CU agents in exclusive desktops. We argue that bridging the intent--spec--implementation gap in agent coding requires coupling two architectural principles: \emph{strict oracle--test separation} at test-design time, and \emph{human--agent parallel CU execution} at replay time.
 
-Across all three evolution strata (structural refactorings, synonymous copy edits, and UI drift), 16 cases passed both baselines; eight favored repaired D and none favored Playwright B1 ($p=0.0078$). Because B1 relies on literal script assertions without a semantic judge or automated locator repair, this comparison measures end-to-end system resilience under our framework rather than isolating the effect of source blindness alone. The false-alarm rates ($0/12$ vs.\ $6/13$) also have different eligible denominators; we therefore report both the conditioned rates and the paired outcome on the common baseline-passing subset.
+We realize this design in \textsc{Picidae} (Figure~\ref{fig:architecture}). During test design, \textsc{Picidae} splits a versioned intent into trigger and outcome spans. An isolated oracle designer reads only the requested outcome---without source-code access---to emit typed assertions and a network policy, sealed with a SHA-256 digest (\texttt{checksChecksum}). Separately, an action binder reads the trigger and repository source to bind interaction steps to concrete controls. When a route or label changes, a deterministic static repair algorithm rebinds the actions without invoking a model or altering the frozen checks.
 
-\setcounter{subsection}{3}
-\subsection{RQ4. When does isolation matter?}
-
-\paragraph{Unlocking local models under controlled retrieval.}
-We held the retrieved code excerpt fixed across configurations on 24 \texttt{online-mall} mutants. E1 and E2 share a source-blind oracle; the strict actor sees the outcome in E1 and cannot see it in E2. The Prompt baseline exposes repository source directly to the oracle alongside explicit instructions to resist copying faulty behavior.
-
-As shown in Table~\ref{tab:rq4_isolation}, frontier models (Sol and Gemini) detect 22--23/24 mutants across all three configurations, confirming that top-tier models can largely follow strict anti-copying instructions even when given faulty source. However, relying on frontier models for every regression cycle is costly and often impractical in local or privacy-sensitive CI workflows. On the local Qwen3-VL 8B model, exposing source to the oracle causes detection to collapse to 3/24. Isolating the oracle from source code recovers performance to 12/24 under E1 and 11/24 under E2---more than tripling fault detection. Specifically, E2 won nine discordant pairs and lost one against Prompt ($p=0.0215$), while E1 won nine and lost none ($p=0.0039$).
-
-\begin{table}[h]
+\begin{figure}[!htbp]
 \centering
-\caption{Paired detections out of 24 with fixed retrieval. E1 and E2 share a source-blind oracle and differ only in the actor's access to outcomes.}
-\label{tab:rq4_isolation}
-\begin{tabular}{lccc}
+\includegraphics[width=\linewidth]{figures/architecture.pdf}
+\caption{Replay on a shared desktop. The oracle and actor produce a frozen plan. A common session routes actions to a browser TaskSpace or a native window. The evaluator checks the application and the foreground text on both builds. Repair updates only the bindings.}
+\label{fig:architecture}
+\end{figure}
+
+During execution, \textsc{Picidae} grounds these reusable plans on a shared desktop through a unified session interface. Web replays run inside isolated browser TaskSpaces (via Page API/CDP), while native replays delegate to a cross-platform Rust worker supporting Linux, Windows, and macOS. The worker resolves controls via accessibility APIs first, falling back to window-local vision only when needed, while verifying frame freshness and monitoring user takeover so pending actions abort immediately if a human intervenes.
+
+This paper makes three contributions:
+\begin{itemize}
+    \item \textbf{Oracle--test separation for reusable verification.} We decouple source-blind, cryptographically frozen assertions from source-grounded, repairable action bindings, enabling deterministic locator repair without silent assertion drift while explicitly flagging negative checks that require positive action-effect witnesses.
+    \item \textbf{Human--agent parallel CU execution.} We present a unified session runtime combining isolated Web TaskSpaces and a cross-platform Rust native worker with accessibility-first dispatch, freshness-checked visual fallback, and takeover-aware cancellation so agents can verify GUI behavior alongside active user work.
+    \item \textbf{Empirical characterization of isolation.} We evaluate both dimensions independently and jointly---measuring how source access affects fault detection in oracle design (including controlled mutations and historical defects) and introducing \emph{joint success} to measure whether replay simultaneously detects the fault and preserves uninterrupted foreground typing across desktop and Web workloads.
+\end{itemize}
+
+\section{What Counts as a Successful Replay?}
+
+Let $P = (a, c)$ contain a sequence of actions $a$ and an ordered list of checks $c$. A harness runs the same plan on a clean build $B^{+}$ and its faulty counterpart $B^{-}$. A strict detection requires:
+\begin{equation}
+    D(P) = \mathbf{1}\bigl\{(P, B^{+}) = \text{Pass} \land (P, B^{-}) = \text{Fail}\bigr\}.
+\end{equation}
+Here failure means an assertion violation. A missing locator, a refusal to generate a plan, an inconclusive verdict, or a crash earns no detection credit. For historical bugs the parent is the faulty build and the fix is the clean build. For mutations we introduce the fault into a working build.
+
+A second window receives scripted input after clicks. We set $F = 1$ only when both versions have nonempty probes, all characters arrive in order, and the monitor records no focus loss. Joint success is $J = DF$. A test that detects a fault after taking focus scores zero on $J$. A blocked plan also scores zero. Reporting $D$ and $F$ separately reveals which condition failed.
+
+For behavior-preserving changes, the question is different. We condition the false alarm rate on passing the original build. We also report the number of eligible cases and a paired outcome on the common subset, since eligibility can differ across generators.
+
+\section{From Intent to a Reusable Plan}
+
+\subsection{Controlling What Each Model Sees}
+
+A versioned intent entry has an identifier and a digest. An analyst splits its text into trigger and outcome spans and proposes search terms. A validator checks that each span occurs verbatim in the entry. This detects invented phrases, though a span can still mix a trigger with a clue about the answer.
+
+In the default isolated configuration (D), the oracle designer receives the outcome span without repository source. It selects typed checks and a network policy. The actor receives the trigger, routes, and candidate controls retrieved from the repository. It can bind steps or report missing evidence, but it cannot revise the checks. In the visible configuration (V), the actor also sees the outcome and checks. We reuse the oracle output across D and V to isolate this change.
+
+A plan associates each case with a route, steps, source references, and checks. For the empty-order example in Figure~\ref{fig:plan}, the actor may choose a button by role and label. A network check inspects requests after the action. A separate check can ask whether the visible message explains why submission failed. Exact checks compare observations directly. Semantic checks can call a judge at replay time, so freezing the plan does not eliminate every model call.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/plan.pdf}
+\caption{An empty-order example. The oracle fixes the forbidden request before the actor binds the submit button. A validation event can independently confirm that the handler ran.}
+\label{fig:plan}
+\end{figure}
+
+\subsection{Replay and Deterministic Repair}
+
+A post-fix recheck compares the plan digest, mocks, origin, viewports, backend, and judge configuration against the earlier report. A change to the intent calls for a new plan. When only a route or control has drifted, Algorithm 1 proposes a separate repaired version without invoking an LLM.
+
+\medskip
+\noindent\textbf{Algorithm 1: Repairing locators without model calls.}
+\begin{enumerate}
+    \item \textbf{Require:} Plan $P$, current inventory $R$, optional intent $I$.
+    \item If $I$ exists and its digest differs from the stored one, stop and report changed intent.
+    \item Compute $h \leftarrow \text{CHECKSCHECKSUM}(P)$ and clone $Q \leftarrow \text{CLONE}(P)$.
+    \item For all missing routes and control targets in $Q$: rank distinct candidates from $R$ by normalized character bigram similarity. Control scores also reward a matching kind, a matching route file, and a shared ID-selector form by 0.08, 0.12, and 0.10 respectively (capped at 1.0). Aliases at the same source location count as one candidate.
+    \item Let $(s_1, s_2)$ be the best and runner-up scores. Set $(t, m) \leftarrow (0.60, 0.12)$ for routes or $(0.58, 0.08)$ for controls.
+    \item If $s_1 \ge t$ and $s_1 - s_2 \ge m$, replace the binding and log the change; otherwise retain the old binding and flag unresolved steps.
+    \item Reject if $\text{CHECKSCHECKSUM}(Q) \neq h$.
+    \item Return $Q$ and the repair report.
+\end{enumerate}
+
+With a trusted pre-repair digest, \texttt{checksChecksum} cryptographically guarantees syntactic immutability of frozen assertions (preventing silent assertion edits or deletions). It hashes the JSON serialization of the ordered per-case check arrays with SHA-256. However, the digest says nothing about which control received the action.
+
+In particular, \texttt{noRequest}, \texttt{absent}, and \texttt{disappears} can pass vacuously after a wrong rebind. Clicking Cancel instead of Submit may leave the network silent. We therefore require a positive action-effect witness, such as a fresh validation event on the intended form, or validate the trigger independently on a clean baseline or across both versions. For disappearance, we first establish that the target was present. Without such evidence a passing negative check leaves the repaired action unverified.
+
+\section{Executing on a Shared Desktop}
+
+\subsection{Browser Sessions}
+
+The session interface covers navigation, action dispatch, dialog handling, network interception, and evidence capture. In a stateful, visible shared browser workspace, \texttt{ego-browser} assigns a \texttt{TaskSpace} to the replay. Page operations resolve and invoke controls inside that space. The harness can set the viewport, disable caching, bypass service workers, and serve fixtures through the Chrome DevTools Protocol (CDP).
+
+Headless Playwright already offers isolated browser contexts and scoped locators \cite{playwright2026isolation,playwright2026locators}. The engineering question is whether the same session interface can carry frozen plans into a shared workspace while preserving observed behavior. We compare verdicts, click labels, and independent witness values on each version.
+
+\subsection{Window-Directed Native Actions}
+
+The Rust worker binds a session to a process and a window (Figure~\ref{fig:dispatch}). It monitors changes in focus and window lifetime so that a user who activates the target can stop pending work. When a control has a unique match in the accessibility tree, the worker uses AT-SPI on Linux, UI Automation on Windows, or the Accessibility API (AX) on macOS.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dispatch.pdf}
+\caption{Native dispatch on a shared desktop. The worker monitors takeover on both paths. A visual prediction must pass a freshness check. On macOS the predicted point must also resolve to a verified accessibility object.}
+\label{fig:dispatch}
+\end{figure}
+
+When the accessibility tree lacks a usable control, the Linux worker captures the target window and asks a vision model to locate the action. During inference it samples frames every 50 ms. A resize or mean absolute luminance difference of at least 1.2 on a $64 \times 64$ thumbnail advances the revision. Before dispatch the worker checks identity, revision, and an $80 \times 80$ neighborhood around the predicted point, using a local difference threshold of 3.0. It can retry a stale prediction once. A fresh point permits an accessibility hit test or a window-directed pixel event. A stable image can still depict the wrong control; the application verdict therefore depends on observations after dispatch.
+
+\textbf{Binding a visual target on macOS.} Two documents in one process can expose identical controls. The worker binds the requested window by process ID and title and uses ScreenCaptureKit to capture that window alone. It checks the frame and resolves a visual prediction back to an AX object in the bound window. It refuses a point on a painted surface with no verifiable object. The worker writes a field through \texttt{AXValue} and invokes a button through \texttt{AXPress}. Activating either document ends the session. This guard can stop the next action but cannot recall an action the system has already accepted.
+
+\section{Experimental Design}
+
+We organize our evaluation around the two pillars of \textsc{Picidae}. RQ1, RQ2, and the isolation study in RQ4 evaluate \emph{oracle--test separation}---covering defect detection parity, replay cost, resilience to UI evolution, and the effect of withholding source code from the oracle. RQ3 and the Web repository holdouts evaluate \emph{human--agent parallel CU execution}---measuring whether replay detects faults without disrupting foreground typing or ignoring user takeover. Table~\ref{tab:eval-overview} separates development data from mechanism tests and repository holdouts; some tasks are reused across studies, and we never aggregate rows into a single sample.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Evaluation overview. Scale counts pairs unless indicated. Model names identify generators except in the desktop rows, where they identify executors.}
+\label{tab:eval-overview}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Generator & Prompt (source-aware) & E1 (visible outcome) & E2 (hidden outcome) \\
+\textbf{Study and scale} & \textbf{Task source} & \textbf{Model} & \textbf{What the comparison measures} \\
 \midrule
-Sol       & 23 & 23 & 22 \\
-Gemini    & 23 & 23 & 23 \\
-Local 8B  &  3 & 12 & 11 \\
+RQ1 History, 24 & Five upstream repositories & Gemini & Engineering parity after upgrade \\
+WebTestPilot, 12 & Selected mall mutations & Sol & System comparison and replay cost \\
+RQ2 Evolution, 20 & Mall refactors, copy edits, drift & Gemini & Controlled resilience and repair \\
+RQ3 Desktop, 15 & GTK, Electron, canvas fixtures & 8B, Terra & Controlled dispatch and ablation \\
+Takeover, 48/arm & Four desktop stacks & Terra & Randomized timing stress test \\
+RQ4 Isolation, 24 & Mall mutations, fixed excerpts & Sol, Gemini, 8B & Oracle access and actor instructions \\
+Incomplete intents, 10 & Mall tasks, omitted details & Gemini & Boundary of source blindness \\
+P0, 15 & Web repos, explicit steps & Qwen 4B & Dispatch with a template \\
+P3, $15+5$ controls & Web repos, reconstructed intents & Qwen 4B & Dispatch after prompt adaptation \\
+Supplement, $11+6$ & Cal/Dub fixes, Prisma mutations & Sol, Gemini* & Cross-repository scope checks \\
+Impact, 297 decisions & 33 mall commits, nine plans & No inference & Retrospective selection audit \\
+Windows, 70 trials & WinForms fixture & Timed stub & Platform feasibility \\
+macOS, 3 frameworks & AppKit, SwiftUI, Electron & AX, stub, Terra & Targeting, takeover, and typing \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright *Cal/Dub uses Sol for static binding. Prisma uses both models for browser replay.
+\end{table}
+
+\textbf{Models and controls.} We abbreviate \texttt{gemini-4-hydrogen-sonar} as Gemini, \texttt{gpt-6.2-sol} as Sol, and \texttt{gpt-6.1-terra} as Terra. The local models are Qwen3-VL 8B and Qwen3-4B (Q4\_K\_M). The 8B Web generator uses Gemini for semantic judging. \textsc{Prompt} gives the model source and explicit instructions to resist copying faulty behavior. B1 generates a free-form Playwright script. Differences between B1 and D include the assertion language and judge.
+
+\textbf{What Global measures.} Global \texttt{xdotool} clicks serve as a control for desktop focus contention. Under click-to-focus, activating a visible target can divert subsequent typing by design. We use DOM geometry for both global clicks and Playwright's page mouse. We ran neither OSWorld agents nor SeeClick. The contrast measures dispatch under this window policy and cannot rank agents or establish a Web advantage over Playwright. We also test ordinary Playwright locator clicks in visible windows.
+
+\textbf{Platform checks.} We used separate fixtures on Windows and macOS. On macOS 26.6, each application opened two documents with the same \emph{Title} field and \emph{Preview} button. While a third window received text, the worker wrote \texttt{Sample} to document A and pressed \emph{Preview}. The application logged the stored value, the preview callback, and any edit to document B. We checked that A displayed \texttt{Ready Sample} exactly once and that B's text stayed unchanged. We measured takeover and typing separately from fault detection.
+
+\textbf{Inference.} We count each task or held-out repository once per configuration. We use two-sided exact McNemar tests on discordant pairs \cite{mcnemar1947note} and Clopper--Pearson limits for small binomial samples \cite{clopper1934confidence}. The reported $p$ values are exploratory and unadjusted. Shared files can correlate mutations within a repository.
+
+\section{Results}
+
+\subsection{RQ1. How Do Reusable Plans Compare in\texorpdfstring{\\}{ }Defect Detection and Replay Cost?}
+
+\textbf{Engineering parity.} The development set contains three fixes from online-mall, six from TodoMVC, nine from mothereff.in, one from js-beautify, and five from a calculator. We reconstructed intents with access to fix descriptions. After inspecting v1 failures, we narrowed retrieval to the relevant subapplication and added support for exact values, absence, ordinal locators, and dialogs. D improved from $12/24$ to $20/24$ on those same cases. \textsc{Prompt} found exactly the same 20. B1 found 21, missing one that D caught and catching two that D missed. The parent crash on division by zero remains unresolved for D. These numbers describe engineering parity after the upgrade.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{WebTestPilot comparison on 12 selected pairs. Calls are per browser run, with 24 runs per system.}
+\label{tab:webtestpilot}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{System} & \textbf{Detected} & \textbf{Runtime calls} & \textbf{All calls} \\
+\midrule
+WebTestPilot & $3/12$ & $6.71$ & $7.21$ \\
+\textsc{Picidae} D & $12/12$ & $0.46$ & $1.96$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Qualitative inspection confirms the mechanism: in RM01, a source-aware oracle copied the faulty length requirement directly from the buggy handler into its expected text. Another strict configuration with a source-aware oracle also detected only 3/24. Meanwhile, hiding outcomes from the actor (E2 vs.\ E1) added no consistent benefit. Together, these results clarify the practical role of oracle isolation: while frontier models can compensate via prompting, architectural isolation serves as a lightweight guardrail that makes compact, locally deployed models viable for reliable regression verification.
+\textbf{Replay cost.} WebTestPilot infers oracles using symbolized GUI elements \cite{teoh2026webtestpilot}. We compared version 0.1.5 in Playwright mode with archived D runs on matching mutant IDs and pinned source excerpts. Both used Sol. WebTestPilot passed both versions twice and produced seven broken pairs, including four exceptions on the faulty build after a clean pass. Of its three verdict differences, two reports identified the intended change. The third failed before the altered success message appeared.
 
-\paragraph{Retrieval drift and missing information.}
-Isolation also guards against retrieval drift on frontier models. When retrieval ran independently on each build, RM09 removed a heading term used in search; two source-aware Gemini configurations consequently passed the faulty build, whereas D avoided that false pass.
+Table~\ref{tab:webtestpilot} gives a $6.71/0.46 \approx 14.6$ ratio in runtime calls. D reuses the plan and calls a model only when a check needs semantic judgment. Including generation narrows the ratio to about 3.7. The proxy counted HTTP attempts for WebTestPilot, whereas D logged allocated calls and did not expose all analyst retries. The ratio measures recorded calls for this workload; dollar cost and controlled latency remain unknown.
 
-At the same time, source blindness has a clear boundary. In a separate permissive configuration, Sol refused prematurely on 20/24 visible tasks and 1/24 hidden tasks (though prompt wording regarding outcome verification also differed, preventing attribution to visibility alone). On ten underspecified tasks where route and control details were omitted from the intent, a blind Gemini oracle distinguished only 1/10 pairs; supplying routes and labels recovered 5/10, matching the source-aware oracle, while Prompt distinguished 6/10. Thus, an omitted interface detail can be as limiting as a misleading code literal.
+\subsection{RQ2. Does Oracle--Test Separation Resist UI Evolution\texorpdfstring{\\}{ }and Enable Safe Repair?}
 
-\paragraph{Repository holdouts.}
-We crossed D and V with global and directed dispatch on two expanded cohorts of 15 previously unseen Web repositories each (the original nine calculator projects plus six additional non-calculator Web repositories) outside the development set. Independent scripts established ground-truth display values on both builds prior to generation, and neither generator received the fix or witness selectors. Plans were frozen before switching execution paths.
+We generated each test on the original mall build and replayed it on a behavior-preserving change. Both systems tolerated all eligible structural refactorings. The gap in Table~\ref{tab:evolution} comes from paraphrases: B1 often embedded the original wording in a literal text locator or assertion, whereas D could accept a different message with the same meaning.
 
-P0 supplied templates with explicit action sequences and outcome boundaries. P3 used reconstructed natural-language intents and ran the intent splitter. Because all 14 initial P3 pilot tasks blocked at the splitting stage, we added one unrelated library-loan example to the prompt and regenerated all tasks; P3 therefore holds out repositories while including prompt adaptation. Its five refactoring controls are evaluated separately from the fault pairs: D raised one false alarm on these controls and V raised none.
-
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
-\caption{Concurrent foreground typing load on expanded repository holdouts ($n=15$ per cohort). \emph{Intact} requires preserved foreground input on both builds, even if the plan missed the defect.}
-\label{tab:rq4_holdouts}
-\begin{tabular}{llccc}
+\small
+\caption{False alarms on eligible tests (top) and successful replay after evolution (bottom). Lower is better only above the rule.}
+\label{tab:evolution}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Cohort & Click route & Detected & Intact & Joint \\
+\textbf{Change or subset} & \textbf{\textsc{Picidae}} & \textbf{Playwright B1} \\
 \midrule
-P0 & Global   & 10/15 &  0/15 & 0/15 \\
-   & Directed & 11/15 & 11/15 & 8/15 \\
+Structural (8) & $0/7$ & $0/7$ \\
+Synonymous copy (6) & $0/5$ & $6/6$ \\
+Combined false alarms & $0/12$ & $6/13$ \\
 \midrule
-P3 & Global   &  8/15 &  0/15 & 0/15 \\
-   & Directed &  8/15 & 10/15 & 7/15 \\
+All changes including drift & $16/20$ & $7/20$ \\
+Both passed baseline & $14/16$ & $6/16$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:rq4_holdouts} summarizes the concurrent typing results across the expanded cohorts. Because global clicks yielded 0/15 joint detections in both cohorts, every directed joint success forms a discordant pair. On P0, switching from global to directed clicks raises interference-free joint detection from 0/15 to 8/15 (8 wins, 0 losses; two-sided exact McNemar $p=0.0078$) and foreground preservation from 0/15 to 11/15, while strict detection remains comparable (10/15 vs.\ 11/15). On P3, joint detection rises from 0/15 to 7/15 (7 wins, 0 losses; $p=0.0156$) and foreground preservation from 0/15 to 10/15, with strict detection unchanged at 8/15. Across the six newly added repositories in each cohort, a merged locator control achieved 3/6 joint detections on both P0 and P3, matching directed dispatch project-by-project and confirming that the isolation gain stems from the dispatch route rather than target resolution.
+The 95\% upper confidence limit for $0/12$ is 26.5\%. For six additional changes that broke bindings, repair preserved all six assertion digests. Four plans recovered without an LLM call and caught the corresponding faults on the drifted builds. Two remained unresolved. Mean repair time was 88 ms. B1 received no repair.
 
-\paragraph{Session parity.}
-Each P0 plan from D was replayed in a fresh \texttt{ego-browser} TaskSpace using a headless profile. All 18 version runs matched the archived headless Playwright verdicts, DOM click labels, and witness values, including the errors; both detected 6/9 pairs. Simultaneously, a second TaskSpace received 630/630 characters without a recorded blur or hide event. This establishes behavioral parity on the measured outputs under a unified session interface, though evaluating visible human collaboration remains future work.
+Across all three strata, 16 cases passed both baselines. Eight favored repaired D and none favored B1 ($p = 0.0078$). This test concerns paired replay success including drift. The false alarm rates above have different denominators. B1 differs in assertion style and repair budget, so this comparison cannot identify the effect of hiding source code.
 
-\setcounter{section}{8}
+\textbf{Matched replay.} We translated the frozen D actions for the six copy changes into Playwright scripts. Both paths used the same checks, cached Sol judgments for identical inputs, and zero repair attempts. One password field could not be bound during generation. On the other five tasks both paths passed the original and paraphrased versions and failed all five meaning reversals. For example, changing the required phone number length from eleven to eight digits triggered both checks. The observed paraphrase gap disappears when the scripts share these assertions. This control tests execution with a common plan; it leaves open whether independent generators would choose the same checks.
+
+\subsection{RQ3. Can CU Replay Run in Parallel with Foreground Human Work?}
+
+We seeded five faults each in GTK workflows, Electron TodoMVC, and custom-drawn 2048 tasks on X11. Terra generated plans with preset controls. We varied the execution model and route across 180 runs ($15 \times 2$ versions, three routes, and two models). A separate Notes window received three-character bursts.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Desktop replay. Each row covers 15 pairs. Lost characters count individual keystrokes across both versions.}
+\label{tab:desktop}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Model} & \textbf{Executor} & \textbf{Detected} & \textbf{Joint} & \textbf{Lost / sent} \\
+\midrule
+8B & Closed loop & $3$ & $0$ & $192/192$ \\
+8B & Global visual & $15$ & $0$ & $180/180$ \\
+8B & \textsc{Picidae} & $15$ & $15$ & $0/180$ \\
+\midrule
+Terra & Closed loop & $14$ & $0$ & $204/204$ \\
+Terra & Global visual & $10$ & $0$ & $180/180$ \\
+Terra & \textsc{Picidae} & $15$ & $15$ & $0/180$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With 8B, Global and \textsc{Picidae} each detected $15/15$. Global diverted all 180 characters, whereas the full executor lost none (Table~\ref{tab:desktop}). Closed-loop execution repeatedly consulted a vision model. The full executor used 32 visual calls per model across 30 runs (38.1k input tokens and 2.55 s/run for 8B; 145.5k tokens and 3.17 s/run for Terra), compared with 97 for 8B (125.6k tokens, 8.45 s/run) and 101 for Terra (513.4k tokens, 10.55 s/run) in the closed loop (Figure~\ref{fig:cost}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/efficiency.pdf}
+\caption{Total visual input tokens and mean elapsed time over 30 desktop runs per model and executor.}
+\label{fig:cost}
+\end{figure}
+
+\textbf{Ablation and takeover.} Cropping the target while keeping global clicks still produced 64 focus losses with 8B. Directed visual dispatch with freshness checks detected $10/15$. Restoring the semantic path brought detection back to $15/15$. Thus cropping alone left contention intact, and the visual path alone missed tasks that the semantic path completed.
+
+In a separate stress test we randomized takeover timing across four stacks. Global dispatched after takeover in $36/36$ trials and changed state in 28. The full worker dispatched in $0/36$ and changed state in none. Median abort latency was 18.4 ms. No false abort occurred in 12 controls. The upper endpoint of a two-sided 95\% interval for misdispatch is 9.74\%. These trials leave room for rare races.
+
+\textbf{What happens when two windows look alike?} On macOS, AppKit, SwiftUI, and Electron each completed the two-step plan with Terra locating controls in a single window. The independent application logs mattered. In SwiftUI, reading a field through AX could return \texttt{Sample} while the model behind the form still contained an empty string. Giving the field editing focus before writing updated the model, but moved editing focus from B to A inside the application. We triggered takeover during five trials with live visual inference. In all five the worker stopped after the first write and issued no further action. Three met the full criterion. In the SwiftUI and Electron trials the foreground editor lost window focus twice, once more than the intervention required.
+
+In one AppKit trial a person typed all 24 characters correctly without losing focus. The editor recorded four updates during each of the two visual searches. The automated stress test imposed a tighter timing requirement: an edit had to occur during the button call itself. Only one of five trials passed. Three stopped on focus loss. In the fourth unsuccessful trial Electron received the intended action and the foreground editor received all 480 characters, but no edit overlapped the call.
+
+\subsection{RQ4. When Does Source-Blind Oracle Isolation Matter, and How Well Does It Generalize?}
+
+\textbf{Controlling retrieval.} We held the retrieved excerpt fixed across configurations on 24 mall mutants. E1 and E2 share a source-blind oracle. The strict actor sees the outcome in E1 and cannot see it in E2. \textsc{Prompt} exposes source to the oracle. On Sol and Gemini all three configurations detected at least $22/24$ (Table~\ref{tab:isolation}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Paired detections out of 24 with fixed retrieval. E1 and E2 differ in the actor's access to outcomes.}
+\label{tab:isolation}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Generator} & \textbf{\textsc{Prompt}} & \textbf{E1 (visible)} & \textbf{E2 (hidden)} \\
+\midrule
+Sol & $23$ & $23$ & $22$ \\
+Gemini & $23$ & $23$ & $23$ \\
+Local 8B & $3$ & $12$ & $11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With 8B, E2 won nine discordant pairs and lost one against \textsc{Prompt} ($p = 0.0215$). E1 won nine and lost none ($p = 0.0039$). Both detected more than three times as many faults as \textsc{Prompt}. In RM01 a source-aware oracle copied the faulty length requirement into its expected text. Another strict configuration with a source-aware oracle also detected only $3/24$. The largest difference tracks the oracle's access to code. Hiding outcomes from the actor added no consistent benefit.
+
+\textbf{Retrieval drift and missing information.} When retrieval ran separately on each build, RM09 removed a heading term used in search. Two source-aware Gemini configurations passed the faulty build. D avoided that false pass. This trace illustrates a failure mechanism; the paired tests above concern the fixed-excerpt 8B study.
+
+In a separate permissive configuration, Sol refused prematurely on $20/24$ visible tasks and $1/24$ hidden tasks. The prompts also differed in whether they asked for verification of the outcome, so we cannot attribute the gap to visibility alone. On ten underspecified tasks, a blind Gemini oracle distinguished only one pair. Providing routes and labels recovered five, matching the source-aware oracle. \textsc{Prompt} distinguished six. An omitted route can matter as much as a misleading literal.
+
+\textbf{Repository holdouts and parallel Web CU.} We next evaluate both the reusability of separated plans on unseen repositories and focus preservation during parallel Web execution. We evaluated the default configuration D under two protocols, each covering 15 Web repositories. P0 supplied explicit steps and outcome boundaries. P3 ran the intent splitter on reconstructed user requests. All 14 P3 pilot tasks initially stopped at the splitter; we added an unrelated library-loan example to the prompt and reran generation. The P3 results therefore include prompt adaptation. On five separate refactoring controls, D raised one false alarm and V raised none.
+
+The protocols cover 24 distinct repositories. Each uses its own calculator projects and shares six applications that validate forms or an empty cart. Independent scripts established the expected behavior on each build. The generator saw neither the fix nor the witness selectors. We froze each plan before varying dispatch and counted blocked plans in the denominator.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Visible Web replay during foreground typing on X11. Each row counts repositories out of 15. Intact requires complete input on both builds. Joint also requires strict detection.}
+\label{tab:web-holdout}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Protocol} & \textbf{Click route} & \textbf{Detected} & \textbf{Intact} & \textbf{Joint} \\
+\midrule
+P0 & Global & $10$ & $0$ & $0$ \\
+P0 & Directed & $11$ & $11$ & $8$ \\
+\midrule
+P3 & Global & $8$ & $0$ & $0$ \\
+P3 & Directed & $8$ & $10$ & $7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The clearest difference was where the keystrokes went (Table~\ref{tab:web-holdout}). On P3 both routes caught eight faults. Directed clicks preserved typing on ten projects, seven of which also passed the detection criterion. Global clicks preserved typing on none. On P0, directed clicks yielded eight joint successes and global clicks yielded none. The exploratory paired tests for joint success gave $p = 0.0078$ for P0 and $p = 0.0156$ for P3. Even a correctly directed click could open a dialog: a division-by-zero dialog took focus and left the foreground editor with 15 of 18 characters.
+
+\textbf{Visible Playwright control.} On Chrome for Testing 143 under X11, we compared a page mouse click at the center of a resolved element with Playwright's \texttt{locator.click}. On the six applications shared by P0 and P3, the two routes agreed project by project on joint success, with three successes per protocol. This result supports using page-scoped input to avoid desktop pointer contention, while giving no evidence of an advantage over ordinary Playwright locators.
+
+\textbf{Session parity.} Each of the nine P0 calculator plans from D ran in a new \texttt{ego-browser} \texttt{TaskSpace} using a headless profile. All 18 version runs matched the archived headless Playwright verdicts, DOM click labels, and witness values, including the mistakes. Both detected $6/9$ pairs. Another \texttt{TaskSpace} received $630/630$ characters without a recorded blur or hide event. This establishes behavioral parity on the measured outputs under a unified session interface. The experiment used different browser builds and did not measure visible human collaboration.
+
+\section{Discussion and Threats to Validity}
+
+A preserved assertion can still encode a poor oracle. On P3 task \texttt{zero6}, both actors clicked the correct buttons, but the shared substring check accepted \texttt{00072} as \texttt{72}. Freezing that check preserves the ambiguity. Independent witnesses can expose it when they compare the entire display. The five meaning reversals cover only the executable mall paraphrases and provide little precision about other errors a semantic judge might accept.
+
+We derived historical intents from known fixes. The development upgrade reused failed tasks, and P3 reused pilot feedback. Neither cohort establishes what a developer would discover from an open-ended report. On P3 task \texttt{pt13} the trigger itself contained the expected outcome, weakening the visibility contrast. The calculators and the additional validation tasks require little interaction, leaving multi-page workflows and sustained human collaboration untested. The two protocols share six repositories, so their estimates are dependent. Preparation and inference settings varied across applications; we interpret the pooled comparisons as exploratory and limit the visible Web results to the tested browser and window policy.
+
+We computed joint success from archived desktop traces. Global pointer events expose contention by design. A human may pause, resume, or switch windows in ways that our typing script never does. Pixel matching on a custom canvas can also interpret a misplaced click as a state difference. The Windows fixture and additional checks in Appendix~\ref{app:supporting} bound what we can infer beyond the main studies.
+
+\section{Related Work}
+
+\textbf{Oracles and repair.} The oracle problem concerns how to decide whether an observed response is correct \cite{barr2015oracle}. WebTestPilot uses natural-language specifications and symbolized GUI elements to infer oracles \cite{teoh2026webtestpilot}. Our comparison asks how much model work recurs once a plan exists. Robula+ generates XPath locators designed to survive page changes \cite{leotta2016robula}. WATER, visual test repair, and COLOR use evidence about changed interfaces to recover broken tests \cite{choudhary2011water,stocco2018visual,kirinuki2019color}. Nass et al. \cite{nass2024improving} study LLM-based element localization. Our repair step uses only the static inventory. We make the boundary between editable bindings and fixed checks explicit and test recovered plans against paired faults.
+
+\textbf{Agents and execution environments.} Mind2Web and WebArena evaluate Web tasks, and BrowserGym provides a common environment for Web agents \cite{deng2023mind2web,zhou2024webarena,dechezelles2024browsergym}. OSWorld extends interactive evaluation to desktop applications \cite{xie2024osworld}. SeeClick studies grounding visual targets \cite{cheng2024seeclick}, while AXNav replays accessibility tests from language \cite{taeb2024axnav}. Our experiments ask what happens to an unrelated foreground task during those actions. This question also arises when coding agents working on repository issues \cite{jimenez2024swebench,yang2024sweagent,zhang2024autocoderover} run tests on a developer's desktop.
+
 \section{Conclusion}
 
-On 24 historical Web bugs, the v1-to-v2 upgrade brought \textsc{Picidae} from 12 to 20 strict detections, matching Prompt on the same 20 cases and establishing engineering parity on development tasks. The strongest evidence for frozen, reusable plans comes from zero observed false alarms across 12 eligible behavior-preserving changes (versus 6/13 for Playwright B1 at the system level), four UI-drift repairs completed without LLM calls, and a 14.6-fold reduction in recorded runtime model calls compared with WebTestPilot.
+Bridging the intent--spec--implementation gap in agent coding requires both a stable account of what should happen and a non-disruptive way to verify it in the real interface. By separating source-blind, frozen assertions from repairable action bindings, \textsc{Picidae} recovered four of six broken bindings without modifying checks or calling a model. Withholding source code from the oracle helped most on the local 8B model, which detected 11--12 of 24 mutations compared with three when it could read the implementation.
 
-Our isolation study clarifies when decoupling the oracle from source code matters most: while strictly prompted frontier models already achieve 22--23/24 detections, source-blind isolation yields a more than threefold improvement on a local 8B model (11--12/24 vs.\ 3/24), enabling cost-effective local regression verification without copying buggy implementation logic.
+On a shared desktop, the application verdict alone missed the largest difference between executors. With 8B, both caught all 15 Linux desktop faults, yet global clicks diverted all 180 characters while \textsc{Picidae} preserved them all. On the Web, directed clicks yielded $8/15$ joint successes on P0 and $7/15$ on prompt-adapted P3, compared with zero for global clicks. Ordinary Playwright locators matched directed clicks in the shared control. The macOS trials exposed a further distinction: a worker can stop every pending action after takeover and still leave the foreground user dealing with a focus change.
 
-Finally, on shared-desktop replay, window-directed dispatch achieved 15/15 interference-free detections on desktop mutations (vs.\ 0/15 for global input) while cutting VLM input tokens by roughly 70\% relative to closed-loop agents. On the expanded 15-repository Web holdouts under concurrent foreground typing, directed clicks significantly improved interference-free joint detection from 0/15 to 8/15 on P0 ($p=0.0078$) and from 0/15 to 7/15 on prompt-adapted P3 ($p=0.0156$), raising foreground preservation from 0/15 to 11/15 and 10/15, respectively, while maintaining strict detection parity. Together, these results show that decoupling intent-driven plans from shared-desktop execution enables reliable, non-intrusive background verification alongside active developer work.
+\appendix
+\section{Supporting Studies}
+\label{app:supporting}
+
+\textbf{Selection and source binding.} Across 33 consecutive mall commits and nine frozen plans, file citations would have skipped $229/297$ replays. Micro-recall was only 42.9\%, so citations alone would miss affected plans. On 11 Cal.com and Dub.co authentication fixes, D produced seven valid source-cited plans and the coupled generator produced one. These are static binding results.
+
+\textbf{Full-stack replay.} On six Prisma Server Action mutations, D distinguished all six pairs with each of Sol and Gemini. The harness filtered Next.js React Server Component prefetch traffic and recorded $41/41$ action POSTs. For PM03, independent SQL reads confirmed the title across clean, faulty, and restored builds; the same plan passed, failed, and passed again.
+
+\textbf{Windows fixture.} The 70 WinForms trials used simulated foreground input and fixed visual latency. The full worker preserved typing on $12/12$ ordinary runs and misclicked on neither takeover. Disabling the guard produced two misclicks in two takeover trials. The fixture exercises the Windows event path under controlled timing.
+
+\textbf{macOS control coverage.} On one Apple Silicon machine we tested six ordinary operations per configuration. Table~\ref{tab:macos-ax} reports how many controls the worker found, how often it identified a unique target, and how many ordinary operations it completed. Electron exposed only its outer shell by default. The worker refused to act on a custom-painted target even when Terra located it. These fixtures cover a single display at twice the logical resolution; they do not estimate the frequency of interference in everyday use.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{macOS accessibility checks. The inventory includes ambiguous and custom controls. The six operation tests exercise a subset.}
+\label{tab:macos-ax}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Framework and AX mode} & \textbf{Found} & \textbf{Unique} & \textbf{Completed} \\
+\midrule
+AppKit & $14/17$ & $11/17$ & $6/6$ \\
+SwiftUI & $15/21$ & $12/21$ & $5/6$ \\
+Electron, default & $0/17$ & $0/17$ & $0/6$ \\
+Electron, worker enabled & $16/17$ & $13/17$ & $6/6$ \\
+Electron, app enabled & $16/17$ & $13/17$ & $6/6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Focus and application state.} An early SwiftUI trial began with uncommitted text in the foreground editor. Document B gained a character while the worker requested editing focus in A, before it wrote \texttt{Sample}. We could not determine the cause. Subsequent trials checked for an idle keyboard and an empty editor with no pending composition. These checks describe the initial state of the fixture; a third-party application can still have an edit in progress.
+
+In a separate AppKit probe, a synthetic keystroke addressed to the process reached B even though the intended recipient was A. The foreground editor retained focus throughout. This is why the experiment records the contents of both documents as well as the foreground text. The production worker uses AX objects for these actions.
+
+\begin{thebibliography}{99}
+
+\bibitem{barr2015oracle}
+Earl T. Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz, and Shin Yoo. 2015. The Oracle Problem in Software Testing: A Survey. \emph{IEEE Transactions on Software Engineering} 41, 5 (2015), 507--525.
+
+\bibitem{cheng2024seeclick}
+Kanzhi Cheng, Qiushi Sun, Yougang Chu, Fangzhi Xu, Yantao Li, Jianbing Zhang, and Zhiyong Wu. 2024. SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents. In \emph{Proceedings of ACL}, 9313--9332.
+
+\bibitem{clopper1934confidence}
+C. J. Clopper and Egon S. Pearson. 1934. The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial. \emph{Biometrika} 26, 4 (1934), 404--413.
+
+\bibitem{deng2023mind2web}
+Xiang Deng, Yu Gu, Boyuan Zheng, Shijie Chen, Sam Stevens, Boshi Wang, Huan Sun, and Yu Su. 2023. Mind2Web: Towards a Generalist Agent for the Web. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, Vol. 36.
+
+\bibitem{jimenez2024swebench}
+Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik Narasimhan. 2024. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? In \emph{Proceedings of ICLR}.
+
+\bibitem{kirinuki2019color}
+Hiroyuki Kirinuki, Haruto Tanno, and Katsuyuki Natsukawa. 2019. COLOR: Correct Locator Recommender for Broken Test Scripts Using Various Clues in Web Application. In \emph{Proceedings of IEEE SANER}, 310--320.
+
+\bibitem{dechezelles2024browsergym}
+Thibault Le Sellier De Chezelles et al. 2024. The BrowserGym Ecosystem for Web Agent Research. \emph{arXiv:2412.05467}.
+
+\bibitem{leotta2016robula}
+Maurizio Leotta, Andrea Stocco, Filippo Ricca, and Paolo Tonella. 2016. Robula+: An Algorithm for Generating Robust XPath Locators for Web Testing. \emph{Journal of Software: Evolution and Process} 28, 3 (2016), 177--204.
+
+\bibitem{mcnemar1947note}
+Quinn McNemar. 1947. Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages. \emph{Psychometrika} 12, 2 (1947), 153--157.
+
+\bibitem{playwright2026isolation}
+Microsoft. 2026. Playwright Documentation: Isolation. \url{https://playwright.dev/docs/browser-contexts}
+
+\bibitem{playwright2026locators}
+Microsoft. 2026. Playwright Documentation: Locators. \url{https://playwright.dev/docs/locators}
+
+\bibitem{nass2024improving}
+Michel Nass, Emil Al\'egroth, and Robert Feldt. 2024. Improving Web Element Localization by Using a Large Language Model. \emph{Software Testing, Verification and Reliability} 34, 7, Article e1893 (2024).
+
+\bibitem{choudhary2011water}
+Shauvik Roy Choudhary, Dan Zhao, Husayn Versee, and Alessandro Orso. 2011. WATER: Web Application TEst Repair. In \emph{Proceedings of ETSE}, 24--29.
+
+\bibitem{stocco2018visual}
+Andrea Stocco, Rahulkrishna Yandrapally, and Ali Mesbah. 2018. Visual Web Test Repair. In \emph{Proceedings of ESEC/FSE}, 503--514.
+
+\bibitem{taeb2024axnav}
+Maryam Taeb, Amanda Swearngin, Eldon Schoop, Ruijia Cheng, Yue Jiang, and Jeffrey Nichols. 2024. AXNav: Replaying Accessibility Tests from Natural Language. In \emph{Proceedings of CHI}, 1--16.
+
+\bibitem{teoh2026webtestpilot}
+Xiwen Teoh, Yun Lin, Duc-Minh Nguyen, Ruofei Ren, Wenjie Zhang, and Jin Song Dong. 2026. WebTestPilot: Agentic End-to-End Web Testing against Natural Language Specification by Inferring Oracles with Symbolized GUI Elements. \emph{Proceedings of the ACM on Software Engineering} 3, FSE (2026), 1933--1956.
+
+\bibitem{xie2024osworld}
+Tianbao Xie et al. 2024. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, Vol. 37.
+
+\bibitem{yang2024sweagent}
+John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press. 2024. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, Vol. 37.
+
+\bibitem{zhang2024autocoderover}
+Yuntong Zhang, Haifeng Ruan, Zhiyu Fan, and Abhik Roychoudhury. 2024. AutoCodeRover: Autonomous Program Improvement. In \emph{Proceedings of ISSTA}, 1592--1604.
+
+\bibitem{zhou2024webarena}
+Shuyan Zhou et al. 2024. WebArena: A Realistic Web Environment for Building Autonomous Agents. In \emph{Proceedings of ICLR}.
+
+\end{thebibliography}
 
 \end{document}
