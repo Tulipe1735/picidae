@@ -1,6 +1,7 @@
 import type { ModelCall } from './model.ts'
 import { ask, list, object, oneOf, str } from './model.ts'
-import type { PlanCase, PlanCheck, PlanStep, VerificationPlan } from './schemas.ts'
+import type { ExecutionContext, PlanCase, PlanCheck, PlanStep, VerificationPlan } from './schemas.ts'
+import { normalizeExecutionContext } from './schemas.ts'
 import type { BindingRow, ReadExcerpt, Repository } from './source.ts'
 
 function oracleFor(outcome: string) {
@@ -105,6 +106,7 @@ function buildSource(bindings: Map<string, BindingRow[]>, excerpts: ReadExcerpt[
 
 export interface GenerateOptions {
   intent: string
+  executionContext?: ExecutionContext
   repo: Repository
   call: ModelCall
   record: (event: string, data: unknown) => void
@@ -135,17 +137,31 @@ interface FallbackDecision {
   terms: string[]
 }
 
-export async function generate({ intent, repo, call, record }: GenerateOptions): Promise<VerificationPlan> {
+export async function generate({
+  intent,
+  executionContext,
+  repo,
+  call,
+  record,
+}: GenerateOptions): Promise<VerificationPlan> {
+  const envContext = normalizeExecutionContext(executionContext)
   // Phase 1: Freeze intent and test oracles strictly before inspecting repository source.
-  const goals = await ask<ExtractedGoals>(call, analyst, { intent }, extraction, answer => {
-    if (answer.blocked) return
-    if (!answer.tasks.length) throw Error('明确任务或说明缺少什么')
-    for (const { trigger, outcome } of answer.tasks) {
-      if (![trigger, outcome].every(text => text.trim() && intent.includes(text))) {
-        throw Error('trigger 和 outcome 必须是用户原话的连续子串')
+  // Keep executionContext separated from user intent so environment constraints never pollute intent assertions.
+  const goals = await ask<ExtractedGoals>(
+    call,
+    analyst,
+    envContext ? { intent, executionContext: envContext } : { intent },
+    extraction,
+    answer => {
+      if (answer.blocked) return
+      if (!answer.tasks.length) throw Error('明确任务或说明缺少什么')
+      for (const { trigger, outcome } of answer.tasks) {
+        if (![trigger, outcome].every(text => text.trim() && intent.includes(text))) {
+          throw Error('trigger 和 outcome 必须是用户原话的连续子串')
+        }
       }
-    }
-  })
+    },
+  )
   record('goals', goals)
   if (goals.blocked) throw Error('Needs clarification: ' + goals.blocked)
 
@@ -154,51 +170,57 @@ export async function generate({ intent, repo, call, record }: GenerateOptions):
     const quotedLiterals = [...outcome.matchAll(/["“‘「『`]([^"”’」』`\n]+)["”’」』`]/g)]
       .map(m => m[1].trim())
       .filter(Boolean)
-    const answer = await ask<OracleAnswer>(call, designer, { outcome }, oracleFor(outcome), d => {
-      if (d.blocked) return
-      if (d.network.policy === 'none') {
-        if (!d.network.quote.trim() || !outcome.includes(d.network.quote)) {
-          throw Error('网络禁令需要逐字引用用户原话')
-        }
-        if (!/[不别勿禁未无]|(?:\bno\b|\bnot\b|\bnever\b|\bwithout\b)/i.test(d.network.quote)) {
-          throw Error('网络禁令 quote 必须包含明确否定词；若要求发送请求请选择 unspecified')
-        }
-        if (d.checks.some(c => c.kind === 'request')) {
-          throw Error('network.policy=none 不能与 request 检查同时出现；若要求发送请求请选择 unspecified')
-        }
-      } else if (!d.checks.length) {
-        throw Error('没有检查预期结果')
-      }
-      for (const item of d.checks) {
-        validateCheck(item)
-        if (['checked', 'value'].includes(item.kind)) {
-          if (/^["“‘「『`]|["”’」』`]$/.test(item.target.trim())) {
-            throw Error('target 只填引号内的纯控件名，不要包含外层引号')
+    const answer = await ask<OracleAnswer>(
+      call,
+      designer,
+      envContext ? { outcome, executionContext: envContext } : { outcome },
+      oracleFor(outcome),
+      d => {
+        if (d.blocked) return
+        if (d.network.policy === 'none') {
+          if (!d.network.quote.trim() || !outcome.includes(d.network.quote)) {
+            throw Error('网络禁令需要逐字引用用户原话')
           }
-          if (!outcome.includes(item.target)) {
-            throw Error('Field name must come from the requested outcome')
+          if (!/[不别勿禁未无]|(?:\bno\b|\bnot\b|\bnever\b|\bwithout\b)/i.test(d.network.quote)) {
+            throw Error('网络禁令 quote 必须包含明确否定词；若要求发送请求请选择 unspecified')
+          }
+          if (d.checks.some(c => c.kind === 'request')) {
+            throw Error('network.policy=none 不能与 request 检查同时出现；若要求发送请求请选择 unspecified')
+          }
+        } else if (!d.checks.length) {
+          throw Error('没有检查预期结果')
+        }
+        for (const item of d.checks) {
+          validateCheck(item)
+          if (['checked', 'value'].includes(item.kind)) {
+            if (/^["“‘「『`]|["”’」』`]$/.test(item.target.trim())) {
+              throw Error('target 只填引号内的纯控件名，不要包含外层引号')
+            }
+            if (!outcome.includes(item.target)) {
+              throw Error('Field name must come from the requested outcome')
+            }
+          }
+          if (['appears', 'disappears', 'request', 'path'].includes(item.kind) && !outcome.includes(item.expected)) {
+            throw Error('Use an exact substring of the stated outcome or a meaning check')
           }
         }
-        if (['appears', 'disappears', 'request', 'path'].includes(item.kind) && !outcome.includes(item.expected)) {
-          throw Error('Use an exact substring of the stated outcome or a meaning check')
+        for (const lit of quotedLiterals) {
+          const covered = d.checks.some(c => c.target === lit || c.expected === lit)
+          if (!covered) {
+            throw Error(
+              `引号内明确指出的 "${lit}" 必须用 appears/disappears/value/checked 精确覆盖，不可遗漏或降级为 meaning`,
+            )
+          }
         }
-      }
-      for (const lit of quotedLiterals) {
-        const covered = d.checks.some(c => c.target === lit || c.expected === lit)
-        if (!covered) {
-          throw Error(
-            `引号内明确指出的 "${lit}" 必须用 appears/disappears/value/checked 精确覆盖，不可遗漏或降级为 meaning`,
-          )
+        if (
+          d.checks.some(c => c.kind === 'request') &&
+          d.checks.length < 2 &&
+          /[并且]|同时|然后|\band\b|\bthen\b/i.test(outcome)
+        ) {
+          throw Error('outcome 同时要求了网络请求与后续界面/路径结果，checks 不可只检查 request 而遗漏后半部分预期')
         }
-      }
-      if (
-        d.checks.some(c => c.kind === 'request') &&
-        d.checks.length < 2 &&
-        /[并且]|同时|然后|\band\b|\bthen\b/i.test(outcome)
-      ) {
-        throw Error('outcome 同时要求了网络请求与后续界面/路径结果，checks 不可只检查 request 而遗漏后半部分预期')
-      }
-    })
+      },
+    )
     if (answer.blocked) throw Error('Needs clarification: ' + answer.blocked)
     if (answer.network.policy === 'none') {
       answer.checks.push({ kind: 'noRequest', target: '', expected: '', basis: answer.network.quote })
@@ -208,7 +230,14 @@ export async function generate({ intent, repo, call, record }: GenerateOptions):
   record('intent', cases)
 
   // Phase 2: Deterministic source grounding (zero LLM calls on the happy path).
-  const plan: VerificationPlan = { version: 1, intent, revision: repo.revision, snapshot: repo.snapshot, cases: [] }
+  const plan: VerificationPlan = {
+    version: 1,
+    intent,
+    ...(envContext ? { executionContext: envContext } : {}),
+    revision: repo.revision,
+    snapshot: repo.snapshot,
+    cases: [],
+  }
   const bindings = new Map<string, BindingRow[]>()
   const excerpts: ReadExcerpt[] = []
   const allTriggers = goals.tasks.map(t => t.trigger).join(' ')
@@ -286,21 +315,29 @@ export async function generate({ intent, repo, call, record }: GenerateOptions):
 
   async function bindOne(test: { scenario: string; checks: PlanCheck[] }): Promise<BindingAnswer> {
     // Two-way barrier: actor only receives the trigger scenario and source, never outcome.
-    return ask<BindingAnswer>(call, actor, { scenario: test.scenario, source }, binding, answer => {
-      if (answer.blocked) return
-      if (!/^\/(?!\/)/.test(answer.path) || !answer.steps.length) throw Error('Supply an app-relative path and steps')
-      cite(answer.path.split('?')[0], { preferRoute: true })
-      for (const s of answer.steps) {
-        if (s.op === 'press') continue
-        if (s.op === 'fill' && !test.scenario.includes(s.value)) {
-          throw Error('Do not fill unspecified values. Stop after the requested action.')
+    return ask<BindingAnswer>(
+      call,
+      actor,
+      envContext
+        ? { scenario: test.scenario, source, executionContext: envContext }
+        : { scenario: test.scenario, source },
+      binding,
+      answer => {
+        if (answer.blocked) return
+        if (!/^\/(?!\/)/.test(answer.path) || !answer.steps.length) throw Error('Supply an app-relative path and steps')
+        cite(answer.path.split('?')[0], { preferRoute: true })
+        for (const s of answer.steps) {
+          if (s.op === 'press') continue
+          if (s.op === 'fill' && !test.scenario.includes(s.value)) {
+            throw Error('Do not fill unspecified values. Stop after the requested action.')
+          }
+          const isId = s.target.startsWith('#')
+          const clean = isId ? s.target.slice(1) : s.target
+          if (!clean.trim()) throw Error('A control is required')
+          cite(clean, { isId })
         }
-        const isId = s.target.startsWith('#')
-        const clean = isId ? s.target.slice(1) : s.target
-        if (!clean.trim()) throw Error('A control is required')
-        cite(clean, { isId })
-      }
-    })
+      },
+    )
   }
 
   // Phase 3: Bind actions against grounded source; only fall back to 1 read/search if blocked.

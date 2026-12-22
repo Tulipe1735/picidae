@@ -1,17 +1,18 @@
-import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
-import { parseArgs } from 'node:util'
+import { isDeepStrictEqual, parseArgs } from 'node:util'
+import { createAuditLog } from './audit.ts'
 import { createEgoExecutor } from './ego.ts'
 import { withEnvironment } from './env.ts'
 import type { WebExecutor } from './executor.ts'
 import { createPlaywrightExecutor } from './executor.ts'
 import { modelClient } from './model.ts'
 import { evaluate } from './oracle.ts'
-import type { Observation, PlanCase, ReportRow, VerificationReport } from './schemas.ts'
-import { assertValidPlan } from './schemas.ts'
+import { readPlan, reportPlan, savePlan, splitPlan } from './plans.ts'
+import type { ExecutionContext, Observation, PlanCase, ReportRow, VerificationReport } from './schemas.ts'
+import { assertValidPlan, defaultWebBackend, executionContextHash, normalizeExecutionContext } from './schemas.ts'
 import { makeSite } from './site.ts'
 
 export interface WebReplayOptions {
@@ -31,6 +32,10 @@ export interface WebReplayOptions {
   provider?: string
   endpoint?: string
   reasoning?: string
+  retries?: number
+  retryWindowMs?: number
+  maxOutputRetries?: number
+  executionContext?: ExecutionContext
   recheck?: string
   storageState?: string
   startCmd?: string
@@ -39,6 +44,8 @@ export interface WebReplayOptions {
   beforeHook?: string
   afterHook?: string
   uploadRoot?: string
+  recordVideo?: boolean
+  signal?: AbortSignal
   quiet?: boolean
 }
 
@@ -47,17 +54,15 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     throw Error('Provide --plan FILE --out NEW_DIR and --dist DIR, --local URL, or --origin URL --entries PATHS')
   }
   const headed = opts.headed ?? false
-  const webBackend = opts.webBackend ?? (headed ? 'playwright' : 'ego')
+  const webBackend = opts.webBackend ?? (headed ? 'playwright' : defaultWebBackend)
   if (headed && webBackend !== 'playwright') throw Error('--headed requires the Playwright Web backend')
   if (webBackend !== 'ego' && webBackend !== 'playwright') throw Error('Invalid --web-backend')
   const height = opts.height ?? 900
   if (!Number.isInteger(height) || height < 240 || height > 4096 || (webBackend === 'playwright' && height !== 900))
     throw Error('Invalid viewport height')
-  const raw = readFileSync(opts.plan)
-  const parsed: unknown = JSON.parse(raw.toString('utf8'))
+  const parsed = readPlan(opts.plan)
   assertValidPlan(parsed)
   const plan = parsed
-  const judge = opts.model ? modelClient(opts) : null
   const site = makeSite({
     dist: opts.dist,
     origin: opts.origin,
@@ -66,6 +71,16 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     entries: opts.entries?.split(','),
     hashes: JSON.parse(process.env.ENTRY_HASHES || '{}'),
   })
+  const resolvedExecutionContext = normalizeExecutionContext({
+    ...plan.executionContext,
+    ...opts.executionContext,
+    mode: opts.executionContext?.mode ?? (opts.dist ? 'dist' : opts.origin ? 'origin' : 'local'),
+    networkPolicy:
+      opts.executionContext?.networkPolicy ?? (opts.dist ? 'isolated' : opts.origin ? 'allow-origin' : 'local-only'),
+    allowUpload: opts.executionContext?.allowUpload ?? Boolean(opts.uploadRoot),
+    ...(opts.origin ? { allowedOrigin: opts.origin } : {}),
+  })
+  const envHash = executionContextHash(resolvedExecutionContext)
   const widths = (opts.widths || '1440,390').split(',').map(Number)
   if (widths.some(w => !Number.isInteger(w) || w < 240 || w > 4096) || new Set(widths).size !== widths.length) {
     throw Error('Invalid viewport widths')
@@ -75,7 +90,8 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     ...(headed && { headed }),
     height,
     intent: plan.intent,
-    planHash: createHash('sha256').update(raw).digest('hex'),
+    executionContext: resolvedExecutionContext ?? null,
+    executionContextHash: envHash,
     mocksHash: site.mocksHash,
     origin: site.host,
     widths,
@@ -87,6 +103,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
   const previous: VerificationReport | null = opts.recheck
     ? (JSON.parse(readFileSync(opts.recheck, 'utf8')) as VerificationReport)
     : null
+  const baseline = opts.recheck && reportPlan(dirname(resolve(opts.recheck)))
   if (
     previous &&
     ((previous.webBackend ?? 'playwright') !== webBackend ||
@@ -95,8 +112,10 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       previous.results?.some(
         (row, i) => row.id !== Math.floor(i / widths.length) + 1 + '-' + widths[i % widths.length],
       ) ||
-      previous.planHash !== report.planHash ||
+      !baseline ||
+      !isDeepStrictEqual(splitPlan(readPlan(baseline)), splitPlan(plan)) ||
       (previous.mocksHash ?? null) !== report.mocksHash ||
+      (previous.executionContextHash !== undefined && previous.executionContextHash !== report.executionContextHash) ||
       previous.origin !== report.origin ||
       previous.model !== report.model ||
       String(previous.widths) !== String(widths) ||
@@ -106,7 +125,26 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     throw Error('Incompatible baseline')
   }
   mkdirSync(opts.out)
-  writeFileSync(join(opts.out, 'plan.json'), raw)
+  savePlan(opts.out, plan)
+  const audit = createAuditLog(join(opts.out, 'audit.jsonl'))
+  const judge = opts.model
+    ? modelClient({
+        ...opts,
+        onAudit: event => audit.record(event),
+      })
+    : null
+  audit.record({
+    phase: 'replay',
+    kind: 'start',
+    data: {
+      webBackend,
+      origin: site.host,
+      widths,
+      model: opts.model ?? null,
+      executionContext: resolvedExecutionContext ?? null,
+      executionContextHash: envHash,
+    },
+  })
 
   function write() {
     writeFileSync(join(opts.out, 'report.json'), JSON.stringify(report, null, 2) + '\n')
@@ -149,7 +187,8 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       await capture('before')
       row.started = true
       for (const step of testCase.steps) {
-        if (headed) await wait(900, undefined, { signal })
+        signal.throwIfAborted()
+        if (headed || opts.recordVideo) await wait(900, undefined, { signal })
         row.actions.push(await session.perform(step))
         if (row.actions.length < testCase.steps.length) await capture(String(row.actions.length))
       }
@@ -168,12 +207,20 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       await capture('after')
       if (headed) await wait(3000, undefined, { signal })
     } catch (e) {
+      signal.throwIfAborted()
       const err = e as Error & { code?: string }
       if (err.code) row.errorCode = err.code
       row.errors.push(err.message)
       await capture('error').catch(() => {})
     } finally {
       await session.close()
+      if (signal.aborted) {
+        row.status = 'BLOCKED'
+        row.errors.push('ENV_BLOCKED Replay cancelled')
+        report.verified = false
+        report.results.push(row)
+        write()
+      }
     }
     if (observation && !row.errors.length) {
       for (const check of testCase.checks) {
@@ -206,6 +253,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       beforeHook: opts.beforeHook,
       afterHook: opts.afterHook,
       storageState: opts.storageState,
+      signal: opts.signal,
     },
     async ({ storageState, signal }) => {
       const createExecutor = webBackend === 'ego' ? createEgoExecutor : createPlaywrightExecutor
@@ -217,6 +265,8 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
         storageState,
         signal,
         uploadRoot: opts.uploadRoot,
+        videoDir: opts.recordVideo ? opts.out : undefined,
+        settleMs: opts.recordVideo ? 1000 : undefined,
       })
       report.browser = executor.version
       try {
@@ -230,6 +280,7 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       }
     },
   ).catch((error: Error & { code?: string }) => {
+    opts.signal?.throwIfAborted()
     // Keep shell logs on the operator's terminal, outside shareable reports.
     const reason =
       error.code === 'ENV_BLOCKED' ? error.message.split('\n')[0] : 'ENV_BLOCKED Browser setup or teardown failed'

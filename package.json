@@ -5,13 +5,20 @@
   "private": true,
   "type": "module",
   "bin": {
-    "peck": "./src/cli.ts",
-    "picidae": "./src/cli.ts"
+    "peck": "./bin/picidae.mjs",
+    "picidae": "./bin/picidae.mjs",
+    "picidae-mcp": "./bin/picidae-mcp.mjs"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
+    "cli": "node bin/picidae.mjs",
     "test": "node --test test/*.test.mjs test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check src test/improvements.test.ts",
@@ -21,11 +28,15 @@
     "eval": "node evals/runner.mjs",
     "eval:b0": "node evals/compare-b0.mjs",
     "eval:p0": "node evals/compare-p0.mjs",
-    "eval:2x2": "node evals/compare-2x2.mjs"
+    "eval:2x2": "node evals/compare-2x2.mjs",
+    "mcp": "node src/mcp.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "ajv": "8.17.1",
-    "playwright-core": "1.66.0"
+    "playwright-core": "1.66.0",
+    "tla-ts": "0.0.24",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.12",

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync, spawnSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -7,23 +8,74 @@ import { pathToFileURL } from 'node:url'
 import type { ParseArgsConfig } from 'node:util'
 import { parseArgs } from 'node:util'
 import { generate } from './agent.ts'
+import { createAuditLog } from './audit.ts'
 import { openCdpWindow } from './cdp.ts'
 import { egoCommand } from './ego-bridge.ts'
 import { findChromeExecutable } from './executor.ts'
+import { runGenerate } from './generate.ts'
 import { visualLocator } from './grounding.ts'
-import type { HealResult } from './heal.ts'
-import { healPlan } from './heal.ts'
 import type { IntentEntry } from './intents.ts'
 import { buildGrillingBrief, parseIntentCatalog, reconcileIntents } from './intents.ts'
+import type { ModelClientOptions } from './model.ts'
 import { modelClient } from './model.ts'
-import { findRustNativeBinary, openNativeWindow } from './native.ts'
+import { findRustNativeBinary, nativePlatform, openNativeWindow, parseAxMode } from './native.ts'
 import { evaluate } from './oracle.ts'
+import { bundleDir, persistRepair, readPlan, reportPlan, savePlan } from './plans.ts'
+import { healPlan } from './repair.ts'
 import { runWebReplay } from './replay.ts'
 import { renderHtmlReport } from './report_html.ts'
-import type { PicidaeConfig, ReportRow, TraceEntry, VerificationPlan, VerificationReport } from './schemas.ts'
-import { assertValidConfig } from './schemas.ts'
+import type {
+  ExecutionContext,
+  PicidaeConfig,
+  ReportRow,
+  TraceEntry,
+  VerificationPlan,
+  VerificationReport,
+} from './schemas.ts'
+import { assertValidConfig, assertValidPlan, executionContextHash, normalizeExecutionContext } from './schemas.ts'
 import { repository } from './source.ts'
 import { triageReport } from './triage.ts'
+
+const PACKAGE_VERSION: string = (() => {
+  try {
+    const pkgPath = join(dirname(realpathSync(new URL(import.meta.url))), '..', 'package.json')
+    return (JSON.parse(readFileSync(pkgPath, 'utf8')) as { version?: string }).version ?? '0.1.0'
+  } catch {
+    return '0.1.0'
+  }
+})()
+
+function parseOptionalInt(value: unknown): number | undefined {
+  if (value === undefined || value === null || value === '') return undefined
+  const n = Number(value)
+  if (!Number.isInteger(n)) throw Error(`Expected integer value, got: ${String(value)}`)
+  return n
+}
+
+function modelOptsFromCli(opts: Record<string, any>, onAudit?: ModelClientOptions['onAudit']): ModelClientOptions {
+  return {
+    model: opts.model,
+    provider: opts.provider,
+    endpoint: opts.endpoint,
+    reasoning: opts.reasoning,
+    retries: parseOptionalInt(opts.retries),
+    retryWindowMs: parseOptionalInt(opts['retry-window-ms']),
+    maxOutputRetries: parseOptionalInt(opts['max-output-retries']),
+    ...(onAudit ? { onAudit } : {}),
+  }
+}
+
+function buildExecutionContext(
+  base: ExecutionContext | undefined,
+  constraints: string[] | undefined,
+  overrides: Partial<ExecutionContext> = {},
+): ExecutionContext | undefined {
+  return normalizeExecutionContext({
+    ...base,
+    ...overrides,
+    ...(constraints?.length ? { constraints: [...(base?.constraints ?? []), ...constraints] } : {}),
+  })
+}
 
 export function loadConfig(repoDir: string): PicidaeConfig {
   for (const name of ['picidae.config.json', 'av.config.json']) {
@@ -53,7 +105,7 @@ export function initProject(repoDir: string) {
           plansDir: 'verification/plans',
           target: 'web',
           web: { localUrl: 'http://127.0.0.1:3000', startCommand: '', storageState: '' },
-          desktop: { platform: process.platform === 'win32' ? 'win32' : 'x11', overlay: false, routing: 'tiered' },
+          desktop: { platform: nativePlatform(), overlay: false, routing: 'tiered' },
           privacy: 'local-only',
         },
         null,
@@ -70,7 +122,7 @@ export function initProject(repoDir: string) {
 <!--
   Use stable i18n-style keys: ## [domain.feature.case] Title
   Run \`peck grill\` to discover uncovered UI surfaces and draft intents without implementation bias.
-  Run \`peck sync\` to reconcile intent.md, verification/plans/*.json, and git diff.
+  Run \`peck sync\` to reconcile intent.md, verification/plans/*/, and git diff.
 -->
 
 ## [example.preview] Fill and preview
@@ -100,7 +152,7 @@ export function runDoctor() {
   const rustLinux = findRustNativeBinary('x11')
   const rustWin32 = findRustNativeBinary('win32')
   let rustCapabilities: unknown = null
-  const activeRust = process.platform === 'win32' ? rustWin32 : rustLinux
+  const activeRust = findRustNativeBinary(nativePlatform())
   if (activeRust) {
     const res = spawnSync(activeRust, ['capabilities'], { encoding: 'utf8', timeout: 3000 })
     if (res.status === 0 && res.stdout.trim()) {
@@ -139,6 +191,7 @@ export function runDoctor() {
       ok: Boolean(activeRust),
       linuxBinary: rustLinux,
       win32Binary: rustWin32,
+      macosBinary: findRustNativeBinary('macos'),
       capabilities: rustCapabilities,
       rustc: rustcVersion,
     },
@@ -165,26 +218,88 @@ function findIntentEntry(intentFile: string | undefined, plan: VerificationPlan 
   return null
 }
 
+export async function withDesktopSession(
+  session: { close(): Promise<void>; cancel?(reason: Error): void },
+  signal: AbortSignal | undefined,
+  monitor: { closed: boolean },
+  work: () => Promise<void>,
+) {
+  let closing: Promise<void> | undefined
+  const close = () =>
+    (closing ??= session.close().then(() => {
+      monitor.closed = true
+    }))
+  const abort = () => {
+    session.cancel?.(Error('Desktop verification cancelled'))
+    void close().catch(() => {})
+  }
+  signal?.addEventListener('abort', abort, { once: true })
+  try {
+    signal?.throwIfAborted()
+    await work()
+    signal?.throwIfAborted()
+  } finally {
+    signal?.removeEventListener('abort', abort)
+    await close()
+  }
+}
+
 async function runDesktopPlan({
   plan,
+  outDir,
   opts,
   config,
 }: {
   plan: VerificationPlan
+  outDir: string
   opts: Record<string, any>
   config: PicidaeConfig
 }): Promise<VerificationReport> {
-  const platform = opts.platform || config.desktop?.platform || (process.platform === 'win32' ? 'win32' : 'x11')
+  const platform = opts.platform || config.desktop?.platform || nativePlatform()
   const routing = opts.routing || config.desktop?.routing || 'tiered'
   const overlay = Boolean(opts.overlay ?? config.desktop?.overlay)
+  const zoom = Boolean(opts['cu-zoom'] ?? config.desktop?.zoom)
   const pid = Number(opts.pid || 0)
-  const title = opts.window || plan.window || plan.cases[0]?.window
+  const axMode = parseAxMode(opts['ax-mode'])
   const titlePattern = opts['title-pattern'] || config.desktop?.titlePattern
   const processName = opts['process-name'] || config.desktop?.processName
   const cdpEndpoint = opts['cdp-endpoint'] || config.desktop?.cdpEndpoint
-  if (!cdpEndpoint && !title && !titlePattern && !processName) {
+  if (cdpEndpoint && axMode !== 'standard') throw Error('--ax-mode cannot be used with CDP')
+  if (axMode !== 'standard' && !/^[1-9]\d*$/.test(opts.pid || '')) throw Error('Enhanced AX requires a positive --pid')
+  if (
+    !cdpEndpoint &&
+    !opts.window &&
+    !plan.window &&
+    !titlePattern &&
+    !processName &&
+    !pid &&
+    plan.cases.some(c => !c.window)
+  ) {
     throw Error('Desktop run requires --window, --title-pattern, --process-name, or --cdp-endpoint')
   }
+  mkdirSync(outDir, { recursive: true })
+  const audit = createAuditLog(join(outDir, 'audit.jsonl'))
+  const executionContext = buildExecutionContext(
+    plan.executionContext ?? config.executionContext,
+    opts['env-constraint'],
+    {
+      mode: cdpEndpoint ? 'cdp' : 'desktop',
+      allowUpload: Boolean(opts['upload-root'] || config.web?.uploadRoot),
+    },
+  )
+  const envHash = executionContextHash(executionContext)
+  audit.record({
+    phase: 'replay',
+    kind: 'desktop_start',
+    data: {
+      target: cdpEndpoint ? 'cdp' : 'desktop',
+      platform,
+      routing,
+      zoom,
+      executionContext: executionContext ?? null,
+      executionContextHash: envHash,
+    },
+  })
   const locate =
     !cdpEndpoint && opts['cu-model']
       ? visualLocator({
@@ -192,66 +307,79 @@ async function runDesktopPlan({
           endpoint: opts['cu-endpoint'],
           privacy: opts.privacy || config.privacy || 'local-only',
           protocol: opts['cu-protocol'] || 'auto',
+          zoom,
+          retries: parseOptionalInt(opts.retries),
+          onAudit: event => audit.record(event),
         })
       : null
-  const judge = opts.model ? modelClient(opts) : null
-  const trace: TraceEntry[] = []
-  const session = cdpEndpoint
-    ? await openCdpWindow({
-        endpoint: cdpEndpoint,
-        title,
-        titlePattern,
-        url: opts['cdp-url'],
-        uploadRoot: opts['upload-root'] || config.web?.uploadRoot,
-        takeoverGuard: true,
-      })
-    : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, overlay, trace })
+  const judge = opts.model ? modelClient(modelOptsFromCli(opts, event => audit.record(event))) : null
   const started = new Date().toISOString()
   const results: ReportRow[] = []
-  try {
-    for (const [index, testCase] of plan.cases.entries()) {
-      const start = performance.now()
-      const row: ReportRow & { checks: NonNullable<ReportRow['checks']>; errors: string[] } = {
-        id: `desktop-${index + 1}`,
-        scenario: testCase.scenario,
-        backend: platform,
-        trace: [],
-        checks: [],
-        errors: [],
-        screenshots: [],
-      }
-      const beforeOffset = trace.length
-      try {
+  const signal: AbortSignal | undefined = opts.signal
+  for (const [index, testCase] of plan.cases.entries()) {
+    signal?.throwIfAborted()
+    const title = opts.window || testCase.window || plan.window
+    const trace: TraceEntry[] = []
+    const monitor = { sessionId: randomUUID(), closed: false, routing: cdpEndpoint ? 'cdp' : routing }
+    const row: ReportRow & { checks: NonNullable<ReportRow['checks']>; errors: string[] } = {
+      id: 'desktop-' + (index + 1),
+      scenario: testCase.scenario,
+      backend: cdpEndpoint ? 'cdp' : platform,
+      trace,
+      monitor,
+      checks: [],
+      errors: [],
+      screenshots: [],
+    }
+    const start = performance.now()
+    const session = cdpEndpoint
+      ? await openCdpWindow({
+          endpoint: cdpEndpoint,
+          title,
+          titlePattern,
+          platform,
+          url: opts['cdp-url'],
+          uploadRoot: opts['upload-root'] || config.web?.uploadRoot,
+          takeoverGuard: true,
+        })
+      : openNativeWindow({ pid, title, titlePattern, processName, locate, routing, platform, axMode, overlay, trace })
+    try {
+      await withDesktopSession(session, signal, monitor, async () => {
         const before = await session.read()
         for (const step of testCase.steps) {
-          await session.perform(step)
+          signal?.throwIfAborted()
+          const action = await session.perform(step)
+          if (cdpEndpoint) trace.push(action as TraceEntry)
         }
+        signal?.throwIfAborted()
         const after = await session.read()
         row.observation = { intent: plan.intent, before: before.text, after: after.text, fields: after.fields }
-        for (const check of testCase.checks) {
-          row.checks.push(await evaluate(check, row.observation, judge))
-        }
-      } catch (error) {
-        row.errors.push(error instanceof Error ? error.message : String(error))
-      }
-      row.trace = trace.slice(beforeOffset)
-      row.elapsedMs = Math.round(performance.now() - start)
-      row.status = row.errors.length
+        for (const check of testCase.checks) row.checks.push(await evaluate(check, row.observation, judge))
+      })
+    } catch (error) {
+      signal?.throwIfAborted()
+      row.errors.push(error instanceof Error ? error.message : String(error))
+    }
+    row.elapsedMs = Math.round(performance.now() - start)
+    const uncertain = trace.some(t => t.track === 'ax' && t.delivery === 'uncertain')
+    row.status = uncertain
+      ? 'REVIEW'
+      : row.errors.length
         ? 'BLOCKED'
         : row.checks.some(c => c.status === 'FAIL')
           ? 'FAIL'
           : row.checks.some(c => c.status === 'REVIEW')
             ? 'REVIEW'
             : 'PASS'
-      results.push(row)
-    }
-  } finally {
-    await session.close()
+    results.push(row)
+    if (row.errors.length || uncertain) break
   }
   return {
     intent: plan.intent,
     intentId: plan.intentId || null,
     intentHash: plan.intentHash || null,
+    executionContext: executionContext ?? null,
+    executionContextHash: envHash,
     target: cdpEndpoint ? 'cdp' : 'desktop',
     platform: cdpEndpoint ? 'cdp' : platform,
     privacyAudit: locate?.privacyAudit ? { ...locate.privacyAudit } : null,
@@ -273,9 +401,13 @@ async function runWebPlan({
   config: PicidaeConfig
 }): Promise<VerificationReport> {
   const local = !opts.dist && !opts.origin ? opts.local || config.web?.localUrl : undefined
+  const executionContext = buildExecutionContext(config.executionContext, opts['env-constraint'])
   return runWebReplay({
     webBackend: opts['web-backend'] ?? (opts.headed ? 'playwright' : config.web?.backend),
     headed: opts.headed,
+    recordVideo: opts['record-video'],
+    signal: opts.signal,
+    quiet: opts.quiet,
     recheck: opts.recheck,
     plan: planPath,
     out: outDir,
@@ -289,6 +421,10 @@ async function runWebPlan({
     provider: opts.provider,
     endpoint: opts.endpoint,
     reasoning: opts.reasoning,
+    retries: parseOptionalInt(opts.retries),
+    retryWindowMs: parseOptionalInt(opts['retry-window-ms']),
+    maxOutputRetries: parseOptionalInt(opts['max-output-retries']),
+    executionContext,
     storageState: opts['storage-state'] || config.web?.storageState || undefined,
     startCmd: opts['start-cmd'] || config.web?.startCommand || undefined,
     readyUrl: opts['ready-url'] || config.web?.readyUrl || undefined,
@@ -306,6 +442,9 @@ const MODEL_OPTIONS: OptionDefs = {
   provider: { type: 'string' },
   endpoint: { type: 'string' },
   reasoning: { type: 'string' },
+  retries: { type: 'string' },
+  'retry-window-ms': { type: 'string' },
+  'max-output-retries': { type: 'string' },
 }
 
 const COMMAND_OPTIONS: Record<string, OptionDefs> = {
@@ -314,6 +453,18 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     json: { type: 'boolean', default: false },
   },
   doctor: {
+    json: { type: 'boolean', default: false },
+  },
+  generate: {
+    repo: { type: 'string' },
+    intent: { type: 'string' },
+    out: { type: 'string' },
+    'env-constraint': { type: 'string', multiple: true },
+    json: { type: 'boolean', default: false },
+    ...MODEL_OPTIONS,
+  },
+  validate: {
+    plan: { type: 'string' },
     json: { type: 'boolean', default: false },
   },
   grill: {
@@ -333,6 +484,13 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     json: { type: 'boolean', default: false },
     ...MODEL_OPTIONS,
   },
+  tla: {
+    spec: { type: 'string' },
+    controls: { type: 'string' },
+    out: { type: 'string' },
+    ...MODEL_OPTIONS,
+  },
+  split: { plan: { type: 'string' }, out: { type: 'string' } },
   heal: {
     repo: { type: 'string' },
     intents: { type: 'string' },
@@ -364,6 +522,7 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     widths: { type: 'string' },
     'web-backend': { type: 'string' },
     headed: { type: 'boolean', default: false },
+    'record-video': { type: 'boolean', default: false },
     recheck: { type: 'string' },
     window: { type: 'string' },
     'title-pattern': { type: 'string' },
@@ -372,11 +531,14 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     'cdp-url': { type: 'string' },
     pid: { type: 'string' },
     platform: { type: 'string' },
+    'ax-mode': { type: 'string' },
     routing: { type: 'string' },
     'cu-model': { type: 'string' },
     'cu-endpoint': { type: 'string' },
     'cu-protocol': { type: 'string' },
+    'cu-zoom': { type: 'boolean', default: false },
     privacy: { type: 'string' },
+    'env-constraint': { type: 'string', multiple: true },
     'storage-state': { type: 'string' },
     'start-cmd': { type: 'string' },
     'ready-url': { type: 'string' },
@@ -392,34 +554,127 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
   },
 }
 
-function printHelp() {
-  console.log(`Picidae CLI (peck)
+const COMMAND_HELP: Record<string, string> = {
+  init: 'picidae init [--repo DIR] [--json]',
+  doctor: 'picidae doctor [--json]',
+  generate:
+    'picidae generate --repo DIR --intent TEXT --out NEW_DIR --model MODEL [--provider ollama|chatml|openai] [--endpoint URL] [--reasoning LEVEL] [--retries N] [--env-constraint TEXT]... [--json]',
+  validate: 'picidae validate --plan DIR_OR_FILE [--json]',
+  grill: 'picidae grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]',
+  sync: 'picidae sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]',
+  tla: 'picidae tla --controls FILE (--spec oracle.tla.ts | --model MODEL) --out NEW_DIR',
+  split: 'picidae split --plan FILE --out NEW_DIR',
+  heal: 'picidae heal --plan DIR [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]',
+  run: 'picidae run --plan DIR --out DIR [--target web|desktop] [--web-backend ego|playwright] [--headed] [--record-video] [--recheck FILE] [--local URL|--dist DIR|--origin URL --entries PATHS|--window TITLE|--cdp-endpoint URL] [--cu-model MODEL --cu-zoom] [--env-constraint TEXT]... [--heal] [--embed] [--json]',
+  report: 'picidae report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]',
+}
+
+function printHelp(command?: string) {
+  if (command && COMMAND_HELP[command]) {
+    console.log(`Usage:\n  ${COMMAND_HELP[command]}\n`)
+    return
+  }
+  console.log(`Picidae CLI (picidae / peck) v${PACKAGE_VERSION}
 
 Usage:
-  peck init [--repo DIR] [--json]
-  peck doctor [--json]
-  peck grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]
-  peck sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]
-  peck heal --plan FILE [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]
-  peck run --plan FILE --out DIR [--target web|desktop] [--web-backend ego|playwright] [--headed] [--recheck FILE] [--local URL|--dist DIR|--window TITLE|--cdp-endpoint URL] [--heal] [--embed] [--json]
-  peck report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]
+  ${COMMAND_HELP.init}
+  ${COMMAND_HELP.doctor}
+  ${COMMAND_HELP.generate}
+  ${COMMAND_HELP.validate}
+  ${COMMAND_HELP.grill}
+  ${COMMAND_HELP.sync}
+  ${COMMAND_HELP.tla}
+  ${COMMAND_HELP.split}
+  ${COMMAND_HELP.heal}
+  ${COMMAND_HELP.run}
+  ${COMMAND_HELP.report}
+
+Global flags:
+  -h, --help      Show help (use \`picidae <command> --help\` for command usage)
+  -v, --version   Print Picidae version
 `)
 }
 
-export async function runCli(argv: string[] = process.argv.slice(2)): Promise<number> {
+export async function runCli(
+  argv: string[] = process.argv.slice(2),
+  context: { signal?: AbortSignal; quiet?: boolean } = {},
+): Promise<number> {
   const [command, ...rest] = argv
-  if (!command || command === '--help' || command === '-h') {
-    printHelp()
+  if (!command || command === '--help' || command === '-h' || command === 'help') {
+    printHelp(command === 'help' ? rest[0] : undefined)
+    return 0
+  }
+  if (command === '--version' || command === '-v' || command === 'version') {
+    console.log(PACKAGE_VERSION)
     return 0
   }
   const optionSchema = COMMAND_OPTIONS[command]
   if (!optionSchema) throw Error(`Unknown command: ${command}`)
+  if (rest.includes('--help') || rest.includes('-h')) {
+    printHelp(command)
+    return 0
+  }
 
   const { values: opts } = parseArgs({
     args: rest,
     allowPositionals: true,
     options: optionSchema,
   }) as { values: Record<string, any> }
+
+  if (command === 'generate') {
+    if (!opts.repo || !opts.intent || !opts.out || !opts.model) {
+      throw Error('Provide --repo DIR --intent TEXT --out NEW_DIR --model MODEL')
+    }
+    const { config } = resolvePaths(opts)
+    const executionContext = buildExecutionContext(config.executionContext, opts['env-constraint'])
+    const plan = await runGenerate({
+      repo: resolve(opts.repo),
+      intent: opts.intent,
+      out: resolve(opts.out),
+      executionContext,
+      ...modelOptsFromCli(opts),
+      quiet: Boolean(opts.json || context.quiet),
+    })
+    if (opts.json) {
+      console.log(
+        JSON.stringify(
+          {
+            out: resolve(opts.out),
+            cases: plan.cases.length,
+            executionContextHash: executionContextHash(plan.executionContext),
+          },
+          null,
+          2,
+        ),
+      )
+    }
+    return 0
+  }
+
+  if (command === 'validate') {
+    if (!opts.plan) throw Error('Provide --plan DIR_OR_FILE')
+    const planPath = resolve(opts.plan)
+    const plan = readPlan(planPath)
+    assertValidPlan(plan)
+    const steps = plan.cases.reduce((n, c) => n + c.steps.length, 0)
+    const checks = plan.cases.reduce((n, c) => n + c.checks.length, 0)
+    const semanticChecks = plan.cases.reduce((n, c) => n + c.checks.filter(chk => chk.kind === 'meaning').length, 0)
+    const summary = {
+      ok: true,
+      plan: planPath,
+      cases: plan.cases.length,
+      steps,
+      checks,
+      semanticChecks,
+      executionContextHash: executionContextHash(plan.executionContext),
+    }
+    console.log(
+      opts.json
+        ? JSON.stringify(summary, null, 2)
+        : `Valid plan: ${summary.cases} case(s), ${summary.steps} step(s), ${summary.checks} check(s) (${summary.semanticChecks} semantic)`,
+    )
+    return 0
+  }
 
   if (command === 'init') {
     const repoDir = resolve(opts.repo || process.cwd())
@@ -460,6 +715,32 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     return 0
   }
 
+  if (command === 'tla') {
+    if (!opts.controls || !opts.out || !!opts.spec === !!opts.model) {
+      throw Error('Provide --controls FILE, --out NEW_DIR and exactly one of --spec or --model')
+    }
+    if (existsSync(opts.out)) throw Error('Output directory already exists')
+    const { draftOracle, explore } = await import('./tla.ts')
+    const raw = readFileSync(opts.controls, 'utf8')
+    const controls = JSON.parse(raw)
+    const source = opts.spec ? readFileSync(opts.spec, 'utf8') : await draftOracle(modelClient(opts), controls)
+    const { plan, ...summary } = await explore(source, controls)
+    mkdirSync(opts.out)
+    writeFileSync(join(opts.out, 'oracle.tla.ts'), source)
+    writeFileSync(join(opts.out, 'controls.json'), raw)
+    savePlan(opts.out, plan)
+    console.log(JSON.stringify(summary))
+    return 0
+  }
+
+  if (command === 'split') {
+    if (!opts.plan || !opts.out) throw Error('Provide --plan FILE --out NEW_DIR')
+    const plan = readPlan(opts.plan)
+    mkdirSync(opts.out)
+    savePlan(opts.out, plan)
+    return 0
+  }
+
   if (command === 'sync') {
     const { repoDir, intentFile, plansDir } = resolvePaths(opts)
     const state = reconcileIntents({ repoDir, intentFile, plansDir, base: opts.base })
@@ -476,8 +757,8 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
         const plan = await generate({ intent: entry.intent, repo, call, record: () => {} })
         plan.intentId = entry.id
         plan.intentHash = entry.hash
-        const dest = item.file || join(plansDir, `${entry.id}.json`)
-        writeFileSync(dest, JSON.stringify(plan, null, 2) + '\n')
+        const dest = (item.file && bundleDir(item.file)) || join(plansDir, entry.id)
+        savePlan(dest, plan)
         actionsTaken.push({ id: item.id, action: 'generated', file: dest })
       }
     }
@@ -488,10 +769,10 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       const call = opts.model ? modelClient(opts) : null
       for (const item of state.items) {
         if (item.status !== 'PLAN_STALE' || !item.file) continue
-        const plan = JSON.parse(readFileSync(item.file, 'utf8')) as VerificationPlan
+        const plan = readPlan(item.file)
         const result = await healPlan({ plan, repoDir, intentEntry: entries.get(item.id) || null, call })
         if (result.changes.length) {
-          writeFileSync(item.file, JSON.stringify(result.plan, null, 2) + '\n')
+          persistRepair(item.file, result.bindings)
           actionsTaken.push({ id: item.id, action: 'healed', file: item.file, changes: result.changes.length })
         }
       }
@@ -505,12 +786,12 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     if (!opts.plan) throw Error('Provide --plan FILE')
     const { repoDir, intentFile } = resolvePaths(opts)
     const planPath = resolve(opts.plan)
-    const plan = JSON.parse(readFileSync(planPath, 'utf8')) as VerificationPlan
+    const plan = readPlan(planPath)
     const intentEntry = findIntentEntry(intentFile, plan)
     const call = opts.model ? modelClient(opts) : null
     const result = await healPlan({ plan, repoDir, intentEntry, call })
     if (opts.write && result.changes.length) {
-      writeFileSync(planPath, JSON.stringify(result.plan, null, 2) + '\n')
+      persistRepair(planPath, result.bindings)
     }
     console.log(
       JSON.stringify(
@@ -519,8 +800,6 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
           written: Boolean(opts.write && result.changes.length),
           healed: result.healed,
           partial: result.partial,
-          checksUnchanged: result.checksUnchanged,
-          checksHash: result.checksHash,
           changes: result.changes,
           unresolved: result.unresolved,
         },
@@ -538,12 +817,8 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     const reportPath = isDir ? join(input, 'report.json') : input
     const reportDir = isDir ? input : dirname(input)
     const report = JSON.parse(readFileSync(reportPath, 'utf8')) as VerificationReport
-    const planPath = opts.plan
-      ? resolve(opts.plan)
-      : existsSync(join(reportDir, 'plan.json'))
-        ? join(reportDir, 'plan.json')
-        : null
-    const plan = planPath ? (JSON.parse(readFileSync(planPath, 'utf8')) as VerificationPlan) : null
+    const planPath = opts.plan ? resolve(opts.plan) : reportPlan(reportDir)
+    const plan = planPath ? readPlan(planPath) : null
     const intentEntry = opts.intents ? findIntentEntry(resolve(opts.intents), plan) : null
     const triage = triageReport(report, { plan, intentEntry })
     const outHtml = resolve(opts.out || join(reportDir, 'report.html'))
@@ -559,40 +834,54 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     if (!opts.plan || !opts.out) throw Error('Provide --plan FILE --out NEW_DIR')
     const { repoDir, config, intentFile } = resolvePaths(opts)
     const planPath = resolve(opts.plan)
-    let plan = JSON.parse(readFileSync(planPath, 'utf8')) as VerificationPlan
+    Object.assign(opts, context)
+    opts.signal?.throwIfAborted()
+    let plan = readPlan(planPath)
     const intentEntry = findIntentEntry(intentFile, plan)
     const target =
       opts.target ||
-      (opts['cdp-endpoint'] || opts.window || opts['title-pattern'] || opts['process-name'] || plan.window
+      (opts['cdp-endpoint'] ||
+      opts.window ||
+      opts['title-pattern'] ||
+      opts['process-name'] ||
+      opts.pid ||
+      opts['ax-mode'] ||
+      plan.window ||
+      plan.cases.some(c => c.window)
         ? 'desktop'
         : config.target || 'web')
+    if (opts['ax-mode'] && target !== 'desktop') throw Error('--ax-mode requires native desktop')
     if (target === 'desktop' && opts.headed) throw Error('--headed is for Web replay only')
     const outDir = resolve(opts.out)
     let report =
       target === 'desktop'
-        ? await runDesktopPlan({ plan, opts, config })
+        ? await runDesktopPlan({ plan, outDir, opts, config })
         : await runWebPlan({ planPath, outDir, opts, config })
     if (target === 'desktop') {
       mkdirSync(outDir, { recursive: true })
-      writeFileSync(join(outDir, 'plan.json'), JSON.stringify(plan, null, 2) + '\n')
+      savePlan(outDir, plan)
       writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2) + '\n')
     }
     let triage = triageReport(report, { plan, intentEntry })
-    let healResult: HealResult | null = null
+    let healResult: Awaited<ReturnType<typeof healPlan>> | null = null
 
-    if (opts.heal && triage.overall === 'PLAN_STALE') {
+    if (
+      opts.heal &&
+      triage.overall === 'PLAN_STALE' &&
+      (target === 'web' || !report.results?.some(row => row.trace?.some(entry => entry.decision === 'dispatched')))
+    ) {
       const call = opts.model ? modelClient(opts) : null
       healResult = await healPlan({ plan, repoDir, intentEntry, call })
       if (healResult.changes.length) {
         plan = healResult.plan
-        writeFileSync(planPath, JSON.stringify(plan, null, 2) + '\n')
+        persistRepair(planPath, healResult.bindings)
         const rerunDir = join(outDir, 'healed-rerun')
         report =
           target === 'desktop'
-            ? await runDesktopPlan({ plan, opts, config })
+            ? await runDesktopPlan({ plan, outDir: rerunDir, opts, config })
             : await runWebPlan({ planPath, outDir: rerunDir, opts, config })
         if (target === 'desktop') {
-          mkdirSync(rerunDir, { recursive: true })
+          savePlan(rerunDir, plan)
           writeFileSync(join(rerunDir, 'report.json'), JSON.stringify(report, null, 2) + '\n')
         }
         triage = triageReport(report, { plan, intentEntry })
@@ -605,15 +894,16 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
       htmlPath,
       renderHtmlReport({ report, triage, plan, healResult, reportDir: outDir, embedImages: opts.embed }),
     )
-    console.log(
-      opts.json
-        ? JSON.stringify(
-            { overall: triage.overall, healed: Boolean(healResult?.changes?.length), html: htmlPath, triage },
-            null,
-            2,
-          )
-        : `Overall: ${triage.overall}${healResult?.changes?.length ? ` (auto-healed ${healResult.changes.length} step(s))` : ''}\nReport: ${htmlPath}`,
-    )
+    if (!opts.quiet)
+      console.log(
+        opts.json
+          ? JSON.stringify(
+              { overall: triage.overall, healed: Boolean(healResult?.changes?.length), html: htmlPath, triage },
+              null,
+              2,
+            )
+          : `Overall: ${triage.overall}${healResult?.changes?.length ? ` (auto-healed ${healResult.changes.length} step(s))` : ''}\nReport: ${htmlPath}`,
+      )
     return triage.overall === 'PASS' ? 0 : 1
   }
 
@@ -621,7 +911,13 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
 }
 
 if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url) {
-  runCli()
+  const shutdown = new AbortController()
+  const interrupt = (name: NodeJS.Signals) => shutdown.abort(Error('Interrupted by ' + name))
+  if (process.argv[2] === 'run') {
+    process.once('SIGINT', interrupt)
+    process.once('SIGTERM', interrupt)
+  }
+  runCli(process.argv.slice(2), { signal: shutdown.signal })
     .then(code => {
       process.exitCode = code
     })

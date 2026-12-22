@@ -1,5 +1,36 @@
+import { createHash } from 'node:crypto'
 import type { Options as AjvOptions, ValidateFunction } from 'ajv'
 import AjvModule from 'ajv'
+
+export interface ExecutionContext {
+  mode?: 'dist' | 'local' | 'origin' | 'desktop' | 'cdp'
+  networkPolicy?: 'isolated' | 'local-only' | 'allow-origin'
+  readOnly?: boolean
+  allowUpload?: boolean
+  allowedOrigin?: string
+  constraints?: string[]
+}
+
+export function normalizeExecutionContext(ctx?: ExecutionContext | null): ExecutionContext | undefined {
+  if (!ctx) return undefined
+  const out: ExecutionContext = {}
+  if (ctx.mode) out.mode = ctx.mode
+  if (ctx.networkPolicy) out.networkPolicy = ctx.networkPolicy
+  if (ctx.readOnly !== undefined) out.readOnly = Boolean(ctx.readOnly)
+  if (ctx.allowUpload !== undefined) out.allowUpload = Boolean(ctx.allowUpload)
+  if (ctx.allowedOrigin?.trim()) out.allowedOrigin = ctx.allowedOrigin.trim()
+  if (ctx.constraints?.length) {
+    const cleaned = [...new Set(ctx.constraints.map(c => c.trim()).filter(Boolean))].sort()
+    if (cleaned.length) out.constraints = cleaned
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
+export function executionContextHash(ctx?: ExecutionContext | null): string | null {
+  const normalized = normalizeExecutionContext(ctx)
+  if (!normalized) return null
+  return createHash('sha256').update(JSON.stringify(normalized)).digest('hex').slice(0, 16)
+}
 
 export interface AjvInstance {
   compile: (schema: Record<string, unknown>) => ValidateFunction
@@ -65,7 +96,6 @@ export interface HealChange {
 export interface HealHistoryEntry {
   at: string
   revision: string
-  checksHash: string
   changes: HealChange[]
 }
 
@@ -74,6 +104,7 @@ export interface VerificationPlan {
   intent: string
   intentId?: string
   intentHash?: string
+  executionContext?: ExecutionContext
   revision?: string
   snapshot?: string
   window?: string
@@ -85,6 +116,7 @@ export interface PicidaeConfig {
   intentFile?: string
   plansDir?: string
   target?: 'web' | 'desktop'
+  executionContext?: ExecutionContext
   web?: {
     backend?: 'ego' | 'playwright'
     localUrl?: string
@@ -95,9 +127,10 @@ export interface PicidaeConfig {
     uploadRoot?: string
   }
   desktop?: {
-    platform?: 'x11' | 'win32'
+    platform?: 'x11' | 'win32' | 'macos'
     overlay?: boolean
     routing?: 'tiered' | 'semantic' | 'vision'
+    zoom?: boolean
     titlePattern?: string
     processName?: string
     cdpEndpoint?: string
@@ -155,7 +188,10 @@ export interface RequestRecord {
   status?: number
 }
 
+export const defaultWebBackend = 'ego' as const
+
 export interface ReportRow {
+  video?: string
   id?: string
   scenario?: string
   backend?: string
@@ -191,8 +227,9 @@ export interface VerificationReport {
   intent?: string
   intentId?: string | null
   intentHash?: string | null
+  executionContext?: ExecutionContext | null
+  executionContextHash?: string | null
   scenario?: string
-  planHash?: string
   mocksHash?: string | null
   origin?: string
   target?: string
@@ -220,6 +257,19 @@ export interface VerificationReport {
 
 const ajv = createAjv({ allErrors: true })
 
+const executionContextSchema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    mode: { type: 'string', enum: ['dist', 'local', 'origin', 'desktop', 'cdp'] },
+    networkPolicy: { type: 'string', enum: ['isolated', 'local-only', 'allow-origin'] },
+    readOnly: { type: 'boolean' },
+    allowUpload: { type: 'boolean' },
+    allowedOrigin: { type: 'string' },
+    constraints: { type: 'array', items: { type: 'string' } },
+  },
+} as const
+
 export const planSchema = {
   type: 'object',
   required: ['version', 'intent', 'cases'],
@@ -229,6 +279,7 @@ export const planSchema = {
     intent: { type: 'string', minLength: 1 },
     intentId: { type: 'string' },
     intentHash: { type: 'string' },
+    executionContext: executionContextSchema,
     revision: { type: 'string' },
     snapshot: { type: 'string' },
     window: { type: 'string' },
@@ -300,6 +351,7 @@ export const configSchema = {
     plansDir: { type: 'string' },
     target: { type: 'string', enum: ['web', 'desktop'] },
     privacy: { type: 'string', enum: ['local-only', 'allow-remote'] },
+    executionContext: executionContextSchema,
     web: {
       type: 'object',
       additionalProperties: true,
@@ -317,9 +369,10 @@ export const configSchema = {
       type: 'object',
       additionalProperties: true,
       properties: {
-        platform: { type: 'string', enum: ['x11', 'win32'] },
+        platform: { type: 'string', enum: ['x11', 'win32', 'macos'] },
         overlay: { type: 'boolean' },
         routing: { type: 'string', enum: ['tiered', 'semantic', 'vision'] },
+        zoom: { type: 'boolean' },
         titlePattern: { type: 'string' },
         processName: { type: 'string' },
         cdpEndpoint: { type: 'string' },
