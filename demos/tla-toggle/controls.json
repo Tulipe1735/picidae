@@ -1,0 +1,8 @@
+{
+  "intent": "The power switch starts off. Turn on and turn off change its state; repeating either action is an explicit self-loop.",
+  "actions": {
+    "turnOn": [{ "op": "click", "target": "Turn on" }],
+    "turnOff": [{ "op": "click", "target": "Turn off" }]
+  },
+  "observe": { "power": { "kind": "exact", "template": "Power: {value}" } }
+}

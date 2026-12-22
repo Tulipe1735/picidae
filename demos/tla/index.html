@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bounded counter</title>
+<p id="display">Count: 0</p>
+<button onclick="change(-1)">Decrement</button>
+<button onclick="change(1)">Increment</button>
+<script>
+let count = 0
+function change(delta) {
+  count = Math.max(0, Math.min(2, count + delta))
+  document.getElementById('display').textContent = 'Count: ' + count
+}
+</script>

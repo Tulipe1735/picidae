@@ -26,6 +26,7 @@ export function nativePlatform(host: NodeJS.Platform = process.platform): Native
 }
 
 export interface OverlayController {
+  closed?: Promise<void>
   emit: (event: Record<string, unknown>) => void
   close: () => void
 }
@@ -80,14 +81,19 @@ export function findRustNativeBinary(platform: NativePlatform = nativePlatform()
 function openOverlay(rustBin: string): OverlayController | null {
   try {
     const child = spawn(rustBin, ['overlay'], { stdio: ['pipe', 'ignore', 'inherit'], windowsHide: true })
+    const closed = new Promise<void>(resolve => child.once('close', () => resolve()))
     child.on('error', () => {})
     child.stdin.on('error', () => {})
     return {
+      closed,
       emit(event) {
         if (child.stdin.writable && !child.stdin.writableNeedDrain) child.stdin.write(JSON.stringify(event) + '\n')
       },
       close() {
         child.stdin.end()
+        const timer = setTimeout(() => child.kill(), 2000)
+        timer.unref()
+        void closed.then(() => clearTimeout(timer))
       },
     }
   } catch {
@@ -250,7 +256,7 @@ export function openNativeWindow({
     }),
     async close() {
       stop(Error('Native session closed'))
-      await closed
+      await Promise.all([closed, display?.closed])
     },
   }
 }

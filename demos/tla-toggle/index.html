@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power switch</title>
+<style>
+  :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #18221e; background: #f3f5f1; }
+  * { box-sizing: border-box; }
+  body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+  main { width: min(100%, 520px); padding: clamp(28px, 7vw, 52px); background: #fff; border: 1px solid #e5e9e4; border-radius: 24px; box-shadow: 0 18px 50px #19251b0b; }
+  .eyebrow { margin: 0 0 12px; color: #68776d; font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(30px, 7vw, 40px); line-height: 1.1; letter-spacing: -.045em; }
+  .hint { margin: 12px 0 30px; color: #69756d; font-size: 15px; line-height: 1.55; }
+  .readout { display: flex; align-items: center; gap: 12px; padding: 17px 18px; border: 1px solid #e6ebe6; border-radius: 14px; background: #fafbfa; font-size: 16px; font-weight: 650; }
+  .lamp { width: 10px; height: 10px; border-radius: 50%; background: #a8b1aa; }
+  .readout.on .lamp { background: #16834b; box-shadow: 0 0 0 4px #16834b1c; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  button { min-height: 48px; border: 1px solid #dce3dc; border-radius: 12px; background: #fff; color: #24312a; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+  button:hover { background: #f5f8f5; border-color: #b8c6bb; }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid #65a982; outline-offset: 3px; }
+  button.primary { color: #fff; border-color: #246743; background: #246743; }
+  button.primary:hover { background: #1e5839; }
+  @media (max-width: 420px) { body { padding: 16px; } .actions { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main aria-labelledby="title">
+  <p class="eyebrow">Local control</p>
+  <h1 id="title">Power switch</h1>
+  <p class="hint">Choose an action to change the current power state.</p>
+  <div class="readout" id="readout" aria-live="polite"><span class="lamp" aria-hidden="true"></span><span id="power">Power: OFF</span></div>
+  <div class="actions">
+    <button class="primary" type="button" id="turn-on">Turn on</button>
+    <button type="button" id="turn-off">Turn off</button>
+  </div>
+</main>
+<script>
+  let power = false;
+  const output = document.getElementById('power');
+  const readout = document.getElementById('readout');
+  function render() {
+    output.textContent = `Power: ${power ? 'ON' : 'OFF'}`;
+    readout.classList.toggle('on', power);
+  }
+  document.getElementById('turn-on').addEventListener('click', () => { power = true; render(); });
+  document.getElementById('turn-off').addEventListener('click', () => { power = false; render(); });
+</script>
+</body>
+</html>

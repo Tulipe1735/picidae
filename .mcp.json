@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "picidae": {
+      "command": "node",
+      "args": ["src/mcp.ts", "--root", "."]
+    }
+  }
+}

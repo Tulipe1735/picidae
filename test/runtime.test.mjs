@@ -351,6 +351,19 @@ test('CDP attaches only to the unique title and URL, rejects a changed match and
           await guarded.close()
         }
         assert.equal(guardClosed, true)
+        let releases = 0
+        const failingGuard = await openCdpWindow({
+          endpoint, title: 'Editor', url: first.url(),
+          guard: {
+            check() {},
+            close() { releases++; throw Error('guard teardown failed') },
+          },
+        })
+        await assert.rejects(failingGuard.close(), /guard teardown failed/)
+        await assert.rejects(failingGuard.close(), /guard teardown failed/)
+        assert.equal(releases, 1)
+        await assert.rejects(failingGuard.read())
+        assert.equal(await first.title(), 'Editor')
         await first.evaluate(() => { document.title = 'Changed' })
         await assert.rejects(session.perform({ op: 'click', target: 'Done' }), /Missing/)
       } finally {

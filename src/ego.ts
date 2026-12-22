@@ -1,9 +1,11 @@
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { connectSpace, egoCommand } from './ego-bridge.ts'
+import { recordSpace } from './ego-video.ts'
 import { loadStorageState } from './env.ts'
 import { fixturePath, type PlaywrightExecutorOptions, type WebExecutor } from './executor.ts'
 import type { PlanStep } from './schemas.ts'
@@ -102,12 +104,20 @@ export async function createEgoExecutor(
       const monitor: Record<string, unknown> = { space: space.space, closed: false, height }
       row.monitor = monitor
       row.backend = 'ego'
+      let video: ReturnType<typeof recordSpace> | undefined
+      let casting = false
+      const filename = row.id + '.mp4'
       let path = ''
       let lastNetwork = Date.now()
       let loaded = false
       const dialogs: string[] = []
       const pending = new Set<string>()
       async function handle({ method, params: p }: any) {
+        if (method === 'Page.screencastFrame') {
+          video?.frame(p.data)
+          await cdp('Page.screencastFrameAck', { sessionId: p.sessionId })
+          return
+        }
         if (method === 'Runtime.exceptionThrown')
           row.errors.push(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text)
         if (method === 'Runtime.consoleAPICalled' && p.type === 'error')
@@ -230,6 +240,7 @@ export async function createEgoExecutor(
       }
       return {
         async goto(url) {
+          healthy()
           if (space.version !== version) throw Error('Mismatched ego runtime')
           const dest = new URL(url)
           if (dest.origin !== site.host) throw Error('Outside test origin')
@@ -267,6 +278,20 @@ export async function createEgoExecutor(
           const actual = await evaluate('[location.origin,innerWidth,innerHeight,document.readyState]')
           if (actual[0] !== origin || actual[1] !== width || actual[2] !== height || actual[3] !== 'complete')
             throw Error('Invalid ego document or viewport ' + JSON.stringify(actual))
+          if (opts.videoDir) {
+            video = recordSpace(join(opts.videoDir, filename), width, height)
+          }
+          // On Windows an occluded Space may stop compositing entirely. Keep
+          // frames flowing without retaining or encoding video when not requested.
+          if (video || process.platform === 'win32') {
+            await cdp(
+              'Page.startScreencast',
+              video
+                ? { format: 'jpeg', quality: 95, everyNthFrame: 1 }
+                : { format: 'jpeg', maxWidth: 16, maxHeight: 16, quality: 10 },
+            )
+            casting = true
+          }
         },
         async text() {
           healthy()
@@ -278,6 +303,7 @@ export async function createEgoExecutor(
         perform,
         async settle() {
           await settle()
+          if (video) await wait(2300, undefined, { signal: opts.signal })
           if (opts.witness) {
             monitor.actual = await evaluate('window.__picidaeClicks')
             monitor.observed =
@@ -296,16 +322,34 @@ export async function createEgoExecutor(
         },
         path: () => path,
         async screenshot(file) {
-          const { data } = await cdp('Page.captureScreenshot', { format: 'png' })
+          // A newly opened Space can time out on the first compositor frame.
+          // Retry only the read, never the action that preceded it.
+          const capture = () => cdp('Page.captureScreenshot', { format: 'png' })
+          const { data } = await capture().catch(error => {
+            healthy()
+            if (!String(error).includes('CDP request timed out: Page.captureScreenshot')) throw error
+            return capture()
+          })
           const bytes = Buffer.from(data, 'base64')
           await writeFile(file, bytes)
           return bytes
         },
         async close() {
-          stopped = true
-          await pump
-          await space.close()
-          monitor.closed = true
+          try {
+            try {
+              if (casting) await cdp('Page.stopScreencast')
+            } finally {
+              if (video) {
+                monitor.recording = await video.finish()
+                row.video = filename
+              }
+            }
+          } finally {
+            stopped = true
+            await pump
+            await space.close()
+            monitor.closed = true
+          }
           if (fatal) row.errors.push(fatal.message)
         },
       }

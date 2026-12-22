@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { readPlan } from './plans.ts'
 import type { VerificationPlan } from './schemas.ts'
 import { inferFileRoute, repository } from './source.ts'
 
@@ -108,7 +109,7 @@ export function analyzeImpact({
   for (const full of listJsonFiles(plansDir)) {
     let plan: VerificationPlan
     try {
-      plan = JSON.parse(readFileSync(full, 'utf8')) as VerificationPlan
+      plan = readPlan(full)
     } catch {
       continue
     }

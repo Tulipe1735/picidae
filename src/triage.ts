@@ -132,7 +132,7 @@ export function triageRow(
       healable: false,
       headline: hasUncertainDelivery
         ? 'Passed Oracle checks (note: Track B reported uncertain visual delivery)'
-        : 'All frozen verification checks passed',
+        : 'All oracle conditions passed',
       nextAction: 'None',
       failedChecks: [],
       errors: [],
@@ -140,7 +140,7 @@ export function triageRow(
     }
   }
 
-  // 3. Explicit failed frozen checks -> APP_BUG
+  // 3. Explicit failed oracle conditions -> APP_BUG
   if (failedChecks.length) {
     const summary = failedChecks
       .map(
@@ -153,8 +153,8 @@ export function triageRow(
       scenario: row.scenario,
       category: 'APP_BUG',
       healable: false,
-      headline: `Application violated ${failedChecks.length} frozen check(s): ${summary}`,
-      nextAction: 'Inspect failed checks and fix the application code (do not weaken frozen checks)',
+      headline: `Application violated ${failedChecks.length} oracle condition(s): ${summary}`,
+      nextAction: 'Inspect failed checks and fix the application code (do not weaken oracle conditions)',
       failedChecks,
       errors: row.errors,
       agentHandoff: {
@@ -167,7 +167,7 @@ export function triageRow(
         requests: row.requests,
         screenshots: row.screenshots,
         instruction:
-          'Fix the application code so all frozen checks pass. Do not modify or remove the assertions in plan.json.',
+          'Fix the application code so all oracle conditions pass. Do not modify or remove the oracle in oracle.spec.',
       },
     }
   }
@@ -205,8 +205,7 @@ export function triageRow(
       category: 'PLAN_STALE',
       healable: true,
       headline: `UI control or route drifted from plan: ${row.errors[0] || `${brokenCitations.length} broken citation(s)`}`,
-      nextAction:
-        'Run `peck heal` to re-bind steps to current UI controls while keeping checks cryptographically frozen',
+      nextAction: 'Run `peck heal` to re-bind steps to current UI controls while leaving oracle.spec untouched',
       failedChecks: [],
       errors: row.errors,
       brokenCitations,

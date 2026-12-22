@@ -1,12 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { buildGrillingBrief, intentHash, parseIntentCatalog, reconcileIntents, upsertIntentEntry } from '../src/intents.ts'
 import { triageReport, triageRow } from '../src/triage.ts'
-import { checksChecksum, healPlan } from '../src/heal.ts'
+import { readPlan } from '../src/plans.ts'
+import { healPlan } from '../src/repair.ts'
 import { renderHtmlReport } from '../src/report_html.ts'
 import { initProject, runCli } from '../src/cli.ts'
 
@@ -207,7 +208,7 @@ test('triageRow cleanly separates PASS, APP_BUG, PLAN_STALE, INTENT_EVOLVED, ENV
   assert.equal(evolved.category, 'INTENT_EVOLVED')
 })
 
-test('healPlan deterministically re-binds renamed control & moved route while cryptographically freezing checks', async t => {
+test('healPlan deterministically re-binds renamed control & moved route while keeping the oracle separate', async t => {
   const dir = makeTempGitRepo({
     'src/app/drafts/page.tsx': `export default function Drafts() {
   return <main>
@@ -237,7 +238,6 @@ test('healPlan deterministically re-binds renamed control & moved route while cr
       ],
     }],
   }
-  const beforeHash = checksChecksum(original)
 
   // Refuses to heal when intent evolved
   await assert.rejects(
@@ -247,13 +247,59 @@ test('healPlan deterministically re-binds renamed control & moved route while cr
 
   const res = await healPlan({ plan: original, repoDir: dir })
   assert.equal(res.healed, true)
-  assert.equal(res.checksUnchanged, true)
-  assert.equal(checksChecksum(res.plan), beforeHash)
+  assert.ok(!JSON.stringify(res.bindings).includes('Ready Sample'))
   assert.equal(res.plan.cases[0].path, '/drafts')
   assert.equal(res.plan.cases[0].steps[0].target, '#draft-title')
   assert.equal(res.plan.cases[0].steps[1].target, 'Show Preview')
   assert.equal(res.plan.cases[0].steps[0].value, 'Sample')
   assert.deepEqual(res.plan.cases[0].checks, original.cases[0].checks)
+})
+
+test('model fallback receives only locators and cannot replace input values or oracle', async t => {
+  const dir = makeTempGitRepo({ 'src/app/page.tsx': 'export default () => <input id="email" />' })
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const plan = { version: 1, intent: 'private intent', cases: [{
+    scenario: 'Fill email', steps: [{ op: 'fill', target: '#xyz', value: 'private input' }],
+    checks: [{ kind: 'appears', target: '', expected: 'private oracle' }],
+  }] }
+  const result = await healPlan({ plan, repoDir: dir, call: async (_, data, schema) => {
+    assert.doesNotMatch(JSON.stringify(data), /private/)
+    assert.deepEqual(Object.keys(schema.properties.steps.items.properties), ['target'])
+    return JSON.stringify({ path: '', steps: [{ target: '#email' }], blocked: '' })
+  } })
+  assert.equal(result.changes[0].method, 'llm')
+  assert.deepEqual(result.plan.cases[0].steps[0], { op: 'fill', target: '#email', value: 'private input' })
+  assert.deepEqual(result.plan.cases[0].checks, plan.cases[0].checks)
+})
+
+test('split and heal replace only bindings, leaving the oracle file untouched', async t => {
+  const dir = makeTempGitRepo({
+    'src/app/drafts/page.tsx': 'export default () => <button>Show Preview</button>',
+  })
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const legacy = join(dir, 'old.json')
+  const bundle = join(dir, 'draft')
+  const oracle = join(bundle, 'oracle.spec')
+  const bindings = join(bundle, 'bindings.json')
+  const plan = { version: 1, intent: 'Preview a draft', cases: [{
+    scenario: 'Preview', path: '/draft', steps: [{ op: 'click', target: 'Preview' }],
+    checks: [{ kind: 'appears', target: '', expected: 'Only in the oracle' }],
+  }] }
+  writeFileSync(legacy, JSON.stringify(plan))
+  assert.equal(await runCli(['split', '--plan', legacy, '--out', bundle]), 0)
+  const before = readFileSync(oracle)
+  const inode = statSync(oracle).ino
+  assert.deepEqual(JSON.parse(before).cases[0], { oracle: plan.cases[0].checks })
+  assert.equal(await runCli(['heal', '--repo', dir, '--plan', bundle, '--write']), 0)
+  assert.deepEqual(readFileSync(oracle), before)
+  assert.equal(statSync(oracle).ino, inode)
+  assert.doesNotMatch(readFileSync(bindings, 'utf8'), /Only in the oracle|checksHash|"checks"/)
+  const repaired = readPlan(bindings)
+  assert.equal(repaired.cases[0].steps[0].target, 'Show Preview')
+  assert.deepEqual(repaired.cases[0].checks, plan.cases[0].checks)
+  assert.deepEqual(readPlan(legacy), plan)
+  writeFileSync(bindings, '{"cases":[]}')
+  assert.throws(() => readPlan(bundle), /case counts differ/)
 })
 
 test('renderHtmlReport and CLI init/report work end-to-end on real desktop & web reports', async t => {

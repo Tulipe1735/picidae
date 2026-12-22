@@ -14,6 +14,7 @@ export interface StorageStateObject {
 }
 
 export interface EnvironmentOptions {
+  signal?: AbortSignal
   startCommand?: string
   readyUrl?: string
   readyTimeoutMs?: number
@@ -189,6 +190,7 @@ async function waitReady(
 // One lifecycle per run. Hooks and startCommand are trusted operator shell commands.
 export async function withEnvironment<T>(
   {
+    signal: parentSignal,
     startCommand,
     readyUrl,
     readyTimeoutMs = 30000,
@@ -212,7 +214,7 @@ export async function withEnvironment<T>(
   }
   const options: ProcOptions = { cwd, env, hookTimeoutMs }
   const controller = new AbortController()
-  const { signal } = controller
+  const signal = parentSignal ? AbortSignal.any([parentSignal, controller.signal]) : controller.signal
   let server: RunningProc | undefined
   let interrupted: number | undefined
   let stopping = false
@@ -220,8 +222,10 @@ export async function withEnvironment<T>(
     interrupted = name === 'SIGINT' ? 130 : 143
     controller.abort(blocked('Interrupted by ' + name))
   }
-  process.on('SIGINT', interrupt)
-  process.on('SIGTERM', interrupt)
+  if (!parentSignal) {
+    process.on('SIGINT', interrupt)
+    process.on('SIGTERM', interrupt)
+  }
   try {
     await hook('beforeHook', beforeHook, options, signal)
     signal.throwIfAborted()
@@ -237,6 +241,11 @@ export async function withEnvironment<T>(
     })
     if (readyUrl) await Promise.race([waitReady(readyUrl, readyStatus, readyTimeoutMs, server, signal), aborted])
     signal.throwIfAborted()
+    // Embedded callers own interruption. Wait for the executor's finally block before returning.
+    if (parentSignal) {
+      void aborted.catch(() => {})
+      return await run({ storageState: state, signal })
+    }
     return await Promise.race([run({ storageState: state, signal }), aborted])
   } finally {
     stopping = true

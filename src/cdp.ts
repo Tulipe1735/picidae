@@ -126,13 +126,20 @@ export async function openCdpWindow({
   if (pattern?.global || pattern?.sticky) throw Error('Stateful CDP title patterns are unsupported')
   const browser = await connect(endpoint)
   let nativeGuard: NativeSession | null = null
-  if (takeoverGuard && !guard && (title || titlePattern)) {
-    nativeGuard = openNativeWindow({
-      title: title || '',
-      titlePattern: titlePattern || '',
-      platform,
-    })
+  let closing: Promise<void> | undefined
+  async function release() {
+    try {
+      await nativeGuard?.close()
+    } finally {
+      try {
+        await guard?.close?.()
+      } finally {
+        // connectOverCDP owns only this transport. Preserve the attached app and tabs.
+        await browser.close()
+      }
+    }
   }
+  const close = () => (closing ??= release())
   async function unique(): Promise<Page> {
     const matches: Page[] = []
     for (const context of browser.contexts()) {
@@ -146,6 +153,9 @@ export async function openCdpWindow({
     return matches[0]
   }
   try {
+    if (takeoverGuard && !guard && (title || titlePattern)) {
+      nativeGuard = openNativeWindow({ title: title || '', titlePattern: titlePattern || '', platform })
+    }
     const page = await unique()
     page.setDefaultTimeout(4000)
     async function checked(): Promise<Page> {
@@ -167,16 +177,10 @@ export async function openCdpWindow({
           decision: 'dispatched',
         }
       },
-      async close() {
-        await nativeGuard?.close().catch(() => {})
-        await guard?.close?.()
-        await browser.close()
-      },
+      close,
     }
   } catch (error) {
-    await nativeGuard?.close().catch(() => {})
-    await guard?.close?.()
-    await browser.close()
+    await close()
     throw error
   }
 }

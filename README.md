@@ -2,9 +2,73 @@
 
 面向 Web 与桌面应用的意图隔离、抗干扰软件验证引擎（CLI：`peck` / `picidae`）。
 
-输入一段自然语言（或 `intent.md`）和一个 Git 仓库。Agent 产出可重放的 Test Case 和独立的 Test Oracle。用例、断言、动作和源码位置写入同一份 `plan.json`。不要求准备规格文件或给 Agent 维护一份 wiki。
+输入一段自然语言（或 `intent.md`）和一个 Git 仓库。Agent 产出可重放的 Test Case 和独立的 Test Oracle。每条意图对应一个目录。`oracle.spec` 保存从意图推导的验收标准，`bindings.json` 保存路由、控件定位器、动作参数与源码位置。不要求准备规格文件或给 Agent 维护一份 wiki。
 
 [网上商城实测](results/online-mall-web/README.md) · [基准评测集](evals/cases.json) · [生成器](src/agent.ts) · [执行器](src/replay.ts) · [判定器](src/oracle.ts) · [Rust 原生后端](crates/picidae-native/README.md)
+
+## 通过 MCP 调用
+
+使用 Node.js 22.18+，在 Picidae 目录运行 `npm ci`。本地 stdio 服务的启动命令为 `node src/mcp.ts --root .`。支持项目级 MCP 配置的客户端可从仓库根目录加载 [.mcp.json](.mcp.json)。其他客户端可使用以下配置，将两个路径分别指向服务入口和待测项目。
+
+```json
+{
+  "mcpServers": {
+    "picidae": {
+      "command": "node",
+      "args": ["C:/projects/picidae/src/mcp.ts", "--root", "C:/projects/picidae"]
+    }
+  }
+}
+```
+
+以 [开关页面](demos/tla-toggle/index.html) 为例，按顺序调用下列工具。后续参数中的 `<plan>` 和 `<report>` 使用上一步结构化响应中的同名路径。已有计划可跳过第二步。
+
+| 工具 | 示例参数 | 用途 |
+| --- | --- | --- |
+| `picidae_doctor` | `{}` | 检查运行环境 |
+| `picidae_tla` | `{"spec":"demos/tla-toggle/oracle.tla.ts","controls":"demos/tla-toggle/controls.json"}` | 检查模型并生成计划 |
+| `picidae_validate` | `{"plan":"<plan>"}` | 校验计划并统计用例和语义检查 |
+| `picidae_run` | `{"plan":"<plan>","dist":"demos/tla-toggle","widths":[1440,390]}` | 回放 Web 用例，返回判定、计数和报告路径 |
+| `picidae_report` | `{"report":"<report>"}` | 从 report.json 重新归因，列出前 20 个未通过项 |
+
+Web 回放默认使用 ego-browser。Picidae 负责创建与关闭 Task Space，调用方无需另行操作浏览器或加载浏览器技能。返回值中的 `backend`、`origin` 和 `spaces` 分别记录实际后端、页面来源和空间编号。需要对照基线时显式传入 `"backend":"playwright"`。
+
+已运行的本地服务可以用 `"local":"http://127.0.0.1:3000"` 替换 `dist`。验证云端前端时，在服务启动参数中增加 `--allow-origin https://mall.zlslsz.xyz`，调用时将 `dist` 换成 `"origin":"https://mall.zlslsz.xyz","entries":["/merchant/login","/merchant/register"]`。Picidae 从指定站点获取页面和静态资源，记录资源哈希，拦截业务 API 请求。此模式不能证明后端交易成功。
+
+### 桌面会话
+
+启动参数加入 `--allow-desktop` 后才会注册 `picidae_run_desktop`。同一 MCP 服务一次接收一个桌面任务，Picidae 为每条用例创建会话，按调用时指定的 `window`、用例窗口、计划窗口的优先级选择目标。也可按 `pid` 或 `processName` 选择原生进程。桌面操作会改变应用状态，独立会话不会重置窗口内容或隔离系统剪贴板。
+
+| 方案 | 调用参数 | Picidae 管理的资源 |
+| --- | --- | --- |
+| Windows UIA、Linux X11、macOS AX | `{"plan":"verification/plans/edit","window":"Editor","routing":"semantic"}` | 原生工作进程，Windows 可选 `overlay` |
+| 视觉定位或语义优先 | `routing` 选 `vision` 或 `tiered` | 启动服务时传入 `--cu-model` 和可选的本机 `--cu-endpoint`。未配置模型时，默认的 `tiered` 只使用语义定位 |
+| macOS 增强 AX | `axMode` 选 `swiftui` 或 `electron`，显式提供正整数 `pid` | 指定进程的 AX 会话 |
+| Electron 或 Chromium CDP | `{"plan":"verification/plans/edit","window":"Editor","cdpEndpoint":"http://127.0.0.1:9222"}` | 本机调试连接与原生接管保护，可使用 `cdpUrl` 缩小匹配范围 |
+
+目标应用应已运行，CDP 端点应已开启。Picidae 负责建立、检查和释放连接，保留原有应用、窗口和标签页。被接管或 AX 写入结果不确定时停止后续动作。MCP 返回的 `sessions` 包含会话 ID、后端、路由与关闭状态。正常返回、异常和协作取消均经过清理流程，强制终止进程无法保证清理完成。
+
+服务只接受项目根目录内的文件路径，每次生成和回放写入独立的 `runs/mcp/job-*` 目录。只对可信项目和测试实例使用，操作可能改变应用数据。MCP 回放禁用上传，不加载项目启动脚本、登录状态或模型裁判。需要人工判断的语义检查可能返回 `NEEDS_REVIEW`。应用缺陷会正常返回 `overall: APP_BUG`，工具调用错误才设置 `isError`。CLI 子进程超时为 300 秒，长任务也需给客户端留足时间。
+
+在 Codex 中注册时，使用 `codex mcp add picidae -- node C:/projects/picidae/src/mcp.ts --root C:/projects/picidae`，按实际路径调整。用 `codex mcp get picidae` 查看配置。
+
+给 `picidae_run` 传入 `"recordVideo":true`（CLI 使用 `--record-video`），返回的 `videos` 按用例顺序列出测试页面录像。使用 `"backend":"ego"` 时，系统 PATH 需包含 ego-browser 和支持 libx264 的 FFmpeg。每个用例创建独立 Task Space，采集页面实时画面并保存为 MP4。报告中 `monitor.space` 标识空间，`monitor.recording.started` 为录像首帧的 Unix 毫秒时间。静态构建使用独立来源，Task Space 仍共享浏览器配置。Playwright 后端使用 WebM，录制前运行 `node node_modules/playwright-core/cli.js install ffmpeg`。录制会增加动作间隔，可能影响时序敏感的用例。请妥善保管含敏感页面内容的录像。
+
+通过 `node --test test/mcp.test.mjs` 测试协议与模型生成。设置环境变量 `PICIDAE_MCP_BROWSER_TEST=1` 还会验证正常页面和故障副本的判定。再设置 `PICIDAE_MCP_VIDEO_TEST=1` 可同时验证录像和回读。
+
+## 可选的 TLA-ts 白盒 Oracle
+
+对于有限状态交互，用 [oracle.tla.ts](demos/tla/oracle.tla.ts) 写初值、动作和不变量，用 [controls.json](demos/tla/controls.json) 绑定动作与 UI 观测。以下示例使用新输出目录。
+
+```sh
+node src/cli.ts tla --controls demos/tla/controls.json --spec demos/tla/oracle.tla.ts --out counter-plan
+node src/cli.ts run --plan counter-plan --dist demos/tla --web-backend playwright --out counter-report
+```
+
+也可将第一条命令的 `--spec demos/tla/oracle.tla.ts` 换成 `--model MODEL`。模型仅接收意图、动作名和观测变量名，起草 TS 规格。回放前请核对输出目录中的 `oracle.tla.ts` 与需求是否一致。修改规格后重新生成计划，`run` 读取冻结的 `oracle.spec` 和 `bindings.json`。
+
+- 使用标量状态和无参数动作，避免时钟、随机数与外部输入。每个动作在每个状态都要有确定结果，包括触及边界时显式赋回原值。检查器穷举可达状态，对每条转移生成一条从初始状态出发的 trace，含自环。最多 4096 条、每条最多 128 个动作，超限或不变量失败时不输出计划。
+- 每条用例需从相同初态开始。末态按 `observe` 中的 `exact`、`value`、`checked` 或 `path` 精确比对，模板中的 `{value}` 来自模型状态。只验证已绑定的可观测量。示例覆盖 0 时再减、2 时再加等 6 条转移。模型检查通过只说明规格内部成立，应用是否符合规格由实际回放判断。
 
 ## 运行
 
@@ -20,17 +84,17 @@ web=$(realpath ../online-mall/web)
 model=(--provider chatml --model qwen3-vl:8b)
 node src/generate.ts --repo "$web" "${model[@]}" --out "$run/design" \
   --intent '我在商家注册页把手机号只填了 123 就点获取验证码，希望页面提示我应该填 11 位的手机号，也别真的去请求后台。'
-cat "$run/design/plan.json"
+cat "$run/design/oracle.spec" "$run/design/bindings.json"
 ```
 
 检查计划后可对已构建的静态 Web 运行。以下构建命令使用商城的工具链和一个合成渠道值，其他应用可以直接传自己的构建目录。
 
 ```bash
 (cd "$web" && bun install --frozen-lockfile && VITE_MALL_CHANNEL_KEY=pk_browser_demo bun run vite build --outDir "$run/site")
-node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run/first" "${model[@]}"
+node src/replay.ts --plan "$run/design" --dist "$run/site" --out "$run/first" "${model[@]}"
 ```
 
-每轮使用新目录。修正后重建，再执行相同命令，将输出换为新目录，并加 `--recheck "$run/first/report.json"`。复验比对后端、计划哈希、站点、模拟规则、模型名、视口与记录 ID。ego 还会核对运行时版本。只有先前失败、本次通过的条目进入 `recovered`。不匹配的计划不能用来宣称故障已修复。
+每轮使用新目录。修正后重建，再执行相同命令，将输出换为新目录，并加 `--recheck "$run/first/report.json"`。复验比对后端、基线目录中的 oracle 和动作绑定、站点、模拟规则、模型名、视口与记录 ID。ego 还会核对运行时版本。只有先前失败、本次通过的条目进入 `recovered`。不匹配的计划不能用来宣称故障已修复。
 
 ## Agent 如何工作
 
@@ -45,9 +109,9 @@ node src/replay.ts --plan "$run/design/plan.json" --dist "$run/site" --out "$run
 
 [投稿实验审计与补实验设计](results/issta-evidence.md) · [Playwright 对照、独立缺陷集与跨版本回放协议](evals/e2-e3-e5.md) · [桌面联合指标](results/cu-benchmark/metrics.md)
 
-[P0 真实缺陷留出集与同屏交叉实验](results/p0/README.md)在 9 个新仓库中复用同一批冻结计划。隔离与可见预期组均检出 6/9。打字负载下，两组从全局点击切换到定向点击后，无干扰检出均从 0/9 提高至 5/9。除零提示框仍可能引发失焦。[复现与复核](evals/p0/README.md)
+[P0 真实缺陷留出集与同屏交叉实验](results/p0/README.md)在 9 个新仓库中复用同一批计划。隔离与可见预期组均检出 6/9。打字负载下，两组从全局点击切换到定向点击后，无干扰检出均从 0/9 提高至 5/9。除零提示框仍可能引发失焦。[复现与复核](evals/p0/README.md)
 
-桌面实验用预设控件清单生成并冻结计划，检验同一计划在不同执行策略下能否同时检出缺陷并保护前台输入。完整仓库检索到桌面执行的端到端效果仍待验证。
+桌面实验用预设控件清单生成计划，检验同一计划在不同执行策略下能否同时检出缺陷并保护前台输入。完整仓库检索到桌面执行的端到端效果仍待验证。
 
 [CU 多应用变异实验](results/cu-benchmark/README.md)覆盖 GTK 3、Electron 版 TodoMVC 和自绘 2048（[复现方法](evals/cu-benchmark/README.md)）。[RQ3 Rust vs. Legacy Python N=15 性能分布压测](results/cu-perf/README.md)覆盖 75 对交替试次与 15 次全局点击正对照（[复现说明](evals/cu-perf/methods.md)）。
 
@@ -100,13 +164,15 @@ peck init --repo /path/to/repo                                        # 初始�
 peck doctor [--json]                                                  # 自检 Node / Git / ego-browser / Chrome / Rust 原生二进制状态
 peck grill --repo /path/to/repo [--spec spec.md]                      # 防污染 Grilling 提问清单（零实现答案泄露）
 peck sync --repo /path/to/repo [--base main] [--generate] [--heal]    # 三方对账：MISSING_PLAN / INTENT_EVOLVED / PLAN_STALE / AFFECTED / ORPHAN_PLAN
-peck heal --plan verification/plans/foo.json --repo /path/to/repo --write  # 断言加密锁死的 0-LLM 自动自愈
-peck run --plan verification/plans/foo.json --out runs/out --heal     # 统一执行（支持 Web / Desktop / --cdp-endpoint），自动输出 report.html 与 triage.json
+peck heal --plan verification/plans/foo --repo /path/to/repo --write  # 只写 bindings.json
+peck run --plan verification/plans/foo --out runs/out --heal     # 统一执行（支持 Web / Desktop / --cdp-endpoint），自动输出 report.html 与 triage.json
 peck report --in runs/out                                             # 单独生成自包含离线 HTML 排障报告（含 Coding Agent 修复载荷）
 ```
 
-- **类 i18n 意图演化**（[src/intents.ts](src/intents.ts)）：`verification/intent.md` 为每条需求维护稳定 Key（`## [domain.feature]`）与规范化 `intentHash`，与 `plan.json` 及 `git diff` 联合对账，严格区分需求变更（`INTENT_EVOLVED`）与界面漂移（`PLAN_STALE`）。
-- **多维排障与安全自愈**（[src/triage.ts](src/triage.ts)、[src/heal.ts](src/heal.ts)、[src/report_html.ts](src/report_html.ts)）：统一归因 `PASS` / `APP_BUG` / `PLAN_STALE` / `INTENT_EVOLVED` / `ENV_BLOCKED` / `NEEDS_REVIEW`；自愈前后校验 `checksChecksum`，保证绝不弱化或篡改冻结断言。
+旧版 `plan.json` 仍可回放。首次修复前运行 `peck split --plan old.json --out verification/plans/foo`，原文件保留。复验时请将基线目录中的两个文件与 `report.json` 放在一起。
+
+- **类 i18n 意图演化**（[src/intents.ts](src/intents.ts)）：`verification/intent.md` 为每条需求维护稳定 Key（`## [domain.feature]`）与规范化 `intentHash`，与 `oracle.spec` 及 `git diff` 联合对账，严格区分需求变更（`INTENT_EVOLVED`）与界面漂移（`PLAN_STALE`）。
+- **多维排障与安全自愈**（[src/triage.ts](src/triage.ts)、[src/heal.ts](src/heal.ts)、[src/report_html.ts](src/report_html.ts)）：统一归因 `PASS` / `APP_BUG` / `PLAN_STALE` / `INTENT_EVOLVED` / `ENV_BLOCKED` / `NEEDS_REVIEW`；修复函数只接收动作绑定和源码信息，没有写入 oracle 的接口。
 - **环境托管、扩展原语与隐私防线**（[src/env.ts](src/env.ts)、[src/cdp.ts](src/cdp.ts)、[src/grounding.ts](src/grounding.ts)）：`replay.ts` 支持 `--start-cmd` / `--ready-url` / `--storage-state` / `--before-hook` / `--after-hook` / `--upload-root` 以及 `select` / `scroll` / `wait` / `upload` 原语；Windows 轨道 B 支持完整 BMP 中文/Unicode 输入与动态窗口正则/进程名匹配；视觉定位默认强制 `privacy: 'local-only'`（硬拦截非回环外传），原生兼容本地 Ollama/vLLM `/v1/chat/completions` 与 `/v1/responses`。
 
 ## 基准评测（Eval Set）
@@ -128,5 +194,5 @@ node evals/runner.mjs --suite evals/online-mall-web.json \
 - 目前适用于有可读源码和静态前端的浏览器任务。实际覆盖受模型、源码检索范围和动作词表限制。带引号的预期支持字面和控件断言，无引号的自然语言提示按新增文字做语义检查。未覆盖任意复杂旅程、真实后端状态和视觉布局。
 - 本地静态构建模式（`--dist`）支持 `--mocks <file.json>` 声明式 API 契约夹具（支持 `storage.session/local` 合成登录态、`once: true` 状态序列、路径通配与 `match.bodyIncludes`，未命中请求仍 fail-closed 返回合成 401，且将 `mocksHash` 纳入 `--recheck` 一致性校验，禁止用于线上 `--origin` 或 `--local` 模式）。
 - 本地全栈模式（`--local http://127.0.0.1:<port>`）支持直接对接本机运行中的全栈服务（如 Next.js App Router / Pages Router、Server Actions、Route Handlers 与本地测试数据库）：自动放行同源请求与原生 Cookie/重定向，过滤 Next.js 后台 `_rsc`/`next-router-prefetch` 预取避免误伤 `noRequest`，同时审计全部变更/API 请求并继续阻断一切外网访问；`source.mjs` 与 `impact.mjs` 已原生支持文件系统路由（`app/**/page.tsx`、`pages/**/*.tsx`）及 Server Page → Client Component 路由继承。
-- 提供 [变更影响分析器](src/impact.ts)（`node src/impact.ts --repo DIR --plans DIR [--base REF] [--strict]`），基于 `plan.json` 的 `citations` 执行双向对账：反查 PR 改动命中的回归计划、检测失效源码引用、报告无计划覆盖的页面模块。
+- 提供 [变更影响分析器](src/impact.ts)（`node src/impact.ts --repo DIR --plans DIR [--base REF] [--strict]`），基于 `bindings.json` 的 `citations` 执行双向对账：反查 PR 改动命中的回归计划、检测失效源码引用、报告无计划覆盖的页面模块。
 - 线上模式只取允许的 HTTPS 页面和静态资源。Node 重新构造 GET，丢弃页面请求的查询串、凭证和请求体。业务请求由浏览器拦截器返回合成 401，WebSocket 和 Service Worker 被禁止。操作完成后观察至少 500 ms 并等待网络空闲。无法排除更晚的副作用。仅使用合成输入，截图和测试计划可能含明文。

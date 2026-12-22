@@ -1,0 +1,8 @@
+{
+  "intent": "The counter starts at zero and saturates at zero and two.",
+  "actions": {
+    "increment": [{ "op": "click", "target": "Increment" }],
+    "decrement": [{ "op": "click", "target": "Decrement" }]
+  },
+  "observe": { "count": { "kind": "exact", "template": "Count: {value}" } }
+}

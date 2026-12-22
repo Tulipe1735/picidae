@@ -6,13 +6,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { generate } from '../src/agent.ts'
 import { createPlaywrightExecutor } from '../src/executor.ts'
-import { checksChecksum, healPlan } from '../src/heal.ts'
+import { healPlan } from '../src/repair.ts'
 import { modelClient } from '../src/model.ts'
 import { evaluate } from '../src/oracle.ts'
 import { makeSite } from '../src/site.ts'
 import { repository } from '../src/source.ts'
 import { generateB1, launchHeadlessChrome, runB1OnSite } from './baseline-b1-playwright.mjs'
 import { mcnemarExact } from './compare-underspecified.mjs'
+
+function oracleText(plan) {
+  return JSON.stringify(plan.cases.map(c => c.checks))
+}
 
 const here = dirname(fileURLToPath(import.meta.url))
 const projectRoot = resolve(here, '..')
@@ -282,7 +286,7 @@ export function summarizeResults(caseRows) {
       baselinePass: stratC.filter(r => r.D.baselineVerdict === 'PASS').length,
       unhealedDriftDetected: stratC.filter(r => r.D.unhealedModifiedVerdict !== 'PASS').length,
       unhealedModifiedPass: stratC.filter(r => r.D.unhealedModifiedVerdict === 'PASS').length,
-      checksChecksumInvariant: stratC.filter(r => r.D.heal?.checksChecksumInvariant === true).length,
+      oracleUnchanged: stratC.filter(r => r.D.heal?.oracleUnchanged === true).length,
       deterministic0Llm: {
         healedPlans: stratC.filter(r => r.D.heal?.deterministic?.healed === true).length,
         partialPlans: stratC.filter(r => r.D.heal?.deterministic?.partial === true).length,
@@ -296,7 +300,7 @@ export function summarizeResults(caseRows) {
         ),
         totalLlmCalls: 0,
       },
-      checkLockedWithFallback: {
+      bindingOnlyWithFallback: {
         healedPlans: stratC.filter(r => r.D.heal?.finalHealed === true).length,
         cleanPass: stratC.filter(r => r.D.heal?.finalDriftedCleanVerdict === 'PASS').length,
         buggyFail: stratC.filter(r => r.D.heal?.finalDriftedBuggyVerdict === 'FAIL').length,
@@ -305,7 +309,7 @@ export function summarizeResults(caseRows) {
         ).length,
         fallbackUsedCount: stratC.filter(r => r.D.heal?.fallback?.used === true).length,
         totalFallbackLlmCalls: stratC.reduce((s, r) => s + (r.D.heal?.fallback?.llmCalls || 0), 0),
-        checksChecksumInvariant: stratC.filter(r => r.D.heal?.checksChecksumInvariant === true).length,
+        oracleUnchanged: stratC.filter(r => r.D.heal?.oracleUnchanged === true).length,
       },
     },
     B1: {
@@ -313,7 +317,6 @@ export function summarizeResults(caseRows) {
       unhealedDriftDetected: stratC.filter(r => r.B1.unhealedModifiedVerdict !== 'PASS').length,
       unhealedModifiedPass: stratC.filter(r => r.B1.unhealedModifiedVerdict === 'PASS').length,
       deterministic0LlmRecovery: 0,
-      hasChecksChecksumLock: false,
     },
   }
 
@@ -358,7 +361,7 @@ export function summarizeResults(caseRows) {
       r => r.D.heal?.deterministic?.driftedCleanVerdict === 'PASS',
       r => r.B1.unhealedModifiedVerdict === 'PASS',
     ),
-    stratumC_D_checkLockedHeal_vs_B1_cleanPass: pairedMcNemar(
+    stratumC_D_bindingOnlyHeal_vs_B1_cleanPass: pairedMcNemar(
       stratC,
       r => r.D.heal?.finalDriftedCleanVerdict === 'PASS',
       r => r.B1.unhealedModifiedVerdict === 'PASS',
@@ -373,7 +376,7 @@ export function summarizeResults(caseRows) {
       r => (r.stratum === 'C' ? r.D.heal?.deterministic?.driftedCleanVerdict === 'PASS' : r.D.modifiedVerdict === 'PASS'),
       r => (r.stratum === 'C' ? r.B1.unhealedModifiedVerdict === 'PASS' : r.B1.modifiedVerdict === 'PASS'),
     ),
-    all20_D_checkLockedHeal_vs_B1_cleanPass: pairedMcNemar(
+    all20_D_bindingOnlyHeal_vs_B1_cleanPass: pairedMcNemar(
       caseRows,
       r => (r.stratum === 'C' ? r.D.heal?.finalDriftedCleanVerdict === 'PASS' : r.D.modifiedVerdict === 'PASS'),
       r => (r.stratum === 'C' ? r.B1.unhealedModifiedVerdict === 'PASS' : r.B1.modifiedVerdict === 'PASS'),
@@ -383,7 +386,7 @@ export function summarizeResults(caseRows) {
   // Combined Precision / Recall / F1 referencing the 24 positive mutants on the same online-mall/web repo
   // (results/p0-2x2-factorial-experiment.md: gemini-4-hydrogen-sonar D = 23/24 R2 pinned, 21/24 R1 dynamic;
   //  results/p0-real-browser-experiment.md: gemini-4-hydrogen-sonar Ours = 11/12, B1 = 10/12).
-  // Reported under BOTH frozen-test conditional-on-baseline-PASS FPR (primary regression-suite metric)
+  // Reported under BOTH replay conditional-on-baseline-PASS FPR (primary regression-suite metric)
   // and unconditional end-to-end FPR (counting generation-stage blocks as failures).
   const combinedMetrics = {
     D_24mutants_R2_plus_AB_baselinePass: computeClassificationMetrics({
@@ -547,11 +550,11 @@ async function runOfflineCheck(opts) {
       git('add', '.')
       git('-c', 'user.name=Eval', '-c', 'user.email=eval@example.invalid', 'commit', '-qm', 'drift')
       const plan = canonicalCPlans[c.id]
-      const preHash = checksChecksum(plan)
+      const originalOracle = oracleText(plan)
       const res = await healPlan({ plan, repoDir: temp, call: null })
-      const postHash = checksChecksum(res.plan)
+      const currentOracle = oracleText(res.plan)
       console.log(
-        `  ${c.id.padEnd(48)} healed=${String(res.healed).padEnd(5)} partial=${String(res.partial).padEnd(5)} hashSame=${preHash === postHash} changes=${JSON.stringify(res.changes.map(x => `${x.field || x.op}:${x.from}->${x.to}(${x.confidence})`))} unresolved=${JSON.stringify(res.unresolved.map(u => u.target))}`,
+        `  ${c.id.padEnd(48)} healed=${String(res.healed).padEnd(5)} partial=${String(res.partial).padEnd(5)} oracleSame=${originalOracle === currentOracle} changes=${JSON.stringify(res.changes.map(x => `${x.field || x.op}:${x.from}->${x.to}(${x.confidence})`))} unresolved=${JSON.stringify(res.unresolved.map(u => u.target))}`,
       )
     } finally {
       rmSync(temp, { recursive: true, force: true })
@@ -634,7 +637,6 @@ async function runLive(opts) {
         checks: r.D.artifact?.checks?.map(c => ({ kind: c.kind, target: c.target, expected: c.expected })) || null,
         steps: r.D.artifact?.steps || null,
         path: r.D.artifact?.path || null,
-        checksChecksum: r.D.checksChecksum,
         baselineVerdict: r.D.baselineVerdict,
         modifiedVerdict: r.D.modifiedVerdict ?? null,
         unhealedModifiedVerdict: r.D.unhealedModifiedVerdict ?? null,
@@ -666,7 +668,7 @@ async function runLive(opts) {
       const mocksPath = c.mocks ? resolve(projectRoot, c.mocks) : undefined
       const baselineSite = makeSite({ dist: baselineBuild.distDir, mocks: mocksPath })
 
-      // 1. Generate frozen D plan on Baseline Clean repo
+      // 1. Generate D plan on Baseline Clean repo
       let dGenCalls = 0
       let dJudgeCalls = 0
       const dCountedCall = async (...args) => { dGenCalls++; return call(...args) }
@@ -682,7 +684,7 @@ async function runLive(opts) {
       }
       const dGenMs = Date.now() - dT0
 
-      // 2. Generate frozen B1 script on Baseline Clean repo
+      // 2. Generate B1 script on Baseline Clean repo
       let b1GenCalls = 0
       const b1CountedCall = async (...args) => { b1GenCalls++; return call(...args) }
       const b1T0 = Date.now()
@@ -696,7 +698,7 @@ async function runLive(opts) {
       }
       const b1GenMs = Date.now() - b1T0
 
-      // 3. Replay both frozen artifacts on Baseline Clean Build
+      // 3. Replay both artifacts on Baseline Clean Build
       const dBaseline = dPlan
         ? await replayPlanClean({ executor, site: baselineSite, plan: dPlan, judge: dCountedJudge, width })
         : { status: 'BLOCKED', errors: [dGenError || 'No plan'], checks: [] }
@@ -729,7 +731,6 @@ async function runLive(opts) {
               genCalls: dGenCalls,
               judgeCalls: dJudgeCalls,
               genMs: dGenMs,
-              checksChecksum: dPlan ? checksChecksum(dPlan) : null,
               baselineVerdict: dBaseline.status,
               baselineErrors: dBaseline.errors,
               modifiedVerdict: dMod.status,
@@ -768,11 +769,11 @@ async function runLive(opts) {
           // Step 2: Deterministic 0-LLM healPlan() on drifted clean repo
           let healInfo = null
           if (dPlan) {
-            const preHash = checksChecksum(dPlan)
+            const originalOracle = oracleText(dPlan)
             const hT0 = Date.now()
             const detRes = await healPlan({ plan: dPlan, repoDir: modifiedBuild.temp, call: null })
             const detHealMs = Date.now() - hT0
-            const detPostHash = checksChecksum(detRes.plan)
+            const repairedOracle = oracleText(detRes.plan)
             writeFileSync(join(caseRawDir, 'd-healed-deterministic.json'), JSON.stringify(detRes, null, 2) + '\n')
 
             let detClean = null
@@ -782,21 +783,21 @@ async function runLive(opts) {
               detBuggy = await replayPlanClean({ executor, site: pairedBugSite, plan: detRes.plan, judge: dCountedJudge, width })
             }
 
-            let fallbackInfo = { used: false, llmCalls: 0, healed: false, healMs: 0, changes: [], unresolved: [], postChecksHash: null, driftedCleanVerdict: null, driftedBuggyVerdict: null }
+            let fallbackInfo = { used: false, llmCalls: 0, healed: false, healMs: 0, changes: [], unresolved: [], driftedCleanVerdict: null, driftedBuggyVerdict: null }
+            let finalPlan = detRes.plan
             let finalHealed = detRes.healed
             let finalClean = detClean
             let finalBuggy = detBuggy
-            let finalPostHash = detPostHash
 
             // If 0-LLM deterministic heal left unresolved steps (e.g. dynamic ternary JSX button),
-            // also evaluate Picidae's built-in check-locked hybrid healPlan({ call }) fallback.
+            // also evaluate Picidae's built-in binding-only hybrid healPlan({ call }) fallback.
             if (!detRes.healed) {
               let fbCalls = 0
               const fbCall = async (...args) => { fbCalls++; return call(...args) }
               const fbT0 = Date.now()
               const fbRes = await healPlan({ plan: dPlan, repoDir: modifiedBuild.temp, call: fbCall })
               const fbMs = Date.now() - fbT0
-              const fbPostHash = checksChecksum(fbRes.plan)
+
               writeFileSync(join(caseRawDir, 'd-healed-fallback.json'), JSON.stringify(fbRes, null, 2) + '\n')
 
               let fbClean = null
@@ -813,30 +814,24 @@ async function runLive(opts) {
                 healMs: fbMs,
                 changes: fbRes.changes,
                 unresolved: fbRes.unresolved,
-                postChecksHash: fbPostHash,
-                checksUnchanged: fbPostHash === preHash,
                 driftedCleanVerdict: fbClean?.status ?? null,
                 driftedCleanErrors: fbClean?.errors ?? null,
                 driftedBuggyVerdict: fbBuggy?.status ?? null,
                 driftedBuggyChecks: fbBuggy?.checks ?? null,
               }
+              finalPlan = fbRes.plan
               finalHealed = fbRes.healed
               finalClean = fbClean
               finalBuggy = fbBuggy
-              finalPostHash = fbPostHash
             }
 
             healInfo = {
-              preChecksHash: preHash,
-              detPostChecksHash: detPostHash,
-              finalPostChecksHash: finalPostHash,
-              checksChecksumInvariant: preHash === detPostHash && preHash === finalPostHash,
+              oracleUnchanged: originalOracle === repairedOracle && originalOracle === oracleText(finalPlan),
               deterministic: {
                 llmCalls: 0,
                 healed: detRes.healed,
                 partial: detRes.partial,
                 healMs: detHealMs,
-                checksUnchanged: detRes.checksUnchanged && detPostHash === preHash,
                 changes: detRes.changes,
                 unresolved: detRes.unresolved,
                 driftedCleanVerdict: detClean?.status ?? null,
@@ -864,7 +859,6 @@ async function runLive(opts) {
               genCalls: dGenCalls,
               judgeCalls: dJudgeCalls,
               genMs: dGenMs,
-              checksChecksum: dPlan ? checksChecksum(dPlan) : null,
               baselineVerdict: dBaseline.status,
               baselineErrors: dBaseline.errors,
               unhealedModifiedVerdict: dUnhealed.status,
@@ -889,7 +883,7 @@ async function runLive(opts) {
             ? `0LLM-HEAL(C:${healInfo.deterministic.driftedCleanVerdict},B:${healInfo.deterministic.driftedBuggyVerdict})`
             : `0LLM-PARTIAL->FB(C:${healInfo?.finalDriftedCleanVerdict},B:${healInfo?.finalDriftedBuggyVerdict})`
           console.log(
-            `  [C] ${c.id.padEnd(46)} D:${dBaseline.status}->unheal:${dUnhealed.status}->${detStr} hash=${healInfo?.checksChecksumInvariant ? 'OK' : 'FAIL'} | B1:${b1Baseline.status}->${b1Unhealed.status}`,
+            `  [C] ${c.id.padEnd(46)} D:${dBaseline.status}->unheal:${dUnhealed.status}->${detStr} oracle=${healInfo?.oracleUnchanged ? 'OK' : 'FAIL'} | B1:${b1Baseline.status}->${b1Unhealed.status}`,
           )
         }
         saveAll()
@@ -910,10 +904,10 @@ async function runLive(opts) {
     console.log(`  Combined A+B (n=${summary.strata.AB.D.n}):`)
     console.log(`    D : FPR=${summary.strata.AB.D.fprAll.k}/${summary.strata.AB.D.fprAll.n} (${(summary.strata.AB.D.fprAll.rate * 100).toFixed(1)}%) | B1: FPR=${summary.strata.AB.B1.fprAll.k}/${summary.strata.AB.B1.fprAll.n} (${(summary.strata.AB.B1.fprAll.rate * 100).toFixed(1)}%) | McNemar p=${summary.mcnemar.strataAB_D_vs_B1_cleanPass.pTwoSided}`)
     console.log(`  Stratum C (UI Drift + Heal, n=${summary.strata.C.n}):`)
-    console.log(`    D 0-LLM heal: healed=${summary.strata.C.D.deterministic0Llm.healedPlans}/${summary.strata.C.n}, Clean PASS=${summary.strata.C.D.deterministic0Llm.cleanPass}/${summary.strata.C.n}, Buggy FAIL=${summary.strata.C.D.deterministic0Llm.buggyFail}/${summary.strata.C.n}, checksHash invariant=${summary.strata.C.D.checksChecksumInvariant}/${summary.strata.C.n}`)
-    console.log(`    D check-locked (+fallback): healed=${summary.strata.C.D.checkLockedWithFallback.healedPlans}/${summary.strata.C.n}, Clean PASS=${summary.strata.C.D.checkLockedWithFallback.cleanPass}/${summary.strata.C.n}, Buggy FAIL=${summary.strata.C.D.checkLockedWithFallback.buggyFail}/${summary.strata.C.n}`)
+    console.log(`    D 0-LLM heal: healed=${summary.strata.C.D.deterministic0Llm.healedPlans}/${summary.strata.C.n}, Clean PASS=${summary.strata.C.D.deterministic0Llm.cleanPass}/${summary.strata.C.n}, Buggy FAIL=${summary.strata.C.D.deterministic0Llm.buggyFail}/${summary.strata.C.n}, oracle unchanged=${summary.strata.C.D.oracleUnchanged}/${summary.strata.C.n}`)
+    console.log(`    D binding-only (+fallback): healed=${summary.strata.C.D.bindingOnlyWithFallback.healedPlans}/${summary.strata.C.n}, Clean PASS=${summary.strata.C.D.bindingOnlyWithFallback.cleanPass}/${summary.strata.C.n}, Buggy FAIL=${summary.strata.C.D.bindingOnlyWithFallback.buggyFail}/${summary.strata.C.n}`)
     console.log(`    B1 unhealed: Clean PASS=${summary.strata.C.B1.unhealedModifiedPass}/${summary.strata.C.n}, 0-LLM recovery=0/${summary.strata.C.n}`)
-    console.log(`    McNemar C (D 0-LLM vs B1): p=${summary.mcnemar.stratumC_D_0llmHeal_vs_B1_cleanPass.pTwoSided} | (D check-locked vs B1): p=${summary.mcnemar.stratumC_D_checkLockedHeal_vs_B1_cleanPass.pTwoSided}`)
+    console.log(`    McNemar C (D 0-LLM vs B1): p=${summary.mcnemar.stratumC_D_0llmHeal_vs_B1_cleanPass.pTwoSided} | (D binding-only vs B1): p=${summary.mcnemar.stratumC_D_bindingOnlyHeal_vs_B1_cleanPass.pTwoSided}`)
     console.log(`  Summary saved to: ${summaryOut}`)
   } finally {
     await executor.close().catch(() => {})

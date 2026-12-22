@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, join, relative } from 'node:path'
+import { basename, dirname, join, relative } from 'node:path'
 import type { AffectedPlan, BrokenCitation, ImpactReport } from './impact.ts'
 import { analyzeImpact } from './impact.ts'
+import { readPlan } from './plans.ts'
 import type { VerificationPlan } from './schemas.ts'
 import type { BindingRow } from './source.ts'
 import { inferFileRoute, repository } from './source.ts'
@@ -103,6 +104,7 @@ export function parseIntentCatalog(markdown: string): IntentEntry[] {
     if (heading) {
       flush()
       const id = heading[1].trim()
+      if (id === '.' || id === '..') throw Error(`Invalid intent id: ${id}`)
       if (seen.has(id)) throw Error(`Duplicate intent id: ${id}`)
       seen.add(id)
       current = { id, title: heading[2].trim() || id, meta: {}, body: [], line: i + 1, readingMeta: true }
@@ -198,11 +200,13 @@ export function reconcileIntents({
   for (const file of planFiles) {
     let plan: VerificationPlan
     try {
-      plan = JSON.parse(readFileSync(file, 'utf8')) as VerificationPlan
+      plan = readPlan(file)
     } catch {
       continue
     }
-    const id = plan.intentId || basename(file, '.json')
+    const split = basename(file) === 'bindings.json'
+    const id = plan.intentId || (split ? basename(dirname(file)) : basename(file, '.json'))
+    if (!split && basename(plansById.get(id)?.file || '') === 'bindings.json') continue
     const relFile = plansDir ? relative(plansDir, file) : file
     const record = {
       id,

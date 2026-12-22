@@ -10,12 +10,13 @@ async function embedded(port: number, token: string, name: string) {
   const { createInterface } = process.getBuiltinModule('node:readline') as typeof import('node:readline')
   const socket = createConnection(port, '127.0.0.1')
   const send = (value: unknown) => socket.write(JSON.stringify(value) + '\n')
+  const lines = createInterface({ input: socket })
   const task = await createTaskSpace(name)
   let closed = false
   try {
     const page = task.page('p1')
-    const lines = createInterface({ input: socket })
-    send({ token, space: task.id, version: (await ego.getBrowserVersion()).currentVersion })
+    if (socket.destroyed) return
+    send({ token, space: task.spaceId ?? task.id, version: (await ego.getBrowserVersion()).currentVersion })
     for await (const line of lines) {
       const { method, args, id } = JSON.parse(line)
       if (method === 'close') {
@@ -71,10 +72,18 @@ export async function connectSpace(signal?: AbortSignal) {
     pending.clear()
     server.close()
     socket?.destroy()
-    if (child.exitCode === null) child.kill()
+    // EOF lets embedded() finish the Task Space before its process exits.
+    if (child.exitCode === null && !child.killed) {
+      const deadline = setTimeout(() => child.kill(), 5000)
+      deadline.unref()
+      child.once('exit', () => clearTimeout(deadline))
+    }
     signal?.removeEventListener('abort', abort)
   }
-  const abort = () => stop(Error('Replay cancelled'))
+  // Once attached the session owner closes via the protocol, even on cancellation.
+  const abort = () => {
+    if (!socket) stop(Error('Replay cancelled'))
+  }
   signal?.addEventListener('abort', abort, { once: true })
   const timer = setTimeout(() => stop(Error('Timed out opening ego Space')), 20000)
   child.on('error', stop)

@@ -1,21 +1,23 @@
 # Picidae manuscript
 
-Open main.tex in Overleaf with pdfLaTeX and BibTeX or run the following from this directory with TeX Live and acmart installed.
+Upload `picidae-overleaf.zip` to Overleaf and compile `main.tex` with pdfLaTeX and BibTeX. The archive includes the bibliography and four vector figures.
+
+To build from this directory with TeX Live and the acmart class installed, run
 
     latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
-The included vector figures compile without Python. To redraw them, install Matplotlib and run python3 figures.py. The plotting code adapts the concept and bar chart examples from [figures4papers](https://github.com/ChenLiu-1996/figures4papers/tree/daa2833). The prose revision followed [Humanizer](https://github.com/blader/humanizer/tree/772ddef).
+The included vector figures compile without Python. To redraw them, install Matplotlib and run python3 figures.py. The plotting code adapts the concept and bar chart examples from [figures4papers](https://github.com/ChenLiu-1996/figures4papers/tree/daa2833).
 
-This is a named author copy using acmart sigconf and nonacm. It retains the original author and omits conference, affiliation and rights metadata. Check the venue's anonymity and submission requirements before submitting.
+This is a named author copy in the two-column ACM conference layout with the nonacm option. Check the venue's anonymity and formatting requirements before submitting.
 
 ## Evidence
 
-The source manuscript and study archive are from [Picidae revision 7cf0ffa](https://github.com/Tulipe1735/picidae/tree/7cf0ffa/results). The paper does not require this checkout to compile. To verify the counts for P0 in Table 6, run the following against that revision.
+From this directory in a Picidae checkout, run the following to check the visible Web results in Table 6.
 
-    python3 check_p0.py /path/to/picidae
+    python3 check_p0.py ..
 
-The three printed counts are strict detection, foreground preservation and joint success. The earlier manuscript conflated the last two for directed P0 replay. See results/p3/README.md for the P3 pilot adjustment and results/ego for the TaskSpace migration protocol. The false alarm denominators and the common 16-case comparison come from results/p0-4-refactoring-negatives.md. Runtime and all-call counts use separate rows in results/webtestpilot-baseline.md.
+The script checks strict detection, foreground preservation and joint success for P0 and P3. It includes blocked plans, checks agreement with locator clicks on the six shared projects and verifies the two-sided paired p values. The two protocols cover 24 distinct repositories. The calculation uses archived records in results/p0, results/p3, results/webplus and results/webplus2. See results/p3/README.md for prompt adaptation and results/ego for the separate headless session comparison.
 
-The visible browser extension and matched replay controls use the current workspace. See evals/webplus/README.md for the two Chrome builds, results/webplus/summary.json for per-project measurements, and results/e2-sol/copy.json for the six matched copy tasks. Run the following from the project root to check the new evidence.
+The macOS trials and Table 7 use results/cu/macos-p0.md and its linked trial records. See results/cu/macos-frameworks.md for the SwiftUI binding check and evals/cu/macos/methods.md for the measurement protocol.
 
-    node --test test/webplus.test.mjs test/e2-sol.test.mjs test/p0-holdout.test.mjs
+The false alarm denominators and common 16-case comparison come from results/p0-4-refactoring-negatives.md. See results/e2-sol/copy.json for the shared semantic judgments and results/webtestpilot-baseline.md for runtime and total model calls.

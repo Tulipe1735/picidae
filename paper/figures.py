@@ -34,16 +34,16 @@ def concept(name, rows, links):
     plt.close(fig)
 
 concept('plan',[
- ('Expected outcome','No order sent',blue),('Oracle','No source access',blue),
- ('Frozen checks','No POST to /orders',blue),('Replay','Clean and faulty builds',teal),
+ ('Expected outcome','No order sent',blue),('Oracle designer','No source access',blue),
+ ('oracle.spec','No POST to /orders',blue),('Replay','Clean and faulty builds',teal),
  ('Trigger','Submit an empty form',rust),('Actor','Reads UI source',rust),
- ('Editable steps','Click the submit button',rust),('Evidence','Validation + traffic',teal)],
+ ('bindings.json','Click the submit button',rust),('Evidence','Validation + traffic',teal)],
  [(0,1),(1,2),(2,3),(4,5),(5,6),(6,7),(3,7)])
 concept('dispatch',[
- ('Bind window','Process, time and title',blue),('Resolve control','Accessibility tree',blue),
+ ('Bind window','Process and window',blue),('Resolve control','Accessibility tree',blue),
  ('Unique match','Invoke control',teal),('Observe','Record resulting state',teal),
  ('Takeover monitor','Cancel pending action',rust),('No usable match','Capture target only',blue),
- ('Locate visually','Check revision and crop',blue),('Fresh target','Hit test or local click',teal)],
+ ('Locate visually','Verify revision and crop',blue),('Platform dispatch','AX or local action',teal)],
  [(0,1),(1,2),(2,3),(1,5),(5,6),(6,7),(7,3)])
 fig, axes=plt.subplots(1,2,figsize=(3.35,1.79))
 fig.subplots_adjust(left=.04,right=.99,wspace=.18,bottom=.24,top=.76)
@@ -88,7 +88,7 @@ def architecture():
     box(1,85,279,230,'#EFF5FB')
     box(420,85,279,230,'#EBF6F3')
     label(140,294,'01   Design the test',blue,9,True)
-    label(560,294,'02   Replay on each build',teal,9,True)
+    label(560,294,'02   Replay on a shared desktop',teal,9,True)
     node(12,236,101,'intent.md','Versioned\nuser intent',blue)
     node(12,141,101,'Repository','Routes and\ncontrols',blue)
     node(144,236,124,'Oracle designer','Outcome only\nNo source code',blue)
@@ -97,22 +97,17 @@ def architecture():
     flow([(62,205),(62,189),(128,189),(128,154),(144,154)],blue)
     label(91,197,'Trigger',blue,7)
     flow([(113,132),(144,132)],blue)
-    box(293,110,114,157,rust+'0D',rust)
-    label(350,247,'Frozen plan',rust,8.5,True)
-    label(350,227,'plan.json',ink)
-    ax.plot([304,396],[211,211],lw=.6,color=rust,alpha=.45)
-    label(350,193,'Assertions',rust,8,True)
-    label(350,175,'Checks digest',ink)
-    label(350,148,'Actions',rust,8,True)
-    label(350,130,'Bound steps',ink)
+    node(293,236,114,'oracle.spec','Expected behavior',blue)
+    node(293,141,114,'bindings.json','Routes and locators',rust)
     for y in (236,141):
         flow([(268,y),(293,y)],blue)
     box(432,110,84,157,'white',teal)
     label(474,211,'Executor\nsession',teal,8,True)
     label(474,156,'One API\nfor both\nbackends')
-    flow([(407,189),(432,189)],teal)
+    for y in (236,141):
+        flow([(407,y),(432,y)],teal)
     node(540,236,147,'Web TaskSpace','ego-browser\nPage API / CDP',teal)
-    node(540,141,147,'Native window','Rust worker\nAccessibility or vision',teal)
+    node(540,141,147,'Native window','Linux · Windows · macOS\nRust worker',teal)
     for y in (236,141):
         flow([(516,y),(540,y)],teal)
     flow([(687,236),(694,236),(694,78),(614,78),(614,64)],teal)
@@ -121,14 +116,14 @@ def architecture():
     label(605,45,'Observations',teal,8,True)
     label(605,21,'UI state, requests, focus')
     label(350,45,'Independent evaluation',ink,8,True)
-    label(350,21,'Check both builds and foreground input')
+    label(350,21,'Evaluate both builds and typing')
     label(103,45,'Report and triage',rust,8,True)
     label(103,21,'Recheck or repair locators')
-    flow([(350,110),(350,60)])
+
     flow([(512,33),(469,33)])
     flow([(232,33),(188,33)])
     flow([(103,65),(103,76),(314,76),(314,110)],rust)
-    label(208,87,'Rebind steps only',rust,7)
+    label(208,87,'Repair bindings',rust,7)
     fig.savefig(out/'architecture.pdf')
     plt.close(fig)
 

@@ -190,7 +190,7 @@ export function renderHtmlReport({
       </div>
       <div class="section-title">Execution Timeline</div>
       ${renderTimeline(row)}
-      <div class="section-title">Frozen Oracle Checks</div>
+      <div class="section-title">Oracle</div>
       ${renderChecks(row)}
       ${renderScreenshots(row, reportDir, embedImages)}
       ${renderEvidence(row)}
@@ -211,7 +211,7 @@ export function renderHtmlReport({
 
   const healBanner = healResult?.changes?.length
     ? `<section class="heal-banner">
-    <strong>Auto-Heal Applied (${healResult.changes.length} step update(s) · Frozen Checks Verified Unchanged: <code>${esc(healResult.checksHash.slice(0, 12))}</code>)</strong>
+    <strong>Auto-Heal Applied (${healResult.changes.length} step update(s))</strong>
     <ul>${healResult.changes.map(c => `<li><code>${esc(c.from)}</code> → <code>${esc(c.to)}</code> (${esc(c.method)}${c.source ? `, ${esc(c.source)}` : ''})</li>`).join('')}</ul>
   </section>`
     : ''

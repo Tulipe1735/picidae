@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { realpath, stat } from 'node:fs/promises'
+import { realpath, rename, stat } from 'node:fs/promises'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
 import type { Locator, Page } from 'playwright-core'
 import { chromium } from 'playwright-core'
@@ -205,6 +205,7 @@ export interface PlaywrightExecutorOptions {
   storageState?: string | StorageStateObject
   uploadRoot?: string
   signal?: AbortSignal
+  videoDir?: string
   settleMs?: number
   networkIdleTimeoutMs?: number
 }
@@ -244,6 +245,7 @@ export async function createPlaywrightExecutor({
   storageState,
   uploadRoot,
   signal,
+  videoDir,
   settleMs = 500,
   networkIdleTimeoutMs = 4000,
 }: PlaywrightExecutorOptions = {}): Promise<PlaywrightExecutor> {
@@ -276,6 +278,16 @@ export async function createPlaywrightExecutor({
         baseURL: site.host,
         storageState: loadStorageState(nextState) as any,
         viewport: { width, height: 900 },
+        recordVideo: videoDir
+          ? {
+              dir: videoDir,
+              size: { width, height: 900 },
+              showActions: {
+                duration: 750,
+                style: { title: 'display: none', highlight: 'outline: 2px solid #0891b2; border-radius: 4px' },
+              },
+            }
+          : undefined,
         serviceWorkers: 'block',
         locale: 'zh-CN',
         reducedMotion: 'reduce',
@@ -352,7 +364,15 @@ export async function createPlaywrightExecutor({
         },
         path: () => new URL(page.url()).pathname,
         screenshot: filePath => page.screenshot({ path: filePath, animations: 'disabled', caret: 'hide' }),
-        close: () => context.close(),
+        close: async () => {
+          const video = videoDir && page.video()
+          await context.close()
+          if (videoDir && video && row.id) {
+            const file = row.id + '.webm'
+            await rename(await video.path(), resolve(videoDir, file))
+            row.video = file
+          }
+        },
       }
     },
     close() {
