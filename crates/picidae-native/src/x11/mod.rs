@@ -89,6 +89,22 @@ fn watch(id: u32, root: u32, active: Atom) -> Result<()> {
     Ok(())
 }
 
+fn is_supported_pixmap(depth: u8, w: u32, h: u32, byte_len: usize) -> bool {
+    matches!(depth, 24 | 32)
+        && w > 0
+        && h > 0
+        && u64::from(w) * u64::from(h) <= 4096 * 4096
+        && byte_len == (w as usize) * (h as usize) * 4
+}
+
+fn decode_wm_name(net_wm_name: &[u8], legacy_wm_name: &[u8]) -> String {
+    if !net_wm_name.is_empty() {
+        String::from_utf8_lossy(net_wm_name).into_owned()
+    } else {
+        String::from_utf8_lossy(legacy_wm_name).into_owned()
+    }
+}
+
 impl Window {
     pub fn open(selector: Selector) -> Result<Self> {
         let (conn, screen) = x11rb::connect(None)?;
@@ -117,19 +133,27 @@ impl Window {
         Ok(window)
     }
     fn name(&self, id: u32) -> Result<String> {
-        Ok(String::from_utf8(
-            self.conn
-                .get_property(
-                    false,
-                    id,
-                    self.atoms._NET_WM_NAME,
-                    AtomEnum::ANY,
-                    0,
-                    u32::MAX,
-                )?
-                .reply()?
-                .value,
-        )?)
+        let raw = self
+            .conn
+            .get_property(
+                false,
+                id,
+                self.atoms._NET_WM_NAME,
+                AtomEnum::ANY,
+                0,
+                u32::MAX,
+            )?
+            .reply()?
+            .value;
+        if !raw.is_empty() {
+            return Ok(decode_wm_name(&raw, &[]));
+        }
+        let legacy = self
+            .conn
+            .get_property(false, id, AtomEnum::WM_NAME, AtomEnum::ANY, 0, u32::MAX)?
+            .reply()?
+            .value;
+        Ok(decode_wm_name(&raw, &legacy))
     }
     fn find(&self) -> Result<(u32, u32)> {
         let mut matches = vec![];
@@ -178,7 +202,7 @@ impl Desktop for Window {
             let g = c.get_geometry(pix)?.reply()?;
             let (w, h) = (u32::from(g.width), u32::from(g.height));
             ensure!(
-                g.depth == 24 && w * h <= 4096 * 4096,
+                matches!(g.depth, 24 | 32) && u64::from(w) * u64::from(h) <= 4096 * 4096,
                 "Unsupported X11 image"
             );
             let data = c
@@ -193,7 +217,10 @@ impl Desktop for Window {
                 )?
                 .reply()?
                 .data;
-            ensure!(data.len() == (w * h * 4) as usize, "Unsupported X11 image");
+            ensure!(
+                is_supported_pixmap(g.depth, w, h, data.len()),
+                "Unsupported X11 image"
+            );
             Ok(bgrx(&data, w, h))
         })();
         c.free_pixmap(pix)?.check()?;
@@ -226,5 +253,27 @@ impl Desktop for Window {
     }
     fn pixel(&self, op: Op, point: Point, value: Option<&str>) -> Result<Option<&'static str>> {
         pixel::send(self, op, point, value)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn supports_24_and_32_bit_x11_pixmaps_only() {
+        assert!(is_supported_pixmap(24, 1920, 1080, 1920 * 1080 * 4));
+        assert!(is_supported_pixmap(32, 1280, 720, 1280 * 720 * 4));
+        assert!(!is_supported_pixmap(16, 800, 600, 800 * 600 * 4));
+        assert!(!is_supported_pixmap(32, 800, 600, 800 * 600 * 3));
+        assert!(!is_supported_pixmap(32, 4097, 4097, 4097 * 4097 * 4));
+        assert!(!is_supported_pixmap(24, 0, 100, 0));
+    }
+
+    #[test]
+    fn falls_back_to_legacy_wm_name_and_tolerates_non_utf8() {
+        assert_eq!(decode_wm_name(b"GIMP", b"Legacy"), "GIMP");
+        assert_eq!(decode_wm_name(b"", b"Legacy Title"), "Legacy Title");
+        assert_eq!(decode_wm_name(&[0xff, b'A'], b""), "\u{fffd}A");
     }
 }
