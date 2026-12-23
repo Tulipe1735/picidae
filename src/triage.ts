@@ -26,6 +26,7 @@ export interface TriageItem {
   healable: boolean
   headline: string
   nextAction: string
+  failureStep: number | null
   failedChecks: EvaluatedCheck[]
   errors: string[]
   brokenCitations?: BrokenCitation[]
@@ -90,6 +91,11 @@ export function triageRow(
   const errorText = row.errors.join(' | ')
   const hasUncertainDelivery = row.trace.some(t => t.delivery === 'uncertain')
   const uncertainAx = row.trace.some(t => t.track === 'ax' && t.delivery === 'uncertain')
+  const stepFail = failedChecks.find(c => typeof c.atStep === 'number')?.atStep ?? null
+  const failureStep =
+    stepFail ?? (failedChecks.length || row.errors.length ? (row.actions.length > 0 ? row.actions.length : null) : null)
+  const oracleHash = plan?.oracleEvolution?.oracleHash ?? null
+  const oracleGeneration = plan?.oracleEvolution?.generation ?? null
 
   // 1. Check intent evolution first when linked to intent.md
   if (intentEntry && plan) {
@@ -102,6 +108,7 @@ export function triageRow(
         healable: false,
         headline: `Intent [${intentEntry.id}] changed in intent.md; existing plan is outdated`,
         nextAction: 'Run `peck sync` to regenerate plan checks and steps from updated intent.md',
+        failureStep,
         failedChecks,
         errors: row.errors,
         agentHandoff: null,
@@ -117,6 +124,7 @@ export function triageRow(
       healable: false,
       headline: 'AX action may have taken effect',
       nextAction: 'Inspect the target window before any further action',
+      failureStep,
       failedChecks,
       errors: row.errors,
       agentHandoff: null,
@@ -134,6 +142,7 @@ export function triageRow(
         ? 'Passed Oracle checks (note: Track B reported uncertain visual delivery)'
         : 'All oracle conditions passed',
       nextAction: 'None',
+      failureStep: null,
       failedChecks: [],
       errors: [],
       agentHandoff: null,
@@ -143,9 +152,10 @@ export function triageRow(
   // 3. Explicit failed oracle conditions -> APP_BUG
   if (failedChecks.length) {
     const summary = failedChecks
-      .map(
-        c =>
-          `${c.kind}${c.target ? `(${c.target})` : ''}: expected ${JSON.stringify(c.expected)}, actual ${JSON.stringify(c.actual)}`,
+      .map(c =>
+        c.kind === 'invariant' && c.message
+          ? c.message
+          : `${c.kind}${c.target ? `(${c.target})` : ''}: expected ${JSON.stringify(c.expected)}, actual ${JSON.stringify(c.actual)}`,
       )
       .join('; ')
     return {
@@ -155,6 +165,7 @@ export function triageRow(
       healable: false,
       headline: `Application violated ${failedChecks.length} oracle condition(s): ${summary}`,
       nextAction: 'Inspect failed checks and fix the application code (do not weaken oracle conditions)',
+      failureStep,
       failedChecks,
       errors: row.errors,
       agentHandoff: {
@@ -162,12 +173,17 @@ export function triageRow(
         scenario: row.scenario,
         path: row.path,
         intent: plan?.intent || row.observation?.intent || null,
+        oracleHash,
+        oracleGeneration,
+        doNotModifyOracle: true,
+        failureStep,
+        executedActions: row.actions,
         failedChecks,
         consoleErrors: row.consoleErrors,
         requests: row.requests,
         screenshots: row.screenshots,
         instruction:
-          'Fix the application code so all oracle conditions pass. Do not modify or remove the oracle in oracle.spec.',
+          'Fix the application code so all oracle conditions pass. Do not weaken or remove checks in oracle.spec (monotonic RSI evolves oracle.spec only via Patch-Blind counterexamples).',
       },
     }
   }
@@ -191,6 +207,7 @@ export function triageRow(
       nextAction: isTakeover
         ? 'Check the target state before resuming the test'
         : 'Check dev server, auth storageState, network/endpoint, or backend toolkit support',
+      failureStep,
       failedChecks: [],
       errors: row.errors,
       agentHandoff: null,
@@ -206,6 +223,7 @@ export function triageRow(
       healable: true,
       headline: `UI control or route drifted from plan: ${row.errors[0] || `${brokenCitations.length} broken citation(s)`}`,
       nextAction: 'Run `peck heal` to re-bind steps to current UI controls while leaving oracle.spec untouched',
+      failureStep,
       failedChecks: [],
       errors: row.errors,
       brokenCitations,
@@ -222,12 +240,18 @@ export function triageRow(
       healable: false,
       headline: `Uncaught runtime error during verification: ${row.errors[0]}`,
       nextAction: 'Fix the uncaught application error and re-run verification',
+      failureStep,
       failedChecks: [],
       errors: row.errors,
       agentHandoff: {
         type: 'APP_BUG',
         scenario: row.scenario,
         path: row.path,
+        oracleHash,
+        oracleGeneration,
+        doNotModifyOracle: true,
+        failureStep,
+        executedActions: row.actions,
         errors: row.errors,
         consoleErrors: row.consoleErrors,
         screenshots: row.screenshots,
@@ -249,6 +273,7 @@ export function triageRow(
       nextAction: reviewChecks.length
         ? 'Re-run with --model <judge> or review newly visible lines manually'
         : 'Verify target window state via Oracle or inspect screenshot',
+      failureStep,
       failedChecks: [],
       errors: row.errors,
       agentHandoff: null,
@@ -263,6 +288,7 @@ export function triageRow(
     healable: false,
     headline: row.errors[0] || 'Execution did not complete',
     nextAction: 'Inspect error details and re-run',
+    failureStep,
     failedChecks: [],
     errors: row.errors,
     agentHandoff: null,

@@ -10,7 +10,8 @@ import type { WebExecutor } from './executor.ts'
 import { createPlaywrightExecutor } from './executor.ts'
 import { modelClient } from './model.ts'
 import { evaluate } from './oracle.ts'
-import { readPlan, reportPlan, savePlan, splitPlan } from './plans.ts'
+import { assertOracleUnchanged, readPlan, reportPlan, savePlan, splitPlan } from './plans.ts'
+import { runParallel } from './scheduler.ts'
 import type { ExecutionContext, Observation, PlanCase, ReportRow, VerificationReport } from './schemas.ts'
 import { assertValidPlan, defaultWebBackend, executionContextHash, normalizeExecutionContext } from './schemas.ts'
 import { makeSite } from './site.ts'
@@ -45,6 +46,7 @@ export interface WebReplayOptions {
   afterHook?: string
   uploadRoot?: string
   recordVideo?: boolean
+  concurrency?: number
   signal?: AbortSignal
   quiet?: boolean
 }
@@ -62,7 +64,12 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     throw Error('Invalid viewport height')
   const parsed = readPlan(opts.plan)
   assertValidPlan(parsed)
+  assertOracleUnchanged(parsed)
   const plan = parsed
+  const concurrency = opts.concurrency === undefined ? 1 : Number(opts.concurrency)
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 32) {
+    throw Error('Invalid --concurrency (expected integer between 1 and 32)')
+  }
   const site = makeSite({
     dist: opts.dist,
     origin: opts.origin,
@@ -175,36 +182,93 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     const session = await executor.open({ width, site, row })
     async function capture(suffix: string) {
       const file = id + '-' + suffix + '.png'
-      await session.screenshot(join(opts.out, file))
+      const fullPath = join(opts.out, file)
+      await session.screenshot(fullPath)
       row.screenshots.push(file)
+      return fullPath
     }
+    let beforeScreenshot: string | undefined
     let observation: Observation | undefined
+    const stepObservations = new Map<number, Observation>()
+    const pathObservations = new Map<string, Observation>()
     try {
       const url = new URL(testCase.path || '', site.host)
       if (url.origin !== site.host || !testCase.steps?.length || !testCase.checks?.length) throw Error('Invalid case')
       await session.goto(url.href)
       const before = await session.text()
-      await capture('before')
+      beforeScreenshot = await capture('before')
       row.started = true
       for (const step of testCase.steps) {
         signal.throwIfAborted()
         if (headed || opts.recordVideo) await wait(900, undefined, { signal })
         row.actions.push(await session.perform(step))
-        if (row.actions.length < testCase.steps.length) await capture(String(row.actions.length))
+        const stepNo = row.actions.length
+        const stepChecks = testCase.checks.filter(c => c.atStep === stepNo && !c.atPath)
+        let stepShot: string | undefined
+        if (stepNo < testCase.steps.length || stepChecks.some(c => c.kind === 'visual')) {
+          stepShot = await capture(String(stepNo))
+        }
+        if (stepChecks.length) {
+          await session.settle()
+          const stepAfter = await session.text()
+          const stepFields = await session.readFields(stepChecks)
+          stepObservations.set(stepNo, {
+            intent: plan.intent,
+            before,
+            after: stepAfter,
+            path: session.path(),
+            requests: row.requests.filter((r): r is string => typeof r === 'string'),
+            consoleErrors: [...row.consoleErrors],
+            screenshots: { before: beforeScreenshot, after: stepShot },
+            stepIndex: stepNo,
+            fields: stepFields,
+          })
+        }
       }
       await session.settle()
       const after = await session.text()
-      const fields = await session.readFields(testCase.checks)
+      const finalChecks = testCase.checks.filter(c => !c.atStep && !c.atPath)
+      const fields = await session.readFields(finalChecks.length ? finalChecks : testCase.checks)
       row.path = session.path()
+      const afterScreenshot = await capture('after')
       observation = {
         intent: plan.intent,
         before,
         after,
         path: row.path,
         requests: row.requests.filter((r): r is string => typeof r === 'string'),
+        consoleErrors: [...row.consoleErrors],
+        screenshots: { before: beforeScreenshot, after: afterScreenshot },
+        stepIndex: row.actions.length,
         fields,
       }
-      await capture('after')
+
+      // Multi-point cross-view verification (L2): navigate to secondary same-origin routes if requested
+      const secondaryPaths = [...new Set(testCase.checks.map(c => c.atPath).filter((p): p is string => Boolean(p)))]
+      for (let i = 0; i < secondaryPaths.length; i++) {
+        signal.throwIfAborted()
+        const viewPath = secondaryPaths[i]
+        const viewUrl = new URL(viewPath, site.host)
+        if (viewUrl.origin !== site.host) throw Error('Cross-origin atPath check is not allowed: ' + viewPath)
+        await session.goto(viewUrl.href)
+        await session.settle()
+        const viewChecks = testCase.checks.filter(c => c.atPath === viewPath)
+        const viewAfter = await session.text()
+        const viewFields = await session.readFields(viewChecks)
+        const viewScreenshot = await capture(`after-view-${i + 1}`)
+        pathObservations.set(viewPath, {
+          intent: plan.intent,
+          before,
+          after: viewAfter,
+          path: session.path(),
+          requests: row.requests.filter((r): r is string => typeof r === 'string'),
+          consoleErrors: [...row.consoleErrors],
+          screenshots: { before: beforeScreenshot, after: viewScreenshot },
+          stepIndex: row.actions.length,
+          fields: viewFields,
+        })
+      }
+
       if (headed) await wait(3000, undefined, { signal })
     } catch (e) {
       signal.throwIfAborted()
@@ -225,7 +289,13 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
     if (observation && !row.errors.length) {
       for (const check of testCase.checks) {
         try {
-          row.checks.push(await evaluate(check, observation, judge))
+          const obs = check.atPath
+            ? pathObservations.get(check.atPath)
+            : check.atStep
+              ? stepObservations.get(check.atStep)
+              : observation
+          if (!obs) throw Error('Missing observation for check checkpoint')
+          row.checks.push(await evaluate(check, obs, judge))
         } catch (e) {
           row.errors.push(e instanceof Error ? e.message : String(e))
         }
@@ -272,8 +342,25 @@ export async function runWebReplay(opts: WebReplayOptions): Promise<Verification
       try {
         if (webBackend === 'ego' && previous && previous.browser !== report.browser)
           throw Object.assign(Error('ENV_BLOCKED Incompatible baseline browser version'), { code: 'ENV_BLOCKED' })
+        const tasks: Array<{ testCase: PlanCase; id: string; width: number; order: number }> = []
+        let order = 0
         for (const [index, testCase] of plan.cases.entries()) {
-          for (const width of widths) await runCase(executor, testCase, index + 1 + '-' + width, width, signal)
+          for (const width of widths) {
+            tasks.push({ testCase, id: index + 1 + '-' + width, width, order: order++ })
+          }
+        }
+        const orderById = new Map(tasks.map(t => [t.id, t.order]))
+        if (concurrency === 1) {
+          for (const task of tasks) await runCase(executor, task.testCase, task.id, task.width, signal)
+        } else {
+          await runParallel(
+            tasks,
+            concurrency,
+            task => runCase(executor, task.testCase, task.id, task.width, signal),
+            signal,
+          )
+          report.results.sort((a, b) => (orderById.get(a.id ?? '') ?? 0) - (orderById.get(b.id ?? '') ?? 0))
+          write()
         }
       } finally {
         await executor.close()

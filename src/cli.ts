@@ -35,6 +35,7 @@ import type {
 import { assertValidConfig, assertValidPlan, executionContextHash, normalizeExecutionContext } from './schemas.ts'
 import { repository } from './source.ts'
 import { triageReport } from './triage.ts'
+import { bootstrapVerifier, evolveVerifier, verifyCandidatesParallel } from './verifier.ts'
 
 const PACKAGE_VERSION: string = (() => {
   try {
@@ -406,6 +407,7 @@ async function runWebPlan({
     webBackend: opts['web-backend'] ?? (opts.headed ? 'playwright' : config.web?.backend),
     headed: opts.headed,
     recordVideo: opts['record-video'],
+    concurrency: parseOptionalInt(opts.concurrency),
     signal: opts.signal,
     quiet: opts.quiet,
     recheck: opts.recheck,
@@ -488,7 +490,15 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     spec: { type: 'string' },
     controls: { type: 'string' },
     out: { type: 'string' },
+    'check-intermediate': { type: 'boolean', default: false },
+    'sanity-probe': { type: 'boolean', default: false },
     ...MODEL_OPTIONS,
+  },
+  property: {
+    spec: { type: 'string' },
+    out: { type: 'string' },
+    seed: { type: 'string' },
+    runs: { type: 'string' },
   },
   split: { plan: { type: 'string' }, out: { type: 'string' } },
   heal: {
@@ -547,8 +557,42 @@ const COMMAND_OPTIONS: Record<string, OptionDefs> = {
     'before-hook': { type: 'string' },
     'after-hook': { type: 'string' },
     overlay: { type: 'boolean', default: false },
+    concurrency: { type: 'string' },
     heal: { type: 'boolean', default: false },
     embed: { type: 'boolean', default: false },
+    json: { type: 'boolean', default: false },
+    ...MODEL_OPTIONS,
+  },
+  bootstrap: {
+    plan: { type: 'string' },
+    out: { type: 'string' },
+    'issue-id': { type: 'string' },
+    'web-backend': { type: 'string' },
+    local: { type: 'string' },
+    dist: { type: 'string' },
+    origin: { type: 'string' },
+    entries: { type: 'string' },
+    mocks: { type: 'string' },
+    widths: { type: 'string' },
+    'allow-unverified': { type: 'boolean', default: false },
+    json: { type: 'boolean', default: false },
+    ...MODEL_OPTIONS,
+  },
+  evolve: {
+    plan: { type: 'string' },
+    checks: { type: 'string' },
+    reason: { type: 'string' },
+    'case-index': { type: 'string' },
+    summary: { type: 'string' },
+    json: { type: 'boolean', default: false },
+  },
+  'verify-candidates': {
+    plan: { type: 'string' },
+    candidates: { type: 'string' },
+    out: { type: 'string' },
+    'web-backend': { type: 'string' },
+    widths: { type: 'string' },
+    concurrency: { type: 'string' },
     json: { type: 'boolean', default: false },
     ...MODEL_OPTIONS,
   },
@@ -562,10 +606,17 @@ const COMMAND_HELP: Record<string, string> = {
   validate: 'picidae validate --plan DIR_OR_FILE [--json]',
   grill: 'picidae grill [--repo DIR] [--spec FILE] [--intents FILE] [--plans DIR] [--json]',
   sync: 'picidae sync [--repo DIR] [--intents FILE] [--plans DIR] [--base REF] [--generate] [--heal] [--model MODEL] [--json]',
-  tla: 'picidae tla --controls FILE (--spec oracle.tla.ts | --model MODEL) --out NEW_DIR',
+  tla: 'picidae tla --controls FILE (--spec oracle.tla.ts | --model MODEL) --out NEW_DIR [--check-intermediate] [--sanity-probe]',
+  property: 'picidae property --spec property.json --out NEW_DIR [--seed N] [--runs N]',
   split: 'picidae split --plan FILE --out NEW_DIR',
   heal: 'picidae heal --plan DIR [--repo DIR] [--intents FILE] [--write] [--model MODEL] [--json]',
-  run: 'picidae run --plan DIR --out DIR [--target web|desktop] [--web-backend ego|playwright] [--headed] [--record-video] [--recheck FILE] [--local URL|--dist DIR|--origin URL --entries PATHS|--window TITLE|--cdp-endpoint URL] [--cu-model MODEL --cu-zoom] [--env-constraint TEXT]... [--heal] [--embed] [--json]',
+  run: 'picidae run --plan DIR --out DIR [--target web|desktop] [--web-backend ego|playwright] [--concurrency N] [--headed] [--record-video] [--recheck FILE] [--local URL|--dist DIR|--origin URL --entries PATHS|--window TITLE|--cdp-endpoint URL] [--cu-model MODEL --cu-zoom] [--env-constraint TEXT]... [--heal] [--embed] [--json]',
+  bootstrap:
+    'picidae bootstrap --plan DIR --out NEW_DIR (--local URL|--dist DIR|--origin URL --entries PATHS) [--issue-id ID] [--web-backend ego|playwright] [--allow-unverified] [--model MODEL] [--json]',
+  evolve:
+    'picidae evolve --plan RSI_DIR --checks added-checks.json --reason pass_then_probe|differential_refinement|sharpen_rubric [--case-index N] [--summary TEXT] [--json]',
+  'verify-candidates':
+    'picidae verify-candidates --plan RSI_DIR --candidates candidates.json --out NEW_DIR [--concurrency N] [--web-backend ego|playwright] [--model MODEL] [--json]',
   report: 'picidae report --in REPORT_OR_DIR [--out report.html] [--plan FILE] [--intents FILE] [--embed] [--json]',
 }
 
@@ -720,14 +771,42 @@ export async function runCli(
       throw Error('Provide --controls FILE, --out NEW_DIR and exactly one of --spec or --model')
     }
     if (existsSync(opts.out)) throw Error('Output directory already exists')
-    const { draftOracle, explore } = await import('./tla.ts')
+    const { draftOracle, explore, probeOracleSanity, summarizeTlaSpec } = await import('./tla.ts')
     const raw = readFileSync(opts.controls, 'utf8')
     const controls = JSON.parse(raw)
     const source = opts.spec ? readFileSync(opts.spec, 'utf8') : await draftOracle(modelClient(opts), controls)
-    const { plan, ...summary } = await explore(source, controls)
+    const { plan, ...summary } = await explore(source, controls, {
+      checkIntermediate: Boolean(opts['check-intermediate']),
+    })
+    const sanity = opts['sanity-probe'] ? await probeOracleSanity(source, controls) : undefined
+    const audit = summarizeTlaSpec(source)
     mkdirSync(opts.out)
     writeFileSync(join(opts.out, 'oracle.tla.ts'), source)
     writeFileSync(join(opts.out, 'controls.json'), raw)
+    savePlan(opts.out, plan)
+    console.log(
+      JSON.stringify({
+        ...summary,
+        auditSummary: audit.summaryLines,
+        ...(sanity ? { sanity } : {}),
+      }),
+    )
+    return 0
+  }
+
+  if (command === 'property') {
+    if (!opts.spec || !opts.out) {
+      throw Error('Provide --spec FILE --out NEW_DIR')
+    }
+    if (existsSync(opts.out)) throw Error('Output directory already exists')
+    const { compilePropertyPlan } = await import('./property.ts')
+    const raw = readFileSync(opts.spec, 'utf8')
+    const spec = JSON.parse(raw)
+    if (opts.seed !== undefined) spec.seed = parseOptionalInt(opts.seed)
+    if (opts.runs !== undefined) spec.numRuns = parseOptionalInt(opts.runs)
+    const { plan, ...summary } = compilePropertyPlan(spec)
+    mkdirSync(opts.out)
+    writeFileSync(join(opts.out, 'property.spec.json'), raw)
     savePlan(opts.out, plan)
     console.log(JSON.stringify(summary))
     return 0
@@ -808,6 +887,103 @@ export async function runCli(
       ),
     )
     return result.unresolved.length ? 1 : 0
+  }
+
+  if (command === 'bootstrap') {
+    if (!opts.plan || !opts.out) {
+      throw Error('Provide --plan FILE --out NEW_DIR and --dist DIR, --local URL, or --origin URL --entries PATHS')
+    }
+    const result = await bootstrapVerifier({
+      plan: resolve(opts.plan),
+      outDir: resolve(opts.out),
+      issueId: opts['issue-id'],
+      allowUnverified: Boolean(opts['allow-unverified']),
+      replay: {
+        webBackend: opts['web-backend'],
+        local: opts.local,
+        dist: opts.dist ? resolve(opts.dist) : undefined,
+        origin: opts.origin,
+        entries: opts.entries,
+        mocks: opts.mocks ? resolve(opts.mocks) : undefined,
+        widths: opts.widths,
+        ...modelOptsFromCli(opts),
+        signal: context.signal,
+        quiet: Boolean(opts.json || context.quiet),
+      },
+    })
+    if (!context.quiet) {
+      console.log(
+        opts.json
+          ? JSON.stringify(
+              {
+                plan: result.planDir,
+                generation: result.generation,
+                oracleHash: result.oracleHash,
+                discriminativeGatePassed: result.discriminativeGatePassed,
+                failedCheckCount: result.failedCheckCount,
+                baselineReport: result.baselineReportPath,
+              },
+              null,
+              2,
+            )
+          : `Bootstrapped RSI verifier (Gen ${result.generation}): ${result.planDir}\nOracle hash: ${result.oracleHash} (Discriminative gate: ${result.discriminativeGatePassed ? 'VERIFIED' : 'UNVERIFIED'})`,
+      )
+    }
+    return 0
+  }
+
+  if (command === 'evolve') {
+    if (!opts.plan || !opts.checks || !opts.reason) {
+      throw Error(
+        'Provide --plan RSI_DIR --checks FILE.json --reason pass_then_probe|differential_refinement|sharpen_rubric',
+      )
+    }
+    const addedChecks = JSON.parse(readFileSync(resolve(opts.checks), 'utf8'))
+    if (!Array.isArray(addedChecks) || !addedChecks.length) throw Error('Expected non-empty JSON array of PlanCheck')
+    const result = await evolveVerifier({
+      planDir: resolve(opts.plan),
+      reason: opts.reason,
+      caseIndex: parseOptionalInt(opts['case-index']) ?? 0,
+      addedChecks,
+      summary: opts.summary,
+    })
+    if (!context.quiet) {
+      console.log(
+        opts.json
+          ? JSON.stringify(result, null, 2)
+          : `Evolved RSI verifier to Gen ${result.generation} (+${result.addedCheckCount} check(s), ${result.parentOracleHash} -> ${result.oracleHash})`,
+      )
+    }
+    return 0
+  }
+
+  if (command === 'verify-candidates') {
+    if (!opts.plan || !opts.candidates || !opts.out) {
+      throw Error('Provide --plan FROZEN_DIR --candidates FILE.json --out NEW_DIR')
+    }
+    const candidates = JSON.parse(readFileSync(resolve(opts.candidates), 'utf8'))
+    if (!Array.isArray(candidates) || !candidates.length) throw Error('Expected non-empty JSON array of candidates')
+    const summary = await verifyCandidatesParallel({
+      planDir: resolve(opts.plan),
+      outDir: resolve(opts.out),
+      candidates,
+      concurrency: parseOptionalInt(opts.concurrency),
+      signal: context.signal,
+      replay: {
+        webBackend: opts['web-backend'],
+        widths: opts.widths,
+        ...modelOptsFromCli(opts),
+        quiet: Boolean(opts.json || context.quiet),
+      },
+    })
+    if (!context.quiet) {
+      console.log(
+        opts.json
+          ? JSON.stringify(summary, null, 2)
+          : `Best candidate: ${summary.bestCandidateId ?? 'NONE'} (${summary.passedCount}/${summary.totalCount} passed, oracleHash=${summary.oracleHash})`,
+      )
+    }
+    return summary.passedCount > 0 ? 0 : 1
   }
 
   if (command === 'report') {

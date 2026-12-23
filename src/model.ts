@@ -58,8 +58,13 @@ export interface ModelClientOptions {
   onAudit?: (event: Omit<AuditEvent, 'seq' | 'at'>) => void
 }
 
+export interface ModelImage {
+  label: string
+  base64Png: string
+}
+
 export interface ModelCall {
-  (system: string, data: unknown, schema: JsonSchema): Promise<string | undefined>
+  (system: string, data: unknown, schema: JsonSchema, images?: ModelImage[]): Promise<string | undefined>
   usage?: ModelUsage
 }
 
@@ -173,12 +178,33 @@ export function modelClient({
     elapsedMs: 0,
   }
 
-  function buildBody(system: string, data: unknown, schema: JsonSchema, currentEffort: EffortLevel | undefined) {
+  function buildBody(
+    system: string,
+    data: unknown,
+    schema: JsonSchema,
+    currentEffort: EffortLevel | undefined,
+    images?: ModelImage[],
+  ) {
     const user = JSON.stringify(data)
     const promptSystem = system + '\nReturn only JSON conforming to this schema: ' + JSON.stringify(schema)
+    const hasImages = Boolean(images?.length)
     const messages = [
       { role: 'system', content: promptSystem },
-      { role: 'user', content: user },
+      {
+        role: 'user',
+        content: hasImages
+          ? local
+            ? user
+            : [
+                { type: 'text', text: user },
+                ...images!.flatMap(img => [
+                  { type: 'text', text: `[Image: ${img.label}]` },
+                  { type: 'image_url', image_url: { url: 'data:image/png;base64,' + img.base64Png } },
+                ]),
+              ]
+          : user,
+        ...(hasImages && local ? { images: images!.map(img => img.base64Png) } : {}),
+      },
     ]
     const body: Record<string, unknown> = { model, stream: false }
     if (local) {
@@ -191,8 +217,9 @@ export function modelClient({
         body.raw = true
         body.prompt =
           messages
-            .map(m => '<|im_start|>' + m.role + '\n' + m.content.replaceAll('<|', '< |') + '<|im_end|>\n')
+            .map(m => '<|im_start|>' + m.role + '\n' + String(m.content).replaceAll('<|', '< |') + '<|im_end|>\n')
             .join('') + '<|im_start|>assistant\n<think>\n\n</think>\n\n'
+        if (hasImages) body.images = images!.map(img => img.base64Png)
       } else {
         Object.assign(body, { messages, think: false })
       }
@@ -208,7 +235,12 @@ export function modelClient({
     return body
   }
 
-  const call: ModelCall = async function call(system: string, data: unknown, schema: JsonSchema) {
+  const call: ModelCall = async function call(
+    system: string,
+    data: unknown,
+    schema: JsonSchema,
+    images?: ModelImage[],
+  ) {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (!local && process.env.AGENT_API_KEY) headers.Authorization = 'Bearer ' + process.env.AGENT_API_KEY
 
@@ -222,7 +254,7 @@ export function modelClient({
       let contentFilterRetries = 0
 
       while (true) {
-        const body = buildBody(currentSystem, data, schema, currentEffort)
+        const body = buildBody(currentSystem, data, schema, currentEffort, images)
         const started = performance.now()
         usage.requests++
         onAudit?.({
@@ -367,11 +399,12 @@ export async function ask<T = any>(
   data: Record<string, unknown>,
   schema: JsonSchema,
   verify: (answer: T) => void = () => {},
+  images?: ModelImage[],
 ): Promise<T> {
   const valid = ajv.compile(schema)
   let correction: string | undefined
   for (let i = 0; i < 3; i++) {
-    const text = await call(system, { ...data, correction }, schema)
+    const text = await call(system, { ...data, correction }, schema, images)
     try {
       const cleaned = String(text ?? '')
         .trim()

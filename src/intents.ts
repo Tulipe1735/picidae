@@ -372,8 +372,9 @@ export function buildGrillingBrief({
         suggestedId: `spec.req_${idx + 1}`,
         specText: text,
         questions: [
-          '成功执行后，用户界面应该出现或改变什么可观察结果？',
+          '成功执行后，用户界面应该出现或改变什么可观察结果？（如有边界条件，请给出 1–2 组具体输入→输出样例，避免 > 与 >= 歧义）',
           '异常输入或取消操作时，应显示什么提示，是否禁止发送网络请求？',
+          '有哪些必须恒成立的不变量（边界不为负、重复提交幂等、刷新/跨页往返持久化），以及需要在哪些次级页面做多点校验？',
         ],
       })),
     })
@@ -418,8 +419,9 @@ export function buildGrillingBrief({
         controls,
         rule: 'Interface-only surface scan: implementation logic intentionally omitted to prevent bug rationalization.',
         questions: [
-          `页面 ${item.route || item.file} 暴露了控件 [${controls.join(', ') || '见界面'}]：主路径操作后用户应看到什么结果？`,
+          `页面 ${item.route || item.file} 暴露了控件 [${controls.join(', ') || '见界面'}]：主路径操作后用户应看到什么结果？（如有阈值/计算规则，请给 1–2 组明确输入→输出样例）`,
           '如果输入为空、格式非法或未授权，预期提示与网络行为（允许/禁止请求）是什么？',
+          '是否存在必须恒成立的不变量（边界、幂等、往返持久化）或需要跳转其他页面二次确认的状态？',
         ],
       })
       if (questions.length >= 10) break

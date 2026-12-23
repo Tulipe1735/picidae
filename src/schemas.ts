@@ -43,23 +43,109 @@ export function createAjv(options?: AjvOptions): AjvInstance {
 }
 
 export type CheckKind =
-  'meaning' | 'appears' | 'disappears' | 'absent' | 'exact' | 'path' | 'value' | 'checked' | 'request' | 'noRequest'
+  | 'meaning'
+  | 'appears'
+  | 'disappears'
+  | 'absent'
+  | 'exact'
+  | 'path'
+  | 'value'
+  | 'checked'
+  | 'request'
+  | 'noRequest'
+  | 'invariant'
+  | 'visual'
+  | 'noConsoleError'
+  | 'consoleContains'
+export type InvariantPattern = 'boundary' | 'roundTrip' | 'idempotence' | 'consistency'
 export type StepOp = 'click' | 'fill' | 'press' | 'select' | 'scroll' | 'wait' | 'upload'
 export type CheckStatus = 'PASS' | 'FAIL' | 'REVIEW' | 'UNSURE'
 export type RowStatus = 'PASS' | 'FAIL' | 'REVIEW' | 'BLOCKED'
 export type TriageCategory = 'PASS' | 'APP_BUG' | 'PLAN_STALE' | 'INTENT_EVOLVED' | 'ENV_BLOCKED' | 'NEEDS_REVIEW'
+
+export interface InvariantSpec {
+  pattern: InvariantPattern
+  name?: string
+  /** Optional regex with 1 capture group to extract a value from page text when target field is empty */
+  extract?: string
+  /** Boundary constraints for numeric values */
+  min?: number
+  max?: number
+  integer?: boolean
+  /** Idempotence constraints */
+  maxOccurrences?: number
+  maxRequests?: number
+  requestPattern?: string
+  /** Consistency constraints: compare extracted/field values without eval */
+  left?: { field?: string; extract?: string; literal?: number }
+  right?: { field?: string; extract?: string; literal?: number }
+  combine?: {
+    op: 'add' | 'sub' | 'mul'
+    a: { field?: string; extract?: string; literal?: number }
+    b: { field?: string; extract?: string; literal?: number }
+  }
+  relation?: 'eq' | 'lte' | 'gte' | 'lt' | 'gt'
+  tolerance?: number
+}
+
+export interface VisualRubricSpec {
+  /** Optional reference screenshot path (e.g. from issue attachment) */
+  referenceImage?: string
+  /** Whether to supply both before and after screenshots to the vision judge */
+  compareBeforeAfter?: boolean
+  /** Optional UI region or component hint for focused visual judgment */
+  region?: string
+}
+
+export type OracleEvolutionReason =
+  'initial_bootstrap' | 'pass_then_probe' | 'differential_refinement' | 'sharpen_rubric'
+
+export interface OracleEvolutionEntry {
+  generation: number
+  at: string
+  reason: OracleEvolutionReason
+  parentOracleHash: string | null
+  oracleHash: string
+  addedCheckCount: number
+  counterexampleCandidateIds?: string[]
+  discriminativeGate?: {
+    buggyBaselineFailed: boolean
+    failedCheckCount: number
+    baselineReport?: string
+  }
+  summary?: string
+}
+
+export interface OracleEvolutionMetadata {
+  issueId?: string
+  patchBlind: true
+  monotonic: true
+  generation: number
+  oracleHash: string
+  parentOracleHash: string | null
+  history: OracleEvolutionEntry[]
+}
 
 export interface PlanCheck {
   kind: CheckKind
   target: string
   expected: string
   basis?: string
+  /** Optional 1-based step index to evaluate this check immediately after that step */
+  atStep?: number
+  /** Optional same-origin secondary route to navigate to and verify after main steps */
+  atPath?: string
+  /** Declarative invariant specification when kind === 'invariant' */
+  invariant?: InvariantSpec
+  /** Multimodal visual rubric options when kind === 'visual' */
+  visual?: VisualRubricSpec
 }
 
 export interface EvaluatedCheck extends PlanCheck {
   status: CheckStatus
   actual: unknown
   quote?: string
+  message?: string
 }
 
 export interface PlanStep {
@@ -105,6 +191,7 @@ export interface VerificationPlan {
   intentId?: string
   intentHash?: string
   executionContext?: ExecutionContext
+  oracleEvolution?: OracleEvolutionMetadata
   revision?: string
   snapshot?: string
   window?: string
@@ -144,6 +231,18 @@ export interface Observation {
   after: string
   path?: string
   requests?: string[]
+  consoleErrors?: string[]
+  screenshots?: {
+    before?: string
+    after?: string
+    reference?: string
+  }
+  focus?: {
+    intact?: boolean
+    takeover?: boolean
+    window?: string
+  }
+  stepIndex?: number
   fields: Record<string, string>
 }
 
@@ -280,6 +379,41 @@ export const planSchema = {
     intentId: { type: 'string' },
     intentHash: { type: 'string' },
     executionContext: executionContextSchema,
+    oracleEvolution: {
+      type: 'object',
+      required: ['patchBlind', 'monotonic', 'generation', 'oracleHash', 'history'],
+      additionalProperties: true,
+      properties: {
+        issueId: { type: 'string' },
+        patchBlind: { type: 'boolean', const: true },
+        monotonic: { type: 'boolean', const: true },
+        generation: { type: 'integer', minimum: 1 },
+        oracleHash: { type: 'string', minLength: 8 },
+        parentOracleHash: { type: ['string', 'null'] },
+        history: {
+          type: 'array',
+          minItems: 1,
+          items: {
+            type: 'object',
+            required: ['generation', 'at', 'reason', 'oracleHash', 'addedCheckCount'],
+            additionalProperties: true,
+            properties: {
+              generation: { type: 'integer', minimum: 1 },
+              at: { type: 'string' },
+              reason: {
+                type: 'string',
+                enum: ['initial_bootstrap', 'pass_then_probe', 'differential_refinement', 'sharpen_rubric'],
+              },
+              parentOracleHash: { type: ['string', 'null'] },
+              oracleHash: { type: 'string', minLength: 8 },
+              addedCheckCount: { type: 'integer', minimum: 0 },
+              counterexampleCandidateIds: { type: 'array', items: { type: 'string' } },
+              summary: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
     revision: { type: 'string' },
     snapshot: { type: 'string' },
     window: { type: 'string' },
@@ -328,11 +462,44 @@ export const planSchema = {
                     'checked',
                     'request',
                     'noRequest',
+                    'invariant',
+                    'visual',
+                    'noConsoleError',
+                    'consoleContains',
                   ],
                 },
                 target: { type: 'string' },
                 expected: { type: 'string' },
                 basis: { type: 'string' },
+                atStep: { type: 'integer', minimum: 1 },
+                atPath: { type: 'string', minLength: 1 },
+                visual: {
+                  type: 'object',
+                  additionalProperties: true,
+                  properties: {
+                    referenceImage: { type: 'string' },
+                    compareBeforeAfter: { type: 'boolean' },
+                    region: { type: 'string' },
+                  },
+                },
+                invariant: {
+                  type: 'object',
+                  required: ['pattern'],
+                  additionalProperties: true,
+                  properties: {
+                    pattern: { type: 'string', enum: ['boundary', 'roundTrip', 'idempotence', 'consistency'] },
+                    name: { type: 'string' },
+                    extract: { type: 'string' },
+                    min: { type: 'number' },
+                    max: { type: 'number' },
+                    integer: { type: 'boolean' },
+                    maxOccurrences: { type: 'integer', minimum: 0 },
+                    maxRequests: { type: 'integer', minimum: 0 },
+                    requestPattern: { type: 'string' },
+                    relation: { type: 'string', enum: ['eq', 'lte', 'gte', 'lt', 'gt'] },
+                    tolerance: { type: 'number', minimum: 0 },
+                  },
+                },
               },
             },
           },

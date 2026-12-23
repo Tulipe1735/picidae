@@ -22,7 +22,16 @@ test('MCP stdio discovery, root boundary, TLA and verification', async t => {
   cpSync('demos/tla-toggle',join(root,'toggle'),{recursive:true})
   const client = await connect(t,root)
   const tools = (await client.listTools()).tools.map(tool=>tool.name).sort()
-  assert.deepEqual(tools,['picidae_doctor','picidae_report','picidae_run','picidae_tla','picidae_validate'])
+  assert.deepEqual(tools, [
+    'picidae_bootstrap',
+    'picidae_doctor',
+    'picidae_evolve',
+    'picidae_report',
+    'picidae_run',
+    'picidae_tla',
+    'picidae_validate',
+    'picidae_verify_candidates',
+  ])
   const runTool = (await client.listTools()).tools.find(t => t.name === 'picidae_run')
   assert.equal(runTool.inputSchema.properties.backend.default,'ego')
   const refused = await client.callTool({name:'picidae_run',arguments:{plan:'toggle',origin:'https://example.com',entries:['/']}})

@@ -1,13 +1,16 @@
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import type { ExecutionContext, PlanCase, PlanCheck, VerificationPlan } from './schemas.ts'
+import { isDeepStrictEqual } from 'node:util'
+import type { ExecutionContext, OracleEvolutionMetadata, PlanCase, PlanCheck, VerificationPlan } from './schemas.ts'
 
-interface OracleSpec {
+export interface OracleSpec {
   version: 1
   intent: string
   intentId?: string
   intentHash?: string
   executionContext?: ExecutionContext
+  oracleEvolution?: OracleEvolutionMetadata
   cases: { outcome?: string; oracle: PlanCheck[] }[]
 }
 
@@ -26,9 +29,103 @@ export interface Bindings {
   >
 }
 
+export function computeOracleHash(plan: Pick<VerificationPlan, 'version' | 'intent' | 'cases'>): string {
+  const canonical = {
+    version: plan.version,
+    intent: plan.intent,
+    cases: plan.cases.map(({ outcome, checks }) => ({
+      ...(outcome !== undefined ? { outcome } : {}),
+      oracle: checks,
+    })),
+  }
+  return createHash('sha256').update(JSON.stringify(canonical)).digest('hex').slice(0, 24)
+}
+
+export function assertOracleUnchanged(plan: VerificationPlan, expectedHash?: string): string {
+  const actual = computeOracleHash(plan)
+  const target = expectedHash ?? plan.oracleEvolution?.oracleHash
+  if (target && actual !== target) {
+    throw Error(`Oracle integrity violation: expected hash ${target}, got ${actual}`)
+  }
+  return actual
+}
+
+/**
+ * Enforce Monotonic RSI evolution (O_t -> O_{t+1}):
+ * - Every prior case and every prior check must be preserved without deletion or weakening.
+ * - New evolution must strictly add at least one new check (or new case with checks).
+ * - If oracleEvolution metadata is present on nextPlan, its lineage must chain from prevPlan.
+ */
+export function assertMonotonicEvolution(
+  prevPlan: VerificationPlan,
+  nextPlan: VerificationPlan,
+): { prevHash: string; nextHash: string; addedCheckCount: number } {
+  const prevHash = assertOracleUnchanged(prevPlan)
+  const nextHash = computeOracleHash(nextPlan)
+  if (nextPlan.intent !== prevPlan.intent) {
+    throw Error('Monotonic RSI violation: intent changed; use INTENT_EVOLVED regeneration instead')
+  }
+  if (nextPlan.cases.length < prevPlan.cases.length) {
+    throw Error('Monotonic RSI violation: cannot drop existing verification cases')
+  }
+  let addedCheckCount = 0
+  for (let i = 0; i < prevPlan.cases.length; i++) {
+    const prevChecks = prevPlan.cases[i].checks
+    const nextChecks = nextPlan.cases[i].checks
+    if (nextChecks.length < prevChecks.length) {
+      throw Error(`Monotonic RSI violation: case ${i + 1} lost checks (${prevChecks.length} -> ${nextChecks.length})`)
+    }
+    for (const prevCheck of prevChecks) {
+      const preserved = nextChecks.some(nextCheck => isDeepStrictEqual(prevCheck, nextCheck))
+      if (!preserved) {
+        throw Error(
+          `Monotonic RSI violation: case ${i + 1} dropped or weakened prior check ${prevCheck.kind}(${prevCheck.target})`,
+        )
+      }
+    }
+    addedCheckCount += nextChecks.length - prevChecks.length
+  }
+  for (let i = prevPlan.cases.length; i < nextPlan.cases.length; i++) {
+    addedCheckCount += nextPlan.cases[i].checks.length
+  }
+  if (addedCheckCount <= 0 || nextHash === prevHash) {
+    throw Error('Monotonic RSI violation: evolution must add at least one new check')
+  }
+  if (nextPlan.oracleEvolution) {
+    const prevGen = prevPlan.oracleEvolution?.generation ?? 1
+    if (nextPlan.oracleEvolution.parentOracleHash !== prevHash) {
+      throw Error(
+        `Monotonic RSI lineage violation: expected parentOracleHash=${prevHash}, got ${nextPlan.oracleEvolution.parentOracleHash}`,
+      )
+    }
+    if (nextPlan.oracleEvolution.generation !== prevGen + 1) {
+      throw Error(
+        `Monotonic RSI lineage violation: expected generation=${prevGen + 1}, got ${nextPlan.oracleEvolution.generation}`,
+      )
+    }
+    if (nextPlan.oracleEvolution.oracleHash !== nextHash) {
+      throw Error(
+        `Monotonic RSI lineage violation: expected oracleHash=${nextHash}, got ${nextPlan.oracleEvolution.oracleHash}`,
+      )
+    }
+  }
+  return { prevHash, nextHash, addedCheckCount }
+}
+
 export function splitPlan(plan: VerificationPlan): { spec: OracleSpec; bindings: Bindings } {
-  const { version, intent, intentId, intentHash, executionContext, cases, revision, snapshot, window, healHistory } =
-    plan
+  const {
+    version,
+    intent,
+    intentId,
+    intentHash,
+    executionContext,
+    oracleEvolution,
+    cases,
+    revision,
+    snapshot,
+    window,
+    healHistory,
+  } = plan
   return {
     spec: {
       version,
@@ -36,6 +133,7 @@ export function splitPlan(plan: VerificationPlan): { spec: OracleSpec; bindings:
       intentId,
       intentHash,
       ...(executionContext ? { executionContext } : {}),
+      ...(oracleEvolution ? { oracleEvolution } : {}),
       cases: cases.map(({ outcome, checks }) => ({ outcome, oracle: checks })),
     },
     bindings: {

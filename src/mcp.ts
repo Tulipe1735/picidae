@@ -8,9 +8,11 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { runCli } from './cli.ts'
-import { bundleDir, readPlan } from './plans.ts'
+import { bundleDir, computeOracleHash, readPlan } from './plans.ts'
+import { resourceLockKey, SessionScheduler } from './scheduler.ts'
 import { assertValidPlan, defaultWebBackend } from './schemas.ts'
 import { triageReport } from './triage.ts'
+import { bootstrapVerifier, evolveVerifier, verifyCandidatesParallel } from './verifier.ts'
 
 const { values } = parseArgs({
   options: {
@@ -98,6 +100,8 @@ function reportAt(file: string) {
   return reply({
     overall,
     counts,
+    oracleGeneration: plan?.oracleEvolution?.generation ?? 1,
+    oracleHash: plan?.oracleEvolution?.oracleHash ?? (plan ? computeOracleHash(plan) : null),
     backend: report.webBackend ?? report.target ?? null,
     origin: report.origin ?? null,
     spaces: report.results.flatMap((row: { monitor?: { space?: number } }) =>
@@ -122,7 +126,14 @@ function reportAt(file: string) {
     issues: items
       .filter(i => i.category !== 'PASS')
       .slice(0, 20)
-      .map(({ id, category, headline, nextAction }) => ({ id, category, headline, nextAction })),
+      .map(({ id, category, headline, nextAction, failureStep, agentHandoff }) => ({
+        id,
+        category,
+        headline,
+        nextAction,
+        failureStep,
+        verifierFeedback: agentHandoff,
+      })),
   })
 }
 
@@ -209,10 +220,11 @@ server.registerTool(
         .min(1)
         .optional(),
       widths: z.array(z.number().int().min(240).max(4096)).min(1).max(10).optional(),
+      concurrency: z.number().int().min(1).max(16).default(1),
       backend: z.enum(['ego', 'playwright']).default(defaultWebBackend),
     },
   },
-  async ({ plan, dist, local, origin, entries, widths, backend, recordVideo }, extra) => {
+  async ({ plan, dist, local, origin, entries, widths, concurrency, backend, recordVideo }, extra) => {
     if ([dist, local, origin].filter(Boolean).length !== 1) throw Error('Choose exactly one of dist, local or origin')
     if (origin && !allowedOrigins.includes(origin)) throw Error('HTTPS origin not enabled by --allow-origin')
     if (Boolean(origin) !== Boolean(entries)) throw Error('Provide entries only and always with origin')
@@ -224,7 +236,189 @@ server.registerTool(
           : ['--local', local as string]
     if (recordVideo) args.push('--record-video')
     if (widths) args.push('--widths', widths.join(','))
+    if (concurrency > 1) args.push('--concurrency', String(concurrency))
     return run(plan, ['--target', 'web', '--web-backend', backend, ...args], extra.signal)
+  },
+)
+
+server.registerTool(
+  'picidae_bootstrap',
+  {
+    description:
+      'Initialize Generation 1 of a Monotonic RSI Patch-Blind Verifier: enforces the Discriminative Gate (fails on buggy baseline) and stamps lineage metadata into oracle.spec.',
+    inputSchema: {
+      plan: path,
+      issueId: z.string().min(1).optional(),
+      dist: path.optional(),
+      local: z.string().url().optional(),
+      origin: z.string().url().optional(),
+      entries: z
+        .array(z.string().regex(/^\/(?!\/)[^,?#\\\s]*$/))
+        .min(1)
+        .optional(),
+      widths: z.array(z.number().int().min(240).max(4096)).min(1).max(10).optional(),
+      backend: z.enum(['ego', 'playwright']).default(defaultWebBackend),
+      allowUnverified: z.boolean().default(false),
+    },
+  },
+  async ({ plan, issueId, dist, local, origin, entries, widths, backend, allowUnverified }, extra) => {
+    if ([dist, local, origin].filter(Boolean).length !== 1) throw Error('Choose exactly one of dist, local or origin')
+    if (origin && !allowedOrigins.includes(origin)) throw Error('HTTPS origin not enabled by --allow-origin')
+    if (Boolean(origin) !== Boolean(entries)) throw Error('Provide entries only and always with origin')
+    const { location } = planAt(plan)
+    const outDir = join(workspace(), 'rsi-verifier')
+    const lifecycle = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
+    const result = await bootstrapVerifier({
+      plan: location,
+      outDir,
+      issueId,
+      allowUnverified,
+      replay: {
+        webBackend: backend,
+        dist: dist ? input(dist) : undefined,
+        local,
+        origin,
+        entries: entries?.join(','),
+        widths: widths?.join(','),
+        signal: lifecycle,
+        quiet: true,
+      },
+    })
+    return reply({
+      plan: result.planDir,
+      generation: result.generation,
+      oracleHash: result.oracleHash,
+      discriminativeGatePassed: result.discriminativeGatePassed,
+      failedCheckCount: result.failedCheckCount,
+      baselineReport: result.baselineReportPath,
+      baselineOverall: result.baselineTriage.overall,
+    })
+  },
+)
+
+server.registerTool(
+  'picidae_evolve',
+  {
+    description:
+      'Monotonically evolve an existing Patch-Blind verifier (O_t -> O_{t+1}) by appending newly discovered checks from Pass-Then-Probe or Differential Co-Evolution without deleting or weakening prior checks.',
+    inputSchema: {
+      plan: path,
+      reason: z.enum(['pass_then_probe', 'differential_refinement', 'sharpen_rubric']),
+      caseIndex: z.number().int().min(0).default(0),
+      addedChecks: z
+        .array(
+          z.object({
+            kind: z.enum([
+              'meaning',
+              'appears',
+              'disappears',
+              'absent',
+              'exact',
+              'path',
+              'value',
+              'checked',
+              'request',
+              'noRequest',
+              'invariant',
+              'visual',
+              'noConsoleError',
+              'consoleContains',
+            ]),
+            target: z.string().default(''),
+            expected: z.string().default(''),
+            basis: z.string().optional(),
+            atStep: z.number().int().min(1).optional(),
+            atPath: z.string().min(1).optional(),
+          }),
+        )
+        .min(1),
+      counterexampleCandidateIds: z.array(z.string().min(1)).optional(),
+      summary: z.string().optional(),
+    },
+  },
+  async ({ plan, reason, caseIndex, addedChecks, counterexampleCandidateIds, summary }) => {
+    const { location } = planAt(plan)
+    const result = await evolveVerifier({
+      planDir: location,
+      reason,
+      caseIndex,
+      addedChecks,
+      counterexampleCandidateIds,
+      summary,
+    })
+    return reply({
+      plan: result.planDir,
+      generation: result.generation,
+      parentOracleHash: result.parentOracleHash,
+      oracleHash: result.oracleHash,
+      addedCheckCount: result.addedCheckCount,
+      entry: result.entry,
+    })
+  },
+)
+
+server.registerTool(
+  'picidae_verify_candidates',
+  {
+    description:
+      'Verify multiple candidate patches in parallel against the current Monotonic RSI oracle generation O_t (Best-of-N Verifier-in-the-Loop). Asserts oracleHash integrity during evaluation and returns ranked verdicts with Coding Agent feedback.',
+    inputSchema: {
+      plan: path,
+      candidates: z
+        .array(
+          z.object({
+            id: z.string().min(1),
+            dist: path.optional(),
+            local: z.string().url().optional(),
+            origin: z.string().url().optional(),
+            entries: z
+              .array(z.string().regex(/^\/(?!\/)[^,?#\\\s]*$/))
+              .min(1)
+              .optional(),
+          }),
+        )
+        .min(1)
+        .max(16),
+      widths: z.array(z.number().int().min(240).max(4096)).min(1).max(10).optional(),
+      concurrency: z.number().int().min(1).max(16).optional(),
+      backend: z.enum(['ego', 'playwright']).default(defaultWebBackend),
+    },
+  },
+  async ({ plan, candidates, widths, concurrency, backend }, extra) => {
+    const { location } = planAt(plan)
+    const normalized = candidates.map(c => {
+      if ([c.dist, c.local, c.origin].filter(Boolean).length !== 1) {
+        throw Error(`Candidate ${c.id}: choose exactly one of dist, local or origin`)
+      }
+      if (c.origin && !allowedOrigins.includes(c.origin)) {
+        throw Error(`Candidate ${c.id}: HTTPS origin not enabled by --allow-origin`)
+      }
+      if (Boolean(c.origin) !== Boolean(c.entries)) {
+        throw Error(`Candidate ${c.id}: provide entries only and always with origin`)
+      }
+      return {
+        id: c.id,
+        dist: c.dist ? input(c.dist) : undefined,
+        local: c.local,
+        origin: c.origin,
+        entries: c.entries?.join(','),
+      }
+    })
+    const outDir = join(workspace(), 'candidates')
+    const lifecycle = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
+    const summary = await verifyCandidatesParallel({
+      planDir: location,
+      outDir,
+      candidates: normalized,
+      concurrency,
+      signal: lifecycle,
+      replay: {
+        webBackend: backend,
+        widths: widths?.join(','),
+        quiet: true,
+      },
+    })
+    return reply(summary as unknown as Record<string, unknown>)
   },
 )
 const shutdown = new AbortController()
@@ -238,12 +432,12 @@ process.once('SIGTERM', stop)
 server.server.onclose = stop
 
 if (values['allow-desktop']) {
-  let busy = false
+  const desktopScheduler = new SessionScheduler()
   server.registerTool(
     'picidae_run_desktop',
     {
       description:
-        'Picidae attaches to an existing window per case and releases its own session on completion or cancellation. Native uses Windows UI Automation, macOS AX or X11. For Electron/Chromium supply a loopback CDP endpoint and window title. User windows stay open.',
+        'Picidae attaches to an existing window per case and releases its own session on completion or cancellation. Window-scoped locks allow distinct windows to run concurrently while serializing calls to the same window. Native uses Windows UI Automation, macOS AX or X11. For Electron/Chromium supply a loopback CDP endpoint and window title. User windows stay open.',
       inputSchema: {
         plan: path,
         window: z
@@ -262,7 +456,15 @@ if (values['allow-desktop']) {
       },
     },
     async ({ plan, window, pid, processName, routing, overlay, axMode, cdpEndpoint, cdpUrl }, extra) => {
-      if (busy) throw Error('Desktop verification already active on this server')
+      const { plan: parsedPlan } = planAt(plan)
+      const effectiveWindow = window ?? parsedPlan.window ?? parsedPlan.cases.find(c => c.window)?.window
+      const lockKey = resourceLockKey({
+        target: 'desktop',
+        window: effectiveWindow,
+        pid,
+        processName,
+        cdpEndpoint,
+      })
       const args = ['--target', 'desktop']
       if (window) args.push('--window=' + window)
       if (cdpEndpoint) {
@@ -282,12 +484,8 @@ if (values['allow-desktop']) {
           if (values['cu-endpoint']) args.push('--cu-endpoint=' + values['cu-endpoint'])
         }
       }
-      busy = true
-      try {
-        return await run(plan, args, extra.signal)
-      } finally {
-        busy = false
-      }
+      const lifecycle = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
+      return desktopScheduler.withResource(lockKey, () => run(plan, args, lifecycle), lifecycle)
     },
   )
 }
