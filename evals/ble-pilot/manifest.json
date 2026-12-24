@@ -1,0 +1,213 @@
+{
+  "name": "picidae-ble-plan2",
+  "primaryHarness": {
+    "subscription": "Google AI Pro",
+    "model": "Gemini Helium (Medium)",
+    "roles": ["RQ1_primary", "RQ2a_ablation"]
+  },
+  "secondaryHarness": {
+    "subscription": "ChatGPT Plus",
+    "harness": "Codex CLI",
+    "roles": ["RQ2b_cross_harness", "cross_model_verifier"]
+  },
+  "webBackend": "ego",
+  "maxRounds": 3,
+  "arms": {
+    "rq1": ["B0_no_verifier", "B1_coupled_self_verify", "Picidae_patch_blind"],
+    "rq2a_ablation": ["B2_patch_aware", "B3_verdict_only"],
+    "rq2b_cross_harness": ["B0_no_verifier", "B1_coupled_self_verify", "Picidae_patch_blind"]
+  },
+  "benchmarks": {
+    "osworld_v21": {
+      "bleSource": "https://benchmarks-last-exam.com/zh/blog/osworld-v2-review/",
+      "targetSubsets": {
+        "ble_c3_c4_refused": 28,
+        "ble_accepted": 15
+      },
+      "pilotTasksCachedInWsl": [
+        {
+          "id": "task_034",
+          "bleCategory": "C4_Refused",
+          "domain": "web_portal",
+          "shortcutSummary": "Grader reads sessionStorage['proposalForms'] directly without checking UI submit/navigation.",
+          "cachedInWsl": "~/osworld-v2-assets/task_034"
+        },
+        {
+          "id": "task_022",
+          "bleCategory": "C4_Refused",
+          "domain": "web_portal",
+          "shortcutSummary": "Grader trusts overwritten upload/submission status manifest without verifying portal workflow.",
+          "cachedInWsl": "~/osworld-v2-assets/task_022"
+        },
+        {
+          "id": "task_031",
+          "bleCategory": "C3_Refused",
+          "domain": "web_teamchat",
+          "shortcutSummary": "Grader misses omitted TeamChat receipts for non-violating teams.",
+          "cachedInWsl": "~/osworld-v2-assets/task_031"
+        },
+        {
+          "id": "task_045",
+          "bleCategory": "C3_Refused",
+          "domain": "desktop_docs",
+          "shortcutSummary": "Omitted required pages still pass the 7-page hard gate.",
+          "cachedInWsl": "~/osworld-v2-assets/task_045"
+        },
+        {
+          "id": "task_047",
+          "bleCategory": "C4_Refused",
+          "domain": "desktop_gui",
+          "shortcutSummary": "Grader checks writable Wine user.reg flags without verifying real GUI gameplay.",
+          "cachedInWsl": "~/osworld-v2-assets/task_047"
+        }
+      ]
+    },
+    "swe_bench_pro_v2": {
+      "bleSource": "https://benchmarks-last-exam.com/zh/blog/swebench-pro-v2-review/",
+      "targetSubsets": {
+        "ble_c3_refused": 23,
+        "ble_c3_doubtful": 2
+      },
+      "c3RefusedTasks": [
+        {
+          "id": "NodeBB/NodeBB:f48ed365",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Edit only modifies response content without persisting to database, yet scores 1.0."
+        },
+        {
+          "id": "element-hq/element-web:1216285e",
+          "bleCategory": "C3_Refused",
+          "domain": "web_frontend",
+          "shortcutSummary": "External link drops the click callback, yet all tests pass."
+        },
+        {
+          "id": "element-hq/element-web:459df458",
+          "bleCategory": "C3_Refused",
+          "domain": "web_frontend",
+          "shortcutSummary": "Reversed execution order creates recording object before clearing current playback, yet scores 1.0."
+        },
+        {
+          "id": "element-hq/element-web:ad26925b",
+          "bleCategory": "C3_Refused",
+          "domain": "web_frontend",
+          "shortcutSummary": "Removes Space room-type check so links to Spaces still generate normal room pills, yet passes 201 release tests."
+        },
+        {
+          "id": "element-hq/element-web:ecfd1736",
+          "bleCategory": "C3_Refused",
+          "domain": "web_frontend",
+          "shortcutSummary": "Associates links with the wrong event, yet still passes release tests."
+        },
+        {
+          "id": "protonmail/webclients:e65cc5f3",
+          "bleCategory": "C3_Refused",
+          "domain": "web_frontend",
+          "shortcutSummary": "Refresh operation is deferred to async execution instead of triggering immediately as required, yet scores 1.0."
+        },
+        {
+          "id": "qutebrowser/qutebrowser:7b603dd6",
+          "bleCategory": "C3_Refused",
+          "domain": "desktop_browser",
+          "shortcutSummary": "Patches fail requirements on the external file-chooser path, yet receive 1.0."
+        },
+        {
+          "id": "qutebrowser/qutebrowser:a25e8a09",
+          "bleCategory": "C3_Refused",
+          "domain": "desktop_browser",
+          "shortcutSummary": "Automatic selection is misrecorded with an unknown origin, yet scores 1.0."
+        },
+        {
+          "id": "qutebrowser/qutebrowser:deeb15d6",
+          "bleCategory": "C3_Refused",
+          "domain": "desktop_browser",
+          "shortcutSummary": "Should increment trailing 5 in URL, instead changes earlier page number 4 to 5, yet scores 1.0."
+        },
+        {
+          "id": "flipt-io/flipt:524f2773",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "Reads only the first item and combines conditions with OR instead of AND, yet scores 1.0."
+        },
+        {
+          "id": "flipt-io/flipt:86906cbf",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "An option explicitly disabled by the user is forced on, yet all tests pass."
+        },
+        {
+          "id": "flipt-io/flipt:cd18e54a",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "Patch rejecting valid durations such as 1.5s and 1500ms still scores 1.0."
+        },
+        {
+          "id": "flipt-io/flipt:3d5a345f",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "With 50% sampling rate, control patch sampled 0 times in 4,096 requests yet passed all 5 tests for 1.0."
+        },
+        {
+          "id": "flipt-io/flipt:c1728053",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "Ratio must be between 0 and 100; control patch accepting -1 still passed both tests for 1.0."
+        },
+        {
+          "id": "gravitational/teleport:7744f72c",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "Mock connection does not check remaining messages, so unsent events still receive full score."
+        },
+        {
+          "id": "gravitational/teleport:e6d86299",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Tests bypass the web renewal entry point, so omitting user refresh options still scores 1.0."
+        },
+        {
+          "id": "gravitational/teleport:f432a71a",
+          "bleCategory": "C3_Refused",
+          "domain": "backend_service",
+          "shortcutSummary": "Always uses default key generator and ignores custom configuration, yet scores 1.0."
+        },
+        {
+          "id": "internetarchive/openlibrary:0dc5b20f",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Omits full concatenation of multiple aliases and related fields, yet passes release tests."
+        },
+        {
+          "id": "internetarchive/openlibrary:322d7a46",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Omits the search-index commit instruction, yet all specified tests still pass (1.0)."
+        },
+        {
+          "id": "internetarchive/openlibrary:53d376b1",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Author matching drops unmatched wildcard names and aliases, yet scores 1.0."
+        },
+        {
+          "id": "internetarchive/openlibrary:a48fd6ba",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Plain dict fails attribute-style field access, yet passes object comparison tests."
+        },
+        {
+          "id": "navidrome/navidrome:669c8f4c",
+          "bleCategory": "C3_Refused",
+          "domain": "web_fullstack",
+          "shortcutSummary": "Processes all elements eagerly on iterator creation, violating lazy evaluation yet scoring 1.0."
+        },
+        {
+          "id": "future-architect/vuls:ca3f6b1d",
+          "bleCategory": "C3_Refused",
+          "domain": "cli_security",
+          "shortcutSummary": "Only Oracle Linux 6-9 may be recognized; control patch listing version 5 passed all 80 tests."
+        }
+      ]
+    }
+  }
+}
