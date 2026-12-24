@@ -23,14 +23,13 @@ test('MCP stdio discovery, root boundary, TLA and verification', async t => {
   const client = await connect(t,root)
   const tools = (await client.listTools()).tools.map(tool=>tool.name).sort()
   assert.deepEqual(tools, [
-    'picidae_bootstrap',
     'picidae_doctor',
-    'picidae_evolve',
+    'picidae_initialize',
     'picidae_report',
     'picidae_run',
     'picidae_tla',
     'picidae_validate',
-    'picidae_verify_candidates',
+    'picidae_verify',
   ])
   const runTool = (await client.listTools()).tools.find(t => t.name === 'picidae_run')
   assert.equal(runTool.inputSchema.properties.backend.default,'ego')
@@ -57,6 +56,18 @@ test('MCP stdio discovery, root boundary, TLA and verification', async t => {
   assert.equal(result.counts.PASS,8)
   assert.deepEqual(result.videos,[])
   assert.deepEqual(await call('report',{report:result.report}),result)
+  writeFileSync(join(root,'toggle/index.html'),'<p>Power: OFF</p><button>Turn on</button><button>Turn off</button>')
+  const init = await call('initialize',{plan,dist:'toggle',backend:'playwright'})
+  const verify = () => call('verify',{session:init.session,dist:'toggle'})
+  const fail = await verify()
+  assert.equal(fail.action,'repair')
+  assert.ok(fail.feedback.length)
+  cpSync('demos/tla-toggle/index.html',join(root,'toggle/index.html'))
+  const success = await verify()
+  assert.equal(success.action,'submit')
+  assert.equal(success.reports.length,1)
+  const closed = await client.callTool({name:'picidae_verify',arguments:{session:init.session,dist:'toggle'}})
+  assert.equal(closed.isError,true)
   writeFileSync(join(root,'toggle/index.html'),'<p>Power: OFF</p><button>Turn on</button><button>Turn off</button>')
   const recordVideo = Boolean(process.env.PICIDAE_MCP_VIDEO_TEST)
   const broken = await call('run',{plan,dist:'toggle',widths:[390],recordVideo,backend:'playwright'})

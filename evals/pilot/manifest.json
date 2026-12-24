@@ -1,0 +1,24 @@
+{
+  "name": "picidae-pilot-15",
+  "model": "Gemini Neon (Medium)",
+  "arms": ["code_only", "coupled_cua", "picidae_rsi"],
+  "cuaSweWebTasks": [
+    "web.responsive-masonry-overlap.001",
+    "web.vue-sticky-table-columns.lower-1.001",
+    "v3.echarts-linked-datazoom-toolbar.001",
+    "v3.recharts-responsive-pie.001",
+    "v3.react-datepicker-mask-clear-blur.001",
+    "v3.tiptap-keyboard-focus-position.002",
+    "web.react-spectrum-combobox-selection.lower-1.001",
+    "web.account-recovery-frontier-easy.001",
+    "web.subscription-renewal-frontier-easy.001",
+    "web.handsontable-menu-scroll-anchor.001"
+  ],
+  "sweMultimodalTasks": [
+    "markedjs__marked-1262",
+    "markedjs__marked-1435",
+    "markedjs__marked-1535",
+    "chartjs__Chart.js-9399",
+    "chartjs__Chart.js-9871"
+  ]
+}

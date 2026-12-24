@@ -21,6 +21,18 @@
 }
 ```
 
+### 单补丁修复循环
+
+![Picidae 运行时架构](paper/figures/architecture.png)
+
+1. 修改代码前调用 `picidae_initialize`，例如 `{"plan":"verification/plans/edit","dist":"dist","width":1440,"maxRounds":3}`。也可以用 `issue` 文本和可选的 `screenshots`（项目内 PNG 路径数组）替代已保存的 `plan`。自动探索和模型判定需启动时指定 `--verifier-model`，可配 `--verifier-provider`、`--verifier-endpoint`。模型将接收相关页面和图像证据。
+2. 只有故障版本实际触发应用断言失败（Discriminative Gate），服务才封存 `oracleHash` 并返回会话 ID。编程智能体修改代码并重新构建，调用 `picidae_verify`，例如 `{"session":"<会话 ID>","dist":"dist"}`。两个入口都可以用 `local` 指向本地服务。
+3. 根据 `action` 行动。收到 `repair` 时按失败步骤、预期值、实际值和截图修复，再用相同 ID 验证。收到 `review` 时先检查环境或定位问题。收到 `stop` 表示预算已耗尽，收到 `submit` 表示通过内部检查，交由外部评测器独立评分。服务不负责修改源码和提交补丁。
+
+每条会话锁定初始检查与交互步骤，只在当前 MCP 进程有效，默认最多三轮，每次验证调用消耗一轮。报告和每轮记录位于 `runs/mcp/job-*/verification/`。计划一致性检查无法替代独立文件权限，正式实验需由外层运行器隔离写权限和官方评分器。启动参数 `--verdict-only` 缩减会话的 MCP 返回值，用于对照结构化反馈，磁盘报告仍保留。
+
+### 单次回放和辅助工具
+
 以 [开关页面](demos/tla-toggle/index.html) 为例，按顺序调用下列工具。后续参数中的 `<plan>` 和 `<report>` 使用上一步结构化响应中的同名路径。已有计划可跳过第二步。
 
 | 工具 | 示例参数 | 用途 |
@@ -37,7 +49,7 @@ Web 回放默认使用 ego-browser。Picidae 负责创建与关闭 Task Space，
 
 ### 桌面会话
 
-启动参数加入 `--allow-desktop` 后才会注册 `picidae_run_desktop`。同一 MCP 服务一次接收一个桌面任务，Picidae 为每条用例创建会话，按调用时指定的 `window`、用例窗口、计划窗口的优先级选择目标。也可按 `pid` 或 `processName` 选择原生进程。桌面操作会改变应用状态，独立会话不会重置窗口内容或隔离系统剪贴板。
+启动参数加入 `--allow-desktop` 后才会注册 `picidae_run_desktop`。同一 MCP 进程按排序后的资源键锁定计划涉及的全部窗口，重叠的键串行执行，互不重叠的任务可以并发。该锁不跨进程，同一窗口应统一使用相同的选择方式，Picidae 为每条用例创建会话，按调用时指定的 `window`、用例窗口、计划窗口的优先级选择目标。也可按 `pid` 或 `processName` 选择原生进程。桌面操作会改变应用状态，独立会话不会重置窗口内容或隔离系统剪贴板。
 
 | 方案 | 调用参数 | Picidae 管理的资源 |
 | --- | --- | --- |

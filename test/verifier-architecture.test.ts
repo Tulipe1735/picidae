@@ -7,7 +7,6 @@ import { setTimeout as delay } from 'node:timers/promises'
 import type { ModelCall, ModelImage } from '../src/model.ts'
 import { evaluate } from '../src/oracle.ts'
 import {
-  assertMonotonicEvolution,
   assertOracleUnchanged,
   computeOracleHash,
   persistRepair,
@@ -19,7 +18,7 @@ import { resourceLockKey, runParallel, SessionScheduler } from '../src/scheduler
 import type { Observation, VerificationPlan, VerificationReport } from '../src/schemas.ts'
 import { assertValidPlan } from '../src/schemas.ts'
 import { triageRow } from '../src/triage.ts'
-import { bootstrapVerifier, evolveVerifier, verifyCandidatesParallel } from '../src/verifier.ts'
+import { bootstrapVerifier } from '../src/verifier.ts'
 
 const TINY_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2dIAAAAASUVORK5CYII=',
@@ -97,75 +96,68 @@ test('multimodal visual and console oracle checks evaluate deterministically and
   }
 })
 
-test('monotonic RSI lineage survives binding repair, detects tampering, and rejects weakening', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'picidae-rsi-lineage-'))
+test('sealed oracleHash survives binding repair and detects tampering', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-oracle-hash-'))
   try {
-    const gen1 = samplePlan()
-    const hash1 = computeOracleHash(gen1)
-    gen1.oracleEvolution = {
-      issueId: 'ISSUE-42',
-      patchBlind: true,
-      monotonic: true,
-      generation: 1,
-      oracleHash: hash1,
-      parentOracleHash: null,
-      history: [
-        {
-          generation: 1,
-          at: new Date().toISOString(),
-          reason: 'initial_bootstrap',
-          parentOracleHash: null,
-          oracleHash: hash1,
-          addedCheckCount: 1,
-        },
-      ],
-    }
-    assertValidPlan(gen1)
-    savePlan(dir, gen1)
+    const plan = samplePlan()
+    const hash = computeOracleHash(plan)
+    plan.oracleHash = hash
+    assertValidPlan(plan)
+    savePlan(dir, plan)
 
-    // Action-only binding repair preserves oracleEvolution & oracleHash
-    const { bindings } = splitPlan(gen1)
-    bindings.cases[0].steps[0].target = 'Draw Chart'
+    // Action-only binding repair preserves oracleHash
+    const { bindings } = splitPlan(plan)
+    bindings.cases[0].steps[0].target = 'Draw Bar Chart'
     persistRepair(dir, bindings)
     const reloaded = readPlan(dir)
-    assert.equal(assertOracleUnchanged(reloaded), hash1)
+    assert.equal(reloaded.cases[0].steps[0].target, 'Draw Bar Chart')
+    assert.equal(assertOracleUnchanged(reloaded), hash)
 
-    // Monotonic addition succeeds
-    const gen2 = structuredClone(reloaded)
-    gen2.cases[0].checks.push({ kind: 'appears', target: '', expected: 'Total: 42' })
-    const hash2 = computeOracleHash(gen2)
-    gen2.oracleEvolution = {
-      ...reloaded.oracleEvolution!,
-      generation: 2,
-      parentOracleHash: hash1,
-      oracleHash: hash2,
-      history: [
-        ...reloaded.oracleEvolution!.history,
-        {
-          generation: 2,
-          at: new Date().toISOString(),
-          reason: 'pass_then_probe',
-          parentOracleHash: hash1,
-          oracleHash: hash2,
-          addedCheckCount: 1,
-        },
+    // Direct tampering with oracle.spec is caught immediately
+    const tampered = structuredClone(reloaded)
+    tampered.cases[0].checks = [{ kind: 'appears', target: '', expected: 'Anything' }]
+    assert.throws(() => assertOracleUnchanged(tampered), /Oracle integrity violation/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('bootstrapVerifier enforces the Discriminative Gate and seals oracleHash', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'picidae-bootstrap-'))
+  try {
+    const plan = samplePlan()
+    const passReport: VerificationReport = {
+      results: [{ id: '1-1440', status: 'PASS', checks: [{ ...plan.cases[0].checks[0], status: 'PASS', actual: [] }] }],
+    }
+    await assert.rejects(
+      bootstrapVerifier({
+        plan,
+        outDir: join(dir, 'reject'),
+        replay: { dist: 'bug' },
+        replayFn: async () => passReport,
+      }),
+      /DISCRIMINATIVE_GATE_FAILED/,
+    )
+
+    const failReport: VerificationReport = {
+      results: [
+        { id: '1-1440', status: 'FAIL', checks: [{ ...plan.cases[0].checks[0], status: 'FAIL', actual: ['Boom'] }] },
       ],
     }
-    const mono = assertMonotonicEvolution(reloaded, gen2)
-    assert.equal(mono.addedCheckCount, 1)
-    assert.equal(mono.nextHash, hash2)
-
-    // Dropping or weakening an existing check is strictly rejected
-    const weakened = structuredClone(gen2)
-    weakened.cases[0].checks = [{ kind: 'appears', target: '', expected: 'Total: 42' }]
-    assert.throws(() => assertMonotonicEvolution(reloaded, weakened), /Monotonic RSI violation/)
-
-    // Tampering with oracle.spec is caught by assertOracleUnchanged
-    const specPath = join(dir, 'oracle.spec')
-    const spec = JSON.parse(readFileSync(specPath, 'utf8'))
-    spec.cases[0].oracle[0].expected = 'tampered'
-    writeFileSync(specPath, JSON.stringify(spec, null, 2))
-    assert.throws(() => assertOracleUnchanged(readPlan(dir)), /Oracle integrity violation/)
+    const outDir = join(dir, 'sealed')
+    const booted = await bootstrapVerifier({
+      plan,
+      outDir,
+      issueId: 'ISSUE-42',
+      replay: { dist: 'bug' },
+      replayFn: async () => failReport,
+    })
+    assert.equal(booted.discriminativeGatePassed, true)
+    assert.equal(booted.failedCheckCount, 1)
+    assert.equal(booted.oracleHash, computeOracleHash(plan))
+    const spec = JSON.parse(readFileSync(join(outDir, 'oracle.spec'), 'utf8'))
+    assert.equal(spec.oracleHash, booted.oracleHash)
+    assert.equal(spec.intentId, 'ISSUE-42')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
@@ -173,290 +165,53 @@ test('monotonic RSI lineage survives binding repair, detects tampering, and reje
 
 test('SessionScheduler runs distinct desktop windows concurrently and serializes same-window locks', async () => {
   const scheduler = new SessionScheduler()
-  const keyA = resourceLockKey({ target: 'desktop', window: 'VS Code' })
-  const keyB = resourceLockKey({ target: 'desktop', window: 'Chrome' })
+  const events: string[] = []
+  let active = 0
+  let maxConcurrent = 0
+
+  const keyA = resourceLockKey({ target: 'desktop', window: 'Window A' })
+  const keyB = resourceLockKey({ target: 'desktop', window: 'Window B' })
   assert.notEqual(keyA, keyB)
 
-  let maxConcurrent = 0
-  let current = 0
   await Promise.all([
     scheduler.withResource(keyA, async () => {
-      current++
-      maxConcurrent = Math.max(maxConcurrent, current)
+      active++
+      maxConcurrent = Math.max(maxConcurrent, active)
+      events.push('A1-start')
       await delay(30)
-      current--
+      events.push('A1-end')
+      active--
     }),
     scheduler.withResource(keyB, async () => {
-      current++
-      maxConcurrent = Math.max(maxConcurrent, current)
+      active++
+      maxConcurrent = Math.max(maxConcurrent, active)
+      events.push('B1-start')
       await delay(30)
-      current--
+      events.push('B1-end')
+      active--
+    }),
+    scheduler.withResource(keyA, async () => {
+      events.push('A2-start')
+      await delay(10)
+      events.push('A2-end')
     }),
   ])
+
   assert.equal(maxConcurrent, 2)
+  assert.ok(events.indexOf('A1-end') < events.indexOf('A2-start'))
+  assert.deepEqual(scheduler.heldResources(), [])
 
-  const order: string[] = []
-  await Promise.all([
-    scheduler.withResource(keyA, async () => {
-      order.push('first-start')
-      await delay(25)
-      order.push('first-end')
-    }),
-    scheduler.withResource(keyA, async () => {
-      order.push('second-start')
-      order.push('second-end')
-    }),
-  ])
-  assert.deepEqual(order, ['first-start', 'first-end', 'second-start', 'second-end'])
-
-  const mapped = await runParallel([3, 1, 2], 2, async n => {
-    await delay(n * 10)
+  const results = await runParallel([1, 2, 3, 4], 2, async n => {
+    await delay(5)
     return n * 10
   })
-  assert.deepEqual(mapped, [30, 10, 20])
+  assert.deepEqual(results, [10, 20, 30, 40])
 })
 
-test('Differential Co-Evolution RSI distills discriminating checks when passing candidates diverge', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'picidae-rsi-diff-'))
-  try {
-    const planDir = join(dir, 'verifier')
-    const gen1 = await bootstrapVerifier({
-      plan: samplePlan(),
-      outDir: planDir,
-      issueId: 'SWE-201',
-      replay: { local: 'http://127.0.0.1:3000' },
-      replayFn: async (): Promise<VerificationReport> => ({
-        results: [
-          {
-            id: '1-1440',
-            status: 'FAIL',
-            consoleErrors: ['ReferenceError: renderBar is not defined'],
-            checks: [
-              {
-                kind: 'noConsoleError',
-                target: '',
-                expected: '',
-                status: 'FAIL',
-                actual: ['ReferenceError: renderBar is not defined'],
-              },
-            ],
-          },
-        ],
-        verified: false,
-      }),
-    })
-    assert.equal(gen1.generation, 1)
-
-    // Both patch-shortcut and patch-faithful pass Gen-1 (noConsoleError),
-    // but patch-shortcut renders "Total: 0" while patch-faithful renders "Total: 42".
-    const refiner: ModelCall = async system => {
-      if (system.includes('Differential Co-Evolution')) {
-        return JSON.stringify({
-          hasMeaningfulDivergence: true,
-          rationale: 'patch-faithful renders the computed chart total 42 whereas patch-shortcut displays 0.',
-          preferredCandidateId: 'patch-faithful',
-          discriminatingChecks: [{ kind: 'appears', target: '', expected: 'Total: 42', region: '' }],
-        })
-      }
-      return JSON.stringify({ residualViolation: false, rationale: 'No remaining issues.', proposedChecks: [] })
-    }
-
-    const summary = await verifyCandidatesParallel({
-      planDir,
-      outDir: join(dir, 'candidates'),
-      concurrency: 2,
-      replay: { webBackend: 'ego' },
-      candidates: [
-        { id: 'patch-shortcut', local: 'http://127.0.0.1:4001' },
-        { id: 'patch-faithful', local: 'http://127.0.0.1:4002' },
-      ],
-      coEvolve: {
-        refiner,
-        enableDifferential: true,
-        enablePassThenProbe: true,
-        maxEvolutionRounds: 2,
-      },
-      replayFn: async opts => {
-        const currentPlan = readPlan(opts.plan)
-        const hasTotalCheck = currentPlan.cases[0].checks.some(c => c.kind === 'appears' && c.expected === 'Total: 42')
-        const isFaithful = opts.local?.endsWith('4002')
-        const afterText = isFaithful ? 'Chart rendered\nTotal: 42' : 'Chart rendered\nTotal: 0'
-        const checks = [
-          { kind: 'noConsoleError' as const, target: '', expected: '', status: 'PASS' as const, actual: [] },
-          ...(hasTotalCheck
-            ? [
-                {
-                  kind: 'appears' as const,
-                  target: '',
-                  expected: 'Total: 42',
-                  status: (isFaithful ? 'PASS' : 'FAIL') as 'PASS' | 'FAIL',
-                  actual: [afterText],
-                },
-              ]
-            : []),
-        ]
-        const passed = checks.every(c => c.status === 'PASS')
-        return {
-          results: [
-            {
-              id: '1-1440',
-              status: passed ? 'PASS' : 'FAIL',
-              actions: [{ op: 'click', target: 'Render Chart' }],
-              consoleErrors: [],
-              observation: { intent: currentPlan.intent, before: 'Empty', after: afterText, fields: {} },
-              checks,
-            },
-          ],
-          verified: passed,
-        }
-      },
-    })
-
-    assert.equal(summary.evolved, true)
-    assert.equal(summary.generation, 2)
-    assert.equal(summary.parentOracleHash, gen1.oracleHash)
-    assert.equal(summary.evolutionEvents[0].reason, 'differential_refinement')
-    assert.equal(summary.bestCandidateId, 'patch-faithful')
-    assert.equal(summary.passedCount, 1)
-    assert.deepEqual(
-      summary.candidates.map(c => c.id),
-      ['patch-faithful', 'patch-shortcut'],
-    )
-    assert.equal(summary.candidates[1].verifierFeedback[0].oracleGeneration, 2)
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
-})
-
-test('Pass-Then-Probe RSI discovers deeper residual bug after crash is fixed and evolves O_1 -> O_2', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'picidae-rsi-probe-'))
-  try {
-    const planDir = join(dir, 'verifier')
-    await bootstrapVerifier({
-      plan: samplePlan(),
-      outDir: planDir,
-      issueId: 'SWE-202',
-      allowUnverified: true,
-      replay: { local: 'http://127.0.0.1:3000' },
-      replayFn: async (): Promise<VerificationReport> => ({
-        results: [
-          {
-            id: '1-1440',
-            status: 'FAIL',
-            checks: [{ kind: 'noConsoleError', target: '', expected: '', status: 'FAIL', actual: ['crash'] }],
-          },
-        ],
-        verified: false,
-      }),
-    })
-
-    const refiner: ModelCall = async () =>
-      JSON.stringify({
-        residualViolation: true,
-        rationale: 'Crash is fixed, but axis labels still overlap in the newly visible chart.',
-        proposedChecks: [
-          { kind: 'visual', target: '#chart-root', expected: 'Axis labels must not overlap.', region: 'x-axis' },
-        ],
-      })
-
-    const summary = await verifyCandidatesParallel({
-      planDir,
-      outDir: join(dir, 'probe-out'),
-      replay: { webBackend: 'ego' },
-      candidates: [{ id: 'patch-v1', local: 'http://127.0.0.1:4010' }],
-      coEvolve: {
-        refiner,
-        enableDifferential: false,
-        enablePassThenProbe: true,
-        maxEvolutionRounds: 1,
-      },
-      replayFn: async opts => {
-        const currentPlan = readPlan(opts.plan)
-        const hasVisual = currentPlan.cases[0].checks.some(c => c.kind === 'visual')
-        return {
-          results: [
-            {
-              id: '1-1440',
-              status: hasVisual ? 'FAIL' : 'PASS',
-              actions: [{ op: 'click', target: 'Render Chart' }],
-              consoleErrors: [],
-              observation: { intent: currentPlan.intent, before: 'Empty', after: 'Chart drawn', fields: {} },
-              checks: [
-                { kind: 'noConsoleError', target: '', expected: '', status: 'PASS', actual: [] },
-                ...(hasVisual
-                  ? [
-                      {
-                        kind: 'visual' as const,
-                        target: '#chart-root',
-                        expected: 'Axis labels must not overlap.',
-                        status: 'FAIL' as const,
-                        actual: { evidence: 'X-axis labels overlap' },
-                        message: 'X-axis labels overlap',
-                      },
-                    ]
-                  : []),
-              ],
-            },
-          ],
-          verified: !hasVisual,
-        }
-      },
-    })
-
-    assert.equal(summary.evolved, true)
-    assert.equal(summary.generation, 2)
-    assert.equal(summary.evolutionEvents[0].reason, 'pass_then_probe')
-    assert.equal(summary.bestCandidateId, null)
-    assert.equal(summary.passedCount, 0)
-    assert.equal(summary.candidates[0].overall, 'APP_BUG')
-    assert.equal(summary.candidates[0].failureStep, 1)
-
-    // Verify manual evolveVerifier enforces Counterexample Gate
-    await assert.rejects(
-      () =>
-        evolveVerifier({
-          planDir,
-          reason: 'sharpen_rubric',
-          addedChecks: [{ kind: 'appears', target: '', expected: 'Legend' }],
-          counterexampleTarget: { local: 'http://127.0.0.1:4010' },
-          replayFn: async (): Promise<VerificationReport> => ({
-            results: [
-              {
-                id: '1-1440',
-                status: 'PASS',
-                checks: [{ kind: 'appears', target: '', expected: 'Legend', status: 'PASS', actual: ['Legend'] }],
-              },
-            ],
-            verified: true,
-          }),
-        }),
-      /RSI_COUNTEREXAMPLE_GATE_FAILED/,
-    )
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
-})
-
-test('triageRow pinpoints failureStep and attaches RSI oracleGeneration + oracleHash', () => {
+test('triageRow pinpoints failureStep and attaches sealed oracleHash', () => {
   const plan = samplePlan()
   const hash = computeOracleHash(plan)
-  plan.oracleEvolution = {
-    patchBlind: true,
-    monotonic: true,
-    generation: 3,
-    oracleHash: hash,
-    parentOracleHash: 'prevhash1234',
-    history: [
-      {
-        generation: 3,
-        at: new Date().toISOString(),
-        reason: 'pass_then_probe',
-        parentOracleHash: 'prevhash1234',
-        oracleHash: hash,
-        addedCheckCount: 1,
-      },
-    ],
-  }
+  plan.oracleHash = hash
   const item = triageRow(
     {
       id: '1-1440',
@@ -473,5 +228,4 @@ test('triageRow pinpoints failureStep and attaches RSI oracleGeneration + oracle
   assert.equal(item.failureStep, 1)
   assert.equal(item.agentHandoff?.doNotModifyOracle, true)
   assert.equal(item.agentHandoff?.oracleHash, hash)
-  assert.equal(item.agentHandoff?.oracleGeneration, 3)
 })

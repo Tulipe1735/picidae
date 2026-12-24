@@ -97,35 +97,6 @@ export interface VisualRubricSpec {
   region?: string
 }
 
-export type OracleEvolutionReason =
-  'initial_bootstrap' | 'pass_then_probe' | 'differential_refinement' | 'sharpen_rubric'
-
-export interface OracleEvolutionEntry {
-  generation: number
-  at: string
-  reason: OracleEvolutionReason
-  parentOracleHash: string | null
-  oracleHash: string
-  addedCheckCount: number
-  counterexampleCandidateIds?: string[]
-  discriminativeGate?: {
-    buggyBaselineFailed: boolean
-    failedCheckCount: number
-    baselineReport?: string
-  }
-  summary?: string
-}
-
-export interface OracleEvolutionMetadata {
-  issueId?: string
-  patchBlind: true
-  monotonic: true
-  generation: number
-  oracleHash: string
-  parentOracleHash: string | null
-  history: OracleEvolutionEntry[]
-}
-
 export interface PlanCheck {
   kind: CheckKind
   target: string
@@ -191,7 +162,7 @@ export interface VerificationPlan {
   intentId?: string
   intentHash?: string
   executionContext?: ExecutionContext
-  oracleEvolution?: OracleEvolutionMetadata
+  oracleHash?: string
   revision?: string
   snapshot?: string
   window?: string
@@ -379,41 +350,7 @@ export const planSchema = {
     intentId: { type: 'string' },
     intentHash: { type: 'string' },
     executionContext: executionContextSchema,
-    oracleEvolution: {
-      type: 'object',
-      required: ['patchBlind', 'monotonic', 'generation', 'oracleHash', 'history'],
-      additionalProperties: true,
-      properties: {
-        issueId: { type: 'string' },
-        patchBlind: { type: 'boolean', const: true },
-        monotonic: { type: 'boolean', const: true },
-        generation: { type: 'integer', minimum: 1 },
-        oracleHash: { type: 'string', minLength: 8 },
-        parentOracleHash: { type: ['string', 'null'] },
-        history: {
-          type: 'array',
-          minItems: 1,
-          items: {
-            type: 'object',
-            required: ['generation', 'at', 'reason', 'oracleHash', 'addedCheckCount'],
-            additionalProperties: true,
-            properties: {
-              generation: { type: 'integer', minimum: 1 },
-              at: { type: 'string' },
-              reason: {
-                type: 'string',
-                enum: ['initial_bootstrap', 'pass_then_probe', 'differential_refinement', 'sharpen_rubric'],
-              },
-              parentOracleHash: { type: ['string', 'null'] },
-              oracleHash: { type: 'string', minLength: 8 },
-              addedCheckCount: { type: 'integer', minimum: 0 },
-              counterexampleCandidateIds: { type: 'array', items: { type: 'string' } },
-              summary: { type: 'string' },
-            },
-          },
-        },
-      },
-    },
+    oracleHash: { type: 'string', minLength: 8 },
     revision: { type: 'string' },
     snapshot: { type: 'string' },
     window: { type: 'string' },

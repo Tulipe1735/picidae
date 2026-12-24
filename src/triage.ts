@@ -94,8 +94,7 @@ export function triageRow(
   const stepFail = failedChecks.find(c => typeof c.atStep === 'number')?.atStep ?? null
   const failureStep =
     stepFail ?? (failedChecks.length || row.errors.length ? (row.actions.length > 0 ? row.actions.length : null) : null)
-  const oracleHash = plan?.oracleEvolution?.oracleHash ?? null
-  const oracleGeneration = plan?.oracleEvolution?.generation ?? null
+  const oracleHash = plan?.oracleHash ?? null
 
   // 1. Check intent evolution first when linked to intent.md
   if (intentEntry && plan) {
@@ -174,7 +173,6 @@ export function triageRow(
         path: row.path,
         intent: plan?.intent || row.observation?.intent || null,
         oracleHash,
-        oracleGeneration,
         doNotModifyOracle: true,
         failureStep,
         executedActions: row.actions,
@@ -183,7 +181,7 @@ export function triageRow(
         requests: row.requests,
         screenshots: row.screenshots,
         instruction:
-          'Fix the application code so all oracle conditions pass. Do not weaken or remove checks in oracle.spec (monotonic RSI evolves oracle.spec only via Patch-Blind counterexamples).',
+          'Fix the application code so all oracle conditions pass. Do not weaken or remove checks in oracle.spec.',
       },
     }
   }
@@ -248,7 +246,6 @@ export function triageRow(
         scenario: row.scenario,
         path: row.path,
         oracleHash,
-        oracleGeneration,
         doNotModifyOracle: true,
         failureStep,
         executedActions: row.actions,

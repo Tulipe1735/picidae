@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { buildGrillingBrief, intentHash, parseIntentCatalog, reconcileIntents, upsertIntentEntry } from '../src/intents.ts'
 import { triageReport, triageRow } from '../src/triage.ts'
 import { readPlan } from '../src/plans.ts'
-import { healPlan } from '../src/repair.ts'
+import { healPlan } from '../src/heal.ts'
 import { renderHtmlReport } from '../src/report_html.ts'
 import { initProject, runCli } from '../src/cli.ts'
 

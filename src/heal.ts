@@ -1,8 +1,11 @@
+import type { IntentEntry } from './intents.ts'
+import { intentHash } from './intents.ts'
 import type { ModelCall } from './model.ts'
 import { ask, list, object, str } from './model.ts'
 import type { Bindings } from './plans.ts'
-import type { HealChange, PlanStep } from './schemas.ts'
-import type { repository } from './source.ts'
+import { assemble, splitPlan } from './plans.ts'
+import type { HealChange, PlanStep, VerificationPlan } from './schemas.ts'
+import { repository } from './source.ts'
 
 export interface HealUnresolved {
   caseIndex: number
@@ -241,4 +244,23 @@ export async function healBindings({
     unresolved,
     bindings: cloned,
   }
+}
+
+export async function healPlan({
+  plan,
+  repoDir,
+  intentEntry,
+  call,
+}: {
+  plan: VerificationPlan
+  repoDir: string
+  intentEntry?: IntentEntry | null
+  call?: ModelCall | null
+}) {
+  if (intentEntry && (plan.intentHash || intentHash(plan.intent)) !== intentEntry.hash) {
+    throw Error(`Intent [${intentEntry.id}] evolved; regenerate via peck sync instead of auto-healing`)
+  }
+  const { spec, bindings } = splitPlan(plan)
+  const result = await healBindings({ bindings, repo: repository(repoDir), call })
+  return { ...result, plan: assemble(spec, result.bindings) }
 }

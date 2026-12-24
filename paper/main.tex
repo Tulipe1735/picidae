@@ -28,14 +28,14 @@ Consider a shopper submitting an empty order form: the interface should show a v
 
 Existing approaches typically tackle these issues in isolation---either synthesizing oracles with full access to the application state, repairing broken locators without isolating what must remain invariant, or running CU agents in exclusive desktops. We argue that bridging the intent--spec--implementation gap in agent coding requires coupling two architectural principles: \emph{strict oracle--test separation} at test-design time, and \emph{human--agent parallel CU execution} at replay time.
 
-We realize this design in \textsc{Picidae} (Figure~\ref{fig:architecture}). During test design, \textsc{Picidae} splits a versioned intent into trigger and outcome spans. An isolated oracle designer reads only the requested outcome---without source-code access---to derive the oracle, including any network constraints. Separately, an action binder reads the trigger and repository source code to bind interaction steps to concrete controls. When a route or label changes, a deterministic static repair algorithm rebinds the actions without invoking a model or altering the oracle.
+Figure~\ref{fig:architecture} shows the runtime verification loop in \textsc{Picidae}. The verifier can explore an issue on the buggy build or load a saved plan. The following source-guided procedure is one way to prepare a saved plan. During test design, \textsc{Picidae} splits a versioned intent into trigger and outcome spans. An isolated oracle designer reads only the requested outcome---without source-code access---to derive the oracle, including any network constraints. Separately, an action binder reads the trigger and repository source code to bind interaction steps to concrete controls. When a route or label changes, a deterministic static repair algorithm rebinds the actions without invoking a model or altering the oracle.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/architecture.pdf}
-\caption{The evaluator applies the oracle to observations from each build. Repair can update routes and locators in the action bindings.}
+\caption{Picidae first requires a failing check on the buggy Web build (Discriminative Gate) and seals the Patch-Blind oracle. Each repair round tests one candidate against the locked checks. Desktop runs use a separate window-scoped scheduler within the MCP server.}
 \label{fig:architecture}
-\Description{The oracle designer reads the outcome. The action binder uses the trigger and source. Replay combines the two files and sends observations to the evaluator. The repair path returns to the bindings alone.}
+\Description{A coding agent submits one build per round. Failed checks return evidence to the agent. Successful builds proceed to independent grading. Desktop plans acquire their window locks before dispatch.}
 \end{figure*}
 
 During execution, \textsc{Picidae} grounds these reusable plans on a shared desktop through a unified session interface. Web replays run inside isolated browser TaskSpaces (via Page API/CDP), while native replays delegate to a cross-platform Rust worker supporting Linux, Windows, and macOS. The worker resolves controls via accessibility APIs first, falling back to window-local vision only when needed, while verifying frame freshness and monitoring user takeover so pending actions abort immediately if a human intervenes.
@@ -177,6 +177,39 @@ We used separate fixtures on Windows and macOS. On macOS 26.6, each application 
 
 \paragraph{Inference}
 We count each task or held-out repository once per configuration. We use two-sided exact McNemar tests on discordant pairs~\cite{mcnemar1947note} and Clopper--Pearson limits for small binomial samples~\cite{clopper1934use}. The reported $p$ values are exploratory and unadjusted. Shared files can correlate mutations within a repository.
+
+\subsection{BLE-Aligned Agent-Loop Evaluation Protocol}
+\label{sec:ble-protocol}
+
+Recent meta-audits such as \emph{Benchmarks' Last Exam} (BLE) show that static or final-state benchmark graders suffer from state-assertion gaps and bypass channels (categories C3 and C4), permitting \emph{shortcut passes} where an agent scores $1.0$ without satisfying the user's actual runtime intent. To evaluate \textsc{Picidae}'s Patch-Blind verification loop (\texttt{picidae\_initialize} / \texttt{picidae\_verify}) under this lens alongside its non-intrusive execution runtime, we structure our agent-loop evaluation around three research questions and two baseline groups:
+
+\begin{itemize}
+  \item \textbf{RQ1 (Genuine Resolution \& Shortcut-Pass Interception).} \emph{Does Patch-Blind independent runtime verification improve genuine task resolution and intercept benchmark shortcut passes (BLE C3/C4) compared to unverified and self-verifying agents?} We report both \emph{Genuine Resolution Rate} (passing both the official grader and independent black-box runtime verification) and \emph{Shortcut-Pass Interception Rate} on BLE-audited defect subsets---specifically OSWorld~2.1 (28 C3/C4 shortcut-pass tasks plus 15 BLE-accepted tasks) and SWE-bench Pro~V2 (23 C3 missed-failure tasks) / CUA-SWE Web tasks.
+  \item \textbf{RQ2 (Mechanism Ablation \& Cross-Harness Generalization).} \emph{How much do Patch-Blind isolation, the Discriminative Gate, and structured failure feedback individually contribute, and do these benefits generalize across coding and CU agent harnesses?} We ablate each mechanism on stratified subsets and replicate across distinct agent harnesses and model tiers under identical round and token budgets.
+  \item \textbf{RQ3 (Non-Intrusive Concurrent Execution).} \emph{Can \textsc{Picidae} execute concurrent Web and desktop verification on a shared machine without disrupting foreground human work or cross-contaminating sibling sessions?} We measure Web TaskSpace state isolation (\texttt{ego-browser}), foreground typing preservation, takeover preemption latency, and multi-window throughput under window-scoped locking.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering
+\caption{Agent-loop verification (B0--B4) and execution (E0--E3) baselines.}
+\label{tab:ble-baselines}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{ID} & \textbf{Baseline} & \textbf{Role in evaluation} \\
+\midrule
+B0 & No-Verifier (Code-Only / CUA) & Lower bound; raw shortcut-pass rate \\
+B1 & Coupled Self-Verification & Strong baseline (Playwright / DevTools MCP) \\
+B2 & Patch-Aware Verifier & Ablates Patch-Blind source/diff isolation \\
+B3 & Verdict-Only (\texttt{--verdict-only}) & Ablates structured failure evidence \\
+B4 & No-Gate Loop & Ablates pre-edit Discriminative Gate \\
+\midrule
+E0 & Playwright Backend & Web baseline vs.\ \texttt{ego-browser} TaskSpace \\
+E1 & Global OS Input & Positive control for foreground interference \\
+E2 & Vision-Only (\texttt{--routing vision}) & Ablates Tier-1 accessibility-first routing \\
+E3 & Serial / Unlocked Desktop & Ablates window-scoped \texttt{SessionScheduler} \\
+\bottomrule
+\end{tabular*}
+\end{table}
 
 \section{Results}
 

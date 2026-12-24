@@ -141,6 +141,10 @@ export async function createEgoExecutor(
         if (method !== 'Fetch.requestPaused') return
         const { requestId, request: req } = p
         const url = new URL(req.url)
+        if (url.protocol === 'chrome-extension:') {
+          await cdp('Fetch.continueRequest', { requestId })
+          return
+        }
         const fulfill = async (res: Parameters<SiteRoute['fulfill']>[0]) => {
           await cdp('Fetch.fulfillRequest', { requestId, ...toResponse(res) })
         }

@@ -1,0 +1,10 @@
+--- a/scripts/run_provider_agent.py
++++ b/scripts/run_provider_agent.py
+@@ -31,6 +31,7 @@
+         os.environ.pop(name, None)
+     tools = [t for t in TOOLS if not args.code_only or t['name'] != 'view_image']
+     client = ProviderClient(config, tools, token=token, trace_dir=args.rollout_dir / 'provider')
++    client.code_only = args.code_only
+     agent = ResponsesAgent(client, args.workspace, args.rollout_dir, args.prompt, args.max_turns)
+     return agent.run()
+ 

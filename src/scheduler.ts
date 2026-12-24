@@ -105,13 +105,20 @@ export class SessionScheduler {
     }
   }
 
-  async withResource<T>(key: string, fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
-    const release = await this.acquire(key, signal)
+  // Acquire all case windows in a stable order to avoid lock cycles between plans.
+  async withResources<T>(keys: string[], fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+    const releases: Array<() => void> = []
     try {
+      for (const key of [...new Set(keys)].sort()) releases.push(await this.acquire(key, signal))
+      signal?.throwIfAborted()
       return await fn()
     } finally {
-      release()
+      for (const release of releases.reverse()) release()
     }
+  }
+
+  async withResource<T>(key: string, fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+    return this.withResources([key], fn, signal)
   }
 }
 

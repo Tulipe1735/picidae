@@ -1,21 +1,31 @@
 #!/usr/bin/env node
 import { execFile } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs, promisify } from 'node:util'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
-import { runCli } from './cli.ts'
+import { runDesktopReplay } from './desktop-replay.ts'
+import { runDoctor } from './doctor.ts'
+import { modelClient } from './model.ts'
 import { bundleDir, computeOracleHash, readPlan } from './plans.ts'
+import { runWebReplay } from './replay.ts'
+import { renderHtmlReport } from './report_html.ts'
 import { resourceLockKey, SessionScheduler } from './scheduler.ts'
-import { assertValidPlan, defaultWebBackend } from './schemas.ts'
+import { assertValidPlan, defaultWebBackend, type VerificationPlan, type VerificationReport } from './schemas.ts'
 import { triageReport } from './triage.ts'
-import { bootstrapVerifier, evolveVerifier, verifyCandidatesParallel } from './verifier.ts'
+import { startVerification } from './verification-loop.ts'
+import { exploreIssue } from './verifier.ts'
 
 const { values } = parseArgs({
   options: {
+    'verdict-only': { type: 'boolean' },
+    'verifier-model': { type: 'string' },
+    'verifier-provider': { type: 'string' },
+    'verifier-endpoint': { type: 'string' },
     root: { type: 'string' },
     'cu-model': { type: 'string' },
     'cu-endpoint': { type: 'string' },
@@ -69,10 +79,10 @@ function reply(data: Record<string, unknown>) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data) }], structuredContent: data }
 }
 
-// Isolate CLI progress output from the JSON-RPC stream. No shell or agent-provided flags.
-async function invoke(args: string[], signal: AbortSignal) {
+// Isolate TLA compilation stdout from the JSON-RPC stream.
+async function invokeTla(args: string[], signal: AbortSignal) {
   try {
-    const { stdout } = await promisify(execFile)(process.execPath, [cli, ...args], {
+    const { stdout } = await promisify(execFile)(process.execPath, [cli, 'tla', ...args], {
       cwd: root,
       windowsHide: true,
       signal,
@@ -81,10 +91,15 @@ async function invoke(args: string[], signal: AbortSignal) {
     })
     return stdout
   } catch (error) {
-    const e = error as { code?: number; stdout?: string; stderr?: string }
-    if (e.code === 1 && args[0] === 'doctor' && e.stdout) return e.stdout
-    throw Error(e.stderr?.trim().slice(0, 2000) || 'Picidae process failed, timed out or was cancelled')
+    const e = error as { stderr?: string }
+    throw Error(e.stderr?.trim().slice(0, 2000) || 'Picidae TLA process failed, timed out or was cancelled')
   }
+}
+
+function writeReportArtifacts(outDir: string, report: VerificationReport, plan: VerificationPlan) {
+  const triage = triageReport(report, { plan })
+  writeFileSync(join(outDir, 'triage.json'), JSON.stringify(triage, null, 2) + '\n')
+  writeFileSync(join(outDir, 'report.html'), renderHtmlReport({ report, triage, plan, reportDir: outDir }))
 }
 
 function reportAt(file: string) {
@@ -100,8 +115,7 @@ function reportAt(file: string) {
   return reply({
     overall,
     counts,
-    oracleGeneration: plan?.oracleEvolution?.generation ?? 1,
-    oracleHash: plan?.oracleEvolution?.oracleHash ?? (plan ? computeOracleHash(plan) : null),
+    oracleHash: plan?.oracleHash ?? (plan ? computeOracleHash(plan) : null),
     backend: report.webBackend ?? report.target ?? null,
     origin: report.origin ?? null,
     spaces: report.results.flatMap((row: { monitor?: { space?: number } }) =>
@@ -137,11 +151,21 @@ function reportAt(file: string) {
   })
 }
 
+const shutdown = new AbortController()
+const stop = () => {
+  shutdown.abort(Error('MCP server shutting down'))
+  process.stdin.pause()
+}
+process.stdin.once('end', stop)
+process.once('SIGINT', stop)
+process.once('SIGTERM', stop)
+server.server.onclose = stop
+
 const readOnly = { readOnlyHint: true, openWorldHint: false }
 server.registerTool(
   'picidae_doctor',
   { description: 'Check local Picidae runtime and backend availability.', inputSchema: {}, annotations: readOnly },
-  async (_, extra) => reply(JSON.parse(await invoke(['doctor', '--json'], extra.signal))),
+  async () => reply(runDoctor()),
 )
 server.registerTool(
   'picidae_validate',
@@ -169,9 +193,10 @@ server.registerTool(
     annotations: { destructiveHint: false, openWorldHint: false },
   },
   async ({ spec, controls }, extra) => {
-    const args = ['tla', '--spec', input(spec), '--controls', input(controls)]
     const plan = join(workspace(), 'plan')
-    const summary = JSON.parse(await invoke([...args, '--out', plan], extra.signal))
+    const summary = JSON.parse(
+      await invokeTla(['--spec', input(spec), '--controls', input(controls), '--out', plan], extra.signal),
+    )
     planAt(plan)
     return reply({ ...summary, plan })
   },
@@ -186,17 +211,6 @@ server.registerTool(
   async ({ report }) => reportAt(report),
 )
 
-async function run(file: string, args: string[], signal: AbortSignal) {
-  const { location } = planAt(file)
-  const job = workspace()
-  const out = join(job, 'report')
-  // Use a clean config directory so project startup commands and saved credentials are not inherited.
-  const lifecycle = AbortSignal.any([signal, shutdown.signal, AbortSignal.timeout(300000)])
-  lifecycle.throwIfAborted()
-  await runCli(['run', '--repo', job, '--plan', location, '--out', out, ...args], { signal: lifecycle, quiet: true })
-  lifecycle.throwIfAborted()
-  return reportAt(out)
-}
 server.registerTool(
   'picidae_run',
   {
@@ -228,208 +242,123 @@ server.registerTool(
     if ([dist, local, origin].filter(Boolean).length !== 1) throw Error('Choose exactly one of dist, local or origin')
     if (origin && !allowedOrigins.includes(origin)) throw Error('HTTPS origin not enabled by --allow-origin')
     if (Boolean(origin) !== Boolean(entries)) throw Error('Provide entries only and always with origin')
-    const args =
-      origin && entries
-        ? ['--origin', origin, '--entries', entries.join(',')]
-        : dist
-          ? ['--dist', input(dist)]
-          : ['--local', local as string]
-    if (recordVideo) args.push('--record-video')
-    if (widths) args.push('--widths', widths.join(','))
-    if (concurrency > 1) args.push('--concurrency', String(concurrency))
-    return run(plan, ['--target', 'web', '--web-backend', backend, ...args], extra.signal)
-  },
-)
-
-server.registerTool(
-  'picidae_bootstrap',
-  {
-    description:
-      'Initialize Generation 1 of a Monotonic RSI Patch-Blind Verifier: enforces the Discriminative Gate (fails on buggy baseline) and stamps lineage metadata into oracle.spec.',
-    inputSchema: {
-      plan: path,
-      issueId: z.string().min(1).optional(),
-      dist: path.optional(),
-      local: z.string().url().optional(),
-      origin: z.string().url().optional(),
-      entries: z
-        .array(z.string().regex(/^\/(?!\/)[^,?#\\\s]*$/))
-        .min(1)
-        .optional(),
-      widths: z.array(z.number().int().min(240).max(4096)).min(1).max(10).optional(),
-      backend: z.enum(['ego', 'playwright']).default(defaultWebBackend),
-      allowUnverified: z.boolean().default(false),
-    },
-  },
-  async ({ plan, issueId, dist, local, origin, entries, widths, backend, allowUnverified }, extra) => {
-    if ([dist, local, origin].filter(Boolean).length !== 1) throw Error('Choose exactly one of dist, local or origin')
-    if (origin && !allowedOrigins.includes(origin)) throw Error('HTTPS origin not enabled by --allow-origin')
-    if (Boolean(origin) !== Boolean(entries)) throw Error('Provide entries only and always with origin')
-    const { location } = planAt(plan)
-    const outDir = join(workspace(), 'rsi-verifier')
+    const { location, plan: parsedPlan } = planAt(plan)
+    const out = join(workspace(), 'report')
     const lifecycle = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
-    const result = await bootstrapVerifier({
+    lifecycle.throwIfAborted()
+    const report = await runWebReplay({
       plan: location,
-      outDir,
-      issueId,
-      allowUnverified,
-      replay: {
-        webBackend: backend,
-        dist: dist ? input(dist) : undefined,
-        local,
-        origin,
-        entries: entries?.join(','),
-        widths: widths?.join(','),
-        signal: lifecycle,
-        quiet: true,
-      },
+      out,
+      webBackend: backend,
+      dist: dist ? input(dist) : undefined,
+      local,
+      origin,
+      entries: entries?.join(','),
+      widths: widths?.join(','),
+      concurrency,
+      recordVideo,
+      signal: lifecycle,
+      quiet: true,
     })
-    return reply({
-      plan: result.planDir,
-      generation: result.generation,
-      oracleHash: result.oracleHash,
-      discriminativeGatePassed: result.discriminativeGatePassed,
-      failedCheckCount: result.failedCheckCount,
-      baselineReport: result.baselineReportPath,
-      baselineOverall: result.baselineTriage.overall,
-    })
+    lifecycle.throwIfAborted()
+    writeReportArtifacts(out, report, parsedPlan)
+    return reportAt(out)
   },
 )
 
+const sessions = new Map<string, Awaited<ReturnType<typeof startVerification>>>()
+const viewport = z.number().int().min(240).max(4096)
+const webTarget = { dist: path.optional(), local: z.string().url().optional() }
+function target(dist?: string, local?: string) {
+  if (Boolean(dist) === Boolean(local)) throw Error('Choose one of dist or local')
+  return dist ? { dist: input(dist) } : { local }
+}
+const verifierModel = {
+  model: values['verifier-model'],
+  provider: values['verifier-provider'],
+  endpoint: values['verifier-endpoint'],
+}
 server.registerTool(
-  'picidae_evolve',
+  'picidae_initialize',
   {
     description:
-      'Monotonically evolve an existing Patch-Blind verifier (O_t -> O_{t+1}) by appending newly discovered checks from Pass-Then-Probe or Differential Co-Evolution without deleting or weakening prior checks.',
+      'Before editing, reproduce an issue on the buggy Web build and seal the Patch-Blind verification plan. Supply an existing plan or an issue for model exploration.',
     inputSchema: {
-      plan: path,
-      reason: z.enum(['pass_then_probe', 'differential_refinement', 'sharpen_rubric']),
-      caseIndex: z.number().int().min(0).default(0),
-      addedChecks: z
-        .array(
-          z.object({
-            kind: z.enum([
-              'meaning',
-              'appears',
-              'disappears',
-              'absent',
-              'exact',
-              'path',
-              'value',
-              'checked',
-              'request',
-              'noRequest',
-              'invariant',
-              'visual',
-              'noConsoleError',
-              'consoleContains',
-            ]),
-            target: z.string().default(''),
-            expected: z.string().default(''),
-            basis: z.string().optional(),
-            atStep: z.number().int().min(1).optional(),
-            atPath: z.string().min(1).optional(),
-          }),
-        )
-        .min(1),
-      counterexampleCandidateIds: z.array(z.string().min(1)).optional(),
-      summary: z.string().optional(),
-    },
-  },
-  async ({ plan, reason, caseIndex, addedChecks, counterexampleCandidateIds, summary }) => {
-    const { location } = planAt(plan)
-    const result = await evolveVerifier({
-      planDir: location,
-      reason,
-      caseIndex,
-      addedChecks,
-      counterexampleCandidateIds,
-      summary,
-    })
-    return reply({
-      plan: result.planDir,
-      generation: result.generation,
-      parentOracleHash: result.parentOracleHash,
-      oracleHash: result.oracleHash,
-      addedCheckCount: result.addedCheckCount,
-      entry: result.entry,
-    })
-  },
-)
-
-server.registerTool(
-  'picidae_verify_candidates',
-  {
-    description:
-      'Verify multiple candidate patches in parallel against the current Monotonic RSI oracle generation O_t (Best-of-N Verifier-in-the-Loop). Asserts oracleHash integrity during evaluation and returns ranked verdicts with Coding Agent feedback.',
-    inputSchema: {
-      plan: path,
-      candidates: z
-        .array(
-          z.object({
-            id: z.string().min(1),
-            dist: path.optional(),
-            local: z.string().url().optional(),
-            origin: z.string().url().optional(),
-            entries: z
-              .array(z.string().regex(/^\/(?!\/)[^,?#\\\s]*$/))
-              .min(1)
-              .optional(),
-          }),
-        )
-        .min(1)
-        .max(16),
-      widths: z.array(z.number().int().min(240).max(4096)).min(1).max(10).optional(),
-      concurrency: z.number().int().min(1).max(16).optional(),
+      ...webTarget,
+      plan: path.optional(),
+      issue: z.string().trim().min(1).optional(),
+      screenshots: z.array(path).max(4).optional(),
+      width: viewport.default(1440),
+      maxRounds: z.number().int().min(1).max(20).default(3),
       backend: z.enum(['ego', 'playwright']).default(defaultWebBackend),
     },
   },
-  async ({ plan, candidates, widths, concurrency, backend }, extra) => {
-    const { location } = planAt(plan)
-    const normalized = candidates.map(c => {
-      if ([c.dist, c.local, c.origin].filter(Boolean).length !== 1) {
-        throw Error(`Candidate ${c.id}: choose exactly one of dist, local or origin`)
-      }
-      if (c.origin && !allowedOrigins.includes(c.origin)) {
-        throw Error(`Candidate ${c.id}: HTTPS origin not enabled by --allow-origin`)
-      }
-      if (Boolean(c.origin) !== Boolean(c.entries)) {
-        throw Error(`Candidate ${c.id}: provide entries only and always with origin`)
-      }
-      return {
-        id: c.id,
-        dist: c.dist ? input(c.dist) : undefined,
-        local: c.local,
-        origin: c.origin,
-        entries: c.entries?.join(','),
-      }
+  async ({ dist, local, issue, screenshots, plan, width, maxRounds, backend }, extra) => {
+    if (Boolean(plan) === Boolean(issue)) throw Error('Choose one of plan or issue')
+    if (plan && screenshots?.length) throw Error('Screenshots require issue exploration')
+    const referenceImages = screenshots?.map(file => {
+      const image = input(file)
+      const stat = statSync(image)
+      if (
+        !stat.isFile() ||
+        stat.size > 10 * 1024 * 1024 ||
+        readFileSync(image).subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
+      )
+        throw Error('Expected a PNG up to 10 MiB')
+      return image
     })
-    const outDir = join(workspace(), 'candidates')
-    const lifecycle = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
-    const summary = await verifyCandidatesParallel({
-      planDir: location,
-      outDir,
-      candidates: normalized,
-      concurrency,
-      signal: lifecycle,
-      replay: {
-        webBackend: backend,
-        widths: widths?.join(','),
-        quiet: true,
-      },
+    const baseline = target(dist, local)
+    const signal = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
+    const dir = workspace()
+    const draft = plan
+      ? planAt(plan).plan
+      : (
+          await exploreIssue({
+            ...baseline,
+            intent: issue!,
+            referenceImages,
+            width,
+            webBackend: backend,
+            signal,
+            explorer: modelClient(verifierModel),
+            outDir: join(dir, 'explore'),
+          })
+        ).plan
+    const loop = await startVerification({
+      plan: draft,
+      baseline,
+      out: join(dir, 'verification'),
+      width,
+      maxRounds,
+      replay: { ...verifierModel, webBackend: backend },
+      signal,
     })
-    return reply(summary as unknown as Record<string, unknown>)
+    const session = randomUUID()
+    sessions.set(session, loop)
+    return reply(values['verdict-only'] ? { session, maxRounds } : { session, ...loop.info })
   },
 )
-const shutdown = new AbortController()
-const stop = () => {
-  shutdown.abort(Error('MCP server shutting down'))
-  process.stdin.pause()
-}
-process.stdin.once('end', stop)
-process.once('SIGINT', stop)
-process.once('SIGTERM', stop)
-server.server.onclose = stop
+server.registerTool(
+  'picidae_verify',
+  {
+    description:
+      'Replay one rebuilt Web candidate against the sealed Patch-Blind plan. Repair only on repair, review blocked evidence, and finish on submit or stop. Reuse the same session.',
+    inputSchema: { ...webTarget, session: z.string().uuid() },
+  },
+  async ({ session, dist, local }, extra) => {
+    const loop = sessions.get(session)
+    if (!loop) throw Error('Unknown or closed verification session')
+    const signal = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
+    try {
+      const result = await loop.verify(target(dist, local), signal)
+      return reply(
+        values['verdict-only'] ? { round: result.round, action: result.action, overall: result.overall } : result,
+      )
+    } finally {
+      if (loop.closed) sessions.delete(session)
+    }
+  },
+)
 
 if (values['allow-desktop']) {
   const desktopScheduler = new SessionScheduler()
@@ -457,35 +386,48 @@ if (values['allow-desktop']) {
     },
     async ({ plan, window, pid, processName, routing, overlay, axMode, cdpEndpoint, cdpUrl }, extra) => {
       const { plan: parsedPlan } = planAt(plan)
-      const effectiveWindow = window ?? parsedPlan.window ?? parsedPlan.cases.find(c => c.window)?.window
-      const lockKey = resourceLockKey({
-        target: 'desktop',
-        window: effectiveWindow,
-        pid,
-        processName,
-        cdpEndpoint,
-      })
-      const args = ['--target', 'desktop']
-      if (window) args.push('--window=' + window)
       if (cdpEndpoint) {
         if (pid || processName || routing || overlay || axMode) throw Error('Native options cannot be used with CDP')
         if (!window) throw Error('CDP requires a window title for takeover protection')
-        args.push('--cdp-endpoint=' + cdpEndpoint)
-        if (cdpUrl) args.push('--cdp-url=' + cdpUrl)
-      } else {
-        if (cdpUrl) throw Error('cdpUrl requires cdpEndpoint')
-        if (pid) args.push('--pid=' + pid)
-        if (processName) args.push('--process-name=' + processName)
-        if (routing) args.push('--routing=' + routing)
-        if (overlay) args.push('--overlay')
-        if (axMode) args.push('--ax-mode=' + axMode)
-        if (values['cu-model'] && routing !== 'semantic') {
-          args.push('--cu-model=' + values['cu-model'])
-          if (values['cu-endpoint']) args.push('--cu-endpoint=' + values['cu-endpoint'])
-        }
+      } else if (cdpUrl) {
+        throw Error('cdpUrl requires cdpEndpoint')
       }
+      const keys = parsedPlan.cases.map(c =>
+        resourceLockKey({
+          target: 'desktop',
+          window: window ?? c.window ?? parsedPlan.window,
+          pid,
+          processName,
+          cdpEndpoint,
+        }),
+      )
       const lifecycle = AbortSignal.any([extra.signal, shutdown.signal, AbortSignal.timeout(300000)])
-      return desktopScheduler.withResource(lockKey, () => run(plan, args, lifecycle), lifecycle)
+      return desktopScheduler.withResources(
+        keys,
+        async () => {
+          const out = join(workspace(), 'report')
+          lifecycle.throwIfAborted()
+          const report = await runDesktopReplay({
+            plan: parsedPlan,
+            outDir: out,
+            window,
+            pid,
+            processName,
+            routing,
+            overlay,
+            axMode,
+            cdpEndpoint,
+            cdpUrl,
+            cuModel: routing !== 'semantic' ? values['cu-model'] : undefined,
+            cuEndpoint: routing !== 'semantic' ? values['cu-endpoint'] : undefined,
+            signal: lifecycle,
+          })
+          lifecycle.throwIfAborted()
+          writeReportArtifacts(out, report, parsedPlan)
+          return reportAt(out)
+        },
+        lifecycle,
+      )
     },
   )
 }
