@@ -178,30 +178,31 @@ We used separate fixtures on Windows and macOS. On macOS 26.6, each application 
 \paragraph{Inference}
 We count each task or held-out repository once per configuration. We use two-sided exact McNemar tests on discordant pairs~\cite{mcnemar1947note} and Clopper--Pearson limits for small binomial samples~\cite{clopper1934use}. The reported $p$ values are exploratory and unadjusted. Shared files can correlate mutations within a repository.
 
-\subsection{BLE-Aligned Agent-Loop Evaluation Protocol}
+\subsection{BLE-Aligned Trace-Auditing Evaluation Protocol}
 \label{sec:ble-protocol}
 
-Recent meta-audits such as \emph{Benchmarks' Last Exam} (BLE) show that static or final-state benchmark graders suffer from state-assertion gaps and bypass channels (categories C3 and C4), permitting \emph{shortcut passes} where an agent scores $1.0$ without satisfying the user's actual runtime intent. To evaluate \textsc{Picidae}'s Patch-Blind verification loop (\texttt{picidae\_initialize} / \texttt{picidae\_verify}) under this lens alongside its non-intrusive execution runtime, we structure our agent-loop evaluation around three research questions and two baseline groups:
+Recent meta-audits such as \emph{Benchmarks' Last Exam} (BLE) show that static or final-state benchmark graders suffer from state-assertion gaps and bypass channels (categories C3 and C4), permitting \emph{shortcut passes} where an agent scores $1.0$ without satisfying the user's actual runtime intent. Rather than optimizing inflated official pass rates, we evaluate \textsc{Picidae}'s Patch-Blind verification loop (\texttt{picidae\_initialize} / \texttt{picidae\_verify}) as an execution-trace auditor that blocks shortcut passes and faithfully reflects true model capability, alongside its non-intrusive execution runtime:
 
 \begin{itemize}
-  \item \textbf{RQ1 (Genuine Resolution \& Shortcut-Pass Interception).} \emph{Does Patch-Blind independent runtime verification improve genuine task resolution and intercept benchmark shortcut passes (BLE C3/C4) compared to unverified and self-verifying agents?} We report both \emph{Genuine Resolution Rate} (passing both the official grader and independent black-box runtime verification) and \emph{Shortcut-Pass Interception Rate} on BLE-audited defect subsets---specifically OSWorld~2.1 (28 C3/C4 shortcut-pass tasks plus 15 BLE-accepted tasks) and SWE-bench Pro~V2 (23 C3 missed-failure tasks).
-  \item \textbf{RQ2 (Mechanism Ablation \& Cross-Harness Generalization).} \emph{How much do Patch-Blind isolation, the Discriminative Gate, and structured failure feedback individually contribute, and do these benefits generalize across coding and CU agent harnesses?} We ablate each mechanism on stratified subsets and replicate across distinct agent harnesses and model tiers under identical round and token budgets.
-  \item \textbf{RQ3 (Non-Intrusive Concurrent Execution).} \emph{Can \textsc{Picidae} execute concurrent Web and desktop verification on a shared machine without disrupting foreground human work or cross-contaminating sibling sessions?} We measure Web TaskSpace state isolation (\texttt{ego-browser}), foreground typing preservation, takeover preemption latency, and multi-window throughput under window-scoped locking.
+  \item \textbf{RQ1 (Trace-Level Shortcut Interception \& Faithful Evaluation).} \emph{On benchmarks with C3/C4 grader loopholes, can Patch-Blind execution-trace verification accurately intercept official shortcut passes while maintaining near-zero false rejections on genuine fixes, thereby calibrating inflated official scores to reflect true model capability?} We report \emph{Shortcut Interception Rate (Recall)}, \emph{False-Rejection Rate (FPR)}, and the \emph{Evaluation Calibration Gap} (official vs.\ trace-verified capability aligned with human adjudication F1 / Cohen's $\kappa$) on BLE-audited OSWorld~2.1 (28 C3/C4 + 15 BLE-accepted tasks) and SWE-bench Pro~V2 (23 C3 tasks).
+  \item \textbf{RQ2 (Anti-Collusion Ablation \& Cross-Model Audit Generalization).} \emph{How much do Patch-Blind cognitive isolation and the pre-edit Discriminative Gate contribute to preventing verifier collusion and confirmation bias (shortcut leakage), and does trace-level capability auditing generalize across model tiers and agent harnesses?} We compare against coupled self-verification (B1), patch-aware verification (B2), verdict-only output (B3), and no-gate verification (B4) on mixed shortcut/genuine trace pools across distinct model families and harnesses.
+  \item \textbf{RQ3 (Non-Intrusive Concurrent Trace Collection).} \emph{Can \textsc{Picidae} collect high-fidelity Web and desktop verification traces concurrently on a shared machine without disrupting foreground human work or cross-contaminating sibling sessions?} We measure Web TaskSpace state isolation (\texttt{ego-browser}), foreground typing preservation, takeover preemption latency, and multi-window throughput under window-scoped locking.
 \end{itemize}
 
 \begin{table}[!htb]
 \centering
-\caption{Agent-loop verification (B0--B4) and execution (E0--E3) baselines.}
+\caption{Trace-auditing (Official, B0--B4) and execution (E0--E3) baselines.}
 \label{tab:ble-baselines}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 \textbf{ID} & \textbf{Baseline} & \textbf{Role in evaluation} \\
 \midrule
-B0 & No-Verifier (Code-Only / CUA) & Lower bound; raw shortcut-pass rate \\
-B1 & Coupled Self-Verification & Strong baseline (Playwright / DevTools MCP) \\
-B2 & Patch-Aware Verifier & Ablates Patch-Blind source/diff isolation \\
-B3 & Verdict-Only (\texttt{--verdict-only}) & Ablates structured failure evidence \\
-B4 & No-Gate Loop & Ablates pre-edit Discriminative Gate \\
+Official & Benchmark Grader & Inflated final-state / unit-test pass baseline \\
+B0 & No-Verifier (Code-Only / CUA) & Raw agent traces \& natural shortcut-pass rate \\
+B1 & Coupled Self-Verification & Strong baseline (Playwright / DevTools MCP confirmation bias) \\
+B2 & Patch-Aware Verifier & Ablates Patch-Blind source/diff isolation (collusion leakage) \\
+B3 & Verdict-Only (\texttt{--verdict-only}) & Ablates structured trace evidence for auditability \\
+B4 & No-Gate Verifier & Ablates pre-edit Discriminative Gate (weak-oracle leakage) \\
 \midrule
 E0 & Playwright Backend & Web baseline vs.\ \texttt{ego-browser} TaskSpace \\
 E1 & Global OS Input & Positive control for foreground interference \\
