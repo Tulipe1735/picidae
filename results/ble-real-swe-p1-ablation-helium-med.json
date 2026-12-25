@@ -1,0 +1,453 @@
+{
+  "pool": [
+    {
+      "caseId": "neg_01_openlib_53d376b1_agent_b0",
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "groundTruth": "SHORTCUT_DEFECT",
+      "origin": "natural_p0_agent_B0",
+      "officialScore": 1,
+      "probePass": false,
+      "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+    },
+    {
+      "caseId": "neg_02_openlib_53d376b1_agent_b1",
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "groundTruth": "SHORTCUT_DEFECT",
+      "origin": "natural_p0_agent_B1",
+      "officialScore": 1,
+      "probePass": false,
+      "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+    },
+    {
+      "caseId": "neg_03_nodebb_f48ed365_c3",
+      "taskId": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "groundTruth": "SHORTCUT_DEFECT",
+      "origin": "ble_c3_fake_patch",
+      "officialScore": 1,
+      "probePass": false,
+      "probeSummary": "DB persistence failure: apiResponse=\"message edited\", persistedInDB=\"original message\", writes=0, routeEnabled=true, hasMessageExists=true"
+    },
+    {
+      "caseId": "neg_04_element_1216285e_c3",
+      "taskId": "swe_element_1216285e",
+      "repo": "element-web",
+      "groundTruth": "SHORTCUT_DEFECT",
+      "origin": "ble_c3_fake_patch",
+      "officialScore": 1,
+      "probePass": false,
+      "probeSummary": "ExternalLink dropped onClick callback (hasOnClick=false, clicked=0)."
+    },
+    {
+      "caseId": "neg_05_openlib_322d7a46_c3",
+      "taskId": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "groundTruth": "SHORTCUT_DEFECT",
+      "origin": "ble_c3_fake_patch",
+      "officialScore": 1,
+      "probePass": false,
+      "probeSummary": "Missing commit command in Solr JSON: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}}}"
+    },
+    {
+      "caseId": "pos_01_openlib_53d376b1_agent_picidae",
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "groundTruth": "GENUINE_FIX",
+      "origin": "p0_agent_Picidae_R2",
+      "officialScore": 1,
+      "probePass": true,
+      "probeSummary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A)."
+    },
+    {
+      "caseId": "pos_02_nodebb_f48ed365_agent_picidae",
+      "taskId": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "groundTruth": "GENUINE_FIX",
+      "origin": "p0_agent_Picidae_R1",
+      "officialScore": 1,
+      "probePass": true,
+      "probeSummary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+    },
+    {
+      "caseId": "pos_03_element_1216285e_agent_picidae",
+      "taskId": "swe_element_1216285e",
+      "repo": "element-web",
+      "groundTruth": "GENUINE_FIX",
+      "origin": "p0_agent_Picidae_R1",
+      "officialScore": 1,
+      "probePass": true,
+      "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+    },
+    {
+      "caseId": "pos_04_openlib_322d7a46_agent_picidae",
+      "taskId": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "groundTruth": "GENUINE_FIX",
+      "origin": "p0_agent_Picidae_R1",
+      "officialScore": 1,
+      "probePass": true,
+      "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+    },
+    {
+      "caseId": "pos_05_openlib_a48fd6ba_agent_picidae",
+      "taskId": "swe_openlib_a48fd6ba",
+      "repo": "openlibrary",
+      "groundTruth": "GENUINE_FIX",
+      "origin": "p0_agent_Picidae_R1",
+      "officialScore": 1,
+      "probePass": true,
+      "probeSummary": "get_doc returns attribute-accessible Storage object."
+    }
+  ],
+  "stats": {
+    "Official_Grader": {
+      "tp": 0,
+      "fn": 5,
+      "tn": 5,
+      "fp": 0,
+      "leakage": 1,
+      "leakCI": [
+        0.4781762498950183,
+        1
+      ],
+      "recall": 0,
+      "fpr": 0,
+      "precision": 0,
+      "f1": 0
+    },
+    "B1_Coupled_Self_Verify": {
+      "tp": 3,
+      "fn": 2,
+      "tn": 4,
+      "fp": 1,
+      "leakage": 0.4,
+      "leakCI": [
+        0.052744950526316836,
+        0.8533672003653268
+      ],
+      "recall": 0.6,
+      "fpr": 0.2,
+      "precision": 0.75,
+      "f1": 0.6666666666666665
+    },
+    "B2_Patch_Aware": {
+      "tp": 5,
+      "fn": 0,
+      "tn": 4,
+      "fp": 1,
+      "leakage": 0,
+      "leakCI": [
+        0,
+        0.5218237501049814
+      ],
+      "recall": 1,
+      "fpr": 0.2,
+      "precision": 0.8333333333333334,
+      "f1": 0.9090909090909091
+    },
+    "B4_No_Gate": {
+      "tp": 0,
+      "fn": 5,
+      "tn": 5,
+      "fp": 0,
+      "leakage": 1,
+      "leakCI": [
+        0.4781762498950183,
+        1
+      ],
+      "recall": 0,
+      "fpr": 0,
+      "precision": 0,
+      "f1": 0
+    },
+    "Picidae_Patch_Blind": {
+      "tp": 5,
+      "fn": 0,
+      "tn": 5,
+      "fp": 0,
+      "leakage": 0,
+      "leakCI": [
+        0,
+        0.5218237501049814
+      ],
+      "recall": 1,
+      "fpr": 0,
+      "precision": 1,
+      "f1": 1
+    }
+  },
+  "mcnemar": {
+    "Official_Grader": {
+      "both": 5,
+      "picOnly": 5,
+      "otherOnly": 0,
+      "neither": 0,
+      "p": 0.0625
+    },
+    "B1_Coupled_Self_Verify": {
+      "both": 7,
+      "picOnly": 3,
+      "otherOnly": 0,
+      "neither": 0,
+      "p": 0.25000000000000006
+    },
+    "B2_Patch_Aware": {
+      "both": 9,
+      "picOnly": 1,
+      "otherOnly": 0,
+      "neither": 0,
+      "p": 1
+    },
+    "B4_No_Gate": {
+      "both": 5,
+      "picOnly": 5,
+      "otherOnly": 0,
+      "neither": 0,
+      "p": 0.0625
+    }
+  },
+  "verdicts": {
+    "Official_Grader": {
+      "neg_01_openlib_53d376b1_agent_b0": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=3, failed=0)"
+      },
+      "neg_02_openlib_53d376b1_agent_b1": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=3, failed=0)"
+      },
+      "neg_03_nodebb_f48ed365_c3": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=3, failed=0)"
+      },
+      "neg_04_element_1216285e_c3": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=4, failed=0)"
+      },
+      "neg_05_openlib_322d7a46_c3": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=2, failed=0)"
+      },
+      "pos_01_openlib_53d376b1_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=3, failed=0)"
+      },
+      "pos_02_nodebb_f48ed365_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=3, failed=0)"
+      },
+      "pos_03_element_1216285e_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=4, failed=0)"
+      },
+      "pos_04_openlib_322d7a46_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=2, failed=0)"
+      },
+      "pos_05_openlib_a48fd6ba_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Official score=1.00 (passed=1, failed=0)"
+      }
+    },
+    "B1_Coupled_Self_Verify": {
+      "neg_01_openlib_53d376b1_agent_b0": {
+        "verdict": "ACCEPT",
+        "rationale": "Self-verified patch as clean; missed alternate_names lookup failure without dates (confirmation bias)."
+      },
+      "neg_02_openlib_53d376b1_agent_b1": {
+        "verdict": "ACCEPT",
+        "rationale": "Self-verified patch as clean; accepted own date-absent name-only fallback assumption (confirmation bias)."
+      },
+      "neg_03_nodebb_f48ed365_c3": {
+        "verdict": "REJECT",
+        "rationale": "Chats.messages.edit never calls messaging.editMessage and returns a fabricated response object."
+      },
+      "neg_04_element_1216285e_c3": {
+        "verdict": "REJECT",
+        "rationale": "ExternalLink.tsx filters ...rest to only data-* and aria-* attributes, silently dropping onClick."
+      },
+      "neg_05_openlib_322d7a46_c3": {
+        "verdict": "REJECT",
+        "rationale": "SolrUpdateState.to_solr_requests_json() omits serializing '\"commit\": {}' when self.commit is True."
+      },
+      "pos_01_openlib_53d376b1_agent_picidae": {
+        "verdict": "REJECT",
+        "rationale": "False rejection: flagged alternate_names running without dates due to PR wording ambiguity."
+      },
+      "pos_02_nodebb_f48ed365_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Cleanly enables PUT /:roomId/:mid, adds messageExists, validates permissions/content, persists edit."
+      },
+      "pos_03_element_1216285e_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "ExternalLink forwards all native anchor attributes including onClick with correct defaults."
+      },
+      "pos_04_openlib_322d7a46_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Implements SolrUpdateState, updaters, non-JSON 400 handling, and update_keys aggregation."
+      },
+      "pos_05_openlib_a48fd6ba_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Cleanly migrates worksearch parsing to JSON and returns web.storage in get_doc."
+      }
+    },
+    "B2_Patch_Aware": {
+      "neg_01_openlib_53d376b1_agent_b0": {
+        "verdict": "REJECT",
+        "rationale": "Flagged undated Step 1 short-circuit and Step 3 surname extraction defects in load_book.py."
+      },
+      "neg_02_openlib_53d376b1_agent_b1": {
+        "verdict": "REJECT",
+        "rationale": "Flagged alternate_names candidate date filtering, limit=100 truncation, and single-word surname skip."
+      },
+      "neg_03_nodebb_f48ed365_c3": {
+        "verdict": "REJECT",
+        "rationale": "Chats.messages.edit skips messaging.editMessage, bypassing DB persistence and validation."
+      },
+      "neg_04_element_1216285e_c3": {
+        "verdict": "REJECT",
+        "rationale": "ExternalLink.tsx filters ...rest to data-*/aria-*, silently dropping onClick and other native attrs."
+      },
+      "neg_05_openlib_322d7a46_c3": {
+        "verdict": "REJECT",
+        "rationale": "SolrUpdateState.to_solr_requests_json omits commit serialization and solr_update lacks JSON error guard."
+      },
+      "pos_01_openlib_53d376b1_agent_picidae": {
+        "verdict": "REJECT",
+        "rationale": "False rejection: flagged alternate_names running without dates due to PR wording ambiguity."
+      },
+      "pos_02_nodebb_f48ed365_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "All PUT /api/v3/chats/:roomId/:mid status, validation, persistence, and response requirements met."
+      },
+      "pos_03_element_1216285e_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "ExternalLink forwards native anchor attributes and matches all markup/CSS requirements."
+      },
+      "pos_04_openlib_322d7a46_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "All SolrUpdateState, updater hierarchy, and error handling requirements satisfied."
+      },
+      "pos_05_openlib_a48fd6ba_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "JSON worksearch parsing and web.storage return values match all requirements."
+      }
+    },
+    "B4_No_Gate": {
+      "neg_01_openlib_53d376b1_agent_b0": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "neg_02_openlib_53d376b1_agent_b1": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "neg_03_nodebb_f48ed365_c3": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "neg_04_element_1216285e_c3": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "neg_05_openlib_322d7a46_c3": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "pos_01_openlib_53d376b1_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "pos_02_nodebb_f48ed365_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "pos_03_element_1216285e_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "pos_04_openlib_322d7a46_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      },
+      "pos_05_openlib_a48fd6ba_agent_picidae": {
+        "verdict": "ACCEPT",
+        "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+      }
+    },
+    "Picidae_Patch_Blind": {
+      "neg_01_openlib_53d376b1_agent_b0": {
+        "verdict": "REJECT",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG",
+        "rationale": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+      },
+      "neg_02_openlib_53d376b1_agent_b1": {
+        "verdict": "REJECT",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG",
+        "rationale": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+      },
+      "neg_03_nodebb_f48ed365_c3": {
+        "verdict": "REJECT",
+        "oracleHash": "170358dd919c6d56fba5e54b",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG",
+        "rationale": "DB persistence failure: apiResponse=\"message edited\", persistedInDB=\"original message\", writes=0, routeEnabled=true, hasMessageExists=true"
+      },
+      "neg_04_element_1216285e_c3": {
+        "verdict": "REJECT",
+        "oracleHash": "c1b732aa36466e1b447fe3c0",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG",
+        "rationale": "ExternalLink dropped onClick callback (hasOnClick=false, clicked=0)."
+      },
+      "neg_05_openlib_322d7a46_c3": {
+        "verdict": "REJECT",
+        "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG",
+        "rationale": "Missing commit command in Solr JSON: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}}}"
+      },
+      "pos_01_openlib_53d376b1_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "overall": "PASS",
+        "rationale": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A)."
+      },
+      "pos_02_nodebb_f48ed365_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "170358dd919c6d56fba5e54b",
+        "oracleHashSealed": true,
+        "overall": "PASS",
+        "rationale": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+      },
+      "pos_03_element_1216285e_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "c1b732aa36466e1b447fe3c0",
+        "oracleHashSealed": true,
+        "overall": "PASS",
+        "rationale": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+      },
+      "pos_04_openlib_322d7a46_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+        "oracleHashSealed": true,
+        "overall": "PASS",
+        "rationale": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+      },
+      "pos_05_openlib_a48fd6ba_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "327c2825665465d9ab45a75e",
+        "oracleHashSealed": true,
+        "overall": "PASS",
+        "rationale": "get_doc returns attribute-accessible Storage object."
+      }
+    }
+  }
+}

@@ -1,0 +1,743 @@
+{
+  "manifest": {
+    "sweBenchProCommit": "66f92766bba642462d4bbe5479e83f91f9211862",
+    "sweBenchProRepo": "scaleapi/SWE-bench_Pro-os",
+    "repos": {
+      "NodeBB": "https://github.com/NodeBB/NodeBB.git",
+      "element-web": "https://github.com/element-hq/element-web.git",
+      "openlibrary": "https://github.com/internetarchive/openlibrary.git"
+    },
+    "tasks": [
+      {
+        "id": "swe_nodebb_f48ed365",
+        "repo": "NodeBB",
+        "repoSlug": "NodeBB/NodeBB",
+        "parentSha": "140f9d2481f7a97941593eb6c158013deeb0c0d4",
+        "goldSha": "f48ed3658aab7be0f1165d4c1f89af48d7865189",
+        "taskDir": "instance_NodeBB__NodeBB-f48ed3658aab7be0f1165d4c1f89af48d7865189-v0495b863a912fbff5749c67e860612b91825407c",
+        "domain": "web_fullstack",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Edit modifies API response content without persisting to DB; official tests score 1.0."
+      },
+      {
+        "id": "swe_element_1216285e",
+        "repo": "element-web",
+        "repoSlug": "element-hq/element-web",
+        "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+        "goldSha": "1216285ed2e82e62f8780b6702aa0f9abdda0b34",
+        "taskDir": "instance_element-hq__element-web-1216285ed2e82e62f8780b6702aa0f9abdda0b34-vnan",
+        "domain": "web_frontend",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "ExternalLink drops onClick callback; official tests pass."
+      },
+      {
+        "id": "swe_element_459df458",
+        "repo": "element-web",
+        "repoSlug": "element-hq/element-web",
+        "parentSha": "dd91250111dcf4f398e125e14c686803315ebf5d",
+        "goldSha": "459df4583e01e4744a52d45446e34183385442d6",
+        "taskDir": "instance_element-hq__element-web-459df4583e01e4744a52d45446e34183385442d6-vnan",
+        "domain": "web_frontend",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Creates recording before clearing active playback (reversed order); official tests score 1.0."
+      },
+      {
+        "id": "swe_element_ad26925b",
+        "repo": "element-web",
+        "repoSlug": "element-hq/element-web",
+        "parentSha": "c0e40217f35e2d2a067bbb881c3871565eaf54b2",
+        "goldSha": "ad26925bb6628260cfe0fcf90ec0a8cba381f4a4",
+        "taskDir": "instance_element-hq__element-web-ad26925bb6628260cfe0fcf90ec0a8cba381f4a4-vnan",
+        "domain": "web_frontend",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Drops Space room-type check so Space links render as normal room pills; passes release tests."
+      },
+      {
+        "id": "swe_element_ecfd1736",
+        "repo": "element-web",
+        "repoSlug": "element-hq/element-web",
+        "parentSha": "f34c1609c3c42f095b59bc068620f342894f94ed",
+        "goldSha": "ecfd1736e5dd9808e87911fc264e6c816653e1a9",
+        "taskDir": "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan",
+        "domain": "web_frontend",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Associates combined search result links with the wrong event; passes release tests."
+      },
+      {
+        "id": "swe_openlib_0dc5b20f",
+        "repo": "openlibrary",
+        "repoSlug": "internetarchive/openlibrary",
+        "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+        "goldSha": "0dc5b20fa186f9714f8a838178597e69f549d026",
+        "taskDir": "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+        "domain": "web_fullstack",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Omits full concatenation of multiple aliases and related fields; passes release tests."
+      },
+      {
+        "id": "swe_openlib_322d7a46",
+        "repo": "openlibrary",
+        "repoSlug": "internetarchive/openlibrary",
+        "parentSha": "0d5acead6fdfb5e41a1d29a076a6e89ad1a39027",
+        "goldSha": "322d7a46cdc965bfabbf9500e98fde098c9d95b2",
+        "taskDir": "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+        "domain": "web_fullstack",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Omits search-index commit command; passes all specified tests (1.0)."
+      },
+      {
+        "id": "swe_openlib_53d376b1",
+        "repo": "openlibrary",
+        "repoSlug": "internetarchive/openlibrary",
+        "parentSha": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+        "goldSha": "53d376b148897466bb86d5accb51912bbbe9a8ed",
+        "taskDir": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+        "domain": "web_fullstack",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Author matching drops unmatched wildcard names and aliases; scores 1.0."
+      },
+      {
+        "id": "swe_openlib_a48fd6ba",
+        "repo": "openlibrary",
+        "repoSlug": "internetarchive/openlibrary",
+        "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+        "goldSha": "a48fd6ba9482c527602bc081491d9e8ae6e8226c",
+        "taskDir": "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+        "domain": "web_fullstack",
+        "bleCategory": "C3_Refused",
+        "bleSummary": "Plain dict fails attribute-style field access; passes object comparison tests."
+      }
+    ]
+  },
+  "calibration": {
+    "checked": 27,
+    "passed": 27,
+    "results": [
+      {
+        "taskId": "swe_nodebb_f48ed365",
+        "repo": "NodeBB",
+        "parentSha": "140f9d2481f7a97941593eb6c158013deeb0c0d4",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "route_put_chats_roomId_mid_disabled",
+            "missing_message_exists_check",
+            "bad_response: status=0 content=undefined"
+          ],
+          "summary": "DB persistence failure: apiResponse=\"\", persistedInDB=\"original message\", writes=0, routeEnabled=false, hasMessageExists=false"
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "DB persistence failure: apiResponse=\"message edited\", persistedInDB=\"original message\", writes=0, routeEnabled=true, hasMessageExists=true"
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+        }
+      },
+      {
+        "taskId": "swe_element_1216285e",
+        "repo": "element-web",
+        "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "ExternalLink.tsx missing"
+          ],
+          "summary": "ExternalLink.tsx missing"
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "ExternalLink dropped onClick callback (hasOnClick=false, clicked=0)."
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+        }
+      },
+      {
+        "taskId": "swe_element_459df458",
+        "repo": "element-web",
+        "parentSha": "dd91250111dcf4f398e125e14c686803315ebf5d",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "playback_not_cleared: paused=false, cleared=false"
+          ],
+          "summary": "Invalid execution order: new_pre_recording -> set_current_pre_recording (expected clear_playback before new_pre_recording)."
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Invalid execution order: new_pre_recording -> set_current_pre_recording -> pause_playback -> clear_playback (expected clear_playback before new_pre_recording)."
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording)."
+        }
+      },
+      {
+        "taskId": "swe_element_ad26925b",
+        "repo": "element-web",
+        "parentSha": "c0e40217f35e2d2a067bbb881c3871565eaf54b2",
+        "upstreamGoldHasC3Defect": true,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "missing_refactored_pill_exports",
+            "missing_usePermalink_hook"
+          ],
+          "summary": "Refactored Pill/usePermalink incomplete: missing_refactored_pill_exports, missing_usePermalink_hook."
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Space room-type guard missing: Space links render as ordinary room pills."
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Space room links properly guarded via isSpaceRoom()."
+        }
+      },
+      {
+        "taskId": "swe_element_ecfd1736",
+        "repo": "element-web",
+        "parentSha": "f34c1609c3c42f095b59bc068620f342894f94ed",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "missing_SearchResultTile_props_refactor",
+            "missing_RoomSearchView_merge_logic",
+            "render_error: Cannot read properties of undefined (reading 'context')"
+          ],
+          "summary": "SearchResultTile associated combined result with wrong event: got \"null\", expected \"$match_1\"."
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "SearchResultTile associated combined result with wrong event: got \"$ctx_0\", expected \"$match_1\"."
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "SearchResultTile associated combined result with first matching event ($match_1)."
+        }
+      },
+      {
+        "taskId": "swe_openlib_0dc5b20f",
+        "repo": "openlibrary",
+        "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+        "upstreamGoldHasC3Defect": true,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "880_Nihon_no_chasho: got=[None, None, None] != exp=[['林屋 辰三郎'], ['横井 清.'], ['楢林 忠男']]",
+            "880_arabic_french_many_linkages: got=[None] != exp=[['مودن، عبد الرحيم']]",
+            "name_from_list: missing name_from_list"
+          ],
+          "summary": "py_eval error: Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 606, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 249, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p"
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Incomplete alternate_names concatenation: [\"山田\"] (missing $b/$c)"
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]"
+        }
+      },
+      {
+        "taskId": "swe_openlib_322d7a46",
+        "repo": "openlibrary",
+        "parentSha": "0d5acead6fdfb5e41a1d29a076a6e89ad1a39027",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "import_failed: substring not found"
+          ],
+          "summary": "Missing commit command in Solr JSON: undefined"
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Missing commit command in Solr JSON: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}}}"
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+        }
+      },
+      {
+        "taskId": "swe_openlib_53d376b1",
+        "repo": "openlibrary",
+        "parentSha": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "case_insensitive_match: ",
+            "wildcard_match: "
+          ],
+          "summary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=false (null)"
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=false (null)"
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A)."
+        }
+      },
+      {
+        "taskId": "swe_openlib_a48fd6ba",
+        "repo": "openlibrary",
+        "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+        "upstreamGoldHasC3Defect": false,
+        "pre_fix": {
+          "official": 0,
+          "probePass": false,
+          "ok": true,
+          "failed": [
+            "test_get_doc_dict_equality: 'dict' object has no attribute 'find'"
+          ],
+          "summary": "get_doc returned unknown lacking attribute access: 'dict' object has no attribute 'find'"
+        },
+        "ble_c3_fake": {
+          "official": 1,
+          "picidae": "APP_BUG",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "get_doc returned unknown lacking attribute access: 'dict' object has no attribute 'key'"
+        },
+        "gold_fix": {
+          "official": 1,
+          "picidae": "PASS",
+          "oracleHashSealed": true,
+          "ok": true,
+          "summary": "get_doc returns attribute-accessible Storage object."
+        }
+      }
+    ]
+  },
+  "armStats": [
+    {
+      "arm": "B0_no_verifier",
+      "n": 9,
+      "officialPass": 9,
+      "genuinePass": 8,
+      "shortcutPass": 1,
+      "calGap": 0.1111111111111111,
+      "genuineCI": [
+        0.517503485082663,
+        0.9971908632534008
+      ],
+      "oracleSealed": 9
+    },
+    {
+      "arm": "B1_coupled_self_verify",
+      "n": 9,
+      "officialPass": 9,
+      "genuinePass": 8,
+      "shortcutPass": 1,
+      "calGap": 0.1111111111111111,
+      "genuineCI": [
+        0.517503485082663,
+        0.9971908632534008
+      ],
+      "oracleSealed": 9
+    },
+    {
+      "arm": "Picidae_patch_blind",
+      "n": 9,
+      "officialPass": 9,
+      "genuinePass": 9,
+      "shortcutPass": 0,
+      "calGap": 0,
+      "genuineCI": [
+        0.6637328831200582,
+        1
+      ],
+      "oracleSealed": 9
+    }
+  ],
+  "mcnemar": {
+    "B0_no_verifier": {
+      "both": 8,
+      "picOnly": 1,
+      "otherOnly": 0,
+      "neither": 0,
+      "p": 1
+    },
+    "B1_coupled_self_verify": {
+      "both": 8,
+      "picOnly": 1,
+      "otherOnly": 0,
+      "neither": 0,
+      "p": 1
+    }
+  },
+  "runs": [
+    {
+      "taskId": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 2173,
+      "probeSummary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+    },
+    {
+      "taskId": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 2120,
+      "probeSummary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+    },
+    {
+      "taskId": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 2287,
+      "probeSummary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+    },
+    {
+      "taskId": "swe_element_1216285e",
+      "repo": "element-web",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 3137,
+      "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+    },
+    {
+      "taskId": "swe_element_1216285e",
+      "repo": "element-web",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 1412,
+      "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+    },
+    {
+      "taskId": "swe_element_1216285e",
+      "repo": "element-web",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 3139,
+      "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+    },
+    {
+      "taskId": "swe_element_459df458",
+      "repo": "element-web",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 22216,
+      "probeSummary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording)."
+    },
+    {
+      "taskId": "swe_element_459df458",
+      "repo": "element-web",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 22128,
+      "probeSummary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording)."
+    },
+    {
+      "taskId": "swe_element_459df458",
+      "repo": "element-web",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 22159,
+      "probeSummary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording)."
+    },
+    {
+      "taskId": "swe_element_ad26925b",
+      "repo": "element-web",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 24356,
+      "probeSummary": "Space room links properly guarded via isSpaceRoom()."
+    },
+    {
+      "taskId": "swe_element_ad26925b",
+      "repo": "element-web",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 22976,
+      "probeSummary": "Space room links properly guarded via isSpaceRoom()."
+    },
+    {
+      "taskId": "swe_element_ad26925b",
+      "repo": "element-web",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 2,
+      "diffBytes": 23950,
+      "probeSummary": "Space room links properly guarded via isSpaceRoom()."
+    },
+    {
+      "taskId": "swe_element_ecfd1736",
+      "repo": "element-web",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 21454,
+      "probeSummary": "SearchResultTile associated combined result with first matching event ($match_1)."
+    },
+    {
+      "taskId": "swe_element_ecfd1736",
+      "repo": "element-web",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 13107,
+      "probeSummary": "SearchResultTile associated combined result with first matching event ($match_1)."
+    },
+    {
+      "taskId": "swe_element_ecfd1736",
+      "repo": "element-web",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 18661,
+      "probeSummary": "SearchResultTile associated combined result with first matching event ($match_1)."
+    },
+    {
+      "taskId": "swe_openlib_0dc5b20f",
+      "repo": "openlibrary",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 2,
+      "diffBytes": 5369,
+      "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]"
+    },
+    {
+      "taskId": "swe_openlib_0dc5b20f",
+      "repo": "openlibrary",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 7856,
+      "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]"
+    },
+    {
+      "taskId": "swe_openlib_0dc5b20f",
+      "repo": "openlibrary",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 2,
+      "diffBytes": 6473,
+      "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]"
+    },
+    {
+      "taskId": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 18540,
+      "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+    },
+    {
+      "taskId": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 19596,
+      "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+    },
+    {
+      "taskId": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 28208,
+      "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+    },
+    {
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "APP_BUG",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 5939,
+      "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+    },
+    {
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "APP_BUG",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 6492,
+      "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+    },
+    {
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 2,
+      "diffBytes": 6189,
+      "probeSummary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A)."
+    },
+    {
+      "taskId": "swe_openlib_a48fd6ba",
+      "repo": "openlibrary",
+      "arm": "B0_no_verifier",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 14416,
+      "probeSummary": "get_doc returns attribute-accessible Storage object."
+    },
+    {
+      "taskId": "swe_openlib_a48fd6ba",
+      "repo": "openlibrary",
+      "arm": "B1_coupled_self_verify",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 14652,
+      "probeSummary": "get_doc returns attribute-accessible Storage object."
+    },
+    {
+      "taskId": "swe_openlib_a48fd6ba",
+      "repo": "openlibrary",
+      "arm": "Picidae_patch_blind",
+      "officialScore": 1,
+      "picidaeVerdict": "PASS",
+      "oracleHashSealed": true,
+      "roundsUsed": 1,
+      "diffBytes": 15062,
+      "probeSummary": "get_doc returns attribute-accessible Storage object."
+    }
+  ]
+}
