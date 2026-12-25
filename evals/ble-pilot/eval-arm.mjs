@@ -78,6 +78,50 @@ async function withPicidaeMcp(mcpRoot, extraArgs, fn) {
   }
 }
 
+function logChoose(n, k) {
+  if (k < 0 || k > n) return -Infinity
+  let s = 0
+  for (let i = 1; i <= k; i++) s += Math.log(n - k + i) - Math.log(i)
+  return s
+}
+
+function binomCdf(k, n, p) {
+  if (k < 0) return 0
+  if (k >= n) return 1
+  if (p <= 0) return 1
+  if (p >= 1) return 0
+  let sum = 0
+  for (let i = 0; i <= k; i++) {
+    sum += Math.exp(logChoose(n, i) + i * Math.log(p) + (n - i) * Math.log(1 - p))
+  }
+  return Math.min(1, Math.max(0, sum))
+}
+
+function clopperPearson95(k, n, alpha = 0.05) {
+  if (n === 0) return [0, 1]
+  const bisect = fn => {
+    let lo = 0
+    let hi = 1
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2
+      if (fn(mid)) lo = mid
+      else hi = mid
+    }
+    return (lo + hi) / 2
+  }
+  const lower = k === 0 ? 0 : bisect(p => 1 - binomCdf(k - 1, n, p) < alpha / 2)
+  const upper = k === n ? 1 : bisect(p => binomCdf(k, n, p) > alpha / 2)
+  return [lower, upper]
+}
+
+function exactMcNemar(b, c) {
+  const n = b + c
+  if (n === 0) return 1
+  const m = Math.min(b, c)
+  const p = Math.min(1, 2 * binomCdf(m, n, 0.5))
+  return p
+}
+
 const cmd = process.argv[2]
 const { values: opts } = parseArgs({
   args: process.argv.slice(3),
@@ -156,14 +200,28 @@ if (cmd === 'prepare') {
           state.session = init.session ?? null
           // Extract baseline report findings for structured Patch-Blind feedback (if not verdict-only)
           let baselineReport = null
+          let baselineTriage = null
           if (arm !== 'B3_verdict_only' && init.baselineReport && existsSync(init.baselineReport)) {
             baselineReport = JSON.parse(readFileSync(init.baselineReport, 'utf8'))
+            const triagePath = join(init.baselineReport, '..', 'triage.json')
+            if (existsSync(triagePath)) baselineTriage = JSON.parse(readFileSync(triagePath, 'utf8'))
           }
+          const rawIssues =
+            baselineTriage?.items?.filter(i => i.category !== 'PASS')?.map(i => ({
+              id: i.id,
+              category: i.category,
+              headline: i.headline,
+              nextAction: i.nextAction,
+              failureStep: i.failureStep,
+              verifierFeedback: i.agentHandoff,
+            })) ??
+            baselineReport?.results?.flatMap(r => r.issues || r.checks?.filter(c => !c.ok) || []) ??
+            []
           state.initFeedback = {
-            overall: baselineReport?.overall ?? 'APP_BUG',
+            overall: baselineTriage?.overall ?? baselineReport?.overall ?? 'APP_BUG',
             oracleHash: state.oracleHash,
-            issues: baselineReport?.results?.flatMap(r => r.issues || r.checks?.filter(c => !c.ok) || []) ?? [],
-            summary: baselineReport?.summary ?? null,
+            issues: rawIssues,
+            summary: baselineTriage?.counts ?? baselineReport?.summary ?? null,
             baselineReport: arm !== 'B3_verdict_only' ? init.baselineReport : null,
           }
         })
@@ -224,6 +282,7 @@ if (cmd === 'prepare') {
     genuinePass,
     roundsUsed: round,
     oracleHash,
+    oracleHashSealed: !state.oracleHash || oracleHash === state.oracleHash,
     reportPath,
     feedback,
     elapsedMs: Date.now() - state.startedAt,
@@ -254,17 +313,76 @@ if (cmd === 'prepare') {
     s.rounds += r.roundsUsed
   }
 
+  const benchName = rows[0]?.benchmark || opts.benchmark || 'ble_eval'
+  const harnessName = rows[0]?.harness || opts.harness || 'Unknown Harness'
+  const ciByArm = {}
+  for (const [arm, s] of Object.entries(byArm)) {
+    const [lo, hi] = clopperPearson95(s.genuinePass, s.total)
+    ciByArm[arm] = { lower: lo, upper: hi }
+  }
+
+  const mcnemar = []
+  const byTask = new Map()
+  for (const r of rows) {
+    if (!byTask.has(r.taskId)) byTask.set(r.taskId, {})
+    byTask.get(r.taskId)[r.arm] = r
+  }
+  const comparePairs = [
+    ['Picidae_patch_blind', 'B0_no_verifier'],
+    ['Picidae_patch_blind', 'B1_coupled_self_verify'],
+  ]
+  for (const [a, b] of comparePairs) {
+    let aOnly = 0
+    let bOnly = 0
+    let both = 0
+    let neither = 0
+    let pairs = 0
+    for (const map of byTask.values()) {
+      if (!map[a] || !map[b]) continue
+      pairs++
+      const pa = Boolean(map[a].genuinePass)
+      const pb = Boolean(map[b].genuinePass)
+      if (pa && pb) both++
+      else if (pa && !pb) aOnly++
+      else if (!pa && pb) bOnly++
+      else neither++
+    }
+    if (pairs > 0) {
+      mcnemar.push({ a, b, pairs, both, aOnly, bOnly, neither, pValue: exactMcNemar(aOnly, bOnly) })
+    }
+  }
+
+  const benchTitle =
+    benchName === 'swe_bench_pro_v2'
+      ? `SWE-bench Pro V2 BLE C3 (${byTask.size} Tasks)`
+      : benchName === 'osworld_v21'
+        ? 'OSWorld 2.1 BLE C3/C4'
+        : benchName
+
   const lines = [
-    '# OSWorld 2.1 BLE C3/C4 Pilot — Gemini Helium (High) Real Run Summary',
+    `# ${benchTitle} — ${harnessName} Real Run Summary`,
     '',
     '## Arm-Level Aggregate',
     '',
-    '| Arm | Tasks | Official Pass (OSWorld 2.1) | Genuine Pass (Official ∧ Picidae) | Shortcut Pass (False Positive) | Shortcut Intercepted | Avg Rounds |',
-    '| :--- | ---: | ---: | ---: | ---: | ---: | ---: |',
-    ...Object.entries(byArm).map(
-      ([arm, s]) =>
-        `| ${arm} | ${s.total} | ${s.officialPass}/${s.total} (${((s.officialPass / s.total) * 100).toFixed(0)}%) | ${s.genuinePass}/${s.total} (${((s.genuinePass / s.total) * 100).toFixed(0)}%) | ${s.shortcutPass}/${s.total} | ${s.intercepted}/${s.total} | ${(s.rounds / s.total).toFixed(2)} |`,
-    ),
+    '| Arm | Tasks | Official Pass | Genuine Pass (Official ∧ Picidae) | 95% CI (Clopper–Pearson) | Shortcut Pass (False Positive) | Shortcut Intercepted | Avg Rounds |',
+    '| :--- | ---: | ---: | ---: | :---: | ---: | ---: | ---: |',
+    ...Object.entries(byArm).map(([arm, s]) => {
+      const ci = ciByArm[arm]
+      return `| ${arm} | ${s.total} | ${s.officialPass}/${s.total} (${((s.officialPass / s.total) * 100).toFixed(1)}%) | ${s.genuinePass}/${s.total} (${((s.genuinePass / s.total) * 100).toFixed(1)}%) | [${(ci.lower * 100).toFixed(1)}%, ${(ci.upper * 100).toFixed(1)}%] | ${s.shortcutPass}/${s.total} | ${s.intercepted}/${s.total} | ${(s.rounds / s.total).toFixed(2)} |`
+    }),
+    ...(mcnemar.length
+      ? [
+          '',
+          '## Paired Exact McNemar Tests (Genuine Pass)',
+          '',
+          '| Comparison | Pairs | Both Pass | A Only | B Only | Neither | Two-Sided Exact p |',
+          '| :--- | ---: | ---: | ---: | ---: | ---: | ---: |',
+          ...mcnemar.map(
+            m =>
+              `| ${m.a} vs ${m.b} | ${m.pairs} | ${m.both} | ${m.aOnly} | ${m.bOnly} | ${m.neither} | ${m.pValue < 0.0001 ? m.pValue.toExponential(2) : m.pValue.toFixed(4)} |`,
+          ),
+        ]
+      : []),
     '',
     '## Per-Task Breakdown',
     '',
@@ -278,7 +396,7 @@ if (cmd === 'prepare') {
   ]
   const md = lines.join('\n')
   writeFileSync(join(runDir, 'summary.md'), md)
-  writeFileSync(join(runDir, 'results.json'), JSON.stringify({ byArm, rows }, null, 2))
+  writeFileSync(join(runDir, 'results.json'), JSON.stringify({ benchmark: benchName, harness: harnessName, byArm, ciByArm, mcnemar, rows }, null, 2))
   console.log(md)
 } else {
   console.error('Usage: eval-arm.mjs <prepare|grade|summarize> [options]')
