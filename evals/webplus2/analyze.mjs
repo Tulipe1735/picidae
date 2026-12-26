@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {frozenSource} from '../webplus/frozen-source.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {sha} from '../../src/source.ts'
@@ -44,8 +45,8 @@ function report(arm){
     assert.ok(matches(w.fixed)&&!matches(w.parent)&&!w.parentErrors&&!w.fixedErrors)
     const frozen=load('webplus2/'+c.id)
     const cross=load('webplus2/'+c.id+'.cross')
-    const inputs=['src/source.ts','src/agent.ts','src/model.ts','evals/webplus2/generate.mjs','evals/webplus2/cases.json','evals/webplus2/protocol.md']
-    assert.equal(frozen.fingerprint,hash(inputs.map(f=>sha(readFileSync(f)))))
+    const inputs=['evals/webplus2/generate.mjs','evals/webplus2/cases.json','evals/webplus2/protocol.md']
+    assert.equal(frozen.fingerprint,hash([...frozenSource,...inputs.map(f=>sha(readFileSync(f)))]))
     assert.equal(frozen.intent,c.intent)
     assert.equal(cross.browser,'143.0.7499.40')
     assert.equal(frozen.planHash,hash(frozen.plans))

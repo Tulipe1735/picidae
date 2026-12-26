@@ -1,5 +1,30 @@
 # Picidae
 
+## 从零复现实验
+
+第一次代跑请先读 [实验交接手册](reproduce/README.md) 和 [研究问题与评分口径](docs/experiment-plan.md)。以下命令在仓库根目录的 Ubuntu Bash 下执行。OSWorld 使用 x86_64、可读写的 KVM、QEMU、Node ≥22.18、Rust、uv 和 ego。WSL2 还需 Windows 端的 Node 和 ego。先按手册安装系统依赖。
+
+```bash
+git clone https://github.com/Tulipe1735/picidae.git
+cd picidae
+make setup                  # 安装锁定依赖、构建 worker、检出固定版本的 OSWorld
+make download               # 下载任务和约 15 GB 的压缩镜像，核对 SHA-256
+make doctor                 # 检查机器和本地依赖
+make smoke                  # 真实虚拟机 + 模拟模型，验证三臂、会话恢复和主动交互
+```
+
+确认试跑通过后，执行 `cp -n .env.example .env`，在本机填写网关和模型。下面的 `rq1` 和 `resume` 会消耗模型额度。每次新实验使用空目录。
+
+```bash
+export OUT=runs/osworld-v2/my-pilot
+make rq1                    # 7 题 × 3 臂，每臂最多 60 轮
+# make resume               # 仅在中断后运行，保持原配置
+make validate               # 缺失、失败或验证不完整时返回非零
+make export                 # 仅导出汇总表和实验清单至 $OUT/summary.zip
+```
+
+没有 benchmark 独立真值时，准确率留空。七题是可运行的预实验子集，不能代表全部问题任务。反馈消融、SWE、RSI 的数据准备、Linux 1/2/4/8 并发及跨平台限制见 [各实验步骤](reproduce/README.md)。只想使用 Picidae CLI 或 MCP 可跳过实验环境。
+
 面向 Web 与桌面应用的意图隔离、抗干扰软件验证引擎（CLI：`peck` / `picidae`）。
 
 输入一段自然语言（或 `intent.md`）和一个 Git 仓库。Agent 产出可重放的 Test Case 和独立的 Test Oracle。每条意图对应一个目录。`oracle.spec` 保存从意图推导的验收标准，`bindings.json` 保存路由、控件定位器、动作参数与源码位置。不要求准备规格文件或给 Agent 维护一份 wiki。
@@ -23,7 +48,7 @@
 
 ### 单补丁修复循环
 
-![Picidae 运行时架构](paper/figures/architecture.png)
+![Picidae 运行时架构](docs/architecture.png)
 
 1. 修改代码前调用 `picidae_initialize`，例如 `{"plan":"verification/plans/edit","dist":"dist","width":1440,"maxRounds":3}`。也可以用 `issue` 文本和可选的 `screenshots`（项目内 PNG 路径数组）替代已保存的 `plan`。自动探索和模型判定需启动时指定 `--verifier-model`，可配 `--verifier-provider`、`--verifier-endpoint`。模型将接收相关页面和图像证据。
 2. 只有故障版本实际触发应用断言失败（Discriminative Gate），服务才封存 `oracleHash` 并返回会话 ID。编程智能体修改代码并重新构建，调用 `picidae_verify`，例如 `{"session":"<会话 ID>","dist":"dist"}`。两个入口都可以用 `local` 指向本地服务。

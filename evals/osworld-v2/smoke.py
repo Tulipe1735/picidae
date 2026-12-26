@@ -19,6 +19,7 @@ class Stub(BaseHTTPRequestHandler):
             answer = json.dumps(
                 {"checks": [dict(requirement="calendar", verdict="UNKNOWN", steps=[1], evidence="Not visible")]}
                 if "Independently audit the completed trajectory" in str(request)
+                else {"verdict": "UNKNOWN", "evidence": "Not visible"} if "Independently judge the final state" in str(request)
                 else {"probes": [], "conditions": [dict(requirement="Calendar contains defense",source="/archive" if self.archive else "", kind="meaning" if self.archive else "visual",expected="Calendar contains defense")]}
                 if "Compile the task" in str(request)
                 else {"probes": []} if "independent read-only probes" in str(request)
@@ -38,12 +39,14 @@ if __name__ == "__main__":
         subprocess.run([sys.executable, str(HERE / "run_osworld_v2_30.py"),
                         "--endpoint", f"http://127.0.0.1:{server.server_port}/v1",
                         "--model", "stub", "--out", str(output),
-                        "--limit", "1", "--max-steps", "1", "--no-record"], check=True)
+                        "--limit", "1", "--max-steps", "1", "--no-record", "--ablation"], check=True)
         server.shutdown()
     for arm in ARMS:
         record = json.loads((output / "001" / arm / "result.json").read_text(encoding="utf8"))
         assert record["status"] == "graded" and record["steps_used"] == 1
         assert record["pregrade"]["verifier"]["verdict"] == "UNKNOWN", record
+        assert record["pregrade"]["passive"]["verdict"] == "UNKNOWN", record
+        assert record["pregrade"]["independent"]["verdict"] == "UNKNOWN", record
         assert record["pregrade"]["trajectory"]["audit"]["verdict"] == "UNKNOWN"
         assert record["pregrade"]["trajectory"]["status"] == "RECORDED"
         assert "capture_error" not in record

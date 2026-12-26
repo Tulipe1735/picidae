@@ -26,20 +26,13 @@ node evals/cu-perf/analyze.mjs
 node --test evals/cu-perf/*.test.mjs
 ```
 
-For a fresh run, install Xvfb, xauth, Openbox, xdotool, D-Bus, GTK 3, AT-SPI 2, PyGObject, Pillow and python-xlib. The following Bash block uses the original host's provisioned sysroot. Omit the subshell's environment setup on an equivalently provisioned system.
+For a fresh run, install Xvfb, xauth, Openbox, xdotool, D-Bus, GTK 3, AT-SPI 2, PyGObject, Pillow and python-xlib. Use a full Git clone for the historical Python worker at 9cd5d9e.
 
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
 cargo build --release --locked --manifest-path crates/picidae-native/Cargo.toml
 export CU_PERF_OUT="$PWD/runs/cu-perf-replication"
-(
-  repo=$PWD
-  cd /home/tulipe/projects/picidae
-  source runs/cu-live-WPztx0/env
-  cd "$repo"
-  export PYTHONPATH="$deps/lib/python3/dist-packages:$HOME/.cache/picidae-cu/py/lib/python3.12/site-packages"
-  node evals/cu-perf/run.mjs
-)
+node evals/cu-perf/run.mjs
 node evals/cu-perf/analyze.mjs "$CU_PERF_OUT"
 ```
 

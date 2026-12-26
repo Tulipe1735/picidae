@@ -13,3 +13,8 @@ runs/
 target/
 __pycache__/
 *.pyc
+
+/paper/
+.env.*
+!.env.example
+/.venv/

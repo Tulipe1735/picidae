@@ -43,6 +43,12 @@ events.on('line', line => {
 })
 const plan = JSON.parse(readFileSync('../cu/plan.json'))
 const { steps, checks } = plan.cases[0]
+const marker = process.env.PICIDAE_TRIAL_MARKER
+if (marker) {
+  assert.match(marker, /^P[0-9a-f]{8}$/)
+  steps[0].value = checks[0].expected = marker
+  checks[1].expected = 'Ready ' + marker
+}
 const phrase = 'abcdefghijklmnopqrstuvwx'.repeat(2)
 const typed = () => (existsSync(home + '/typed') ? readFileSync(home + '/typed', 'utf8') : '')
 const canvasState = () => JSON.parse(readFileSync(home + '/canvas_state.json'))
@@ -121,7 +127,7 @@ async function run() {
   const typing = asyncXdo('type', '--delay', globalClick || scenario === 'tier1-semantic' ? '14' : '64', phrase)
   await delay(50)
   // GTK rewrites this file on each character. Avoid sampling a truncated file.
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < (marker ? 200 : 10); i++) {
     row.typedBefore = typed().length
     if (row.typedBefore) break
     await delay(2)
@@ -144,7 +150,15 @@ async function run() {
     row.pass = row.typed > 0 && row.typed < 48 && losses > 0 && !row.focusPreserved
     return
   }
+  // XSendEvent acknowledges dispatch before the fixture drains its event queue.
+  // Wait for the preview event, regardless of whether its value is correct.
+  if (marker && canvas) {
+    const start = performance.now()
+    while (canvasState().text === 'Waiting' && performance.now() - start < 2000) await delay(20)
+    row.previewWaitMs = performance.now() - start
+  }
   const after = canvas ? canvasState() : await worker.request('read')
+  if (marker) row.observedTitle = after.fields.Title
   row.verdicts = await Promise.all(
     checks.map(check =>
       evaluate(check, { intent: plan.intent, before: before.text, after: after.text, fields: after.fields }),

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util'
-import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -384,7 +384,11 @@ export async function launchHeadlessChrome() {
   return chromium.launch({
     headless: true,
     chromiumSandbox: true,
-    executablePath: process.env.CHROME || execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim(),
+    executablePath: process.env.CHROME || (process.platform === 'win32'
+      ? [process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA].filter(Boolean)
+          .map(dir => join(dir, 'Google/Chrome/Application/chrome.exe')).find(path => existsSync(path))
+      : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+      : execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim()),
     proxy: { server: 'http://127.0.0.1:1' },
   })
 }

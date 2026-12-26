@@ -1,6 +1,7 @@
 """Real guest, synthetic session-scoped portal, no model endpoint."""
 from pathlib import Path
 import time
+import tempfile
 import uuid
 from active_smoke import execute
 from guest import QemuV2VM
@@ -30,7 +31,7 @@ if __name__ == "__main__":
     root.mkdir()
     print(root, flush=True)
     save(root / "program.json", program)
-    vm = QemuV2VM(Path.home() / "osworld-v2-vm/osworld-v2-ubuntu-x86.qcow2", 3584)
+    vm = QemuV2VM(Path.home() / "osworld-v2-vm/osworld-v2-ubuntu-x86.qcow2", 2560)
     try:
         vm.start()
         time.sleep(3)
@@ -46,6 +47,12 @@ if __name__ == "__main__":
         """, page)
         config = dict(endpoint="http://127.0.0.1:1/v1", verifier_model="disabled", program=root / "program.json",
                       worker=Path.home() / ".cache/picidae-guest/x86_64-unknown-linux-gnu/release/picidae-native")
+        # Prove that the retained overlay restores RAM, Chrome and session storage.
+        with tempfile.TemporaryDirectory() as tmp:
+            checkpoint = Path(tmp) / "final.qcow2"
+            vm.checkpoint()
+            vm.stop(retain=checkpoint)
+            vm.start(restore=checkpoint)
         for i in range(2):
             result = isolated_verification(vm, intent, root, config)
             save(root / f"result-{i}.json", result)

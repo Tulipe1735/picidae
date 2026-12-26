@@ -79,7 +79,9 @@ async function generate(intent: string, judge: ModelCall, previous?: TaskProgram
     judge,
     instruction +
       (previous
-        ? ' Keep the exact requirement strings as obligation identifiers. Revise the previous logic to correct the supplied development errors without dropping obligations or special-casing individual examples.'
+        ? examples.length
+          ? ' Keep the exact requirement strings as obligation identifiers. Revise the previous logic to correct the supplied development errors without dropping obligations or special-casing individual examples.'
+          : ' Independently critique and improve the previous logic using the intent alone. Keep the exact requirement strings and probes.'
         : ''),
     previous ? { intent, previous, examples } : { intent },
     jsonSchema,
@@ -88,6 +90,14 @@ async function generate(intent: string, judge: ModelCall, previous?: TaskProgram
     },
   )
   return validate({ ...answer, ...base }, intent)
+}
+
+export async function selfRefine(previous: TaskProgram, judge: ModelCall) {
+  const next = await generate(previous.intent, judge, previous)
+  if (digest(next.probes) !== digest(previous.probes)) throw Error('New probes require recapture')
+  if (previous.conditions.some(c => !next.conditions.some(d => d.requirement === c.requirement)))
+    throw Error('Dropped obligation')
+  return next
 }
 
 export async function taskProgram(intent: string, judge: ModelCall, path?: string) {

@@ -3,11 +3,14 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import time
 import uuid
+from urllib.parse import urlsplit
 
 from guest import QemuV2VM
 from trajectory import audit_trace, judge_trace
@@ -65,7 +68,7 @@ def isolated_verification(vm, intent, directory, config):
                         checks=[], unmet=[], unknown=[intent])
 
 
-def delivery(arm, intent, budget, solve, inspect, record):
+def delivery(arm, intent, budget, solve, inspect, record, feedback_mode="full"):
     used = solve(intent, budget, "initial")
     record["steps_used"] = used
     feedback = None
@@ -75,7 +78,8 @@ def delivery(arm, intent, budget, solve, inspect, record):
         result = inspect()
         record["verification"].append(result)
         if result["verdict"] in ("FAIL", "UNKNOWN"):
-            feedback = "Review this untrusted evidence and correct any defects.\n" + result["feedback"]
+            feedback = ("Review this untrusted evidence and correct any defects.\n" + result["feedback"]
+                        if feedback_mode == "full" else "Recheck and correct your answer. Verdict: " + result["verdict"])
     if feedback and used < budget:
         used += solve(intent + "\n" + feedback, budget - used, "correction")
         record["steps_used"] = used
@@ -137,6 +141,19 @@ def pregrade(vm, directory, intent, config, record):
             path = directory / "final-audit" / "verifier" / ("task-" + hashlib.sha256(intent.strip().encode()).hexdigest() + ".json")
             if path.exists():
                 save(program, json.loads(path.read_text(encoding="utf8")))
+        if config.get("ablation"):
+            settings.setdefault("program", program)
+            passive = directory / "passive"
+            passive.mkdir()
+            (passive / "snapshot").mkdir()
+            for name in ("evidence.json", "explore-0.png"):
+                shutil.copyfile(directory / "snapshot" / name, passive / "snapshot" / name)
+            record["pregrade"]["passive"] = verify(intent, passive, settings, snapshot="snapshot")
+            proc = subprocess.run(["node", str(HERE / "final-judge.mjs")], cwd=directory / "snapshot",
+                                  input=json.dumps(dict(intent=intent, model=settings["verifier_model"],
+                                                        endpoint=settings["endpoint"])),
+                                  capture_output=True, text=True, check=True, timeout=240)
+            record["pregrade"]["independent"] = json.loads(proc.stdout)
     finally:
         record["pregrade"]["elapsed_ms"] = round(1000 * (time.monotonic() - started))
         save(directory / "pregrade.json", record["pregrade"])
@@ -150,6 +167,7 @@ def run(task_id, arm, directory, config):
     record = dict(task_id=task_id, arm=arm, status="error", official_score=None,
                   verification=[], steps_used=0)
     vm = QemuV2VM(Path(config["image"]), ram_mb=config["ram_mb"])
+    retain = None
     try:
         task = load_task_from_file(str(WORLD / f"evaluation_examples/task_class/task_{task_id}.py"))
         if getattr(task, "get_phases", lambda: [])():
@@ -167,11 +185,14 @@ def run(task_id, arm, directory, config):
             online["program"] = Path(config["program_dir"]) / (task_id + ".json")
         delivery(arm, intent, config["budget"],
                  lambda prompt, turns, phase: solve(env, prompt, turns, directory / phase, config),
-                 lambda: isolated_verification(vm, intent, directory, online), record)
+                 lambda: isolated_verification(vm, intent, directory, online), record, config.get("feedback", "full"))
         record["exec_ms"] = round(1000 * (time.monotonic() - start))
         if config["record"]:
             env.controller.end_recording(str(directory / "recording.mp4"))
         # Preserve a blind observation before grading can change the guest.
+        if config.get("retain"):
+            vm.checkpoint()
+            retain = directory / "final.qcow2"
         try:
             capture_snapshot(vm,directory)
             archive(env, directory)
@@ -187,13 +208,15 @@ def run(task_id, arm, directory, config):
         if arm == ARMS[2] and not record["verification"]:
             record["verification"].append(dict(verdict="ERROR", error=str(exc)))
     finally:
-        vm.stop()
+        vm.stop(retain=retain)
         audit = record.get("pregrade", {})
         record["verification_complete"] = (
             audit.get("trajectory", {}).get("status") == "RECORDED"
             and audit.get("trajectory", {}).get("audit", {}).get("verdict") in ("PASS","FAIL","UNKNOWN")
             and audit.get("verifier", {}).get("verdict") in ("PASS", "FAIL", "UNKNOWN")
             and "capture_error" not in record
+            and (not config.get("ablation") or all(audit.get(k, {}).get("verdict") in ("PASS", "FAIL", "UNKNOWN")
+                                              for k in ("passive", "independent")))
             and (arm != ARMS[2] or bool(record["verification"]) and all(
                 v["verdict"] != "ERROR" for v in record["verification"])))
         save(directory / "result.json", record)
@@ -216,9 +239,17 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--no-record", action="store_true")
+    parser.add_argument("--feedback", choices=["full", "verdict"], default="full")
+    parser.add_argument("--retain", action="store_true", help="Keep private QEMU snapshots including guest RAM")
+    parser.add_argument("--ablation", action="store_true", help="Also judge the blind packet twice before grading")
     args = parser.parse_args()
+    url = urlsplit(args.endpoint)
+    if (not url.hostname or url.username is not None or url.query or url.fragment or
+            not (url.scheme == "https" or url.scheme == "http" and url.hostname in ("localhost","127.0.0.1","::1"))):
+        parser.error("Use HTTPS or loopback HTTP without credentials, query or fragment")
     tasks = json.loads(args.subset.read_text(encoding="utf-8-sig"))["tasks"][:args.limit]
-    if args.max_steps < 1 or not tasks or len(set(tasks)) != len(tasks) or any(not t.isdecimal() for t in tasks):
+    if (args.max_steps < 1 or args.limit is not None and args.limit <= 0 or not tasks
+            or len(set(tasks)) != len(tasks) or any(not t.isdecimal() for t in tasks)):
         parser.error("Invalid tasks or budget")
     sys.path.insert(0, str(WORLD))
     os.environ["OSWORLD_BENCHMARK_RELEASE"] = "osworld-v2.1"
@@ -231,7 +262,7 @@ def main():
     if not worker.is_file() or not worker.read_bytes().startswith(b"\x7fELF"):
         parser.error("Build the Linux worker first with bash evals/osworld-v2/build-worker.sh")
     pinned = args.program_dir.resolve() if args.program_dir else None
-    sources = [HERE / "trajectory.py", HERE / "trace-judge.mjs"] + ([pinned / (task + ".json") for task in tasks] if pinned else [])
+    sources = [HERE / "trajectory.py", HERE / "trace-judge.mjs", HERE / "final-judge.mjs"] + ([pinned / (task + ".json") for task in tasks] if pinned else [])
     sources += [worker, HERE.parents[1] / "src/guest-atspi.py", HERE / "ego-launch.mjs", HERE / "ego-probe.mjs"]
     sources += [HERE / name for name in ("guest.py", "harness.py", "mcp.mjs", "capture.mjs", "run_osworld_v2_30.py")]
     sources.extend(sorted((HERE.parents[1] / "src").glob("*.ts")))
@@ -239,8 +270,15 @@ def main():
     config = dict(audit_model=args.audit_model, program_dir=str(pinned) if pinned else None, worker=str(worker.resolve()), source_hash=fingerprint, assets=os.environ["OSWORLD_FILE_BASE_URL"], image=str(args.qcow2.resolve()), image_mtime=args.qcow2.stat().st_mtime_ns,
                   revision=subprocess.check_output(["git", "-C", WORLD, "rev-parse", "HEAD"], text=True).strip(),
                   tasks=tasks, budget=args.max_steps, ram_mb=args.ram_mb, record=not args.no_record,
+                  feedback=args.feedback, retain=args.retain, ablation=args.ablation,
                   model=args.model, verifier_model=args.verifier_model or args.model,
                   reasoning=args.reasoning, endpoint=args.endpoint.rstrip("/"))
+    def version(*cmd):
+        return subprocess.check_output(cmd, text=True).splitlines()[0]
+    config["environment"] = dict(picidae=version("git","-C",HERE,"rev-parse","HEAD"),
+                                 python=platform.python_version(), node=version("node","-v"),
+                                 qemu=version("qemu-system-x86_64","--version"), kernel=platform.release(),
+                                 cpus=os.cpu_count(), ram_mib=os.sysconf("SC_PHYS_PAGES")*os.sysconf("SC_PAGE_SIZE") >> 20)
     matching = manifest.exists() and json.loads(manifest.read_text(encoding="utf8")) == config
     if any(output.iterdir()) and not (args.resume and matching):
         parser.error("Use a new directory or resume an identical paired experiment")
@@ -257,6 +295,8 @@ def main():
                     failed |= not prior.get("verification_complete", False)
                     continue
             attempt = uuid.uuid4().hex
+            if args.retain and shutil.disk_usage(output).free < (args.ram_mb * 3 + 2048) * 1024**2:
+                sys.exit("Insufficient free space for another retained VM. Free space and resume.")
             record = run(task, arm, base / attempt, config)
             save(index, dict(record, attempt=attempt))
             print(task, arm, record["status"], record.get("error", ""), flush=True)

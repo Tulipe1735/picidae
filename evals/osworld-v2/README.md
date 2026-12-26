@@ -1,5 +1,7 @@
 # OSWorld 2.1 paired evaluation
 
+Start with the [installation and handoff guide](../../reproduce/README.md). The checked-in pilot list is independent of all legacy traces. The lower-level command below does not retain checkpoints or request the extra judges unless you add `--retain --ablation`.
+
 Run under Ubuntu WSL with KVM, QEMU, Node 22.18+ and the OSWorld Python environment. This adapter was tested with OSWorld-V2 revision `3d778a3c9a34a079316f70df023b166700445792` in `runs/osworld-v2/OSWorld-V2`. The base disk is `~/osworld-v2-vm/osworld-v2-ubuntu-x86.qcow2`. Set `OSWORLD_FILE_BASE_URL` to override the local asset directory `~/osworld-v2-assets`.
 
 ## No model quota
@@ -13,7 +15,6 @@ bash evals/osworld-v2/build-worker.sh
 "$PY" evals/osworld-v2/session_smoke.py
 "$PY" -m unittest discover -s evals/osworld-v2
 node --test test/osworld.test.mjs
-"$PY" evals/osworld-v2/legacy.py
 "$PY" evals/osworld-v2/smoke.py
 ```
 
@@ -63,7 +64,7 @@ The following command consumes model quota. The local gateway must accept OpenAI
 
 ```sh
 D=runs/osworld-v2
-"$PY" evals/osworld-v2/run_osworld_v2_30.py --subset "$D/helium-archive/online-unblocked.json" \
+"$PY" evals/osworld-v2/run_osworld_v2_30.py --subset reproduce/pilot.json \
   --out "$D/paired-helium-v1" --model antigravity/gemini-helium --reasoning high \
   --max-steps 60 --no-record --resume
 "$PY" evals/osworld-v2/audit.py "$D/paired-helium-v1"

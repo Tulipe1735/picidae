@@ -20,9 +20,7 @@ import vm from 'node:vm'
 
 const require = createRequire(import.meta.url)
 const ts = require('typescript')
-const PYTHON = existsSync('C:\\Users\\ZMS\\AppData\\Local\\Python\\bin\\python.exe')
-  ? 'C:\\Users\\ZMS\\AppData\\Local\\Python\\bin\\python.exe'
-  : 'python'
+const PYTHON = process.env.PICIDAE_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
 const PY_EVAL = resolve(import.meta.dirname, 'py_eval.py')
 
 // Lightweight inspectable VDOM factory for executing real element-web TSX components
