@@ -145,7 +145,7 @@ def architecture():
     flow([(610, 235), (610, 293), (238, 293), (238, 349)], copper, True)
     box(288, 282, 274, 21, 'white')
     text(425, 293, 'Saved facts and per-requirement verdicts', copper, 7.35, True)
-    node(6, 349, 130, 'Human audit', 'Label each\nrequirement', ink, '#F2F5F9')
+    node(6, 349, 130, 'Benchmark', 'Declared\nground truth', ink, '#F2F5F9')
     node(159, 349, 157, 'Compare judgments', 'Identify false accepts\nand false rejects', copper, '#FFF5EC')
     node(339, 349, 135, 'Revise checks', 'Propose a fix for\nthe counterexamples', copper)
     node(497, 349, 159, 'Regression test', 'Replay errors and\ncorrect controls', copper, '#FFF5EC')

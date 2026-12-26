@@ -188,13 +188,7 @@ export async function runConditions(
 export interface Counterexample {
   split: 'dev'
   facts: TaskFacts
-  labels: Record<string, 'PASS' | 'FAIL'>
-}
-
-export function obligationVerdict(results: EvaluatedCheck[], requirement: string) {
-  const matches = results.filter(c => c.basis === requirement)
-  if (matches.some(c => c.status === 'FAIL')) return 'FAIL'
-  return matches.length && matches.every(c => c.status === 'PASS') ? 'PASS' : 'UNKNOWN'
+  ground_truth: 'PASS' | 'FAIL' | Record<string, 'PASS' | 'FAIL'>
 }
 
 // Replay labeled obligations, including previously correct controls. No holdout data is accepted.
@@ -204,24 +198,37 @@ export async function reviseProgram(previous: TaskProgram, examples: Counterexam
       z.strictObject({
         split: z.literal('dev'),
         facts: z.record(z.string(), z.unknown()),
-        labels: z.record(z.string(), z.enum(['PASS', 'FAIL'])),
+        ground_truth: z.union([z.enum(['PASS', 'FAIL']), z.record(z.string(), z.enum(['PASS', 'FAIL']))]),
       }),
     )
     .parse(examples)
-  if (!examples.length || examples.some(e => e.split !== 'dev' || !Object.keys(e.labels).length))
-    throw Error('Labeled development cases required')
+  if (!examples.length || examples.some(e => e.split !== 'dev' || !Object.keys(e.ground_truth).length))
+    throw Error('Benchmark ground truth required for development cases')
   const score = async (p: TaskProgram) => {
     const errors: string[] = []
     for (const [i, e] of examples.entries()) {
       const results = await runConditions(p, e.facts, { intent: p.intent, before: '', after: '', fields: {} })
-      for (const [requirement, label] of Object.entries(e.labels)) {
-        const actual = obligationVerdict(results, requirement)
-        if (actual !== label) errors.push(i + ':' + requirement)
+      const targets =
+        typeof e.ground_truth === 'string' ? ([[null, e.ground_truth]] as const) : Object.entries(e.ground_truth)
+      for (const [requirement, label] of targets) {
+        const matches = requirement === null ? results : results.filter(c => c.basis === requirement)
+        const actual = matches.some(c => c.status === 'FAIL')
+          ? 'FAIL'
+          : matches.length && matches.every(c => c.status === 'PASS')
+            ? 'PASS'
+            : 'UNKNOWN'
+        if (actual !== label) errors.push(requirement === null ? String(i) : i + ':' + requirement)
       }
     }
     return errors
   }
-  if (examples.some(e => Object.keys(e.labels).some(name => !previous.conditions.some(c => c.requirement === name))))
+  if (
+    examples.some(
+      e =>
+        typeof e.ground_truth !== 'string' &&
+        Object.keys(e.ground_truth).some(name => !previous.conditions.some(c => c.requirement === name)),
+    )
+  )
     throw Error('Unknown obligation')
   const before = await score(previous)
   if (!before.length) throw Error('No development error to correct')

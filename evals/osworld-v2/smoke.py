@@ -46,6 +46,6 @@ if __name__ == "__main__":
         assert record["pregrade"]["verifier"]["verdict"] == "UNKNOWN", record
         assert record["pregrade"]["trajectory"]["audit"]["verdict"] == "UNKNOWN"
         assert record["pregrade"]["trajectory"]["status"] == "RECORDED"
-        assert record["human_audit"] is None and "capture_error" not in record
+        assert "capture_error" not in record
         assert [v["verdict"] for v in record["verification"]] == (["UNKNOWN"] if arm == ARMS[2] else [])
     print(output)

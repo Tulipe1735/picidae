@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -240,47 +239,13 @@ test('R0 reuses numeric and field predicates with no judge and evolves on develo
   const example = (bytes, label) => ({
     split: 'dev',
     facts: { files: { 'promo.gif': { bytes, size: [1920, 1080] } } },
-    labels: { size: label, width: 'PASS' },
+    ground_truth: { size: label, width: 'PASS' },
   })
   const examples = [example(1048576, 'FAIL'), example(1048575, 'PASS')]
-  const save = (path, data) => writeFileSync(path, JSON.stringify(data))
-  const mapping = {}
-  const splits = { ['c'.repeat(32)]: 'holdout' }
-  const manifest = join(dir, 'selection.json')
-  const output = join(dir, 'dev.json')
-  for (const [i, entry] of examples.entries()) {
-    const key = ['a', 'b'][i].repeat(32)
-    const arm = ['B0_no_verifier', 'B1_coupled_self_verify'][i]
-    const attempt = String(i + 1).repeat(32)
-    mapping[key] = ['001', arm]
-    splits[key] = 'dev'
-    const base = join(dir, '001', arm)
-    const job = join(base, attempt, 'final-audit', 'verifier', 'runs', 'mcp', 'job-test')
-    mkdirSync(job, { recursive: true })
-    save(join(job, 'facts.json'), entry.facts)
-    const verifier = {
-      programHash: digest(r0),
-      dir: '/mnt/c/runs/mcp/job-test',
-      checks: await runConditions(r0, entry.facts, {}),
-    }
-    save(join(base, 'result.json'), { attempt, intent, official_score: 1, pregrade: { verifier } })
-    const packet = join(dir, 'blind-audit', key)
-    mkdirSync(packet, { recursive: true })
-    save(join(packet, 'intent.json'), { attempt, intent })
-    save(join(packet, 'audit.json'), { reviewer: 'reviewer', evidence: 'GIF metadata', labels: entry.labels })
-  }
-  save(join(dir, 'audit-map.json'), mapping)
-  save(manifest, { task: '001', splits })
-  const counts = execFileSync(process.execPath, ['evals/osworld-v2/program.mjs', 'collect', file, manifest, output], {
-    encoding: 'utf8',
-  })
-  assert.deepEqual(JSON.parse(counts), { falseAccepts: 1, falseRejects: 0, controls: 3, unresolved: 0 })
-  const collected = JSON.parse(readFileSync(output, 'utf8'))
-  assert.deepEqual(collected, examples)
-  const { collectCases } = await import('../evals/osworld-v2/collect.mjs')
-  save(join(dir, 'blind-audit', 'a'.repeat(32), 'intent.json'), { attempt: '0'.repeat(32), intent })
-  await assert.rejects(collectCases(r0, dir, { task: '001', splits }), /Stale audit/)
-  const { candidate, before, after } = await reviseProgram(r0, collected, async () => logic('lt'))
+  const { candidate, before, after } = await reviseProgram(r0, examples, async () => logic('lt'))
+  const whole = examples.map(e => ({ ...e, ground_truth: e.ground_truth.size }))
+  assert.deepEqual((await reviseProgram(r0, whole, async () => logic('lt'))).before, ['0'])
+  await assert.rejects(reviseProgram(r0, [{ ...whole[0], ground_truth: undefined }], async () => logic('lt')))
   assert.deepEqual(before, ['0:size'])
   assert.deepEqual(after, [])
   assert.equal(candidate.parent, digest(r0))

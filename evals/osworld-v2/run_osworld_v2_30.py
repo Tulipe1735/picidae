@@ -148,7 +148,7 @@ def run(task_id, arm, directory, config):
 
     directory.mkdir(parents=True)
     record = dict(task_id=task_id, arm=arm, status="error", official_score=None,
-                  human_audit=None, verification=[], steps_used=0)
+                  verification=[], steps_used=0)
     vm = QemuV2VM(Path(config["image"]), ram_mb=config["ram_mb"])
     try:
         task = load_task_from_file(str(WORLD / f"evaluation_examples/task_class/task_{task_id}.py"))

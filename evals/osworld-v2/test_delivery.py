@@ -8,10 +8,29 @@ from http.server import HTTPServer
 from smoke import Stub
 from unittest.mock import patch
 
+from audit import summarize
 import run_osworld_v2_30 as runner
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_benchmark_truth_is_separate_from_score(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runner.save(root / "config.json", dict(tasks=["001"]))
+            for arm, detail in zip(runner.ARMS, [1, {"ground_truth": "FAIL"}, {"score": 1}]):
+                base = root / "001" / arm
+                base.mkdir(parents=True)
+                runner.save(base / "result.json", dict(attempt="abc", official_score=1, official_detail=detail))
+            ref = dict(task="001", arm=runner.ARMS[0], attempt="abc", ground_truth="PASS")
+            summarize(root, [ref])
+            rows = json.loads((root / "outcomes.json").read_text())
+            self.assertEqual([r["ground_truth"] for r in rows], ["PASS", "FAIL", None])
+            self.assertFalse((root / "blind-audit").exists())
+            with self.assertRaises(ValueError):
+                summarize(root, [dict(ref, attempt="old")])
+            with self.assertRaises(ValueError):
+                summarize(root, [dict(ref, arm=runner.ARMS[1])])
+
     def test_paired_budget(self):
         for arm in runner.ARMS:
             calls = []

@@ -65,7 +65,7 @@ def inventory(root, dest):
                              status=r["status"], recorded_score=r["score"],
                              official_score=None if r.get("eval_error") or r["status"] == "error" else r["score"],
                              video=video.relative_to(root).as_posix() if video.exists() else None,
-                             human_audit=None, partial=bool(lines), online_eligible=False,
+                             partial=bool(lines), online_eligible=False,
                              next_step="verify_only" if (packet / "explore-0.png").exists() and
                              (packet / "evidence.json").exists() else
                              "review_partial" if lines or video.exists() else "recover_before_resolve"))

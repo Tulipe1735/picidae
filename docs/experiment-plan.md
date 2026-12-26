@@ -23,13 +23,17 @@ cua benchmark 的 verifier 健壮性不够，可见[https://digest.hustwj.com/ar
 
 | RQ | 实验 | 实验内容 |
 | --- | --- | --- |
-| **RQ1：Picidae 能否提升评测真实性与实际任务成功率？** | Exp-1 主实验 | Flawed OSWorld v2.1 三臂：原生 Agent、Self-verification、Picidae。比较官方评分，真实成功率，误判率及成本；复用 Benchmark Last Exam 公开轨迹审计官方 grader.证明官方 verifier 存在问题, picidae能有效防止假通过 |
+| **RQ1：Picidae 能否提升评测真实性与实际任务成功率？** | Exp-1 主实验 | Flawed OSWorld v2.1 三臂：原生 Agent、Self-verification、Picidae。比较官方评分，真实成功率，误判率及成本；复用 Benchmark Last Exam 公开轨迹审计官方 grader，检验 Picidae 能否减少假通过 |
 | RQ1 | Exp-1a 反馈消融 | 比较仅提供 verdict 与提供完整失败证据，分析验证反馈对 Agent 修正错误的贡献。 |
 | RQ1 | Exp-1b 跨 Benchmark | SWE-Bench Pro 答卷及三臂结果，检验方法能否迁移至软件工程任务。 |
 | RQ1 | Exp-1c 跨模型与 Harness | 更换 Solver、Verifier 模型及成熟 harness（Kimi Code、Codex、MiniMax Code），检验方法的泛化性。 |
-| RQ1 | Exp-1d 主动验证消融 | 复用主实验三臂中每份 Solver 终态，在独立副本上对比独立 LLM Judge、禁用主动交互的 Picidae、启用主动交互的 Picidae。两组 Picidae 固定验证程序和模型，仅切换主动交互。以独立人工审计为准，比较误判率、验证准确率和成本，逐例分析主动交互证据纠正和新增的误判。 |
-| **RQ2：Picidae 能否通过反例实现自我迭代？** | Exp-2 主实验（Controlled RSI） | 从任务意图生成初始 verifier R0，通过开发集中的误判反例迭代至 R1、R2，在独立 holdout 上比较各轮的误判率,准确率和验证成本。 |
+| RQ1 | Exp-1d 主动验证消融 | 复用主实验三臂中每份 Solver 终态，在独立副本上对比独立 LLM Judge、禁用主动交互的 Picidae、启用主动交互的 Picidae。两组 Picidae 固定验证程序和模型，仅切换主动交互。以 benchmark 声明的 ground truth 为准，比较误判率、验证准确率和成本，逐例分析主动交互证据纠正和新增的误判。 |
+| **RQ2：Picidae 能否通过反例实现自我迭代？** | Exp-2 主实验（Controlled RSI） | 从任务意图生成初始 verifier R0，依据 benchmark 声明的 ground truth，通过开发集中的误判反例迭代至 R1、R2，在独立 holdout 上比较各轮的误判率,准确率和验证成本。 |
 | RQ2 | Exp-2a RSI 对照 | 相同模型与迭代预算，对比基于实际反例的 RSI 与普通 LLM self-refinement，验证反例驱动机制的价值。 |
 | RQ2 | Exp-2b RSI 泛化 | 更换候选状态、任务及 verifier 模型，检验迭代后的验证逻辑是否能迁移，而非记住已有反例。 |
 | **RQ3：Picidae 能否支持可靠的并发验证？** | Exp-3 主实验 | 比较串行、2/4/8 路并发及不同执行机制，测量状态污染、判定一致性、前台干扰、运行时间与吞吐量。 |
 | RQ3 | Exp-3a 跨平台与执行机制 | 在 Web、Windows、Linux、macOS 的对应执行环境中检验语义定位、定向操作、视觉 fallback 和隔离机制的效果。 |
+
+### Ground truth 与评分口径
+
+三臂在官方 grading 前完成独立轨迹审计和终态验证，最终审计结果不回传 Solver。评估时采用 benchmark 对相应答卷明确声明的 ground truth，单独记录官方得分。只有整题真值时只比较整题判定。真值缺失时报告覆盖率，不将该答卷计入准确率或误判率分母。只有独立于待测 grader 的参考判定才能用于估计该 grader 的误判率。RQ2 仅使用开发集真值修订验证程序，holdout 真值仅用于评测。

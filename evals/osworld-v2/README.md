@@ -41,14 +41,6 @@ The following offline command reads an existing facts file and does not call a m
 node evals/osworld-v2/program.mjs replay R0.json facts.json
 ```
 
-To build a development set without inference, have blind reviewers record their name, evidence and per-requirement labels in each exported audit.json. Use the program's requirement names (for example, `"labels": {"size":"FAIL","width":"PASS"}`). Give reviewers the task requirements without predictions or grader results. In the experiment root, create selection.json with the task and preassigned packet splits, for example `{"task":"001","splits":{"0123456789abcdef0123456789abcdef":"dev"}}`.
-
-```sh
-node evals/osworld-v2/program.mjs collect R0.json ROOT/selection.json dev.json
-```
-
-The collector skips holdout packets before reading their labels. It checks the exported attempt and program hash, replays the archived facts and counts false accepts, false rejects, correct controls and unresolved labels. Only reproducible deterministic judgments with decisive human labels enter dev.json. Older packets lacking an attempt ID need a verified link to the original attempt before use. No revision is deployed automatically.
-
 Compilation and revision use PICIDAE_MODEL and optionally PICIDAE_ENDPOINT and incur model usage.
 
 ```sh
@@ -60,10 +52,10 @@ node evals/osworld-v2/program.mjs revise R1.json dev.json R2.json
 intent.json holds a single intent string under the intent key. dev.json is an array of records like the example below. Include correct controls alongside errors. Keep holdout states in a separate directory. The split tag is checked, but dataset provenance remains the experimenter's responsibility.
 
 ```json
-[{"split":"dev","facts":{"files":{"promo.gif":{"bytes":1048576}}},"labels":{"size":"FAIL"}}]
+[{"split":"dev","facts":{"files":{"promo.gif":{"bytes":1048576}}},"ground_truth":"FAIL"}]
 ```
 
-Labels refer to exact requirement strings. A revision must reduce errors on the supplied cases without regressing on previously correct labels. Changing the probes requires new capture and is rejected during facts-only revision. Each revision carries the parent digest and hashes of the development cases. Source programs are never overwritten.
+Use only ground truth declared by the benchmark for this candidate. A PASS or FAIL applies to the whole answer. When the benchmark supplies individual outcomes, use a map keyed by exact requirement strings such as `{"size":"FAIL"}`. Never distribute a whole-answer verdict across individual checks. A revision must reduce errors on the supplied cases without regressing on previously correct labels. Changing the probes requires new capture and is rejected during facts-only revision. Each revision carries the parent digest and hashes of the development cases. Source programs are never overwritten.
 
 ## Paired run with model calls
 
@@ -80,8 +72,8 @@ D=runs/osworld-v2
 * The primary budget counts official PromptAgent turns, including corrections. OSWorld can execute several actions per turn. All three arms start with the same ceiling and fresh overlays from one base image. Checkpoint grading is off. The official harness includes a 60-second settle time per episode. Only single-phase tasks are supported.
 * B0 stops at delivery. B1 gets one fresh self-check episode in the same VM. Picidae checks delivery via MCP and offers one correction episode after FAIL or UNKNOWN. Corrections get only remaining turns. A second Picidae call records the corrected state. No correction runs after budget exhaustion. The verifier uses its own inference calls outside the solver allowance. ERROR remains visible even when grading succeeds.
 * The MCP tool `picidae_verify_task_result` accepts only intent and a session ID bound at server startup with `--vm-session` and either `--vm-port` or `--vm-snapshot`. Guest probes read X11 windows, the screenshot, desktop file metadata, selected text excerpts and the Evolution calendar. They cannot drive Windows. The verifier does not inspect solver messages, trajectories, setup code or the grader. The screenshot may still contain user-visible terminal text. The inspection is bounded and can miss content in other directories or inactive application views.
-* Each arm finishes solver work before the common pregrade phase. The independent trajectory auditor sees ordered actions and up to six sampled frames. It cites numbered steps. The separate result verifier receives intent and environment observations only. Neither final report goes back to any solver. Set --audit-model to choose a separate trajectory judge. The default is the verifier model in a new process. Both results and their timing are in pregrade.json before official evaluation. Automated opinions remain separate from human labels. The human packet includes the full ordered action log and all available step images without the solver explanations.
-* Capture precedes official grading. Each attempt keeps trajectory files and a snapshot. Direct desktop files and the calendar share a 64 MiB archive allowance. Check files.json and capture_error for omissions. For human review share only blind-audit. Enter PASS, FAIL or UNKNOWN plus reviewer and evidence in each audit.json. Run audit.py again to join those labels with official scores and verifier outcomes in outcomes.json. Missing labels stay null. Keep audit-map.json private.
+* Each arm finishes solver work before the common pregrade phase. The independent trajectory auditor sees ordered actions and up to six sampled frames. It cites numbered steps. The separate result verifier receives intent and environment observations only. Neither final report goes back to any solver. Set --audit-model to choose a separate trajectory judge. The default is the verifier model in a new process. Both results and their timing are in pregrade.json before official evaluation.
+* Capture precedes official grading. Each attempt keeps trajectory files and a snapshot. Direct desktop files and the calendar share a 64 MiB archive allowance. Check files.json and capture_error for omissions. Run audit.py to write outcomes.json after grading. It reads explicit PASS or FAIL values in official_detail.ground_truth. For separately published benchmark verdicts, pass --ground-truth references.json with an array of records such as `{"task":"001","arm":"B0_no_verifier","attempt":"<attempt ID>","ground_truth":"FAIL"}`. Match each record to the exact answer. Duplicate, conflicting or unmatched references stop the join. A numeric score or a reference artifact alone leaves ground_truth null. Report coverage separately and exclude unknown references from accuracy denominators.
 * Resume preserves completed records. An error in verification requires investigation even if the official score is available. Keep failed and incomplete pairs in the denominator report. A fresh online retry needs a new paired output directory.
 
 ## Legacy Helium evidence
