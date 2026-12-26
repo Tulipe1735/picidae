@@ -41,6 +41,14 @@ The following offline command reads an existing facts file and does not call a m
 node evals/osworld-v2/program.mjs replay R0.json facts.json
 ```
 
+To build a development set without inference, have blind reviewers record their name, evidence and per-requirement labels in each exported audit.json. Use the program's requirement names (for example, `"labels": {"size":"FAIL","width":"PASS"}`). Give reviewers the task requirements without predictions or grader results. In the experiment root, create selection.json with the task and preassigned packet splits, for example `{"task":"001","splits":{"0123456789abcdef0123456789abcdef":"dev"}}`.
+
+```sh
+node evals/osworld-v2/program.mjs collect R0.json ROOT/selection.json dev.json
+```
+
+The collector skips holdout packets before reading their labels. It checks the exported attempt and program hash, replays the archived facts and counts false accepts, false rejects, correct controls and unresolved labels. Only reproducible deterministic judgments with decisive human labels enter dev.json. Older packets lacking an attempt ID need a verified link to the original attempt before use. No revision is deployed automatically.
+
 Compilation and revision use PICIDAE_MODEL and optionally PICIDAE_ENDPOINT and incur model usage.
 
 ```sh

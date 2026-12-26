@@ -30,8 +30,8 @@ def export(root):
         trajectory = snapshot.parent / "trajectory"
         if trajectory.is_dir():
             shutil.copytree(trajectory, target / "trajectory")
-        save(target / "intent.json", {"intent": result["intent"]})
-        save(target / "audit.json", {"verdict": None, "reviewer": "", "evidence": ""})
+        save(target / "intent.json", {"intent": result["intent"], "attempt": result["attempt"]})
+        save(target / "audit.json", {"verdict": None, "reviewer": "", "evidence": "", "labels": {}})
 
 
 def summarize(root):

@@ -27,6 +27,7 @@ cua benchmark 的 verifier 健壮性不够，可见[https://digest.hustwj.com/ar
 | RQ1 | Exp-1a 反馈消融 | 比较仅提供 verdict 与提供完整失败证据，分析验证反馈对 Agent 修正错误的贡献。 |
 | RQ1 | Exp-1b 跨 Benchmark | SWE-Bench Pro 答卷及三臂结果，检验方法能否迁移至软件工程任务。 |
 | RQ1 | Exp-1c 跨模型与 Harness | 更换 Solver、Verifier 模型及成熟 harness（Kimi Code、Codex、MiniMax Code），检验方法的泛化性。 |
+| RQ1 | Exp-1d 主动验证消融 | 复用主实验三臂中每份 Solver 终态，在独立副本上对比独立 LLM Judge、禁用主动交互的 Picidae、启用主动交互的 Picidae。两组 Picidae 固定验证程序和模型，仅切换主动交互。以独立人工审计为准，比较误判率、验证准确率和成本，逐例分析主动交互证据纠正和新增的误判。 |
 | **RQ2：Picidae 能否通过反例实现自我迭代？** | Exp-2 主实验（Controlled RSI） | 从任务意图生成初始 verifier R0，通过开发集中的误判反例迭代至 R1、R2，在独立 holdout 上比较各轮的误判率,准确率和验证成本。 |
 | RQ2 | Exp-2a RSI 对照 | 相同模型与迭代预算，对比基于实际反例的 RSI 与普通 LLM self-refinement，验证反例驱动机制的价值。 |
 | RQ2 | Exp-2b RSI 泛化 | 更换候选状态、任务及 verifier 模型，检验迭代后的验证逻辑是否能迁移，而非记住已有反例。 |

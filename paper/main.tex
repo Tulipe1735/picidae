@@ -30,14 +30,14 @@ Our evaluation separates three effects. \textbf{RQ1 (Effectiveness)} asks whethe
 
 \section{A verifier as a replayable program}
 
-Figure~\ref{fig:architecture} separates revision on development cases from the execution of a fixed verifier. The same execution path supports two uses: giving the Picidae arm an opportunity to repair its work and independently evaluating the final answers of all three arms.
+Figure~\ref{fig:architecture} distinguishes two kinds of error. If the submitted result violates a requirement, the solver may need to correct its work. If the verifier accepts a violation or rejects a correct result, its checks may need revision. The second diagnosis requires an independent label.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/architecture.pdf}
-\caption{Picidae architecture and evaluation protocol. (A) Development counterexamples guide revisions to a saved program. (B) A fixed version checks a delivery in a reversible VM snapshot. (C) All arms undergo independent trajectory and state audits before official grading. Only the earlier online verification can affect solver actions.}
+\caption{Two feedback loops in Picidae. (A) A fixed program inspects the delivered state and can return evidence to the solver after rollback. (B) On development cases, independent labels distinguish verifier errors from correct decisions. Replaying both groups tests a proposed revision before it is saved for future runs.}
 \label{fig:architecture}
-\Description{Task intent is compiled into versioned probes and predicates. The verifier observes a guest snapshot, probes a Web page or desktop window, evaluates the observations and restores the VM. The baseline, self-check and Picidae arms share a final audit procedure. Official scores and human labels remain separate.}
+\Description{The compiler turns intent into probes and predicates. The online loop returns findings to the solver. The offline loop compares saved judgments with human labels, revises the checks and tests the revision on errors and controls. Only an accepted revision can be selected for a later run.}
 \end{figure*}
 
 \subsection{Requirements, probes, and decisions}

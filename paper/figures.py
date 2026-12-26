@@ -64,7 +64,6 @@ def supporting_figures():
 
 def architecture():
     """Figures4Papers concept layout, with a separate development loop."""
-    from matplotlib.patches import Circle
     fig, ax = plt.subplots(figsize=(7.05, 4.45))
     fig.subplots_adjust(0, 0, 1, 1)
     ax.set(xlim=(0, 705), ylim=(445, 0))
@@ -72,9 +71,9 @@ def architecture():
     navy, green, copper = '#245A93', '#06675E', '#97431F'
     slate = '#445D71'
 
-    def box(x, y, w, h, fill, edge='none', r=5, lw=.8):
+    def box(x, y, w, h, fill, edge='none', r=5, lw=.8, zorder=1):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f'round,pad=0,rounding_size={r}',
-                                    facecolor=fill, edgecolor=edge, lw=lw))
+                                    facecolor=fill, edgecolor=edge, lw=lw, zorder=zorder))
 
     def text(x, y, value, color=ink, size=7.6, bold=False, align='center'):
         ax.text(x, y, value, ha=align, va='center', fontsize=size, linespacing=1.32,
@@ -90,75 +89,75 @@ def architecture():
         box(4, y, 18, 18, color, r=3)
         text(13, y+9, letter, 'white', 8.2, True)
         text(30, y+9, name, color, 9, True, 'left')
-        text(700, y+9, note, slate, 7.3, False, 'right')
+        text(653, y+9, note, slate, 7.3, False, 'right')
 
     def node(x, y, w, title, body, color, fill='white'):
         box(x, y, w, 62, fill, color)
         text(x+w/2, y+15, title, color, 8.1, True)
         text(x+w/2, y+41, body)
 
-    stage(3, 'A', 'Compile and revise', 'Development examples only', navy)
-    node(4, 31, 128, 'Task intent', 'Outcomes and\nconstraints', navy)
-    node(154, 31, 130, 'Compiler', 'Select probes and\nwrite predicates', navy)
-    box(306, 31, 184, 62, '#EBF3FC', navy)
-    text(398, 46, 'Versioned verifier', navy, 8.1, True)
-    for i, x in enumerate([347, 398, 449]):
-        box(x-15, 60, 30, 21, navy if i == 0 else 'white', navy, 3, .65)
-        text(x, 70.5, f'R{i}', 'white' if i == 0 else navy, 7.8, True)
+    stage(3, 'A', 'Online verification', 'One fixed program per run', green)
+    node(6, 32, 135, 'Task intent', 'Required outcomes\nand constraints', navy)
+    node(168, 32, 148, 'Compiler', 'Bind probes and\nwrite predicates', navy)
+    box(345, 32, 165, 62, '#EBF3FC', navy)
+    text(427.5, 47, 'Saved verifier', navy, 8.1, True)
+    for i, x in enumerate([380, 427.5, 475]):
+        box(x-15, 61, 30, 21, navy if i == 0 else 'white', navy, 3, .65)
+        text(x, 71.5, f'R{i}', 'white' if i == 0 else navy, 7.8, True)
         if i:
-            flow([(x-36, 70.5), (x-15, 70.5)], navy)
-    node(520, 31, 181, 'Counterexamples', 'Correct misjudgments and\nrecheck labeled controls', copper, '#FFF5EC')
-    flow([(132, 62), (154, 62)], navy)
-    flow([(284, 62), (306, 62)], navy)
-    flow([(520, 62), (490, 62)], copper, True)
-    flow([(398, 93), (398, 111), (612, 111), (612, 93)], copper, True)
-    box(427, 101, 156, 18, 'white')
-    text(505, 110, 'Replay on development set', copper, 6.85, True)
+            flow([(x-32.5, 71.5), (x-15, 71.5)], navy)
+    flow([(141, 63), (168, 63)], navy)
+    flow([(316, 63), (345, 63)], navy)
 
-    stage(130, 'B', 'Verify a delivery', 'Run one fixed revision per comparison', green)
-    box(4, 158, 697, 121, '#ECF6F3')
-    flow([(350, 93), (350, 169)], navy)
-    box(356, 124, 88, 20, 'white')
-    text(362, 136, 'Saved program', navy, 7, True, 'left')
-    box(14, 169, 137, 98, 'white', green)
-    text(82.5, 186, 'Guest snapshot', green, 8.1, True)
-    # Stacked frames denote reversible VM state.
-    for dx, dy in [(6, -5), (3, -2.5), (0, 0)]:
-        box(63+dx, 205+dy, 33, 20, '#E1F2ED' if dx else 'white', teal, 2, .7)
-    ax.plot([68, 78, 89], [220, 211, 220], color=green, lw=.8)
-    ax.add_patch(Circle((88, 210), 1.8, color=teal))
-    text(82.5, 246, 'Files, windows and\noriginal screen')
-    box(174, 169, 316, 98, 'white', green)
-    text(332, 185, 'Active probes', green, 8.1, True)
+    box(4, 126, 652, 120, '#ECF6F3', zorder=.5)
+    flow([(427, 94), (427, 109), (310, 109), (310, 137)], navy)
+    flow([(427, 109), (558, 109), (558, 137)], navy)
+    text(363, 120, 'Probes', navy, 7.1, True)
+    text(502, 120, 'Predicates', navy, 7.1, True)
+    box(14, 137, 127, 98, 'white', green)
+    text(77.5, 154, 'Solver', green, 8.2, True)
+    text(77.5, 179, 'Deliver a result\nin the guest VM')
+    ax.plot([25, 130], [198, 198], color='#C6DED9', lw=.6)
+    text(77.5, 216, 'Correct and retry\nwithin budget', slate, 7.25)
+    box(164, 137, 288, 98, 'white', green)
+    text(308, 153, 'Inspect the VM snapshot', green, 8.1, True)
     for i, (backend, action) in enumerate([
-        ('ego-browser', 'Open and refresh a local page'),
-        ('Original tab', 'Reload with session state intact'),
-        ('Rust + AT-SPI', 'Inspect a window or open details'),
+        ('Guest probe', 'Read files and window state'),
+        ('Browser', 'Refresh in ego or the original tab'),
+        ('Rust + AT-SPI', 'Open results and inspect details'),
     ]):
-        y = 207 + 22*i
-        ax.plot([184, 480], [y-11, y-11], color='#C6DED9', lw=.52)
-        text(186, y, backend, green, 7.4, True, 'left')
-        text(274, y, action, ink, 7.35, False, 'left')
-    box(513, 169, 178, 98, 'white', green)
-    text(602, 185, 'Oracle', green, 8.1, True)
-    text(602, 211, 'Evaluate predicates on\nnamed observations')
-    ax.plot([525, 679], [230, 230], color='#C6DED9', lw=.6)
-    text(602, 247, 'Model judgment for\nmeaning or appearance', slate, 7.25)
-    for x in (151, 490):
-        flow([(x, 218), (x+23, 218)], green)
-    flow([(602, 267), (602, 298), (82, 298), (82, 267)], green)
-    box(175, 285, 334, 24, 'white')
-    text(342, 297, 'Restore the VM before correction or official grading', green, 7.75, True)
+        y = 175 + 22*i
+        ax.plot([174, 442], [y-11, y-11], color='#C6DED9', lw=.52)
+        text(174, y, backend, green, 7.2, True, 'left')
+        text(256, y, action, ink, 7.05, False, 'left')
+    box(475, 137, 171, 98, 'white', green)
+    text(560.5, 153, 'Oracle', green, 8.1, True)
+    text(560.5, 178, 'Check facts and judge\nvisual or semantic evidence', ink, 7.15)
+    ax.plot([487, 634], [198, 198], color='#C6DED9', lw=.6)
+    text(560.5, 216, 'Verdict and evidence\nfor each requirement', green, 7.25, True)
+    for x in (141, 452):
+        flow([(x, 186), (x+23, 186)], green)
+    flow([(502, 235), (502, 264), (77, 264), (77, 235)], green)
+    box(116, 253, 346, 22, 'white')
+    text(289, 264, 'Restore the VM and return findings to the solver', green, 7.6, True)
 
-    stage(321, 'C', 'Separate feedback from evaluation', 'Paired runs on the same starting image', ink)
-    node(4, 351, 175, 'Solver arms', 'B0 baseline   /   B1 self-check\nPicidae feedback', ink, '#F2F5F9')
-    node(209, 351, 215, 'Independent final audits', 'Trajectory review and state checks\nfor every arm', ink, '#F2F5F9')
-    node(454, 351, 99, 'Grader', 'Official\nscore', ink, '#F2F5F9')
-    node(583, 351, 118, 'Analysis', 'Compare with\nhuman labels', ink, '#F2F5F9')
-    for x in (179, 424, 553):
-        flow([(x, 382), (x+30, 382)], ink)
-    text(4, 431, 'Only Picidae receives online verifier feedback.', copper, 7.35, True, 'left')
-    text(701, 431, 'Final audits never feed back to the solver.', ink, 7.35, True, 'right')
+    stage(316, 'B', 'Offline verifier revision', 'Development cases only', copper)
+    flow([(610, 235), (610, 293), (238, 293), (238, 349)], copper, True)
+    box(288, 282, 274, 21, 'white')
+    text(425, 293, 'Saved facts and per-requirement verdicts', copper, 7.35, True)
+    node(6, 349, 130, 'Human audit', 'Label each\nrequirement', ink, '#F2F5F9')
+    node(159, 349, 157, 'Compare judgments', 'Identify false accepts\nand false rejects', copper, '#FFF5EC')
+    node(339, 349, 135, 'Revise checks', 'Propose a fix for\nthe counterexamples', copper)
+    node(497, 349, 159, 'Regression test', 'Replay errors and\ncorrect controls', copper, '#FFF5EC')
+    for x in (136, 316, 474):
+        flow([(x, 380), (x+23, 380)], copper)
+    flow([(656, 380), (688, 380), (688, 63), (510, 63)], copper)
+    box(528, 43, 146, 40, 'white')
+    text(601, 52, 'Save a new version', copper, 7.65, True)
+    text(601, 74, 'for future runs', copper, 7.45)
+    ax.plot([529, 674], [63, 63], color=copper, lw=.92)
+    text(330, 430, 'Accept a revision only if it fixes errors without introducing new ones on the labeled cases.',
+         slate, 7.25)
     for ext in ('pdf', 'svg', 'png'):
         metadata = {'CreationDate': None} if ext == 'pdf' else {'Date': None} if ext == 'svg' else {}
         path = out / f'architecture.{ext}'

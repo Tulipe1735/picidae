@@ -191,6 +191,12 @@ export interface Counterexample {
   labels: Record<string, 'PASS' | 'FAIL'>
 }
 
+export function obligationVerdict(results: EvaluatedCheck[], requirement: string) {
+  const matches = results.filter(c => c.basis === requirement)
+  if (matches.some(c => c.status === 'FAIL')) return 'FAIL'
+  return matches.length && matches.every(c => c.status === 'PASS') ? 'PASS' : 'UNKNOWN'
+}
+
 // Replay labeled obligations, including previously correct controls. No holdout data is accepted.
 export async function reviseProgram(previous: TaskProgram, examples: Counterexample[], judge: ModelCall) {
   examples = z
@@ -209,12 +215,7 @@ export async function reviseProgram(previous: TaskProgram, examples: Counterexam
     for (const [i, e] of examples.entries()) {
       const results = await runConditions(p, e.facts, { intent: p.intent, before: '', after: '', fields: {} })
       for (const [requirement, label] of Object.entries(e.labels)) {
-        const matches = results.filter(c => c.basis === requirement)
-        const actual = matches.some(c => c.status === 'FAIL')
-          ? 'FAIL'
-          : matches.length && matches.every(c => c.status === 'PASS')
-            ? 'PASS'
-            : 'UNKNOWN'
+        const actual = obligationVerdict(results, requirement)
         if (actual !== label) errors.push(i + ':' + requirement)
       }
     }
