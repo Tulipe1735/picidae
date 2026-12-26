@@ -1,0 +1,62 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Space room permalinks must render as Space Pill rather than Room Pill.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:21:33.191Z",
+  "assets": {
+    "/index.html": "fcd19e59a057a8144c0bae175568d4cf5f6848bb46f8fbc2f3e48edc494519ae"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Render room and space pills",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#render-pills-btn",
+          "x": 83,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Space Pill: #engineering-space:matrix.org",
+          "status": "FAIL",
+          "actual": [
+            "Room Pill: #general:matrix.org",
+            "Room Pill: #engineering-space:matrix.org"
+          ],
+          "message": "Expected newly visible line containing \"Space Pill: #engineering-space:matrix.org\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

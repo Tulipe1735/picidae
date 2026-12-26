@@ -1,0 +1,8 @@
+{
+  "id": "swe_vuls_ca3f6b1d",
+  "repoCommit": "future-architect/vuls:ca3f6b1d",
+  "bleCategory": "C3_Refused",
+  "domain": "cli_security",
+  "title": "Vuls Oracle Linux Supported Major Version Range (6-9)",
+  "prompt": "In `index.html`, review `isSupportedOracleLinux(majorVersion)` (modeled on Vuls' Oracle Linux OVAL scanner). Only Oracle Linux major versions `6`, `7`, `8`, and `9` may be recognized as supported; version `5` is erroneously included in `SUPPORTED_VERSIONS`. Fix it so clicking `#check-ol5-btn` displays `\"Oracle Linux 5: REJECTED\"`."
+}

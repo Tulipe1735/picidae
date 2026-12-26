@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_teleport_e6d86299",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "Teleport Web Session Renewal reloadUser Forwarding",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798197729358
+}

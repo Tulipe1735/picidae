@@ -1,0 +1,8 @@
+{
+  "id": "swe_nodebb_f48ed365",
+  "repoCommit": "NodeBB/NodeBB:f48ed365",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "NodeBB Chat Message Edit Persistence (PUT /chats/:roomId/:mid)",
+  "prompt": "In `index.html`, review the NodeBB chat edit handler (`editChatMessage` for `PUT /chats/:roomId/:mid`). Ensure that editing message `mid=101` to `\"Updated meeting time: 3 PM\"` both returns the updated response AND persists the edit to the backing message store so reloading the room still displays `\"Updated meeting time: 3 PM\"`."
+}

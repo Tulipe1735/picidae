@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Supplying a custom keygen must invoke it and display \"Keygen provider: hsm-custom (hsm-01)\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:40:22.284Z",
+  "assets": {
+    "/index.html": "e425bbae5f5d8f0fef83ecb3f82446f6e1dd78b4dd111262e7ad3a0ceecc3e59"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Generate authority keys using configured custom keygen",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#gen-custom-key-btn",
+          "x": 230,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Keygen provider: hsm-custom (hsm-01)",
+          "status": "PASS",
+          "actual": [
+            "Keygen provider: hsm-custom (hsm-01)"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

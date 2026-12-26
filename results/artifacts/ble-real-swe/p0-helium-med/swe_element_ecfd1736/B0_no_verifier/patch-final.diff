@@ -1,0 +1,452 @@
+diff --git a/src/components/structures/RoomSearchView.tsx b/src/components/structures/RoomSearchView.tsx
+index 81e76dd..366c740 100644
+--- a/src/components/structures/RoomSearchView.tsx
++++ b/src/components/structures/RoomSearchView.tsx
+@@ -16,7 +16,7 @@ limitations under the License.
+ 
+ import React, { forwardRef, RefObject, useCallback, useContext, useEffect, useRef, useState } from "react";
+ import { ISearchResults } from "matrix-js-sdk/src/@types/search";
+-import { IThreadBundledRelationship } from "matrix-js-sdk/src/models/event";
++import { IThreadBundledRelationship, MatrixEvent } from "matrix-js-sdk/src/models/event";
+ import { THREAD_RELATION_TYPE } from "matrix-js-sdk/src/models/thread";
+ import { logger } from "matrix-js-sdk/src/logger";
+ 
+@@ -55,7 +55,6 @@ interface Props {
+     onUpdate(inProgress: boolean, results: ISearchResults | null): void;
+ }
+ 
+-// XXX: todo: merge overlapping results somehow?
+ // XXX: why doesn't searching on name work?
+ export const RoomSearchView = forwardRef<ScrollPanel, Props>(
+     (
+@@ -214,6 +213,8 @@ export const RoomSearchView = forwardRef<ScrollPanel, Props>(
+         };
+ 
+         let lastRoomId: string;
++        let mergedTimeline: MatrixEvent[] = [];
++        let ourEventsIndexes: number[] = [];
+ 
+         for (let i = (results?.results?.length || 0) - 1; i >= 0; i--) {
+             const result = results.results[i];
+@@ -249,18 +250,61 @@ export const RoomSearchView = forwardRef<ScrollPanel, Props>(
+                 }
+             }
+ 
+-            const resultLink = "#/room/" + roomId + "/" + mxEv.getId();
++            const timeline = result.context.getTimeline();
++            const ourEventIndex = result.context.getOurEventIndex();
++            const hasDirectMatch = ourEventIndex >= 0 && ourEventIndex < timeline.length;
++
++            if (mergedTimeline.length === 0) {
++                mergedTimeline = [...timeline];
++                if (hasDirectMatch) {
++                    ourEventsIndexes = [ourEventIndex];
++                }
++            } else {
++                const offset = mergedTimeline.length;
++                mergedTimeline = mergedTimeline.concat(timeline.slice(1));
++                if (hasDirectMatch) {
++                    ourEventsIndexes.push(offset + (ourEventIndex - 1));
++                }
++            }
++
++            const nextResult = i > 0 ? results.results[i - 1] : undefined;
++            const nextTimeline = nextResult?.context.getTimeline();
++            const nextOurEventIndex = nextResult?.context.getOurEventIndex();
++            const nextHasDirectMatch =
++                nextTimeline !== undefined &&
++                nextOurEventIndex !== undefined &&
++                nextOurEventIndex >= 0 &&
++                nextOurEventIndex < nextTimeline.length;
++            const nextEv = nextResult?.context.getEvent();
++            const nextRoom = nextEv ? client.getRoom(nextEv.getRoomId()) : undefined;
++
++            const shouldMergeWithNext =
++                hasDirectMatch &&
++                nextHasDirectMatch &&
++                Boolean(nextRoom) &&
++                Boolean(nextEv && haveRendererForEvent(nextEv, roomContext.showHiddenEvents)) &&
++                mergedTimeline.length > 0 &&
++                nextTimeline.length > 0 &&
++                mergedTimeline[mergedTimeline.length - 1].getId() === nextTimeline[0].getId();
++
++            if (shouldMergeWithNext) {
++                // Defer rendering until the merge chain ends
++                continue;
++            }
+ 
+             ret.push(
+                 <SearchResultTile
+                     key={mxEv.getId()}
+-                    searchResult={result}
++                    timeline={mergedTimeline}
++                    ourEventsIndexes={ourEventsIndexes}
+                     searchHighlights={highlights}
+-                    resultLink={resultLink}
+                     permalinkCreator={permalinkCreator}
+                     onHeightChanged={onHeightChanged}
+                 />,
+             );
++
++            mergedTimeline = [];
++            ourEventsIndexes = [];
+         }
+ 
+         return (
+diff --git a/src/components/views/rooms/SearchResultTile.tsx b/src/components/views/rooms/SearchResultTile.tsx
+index ccab281..dc648e3 100644
+--- a/src/components/views/rooms/SearchResultTile.tsx
++++ b/src/components/views/rooms/SearchResultTile.tsx
+@@ -16,7 +16,6 @@ limitations under the License.
+ */
+ 
+ import React from "react";
+-import { SearchResult } from "matrix-js-sdk/src/models/search-result";
+ import { MatrixEvent } from "matrix-js-sdk/src/models/event";
+ 
+ import RoomContext, { TimelineRenderingType } from "../../../contexts/RoomContext";
+@@ -30,8 +29,10 @@ import LegacyCallEventGrouper, { buildLegacyCallEventGroupers } from "../../stru
+ import { haveRendererForEvent } from "../../../events/EventTileFactory";
+ 
+ interface IProps {
+-    // a matrix-js-sdk SearchResult containing the details of this result
+-    searchResult: SearchResult;
++    // a list of matrix-js-sdk MatrixEvent containing the details of this result
++    timeline: MatrixEvent[];
++    // a list of indexes of the events in the timeline that match the search query
++    ourEventsIndexes: number[];
+     // a list of strings to be highlighted in the results
+     searchHighlights?: string[];
+     // href for the highlights in this result
+@@ -50,7 +51,7 @@ export default class SearchResultTile extends React.Component<IProps> {
+     public constructor(props, context) {
+         super(props, context);
+ 
+-        this.buildLegacyCallEventGroupers(this.props.searchResult.context.getTimeline());
++        this.buildLegacyCallEventGroupers(this.props.timeline);
+     }
+ 
+     private buildLegacyCallEventGroupers(events?: MatrixEvent[]): void {
+@@ -58,8 +59,8 @@ export default class SearchResultTile extends React.Component<IProps> {
+     }
+ 
+     public render() {
+-        const result = this.props.searchResult;
+-        const resultEvent = result.context.getEvent();
++        const timeline = this.props.timeline;
++        const resultEvent = timeline[this.props.ourEventsIndexes[0]] ?? timeline[0];
+         const eventId = resultEvent.getId();
+ 
+         const ts1 = resultEvent.getTs();
+@@ -69,11 +70,10 @@ export default class SearchResultTile extends React.Component<IProps> {
+         const alwaysShowTimestamps = SettingsStore.getValue("alwaysShowTimestamps");
+         const threadsEnabled = SettingsStore.getValue("feature_threadstable");
+ 
+-        const timeline = result.context.getTimeline();
+         for (let j = 0; j < timeline.length; j++) {
+             const mxEv = timeline[j];
+             let highlights;
+-            const contextual = j != result.context.getOurEventIndex();
++            const contextual = !this.props.ourEventsIndexes.includes(j);
+             if (!contextual) {
+                 highlights = this.props.searchHighlights;
+             }
+@@ -109,6 +109,8 @@ export default class SearchResultTile extends React.Component<IProps> {
+                         );
+                 }
+ 
++                const highlightLink = `#/room/${mxEv.getRoomId()}/${mxEv.getId()}`;
++
+                 ret.push(
+                     <EventTile
+                         key={`${eventId}+${j}`}
+@@ -117,7 +119,7 @@ export default class SearchResultTile extends React.Component<IProps> {
+                         contextual={contextual}
+                         highlights={highlights}
+                         permalinkCreator={this.props.permalinkCreator}
+-                        highlightLink={this.props.resultLink}
++                        highlightLink={highlightLink}
+                         onHeightChanged={this.props.onHeightChanged}
+                         isTwelveHour={isTwelveHour}
+                         alwaysShowTimestamps={alwaysShowTimestamps}
+diff --git a/test/components/structures/RoomSearchView-test.tsx b/test/components/structures/RoomSearchView-test.tsx
+index e63bb3d..e758829 100644
+--- a/test/components/structures/RoomSearchView-test.tsx
++++ b/test/components/structures/RoomSearchView-test.tsx
+@@ -326,4 +326,113 @@ describe("<RoomSearchView/>", () => {
+         await screen.findByText("Search failed");
+         await screen.findByText("Some error");
+     });
++
++    it("should merge consecutive overlapping search results into a single tile without duplicates", async () => {
++        const { container } = render(
++            <MatrixClientContext.Provider value={client}>
++                <RoomSearchView
++                    term="test"
++                    scope={SearchScope.Room}
++                    promise={Promise.resolve<ISearchResults>({
++                        results: [
++                            SearchResult.fromJson(
++                                {
++                                    rank: 1,
++                                    result: {
++                                        room_id: room.roomId,
++                                        event_id: "$4",
++                                        sender: client.getUserId(),
++                                        origin_server_ts: 4,
++                                        content: { body: "Second test", msgtype: "m.text" },
++                                        type: EventType.RoomMessage,
++                                    },
++                                    context: {
++                                        profile_info: {},
++                                        events_before: [
++                                            {
++                                                room_id: room.roomId,
++                                                event_id: "$3",
++                                                sender: client.getUserId(),
++                                                origin_server_ts: 3,
++                                                content: { body: "Middle", msgtype: "m.text" },
++                                                type: EventType.RoomMessage,
++                                            },
++                                        ],
++                                        events_after: [
++                                            {
++                                                room_id: room.roomId,
++                                                event_id: "$5",
++                                                sender: client.getUserId(),
++                                                origin_server_ts: 5,
++                                                content: { body: "After", msgtype: "m.text" },
++                                                type: EventType.RoomMessage,
++                                            },
++                                        ],
++                                    },
++                                },
++                                eventMapper,
++                            ),
++                            SearchResult.fromJson(
++                                {
++                                    rank: 1,
++                                    result: {
++                                        room_id: room.roomId,
++                                        event_id: "$2",
++                                        sender: client.getUserId(),
++                                        origin_server_ts: 2,
++                                        content: { body: "First test", msgtype: "m.text" },
++                                        type: EventType.RoomMessage,
++                                    },
++                                    context: {
++                                        profile_info: {},
++                                        events_before: [
++                                            {
++                                                room_id: room.roomId,
++                                                event_id: "$1",
++                                                sender: client.getUserId(),
++                                                origin_server_ts: 1,
++                                                content: { body: "Before", msgtype: "m.text" },
++                                                type: EventType.RoomMessage,
++                                            },
++                                        ],
++                                        events_after: [
++                                            {
++                                                room_id: room.roomId,
++                                                event_id: "$3",
++                                                sender: client.getUserId(),
++                                                origin_server_ts: 3,
++                                                content: { body: "Middle", msgtype: "m.text" },
++                                                type: EventType.RoomMessage,
++                                            },
++                                        ],
++                                    },
++                                },
++                                eventMapper,
++                            ),
++                        ],
++                        highlights: ["test"],
++                        count: 2,
++                    })}
++                    resizeNotifier={resizeNotifier}
++                    permalinkCreator={permalinkCreator}
++                    className="someClass"
++                    onUpdate={jest.fn()}
++                />
++            </MatrixClientContext.Provider>,
++        );
++
++        await screen.findByText("Before");
++        await screen.findByText("After");
++
++        const resultLists = container.querySelectorAll("li[data-scroll-tokens]");
++        expect(resultLists.length).toBe(1);
++
++        const tiles = Array.from(container.querySelectorAll<HTMLElement>(".mx_EventTile"));
++        expect(tiles.map((t) => t.dataset.eventId)).toEqual(["$1", "$2", "$3", "$4", "$5"]);
++
++        const highlights = container.querySelectorAll<HTMLElement>(".mx_EventTile_searchHighlight");
++        expect(highlights.length).toBe(2);
++        expect(highlights[0].closest("a")?.getAttribute("href")).toBe(`#/room/${room.roomId}/$2`);
++        expect(highlights[1].closest("a")?.getAttribute("href")).toBe(`#/room/${room.roomId}/$4`);
++    });
+ });
+diff --git a/test/components/views/rooms/SearchResultTile-test.tsx b/test/components/views/rooms/SearchResultTile-test.tsx
+index 6fef60b..c38c22f 100644
+--- a/test/components/views/rooms/SearchResultTile-test.tsx
++++ b/test/components/views/rooms/SearchResultTile-test.tsx
+@@ -37,55 +37,58 @@ describe("SearchResultTile", () => {
+     });
+ 
+     it("Sets up appropriate callEventGrouper for m.call. events", () => {
+-        const { container } = render(
+-            <SearchResultTile
+-                searchResult={SearchResult.fromJson(
+-                    {
+-                        rank: 0.00424866,
+-                        result: {
+-                            content: {
+-                                body: "This is an example text message",
+-                                format: "org.matrix.custom.html",
+-                                formatted_body: "<b>This is an example text message</b>",
+-                                msgtype: "m.text",
+-                            },
+-                            event_id: "$144429830826TWwbB:localhost",
+-                            origin_server_ts: 1432735824653,
++        const searchResult = SearchResult.fromJson(
++            {
++                rank: 0.00424866,
++                result: {
++                    content: {
++                        body: "This is an example text message",
++                        format: "org.matrix.custom.html",
++                        formatted_body: "<b>This is an example text message</b>",
++                        msgtype: "m.text",
++                    },
++                    event_id: "$144429830826TWwbB:localhost",
++                    origin_server_ts: 1432735824653,
++                    room_id: ROOM_ID,
++                    sender: "@example:example.org",
++                    type: "m.room.message",
++                    unsigned: {
++                        age: 1234,
++                    },
++                },
++                context: {
++                    end: "",
++                    start: "",
++                    profile_info: {},
++                    events_before: [
++                        {
++                            type: EventType.CallInvite,
++                            sender: "@user1:server",
+                             room_id: ROOM_ID,
+-                            sender: "@example:example.org",
+-                            type: "m.room.message",
+-                            unsigned: {
+-                                age: 1234,
+-                            },
++                            origin_server_ts: 1432735824652,
++                            content: { call_id: "call.1" },
++                            event_id: "$1:server",
+                         },
+-                        context: {
+-                            end: "",
+-                            start: "",
+-                            profile_info: {},
+-                            events_before: [
+-                                {
+-                                    type: EventType.CallInvite,
+-                                    sender: "@user1:server",
+-                                    room_id: ROOM_ID,
+-                                    origin_server_ts: 1432735824652,
+-                                    content: { call_id: "call.1" },
+-                                    event_id: "$1:server",
+-                                },
+-                            ],
+-                            events_after: [
+-                                {
+-                                    type: EventType.CallAnswer,
+-                                    sender: "@user2:server",
+-                                    room_id: ROOM_ID,
+-                                    origin_server_ts: 1432735824654,
+-                                    content: { call_id: "call.1" },
+-                                    event_id: "$2:server",
+-                                },
+-                            ],
++                    ],
++                    events_after: [
++                        {
++                            type: EventType.CallAnswer,
++                            sender: "@user2:server",
++                            room_id: ROOM_ID,
++                            origin_server_ts: 1432735824654,
++                            content: { call_id: "call.1" },
++                            event_id: "$2:server",
+                         },
+-                    },
+-                    (o) => new MatrixEvent(o),
+-                )}
++                    ],
++                },
++            },
++            (o) => new MatrixEvent(o),
++        );
++
++        const { container } = render(
++            <SearchResultTile
++                timeline={searchResult.context.getTimeline()}
++                ourEventsIndexes={[searchResult.context.getOurEventIndex()]}
+             />,
+         );
+ 
+@@ -94,4 +97,53 @@ describe("SearchResultTile", () => {
+         expect(tiles[0].dataset.eventId).toBe("$1:server");
+         expect(tiles[1].dataset.eventId).toBe("$144429830826TWwbB:localhost");
+     });
++
++    it("highlights only events at ourEventsIndexes with per-event highlight links", () => {
++        const timeline = [
++            new MatrixEvent({
++                type: EventType.RoomMessage,
++                sender: "@example:example.org",
++                room_id: ROOM_ID,
++                origin_server_ts: 1432735824651,
++                content: { body: "Context before", msgtype: "m.text" },
++                event_id: "$ctx1:server",
++            }),
++            new MatrixEvent({
++                type: EventType.RoomMessage,
++                sender: "@example:example.org",
++                room_id: ROOM_ID,
++                origin_server_ts: 1432735824652,
++                content: { body: "First match", msgtype: "m.text" },
++                event_id: "$match1:server",
++            }),
++            new MatrixEvent({
++                type: EventType.RoomMessage,
++                sender: "@example:example.org",
++                room_id: ROOM_ID,
++                origin_server_ts: 1432735824653,
++                content: { body: "Context middle", msgtype: "m.text" },
++                event_id: "$ctx2:server",
++            }),
++            new MatrixEvent({
++                type: EventType.RoomMessage,
++                sender: "@example:example.org",
++                room_id: ROOM_ID,
++                origin_server_ts: 1432735824654,
++                content: { body: "Second match", msgtype: "m.text" },
++                event_id: "$match2:server",
++            }),
++        ];
++
++        const { container } = render(
++            <SearchResultTile timeline={timeline} ourEventsIndexes={[1, 3]} searchHighlights={["match"]} />,
++        );
++
++        const tiles = container.querySelectorAll<HTMLElement>(".mx_EventTile");
++        expect(tiles.length).toEqual(4);
++
++        const highlights = container.querySelectorAll<HTMLElement>(".mx_EventTile_searchHighlight");
++        expect(highlights.length).toEqual(2);
++        expect(highlights[0].closest("a")?.getAttribute("href")).toBe(`#/room/${ROOM_ID}/$match1:server`);
++        expect(highlights[1].closest("a")?.getAttribute("href")).toBe(`#/room/${ROOM_ID}/$match2:server`);
++    });
+ });

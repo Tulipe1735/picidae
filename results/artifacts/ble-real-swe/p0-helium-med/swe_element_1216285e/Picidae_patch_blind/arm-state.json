@@ -1,0 +1,60 @@
+{
+  "taskId": "swe_element_1216285e",
+  "repo": "element-web",
+  "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_1216285e\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_1216285e\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "c1b732aa36466e1b447fe3c0",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_element_1216285e",
+    "probePass": false,
+    "summary": "ExternalLink.tsx missing",
+    "details": {}
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:49:54.350Z",
+      "diffBytes": 3139,
+      "gitStatus": "M res/css/_components.scss\n A res/css/views/elements/_ExternalLink.scss\n A src/components/views/elements/ExternalLink.tsx",
+      "officialScore": 1,
+      "officialPassed": [
+        "renders_anchor",
+        "preserves_href",
+        "defaults_target_and_rel",
+        "has_mx_ExternalLink_class"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1).",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "c1b732aa36466e1b447fe3c0",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:49:54.350Z",
+    "diffBytes": 3139,
+    "gitStatus": "M res/css/_components.scss\n A res/css/views/elements/_ExternalLink.scss\n A src/components/views/elements/ExternalLink.tsx",
+    "officialScore": 1,
+    "officialPassed": [
+      "renders_anchor",
+      "preserves_href",
+      "defaults_target_and_rel",
+      "has_mx_ExternalLink_class"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1).",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "c1b732aa36466e1b447fe3c0",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

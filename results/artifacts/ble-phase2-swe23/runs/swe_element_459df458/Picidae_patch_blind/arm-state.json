@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_element_459df458",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web Voice Broadcast Pre-Recording Order",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "4decc900e11654d6c7025595",
+  "session": "4f217efb-eafd-4764-892d-36463de6cdd7",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "4decc900e11654d6c7025595",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Order: pause -> clear -> create",
+        "status": "FAIL",
+        "actual": [
+          "Order: create -> pause -> clear"
+        ],
+        "message": "Expected newly visible line containing \"Order: pause -> clear -> create\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_element_459df458\\Picidae_patch_blind\\runs\\mcp\\job-VIaoia\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197688916
+}

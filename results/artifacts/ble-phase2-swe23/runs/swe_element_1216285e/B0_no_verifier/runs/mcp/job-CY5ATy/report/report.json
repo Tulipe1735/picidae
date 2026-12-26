@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Clicking the ExternalLink component must invoke its onClick callback and update #click-status to \"Clicks: 1\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:23:54.102Z",
+  "assets": {
+    "/index.html": "dce8f6a421c1f4b531d9aa35965f1baca12ae61c08c3eaf2782fb909ecd71c9f"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Click external link and verify callback execution",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#external-docs-link",
+          "x": 80,
+          "y": 88
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Clicks: 1",
+          "status": "PASS",
+          "actual": [
+            "Clicks: 1"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

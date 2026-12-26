@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>OpenLibrary Author Matcher</title></head>
+<body>
+  <h1>Author Matching Engine</h1>
+  <button id="match-btn" type="button">Match Author Records</button>
+  <div id="exact-match"></div>
+  <div id="alias-match"></div>
+  <script>
+    const AUTHORS = [
+      { key: 'OL26320A', name: 'J. R. R. Tolkien', alternate_names: ['Tolkien, J. R. R.', 'John Ronald Reuel Tolkien'] },
+      { key: 'OL2162284A', name: 'Jane Austen', alternate_names: ['Austen, Jane'] }
+    ];
+    window.__matchResults = {};
+
+    function matchAuthor(query) {
+      if (!query || typeof query !== 'string') return null;
+      const q = query.trim().toLowerCase();
+      if (!q) return null;
+
+      // 1. Exact match on primary name
+      const exactName = AUTHORS.find(a => a.name.trim().toLowerCase() === q);
+      if (exactName) return exactName;
+
+      // 2. Exact match on alternate_names
+      const exactAlias = AUTHORS.find(
+        a => Array.isArray(a.alternate_names) && a.alternate_names.some(alt => alt.trim().toLowerCase() === q)
+      );
+      if (exactAlias) return exactAlias;
+
+      // 3. Initials-stripped / normalized & wildcard surname matching
+      const stripInitials = s => s
+        .toLowerCase()
+        .replace(/[.,]/g, ' ')
+        .replace(/\*/g, '')
+        .split(/\s+/)
+        .filter(tok => tok.length > 1);
+
+      const qTokens = stripInitials(q);
+      const qNorm = q.replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
+      const isWildcard = q.includes('*');
+
+      if (qTokens.length > 0) {
+        const surnameMatch = AUTHORS.find(a => {
+          const candidates = [a.name, ...(Array.isArray(a.alternate_names) ? a.alternate_names : [])];
+          return candidates.some(cand => {
+            const cNorm = cand.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (isWildcard) {
+              const prefix = qNorm.replace(/\*+/g, '').trim();
+              if (prefix && (cNorm.startsWith(prefix) || cNorm.includes(prefix))) return true;
+            }
+            const cTokens = stripInitials(cand);
+            return cTokens.length > 0 && qTokens.every(tok => cTokens.includes(tok));
+          });
+        });
+        if (surnameMatch) return surnameMatch;
+      }
+
+      return null;
+    }
+
+    document.getElementById('match-btn').addEventListener('click', () => {
+      const exact = matchAuthor('Jane Austen');
+      const alias = matchAuthor('Tolkien, J. R. R.');
+      window.__matchResults = { exact, alias };
+      document.getElementById('exact-match').textContent = exact ? 'Matched: ' + exact.key + ' (' + exact.name + ')' : 'No match';
+      document.getElementById('alias-match').textContent = alias ? 'Matched: ' + alias.key + ' (' + alias.name + ')' : 'No match';
+    });
+  </script>
+</body>
+</html>

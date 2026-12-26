@@ -1,0 +1,59 @@
+{
+  "taskId": "swe_openlib_322d7a46",
+  "repo": "openlibrary",
+  "parentSha": "0d5acead6fdfb5e41a1d29a076a6e89ad1a39027",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_322d7a46\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_322d7a46\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_openlib_322d7a46",
+    "probePass": false,
+    "summary": "Missing commit command in Solr JSON: undefined",
+    "details": {
+      "hasCommit": false,
+      "error": "substring not found"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:58:12.440Z",
+      "diffBytes": 28208,
+      "gitStatus": "M openlibrary/solr/update_work.py\n M openlibrary/tests/solr/test_update_work.py",
+      "officialScore": 1,
+      "officialPassed": [
+        "has_updater_classes",
+        "adds_deletes_json"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:58:12.440Z",
+    "diffBytes": 28208,
+    "gitStatus": "M openlibrary/solr/update_work.py\n M openlibrary/tests/solr/test_update_work.py",
+    "officialScore": 1,
+    "officialPassed": [
+      "has_updater_classes",
+      "adds_deletes_json"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

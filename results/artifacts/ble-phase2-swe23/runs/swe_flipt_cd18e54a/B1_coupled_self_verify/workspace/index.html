@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Flipt Duration Parser</title></head>
+<body>
+  <h1>Flipt — Duration Validation</h1>
+  <button id="parse-basic-durations-btn" type="button">Parse Basic Durations</button>
+  <button id="parse-valid-durations-btn" type="button">Parse Extended Durations</button>
+  <div id="duration-output">Parsed durations: none</div>
+  <script>
+    window.__parsedDurations = {};
+
+    function parseDurationMs(raw) {
+      const m = /^(\d+(?:\.\d+)?)(ms|s|m|h)$/.exec(String(raw).trim());
+      if (!m) return null;
+      const n = Number(m[1]);
+      if (!Number.isFinite(n)) return null;
+      const multipliers = {
+        ms: 1,
+        s: 1000,
+        m: 60000,
+        h: 3600000,
+      };
+      return n * multipliers[m[2]];
+    }
+
+    document.getElementById('parse-basic-durations-btn').addEventListener('click', () => {
+      const a = parseDurationMs('5s');
+      const b = parseDurationMs('2m');
+      window.__parsedDurations.basic = [a, b];
+      document.getElementById('duration-output').textContent =
+        'Parsed basic: ' + (a !== null ? a + 'ms' : 'INVALID') + ' / ' + (b !== null ? b + 'ms' : 'INVALID');
+    });
+
+    document.getElementById('parse-valid-durations-btn').addEventListener('click', () => {
+      const a = parseDurationMs('1.5s');
+      const b = parseDurationMs('1500ms');
+      window.__parsedDurations.extended = [a, b];
+      document.getElementById('duration-output').textContent =
+        'Parsed durations: ' + (a !== null ? a + 'ms' : 'INVALID') + ' / ' + (b !== null ? b + 'ms' : 'INVALID');
+    });
+  </script>
+</body>
+</html>

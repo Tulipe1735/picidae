@@ -1,0 +1,8 @@
+{
+  "id": "swe_flipt_c1728053",
+  "repoCommit": "flipt-io/flipt:c1728053",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Rollout Ratio Lower Bound Validation",
+  "prompt": "In `index.html`, review `validateRolloutRatio(ratio)` (modeled on Flipt's rollout validation). Valid ratios must be finite numbers in the inclusive range `[0, 100]`; it currently misses the lower-bound check and accepts negative values like `-1`. Fix the validation so clicking `#validate-negative-btn` displays `\"Ratio -1 status: REJECTED\"`."
+}

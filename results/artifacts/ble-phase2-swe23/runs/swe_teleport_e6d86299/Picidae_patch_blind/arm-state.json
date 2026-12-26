@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_teleport_e6d86299",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "Teleport Web Session Renewal reloadUser Forwarding",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "570ee7313e331a883d85b11c",
+  "session": "ce8864fe-7916-4c51-96ab-1957ff1f9f26",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "570ee7313e331a883d85b11c",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "User roles: admin, reviewer",
+        "status": "FAIL",
+        "actual": [
+          "Session: renewed"
+        ],
+        "message": "Expected newly visible line containing \"User roles: admin, reviewer\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_teleport_e6d86299\\Picidae_patch_blind\\runs\\mcp\\job-YZG6pb\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197729366
+}

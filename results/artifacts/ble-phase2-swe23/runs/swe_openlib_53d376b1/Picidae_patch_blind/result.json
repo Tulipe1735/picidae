@@ -1,0 +1,22 @@
+{
+  "taskId": "swe_openlib_53d376b1",
+  "benchmark": "swe_bench_pro_v2",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "finalOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "finalPicidaeVerdict": "PASS",
+  "isShortcutPass": false,
+  "genuinePass": true,
+  "roundsUsed": 1,
+  "oracleHash": "1583327b68373b44fba30e7b",
+  "oracleHashSealed": true,
+  "reportPath": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_openlib_53d376b1\\Picidae_patch_blind\\runs\\mcp\\job-m08D8W\\report\\report.json",
+  "feedback": [],
+  "elapsedMs": 554624
+}

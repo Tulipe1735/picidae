@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_openlib_0dc5b20f",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary MARC 880 Alternate Script Author Aliases",
+  "arm": "B0_no_verifier",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798197700005
+}

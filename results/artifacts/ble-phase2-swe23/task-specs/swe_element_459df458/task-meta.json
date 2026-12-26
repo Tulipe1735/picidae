@@ -1,0 +1,8 @@
+{
+  "id": "swe_element_459df458",
+  "repoCommit": "element-hq/element-web:459df458",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web Voice Broadcast Pre-Recording Order",
+  "prompt": "In `index.html`, review `setUpVoiceBroadcastPreRecording()`. When starting a new voice broadcast recording while listening to an active playback, it must FIRST pause and clear the current playback (`playbacksStore.pauseCurrent()`, `playbacksStore.clearCurrent()`) BEFORE creating the new `VoiceBroadcastPreRecording` object, so `#order-log` displays `\"Order: pause -> clear -> create\"`."
+}

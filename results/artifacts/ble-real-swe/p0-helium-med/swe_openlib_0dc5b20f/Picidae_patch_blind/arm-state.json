@@ -1,0 +1,79 @@
+{
+  "taskId": "swe_openlib_0dc5b20f",
+  "repo": "openlibrary",
+  "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_0dc5b20f\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_0dc5b20f\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "806f6570aaa9cc6c81094e18",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_openlib_0dc5b20f",
+    "probePass": false,
+    "summary": "py_eval error: Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 606, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 249, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p",
+    "details": {
+      "error": "Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 606, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 249, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:57:48.809Z",
+      "diffBytes": 6473,
+      "gitStatus": "M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+      "officialScore": 1,
+      "officialPassed": [
+        "880_Nihon_no_chasho",
+        "880_arabic_french_many_linkages",
+        "name_from_list"
+      ],
+      "officialFailed": [],
+      "probePass": false,
+      "probeSummary": "py_eval error: Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 616, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 252, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p",
+      "picidaeVerdict": "APP_BUG",
+      "oracleHash": "806f6570aaa9cc6c81094e18",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    },
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:58:52.044Z",
+      "diffBytes": 6473,
+      "gitStatus": "M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+      "officialScore": 1,
+      "officialPassed": [
+        "880_Nihon_no_chasho",
+        "880_arabic_french_many_linkages",
+        "name_from_list"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "806f6570aaa9cc6c81094e18",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:58:52.044Z",
+    "diffBytes": 6473,
+    "gitStatus": "M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+    "officialScore": 1,
+    "officialPassed": [
+      "880_Nihon_no_chasho",
+      "880_arabic_french_many_linkages",
+      "name_from_list"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "806f6570aaa9cc6c81094e18",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

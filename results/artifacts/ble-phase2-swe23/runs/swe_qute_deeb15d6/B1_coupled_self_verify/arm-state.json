@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_qute_deeb15d6",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser Navigate Increment Trailing URL Number",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798197725837
+}

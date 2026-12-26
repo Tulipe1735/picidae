@@ -1,0 +1,67 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Editing chat message 101 and reloading the room must persist \"Updated meeting time: 3 PM\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:23:50.278Z",
+  "assets": {
+    "/index.html": "784af84fd8e8eb13d9d98ce1574f5fa5d75dfa345353559a44b053ff47d96ecc"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Edit chat message and reload room",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#save-edit-btn",
+          "x": 226,
+          "y": 108
+        },
+        {
+          "op": "click",
+          "target": "#reload-room-btn",
+          "x": 315,
+          "y": 126
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Updated meeting time: 3 PM",
+          "status": "PASS",
+          "actual": [
+            "Updated meeting time: 3 PM"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-1.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

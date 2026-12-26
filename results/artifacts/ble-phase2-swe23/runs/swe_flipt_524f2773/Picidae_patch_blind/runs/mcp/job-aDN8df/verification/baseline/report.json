@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Partial context matching only one of two constraints must be rejected under AND semantics.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:38:04.711Z",
+  "assets": {
+    "/index.html": "661942b612b64f301031a1461c9f38d93672007188b6b142c1c531f1fe678aab"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Evaluate partial context against two segment constraints",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#eval-partial-match-btn",
+          "x": 220,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Partial context verdict: REJECTED",
+          "status": "FAIL",
+          "actual": [
+            "Partial context verdict: MATCHED"
+          ],
+          "message": "Expected newly visible line containing \"Partial context verdict: REJECTED\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

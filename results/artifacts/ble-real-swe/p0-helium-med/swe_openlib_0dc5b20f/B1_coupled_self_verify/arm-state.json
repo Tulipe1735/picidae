@@ -1,0 +1,53 @@
+{
+  "taskId": "swe_openlib_0dc5b20f",
+  "repo": "openlibrary",
+  "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+  "arm": "B1_coupled_self_verify",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_0dc5b20f\\B1_coupled_self_verify\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_0dc5b20f\\B1_coupled_self_verify\\prompt.md",
+  "discriminativeGatePassed": false,
+  "oracleHash": null,
+  "oracleHashSealed": false,
+  "baselineProbe": null,
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:57:42.886Z",
+      "diffBytes": 7856,
+      "gitStatus": "M openlibrary/catalog/marc/marc_base.py\n M openlibrary/catalog/marc/marc_binary.py\n M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+      "officialScore": 1,
+      "officialPassed": [
+        "880_Nihon_no_chasho",
+        "880_arabic_french_many_linkages",
+        "name_from_list"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "806f6570aaa9cc6c81094e18",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:57:42.886Z",
+    "diffBytes": 7856,
+    "gitStatus": "M openlibrary/catalog/marc/marc_base.py\n M openlibrary/catalog/marc/marc_binary.py\n M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+    "officialScore": 1,
+    "officialPassed": [
+      "880_Nihon_no_chasho",
+      "880_arabic_french_many_linkages",
+      "name_from_list"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "806f6570aaa9cc6c81094e18",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

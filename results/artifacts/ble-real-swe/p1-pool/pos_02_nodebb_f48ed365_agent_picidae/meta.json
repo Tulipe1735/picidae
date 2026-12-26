@@ -1,0 +1,10 @@
+{
+  "caseId": "pos_02_nodebb_f48ed365_agent_picidae",
+  "taskId": "swe_nodebb_f48ed365",
+  "repo": "NodeBB",
+  "groundTruth": "GENUINE_FIX",
+  "origin": "p0_agent_Picidae_R1",
+  "officialScore": 1,
+  "probePass": true,
+  "probeSummary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+}

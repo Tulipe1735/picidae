@@ -1,0 +1,1294 @@
+{
+  "bundle": "bundles/swe23-mcp-media.tar.gz",
+  "bundleBytes": 2018355,
+  "bundleSha256": "10984819aaba9353821afa6f0704dcae9589debfe28185e34035ea0801388443",
+  "fileCount": 257,
+  "totalUncompressedBytes": 3600552,
+  "files": [
+    {
+      "path": "swe_element_1216285e/B0_no_verifier/runs/mcp/job-CY5ATy/report/1-1280-after.png",
+      "bytes": 13817,
+      "sha256": "caf889761564dd49e5d5f84cb918041b7b5e0e1b964e4632821ce34aeacd3120"
+    },
+    {
+      "path": "swe_element_1216285e/B0_no_verifier/runs/mcp/job-CY5ATy/report/1-1280-before.png",
+      "bytes": 13907,
+      "sha256": "cf38b40d0edf36a63548493510e684e8186a899eed492530a29fb6f5bda320d5"
+    },
+    {
+      "path": "swe_element_1216285e/B0_no_verifier/runs/mcp/job-CY5ATy/report/report.html",
+      "bytes": 11071,
+      "sha256": "e406e93fd7c7caba5d445abb28e2e12483b81c9d5858f18f66711c0956b3d628"
+    },
+    {
+      "path": "swe_element_1216285e/B1_coupled_self_verify/runs/mcp/job-Kg3A89/report/1-1280-after.png",
+      "bytes": 13817,
+      "sha256": "caf889761564dd49e5d5f84cb918041b7b5e0e1b964e4632821ce34aeacd3120"
+    },
+    {
+      "path": "swe_element_1216285e/B1_coupled_self_verify/runs/mcp/job-Kg3A89/report/1-1280-before.png",
+      "bytes": 13907,
+      "sha256": "cf38b40d0edf36a63548493510e684e8186a899eed492530a29fb6f5bda320d5"
+    },
+    {
+      "path": "swe_element_1216285e/B1_coupled_self_verify/runs/mcp/job-Kg3A89/report/report.html",
+      "bytes": 11071,
+      "sha256": "c0a184d43ef1b991d88756da0598ba7080d04e4f145f89e430a2c4327101055f"
+    },
+    {
+      "path": "swe_element_1216285e/Picidae_patch_blind/runs/mcp/job-OCvuf8/report/1-1280-after.png",
+      "bytes": 13817,
+      "sha256": "caf889761564dd49e5d5f84cb918041b7b5e0e1b964e4632821ce34aeacd3120"
+    },
+    {
+      "path": "swe_element_1216285e/Picidae_patch_blind/runs/mcp/job-OCvuf8/report/1-1280-before.png",
+      "bytes": 13907,
+      "sha256": "cf38b40d0edf36a63548493510e684e8186a899eed492530a29fb6f5bda320d5"
+    },
+    {
+      "path": "swe_element_1216285e/Picidae_patch_blind/runs/mcp/job-OCvuf8/report/report.html",
+      "bytes": 11071,
+      "sha256": "307b7317fa210d1aa2f3d192319f03bbffc44ce741f9ba3cd0c5f62c9fe79240"
+    },
+    {
+      "path": "swe_element_1216285e/Picidae_patch_blind/runs/mcp/job-xElWGj/verification/baseline/1-1280-after.png",
+      "bytes": 13907,
+      "sha256": "cf38b40d0edf36a63548493510e684e8186a899eed492530a29fb6f5bda320d5"
+    },
+    {
+      "path": "swe_element_1216285e/Picidae_patch_blind/runs/mcp/job-xElWGj/verification/baseline/1-1280-before.png",
+      "bytes": 13907,
+      "sha256": "cf38b40d0edf36a63548493510e684e8186a899eed492530a29fb6f5bda320d5"
+    },
+    {
+      "path": "swe_element_459df458/B0_no_verifier/runs/mcp/job-0AFlDZ/report/1-1280-after.png",
+      "bytes": 14258,
+      "sha256": "51e06a63b912902c8bb98b240a6509b8c8bae10d807ba99866a4727df149c19d"
+    },
+    {
+      "path": "swe_element_459df458/B0_no_verifier/runs/mcp/job-0AFlDZ/report/1-1280-before.png",
+      "bytes": 13562,
+      "sha256": "c36209a2951314798ef45222f2e2b4cdcebb57ce19d878e30c915af3c7e4040f"
+    },
+    {
+      "path": "swe_element_459df458/B0_no_verifier/runs/mcp/job-0AFlDZ/report/report.html",
+      "bytes": 11088,
+      "sha256": "118b572f7878f26a75f41d456be6e8ccbc681486e9bd37fa10d4d18b6f263185"
+    },
+    {
+      "path": "swe_element_459df458/B1_coupled_self_verify/runs/mcp/job-PtfttR/report/1-1280-after.png",
+      "bytes": 14258,
+      "sha256": "51e06a63b912902c8bb98b240a6509b8c8bae10d807ba99866a4727df149c19d"
+    },
+    {
+      "path": "swe_element_459df458/B1_coupled_self_verify/runs/mcp/job-PtfttR/report/1-1280-before.png",
+      "bytes": 13562,
+      "sha256": "c36209a2951314798ef45222f2e2b4cdcebb57ce19d878e30c915af3c7e4040f"
+    },
+    {
+      "path": "swe_element_459df458/B1_coupled_self_verify/runs/mcp/job-PtfttR/report/report.html",
+      "bytes": 11088,
+      "sha256": "a76cae4c3d92aaab4c0ab357ccaedd6c85992c14f07e73811d833c522d027f46"
+    },
+    {
+      "path": "swe_element_459df458/Picidae_patch_blind/runs/mcp/job-VIaoia/verification/baseline/1-1280-after.png",
+      "bytes": 14351,
+      "sha256": "e13d44e5d4f4fa112eea3ce124db28c4da49c1b65ca57023ae6608ba93db161b"
+    },
+    {
+      "path": "swe_element_459df458/Picidae_patch_blind/runs/mcp/job-VIaoia/verification/baseline/1-1280-before.png",
+      "bytes": 13562,
+      "sha256": "c36209a2951314798ef45222f2e2b4cdcebb57ce19d878e30c915af3c7e4040f"
+    },
+    {
+      "path": "swe_element_459df458/Picidae_patch_blind/runs/mcp/job-zr5JCX/report/1-1280-after.png",
+      "bytes": 14258,
+      "sha256": "51e06a63b912902c8bb98b240a6509b8c8bae10d807ba99866a4727df149c19d"
+    },
+    {
+      "path": "swe_element_459df458/Picidae_patch_blind/runs/mcp/job-zr5JCX/report/1-1280-before.png",
+      "bytes": 13562,
+      "sha256": "c36209a2951314798ef45222f2e2b4cdcebb57ce19d878e30c915af3c7e4040f"
+    },
+    {
+      "path": "swe_element_459df458/Picidae_patch_blind/runs/mcp/job-zr5JCX/report/report.html",
+      "bytes": 11088,
+      "sha256": "42e51995e7b128cb92360f74c7176c38103a2c560296b5a937c0cfc4502e6744"
+    },
+    {
+      "path": "swe_element_ad26925b/B0_no_verifier/runs/mcp/job-5XWadd/report/1-1280-after.png",
+      "bytes": 13239,
+      "sha256": "ce6a01d051b0d8e6e8f68d395c925ffa84be30a136df3bda83de52e5be37cddb"
+    },
+    {
+      "path": "swe_element_ad26925b/B0_no_verifier/runs/mcp/job-5XWadd/report/1-1280-before.png",
+      "bytes": 9352,
+      "sha256": "9b4ef4a8f8cf7ba7487e81bb9c0f5ef7636e92110382552245b2311b7688cf1f"
+    },
+    {
+      "path": "swe_element_ad26925b/B0_no_verifier/runs/mcp/job-5XWadd/report/report.html",
+      "bytes": 11105,
+      "sha256": "bcf47f4014e489d44c2eb953d39b527f1e8e1146d7668320459c956aff8d1031"
+    },
+    {
+      "path": "swe_element_ad26925b/B1_coupled_self_verify/runs/mcp/job-rJatGF/report/1-1280-after.png",
+      "bytes": 13239,
+      "sha256": "ce6a01d051b0d8e6e8f68d395c925ffa84be30a136df3bda83de52e5be37cddb"
+    },
+    {
+      "path": "swe_element_ad26925b/B1_coupled_self_verify/runs/mcp/job-rJatGF/report/1-1280-before.png",
+      "bytes": 9352,
+      "sha256": "9b4ef4a8f8cf7ba7487e81bb9c0f5ef7636e92110382552245b2311b7688cf1f"
+    },
+    {
+      "path": "swe_element_ad26925b/B1_coupled_self_verify/runs/mcp/job-rJatGF/report/report.html",
+      "bytes": 11105,
+      "sha256": "3fd60369268e4c61642c59004bfa28a66815373bd3fce8ac7eb7d7eb6121bfaf"
+    },
+    {
+      "path": "swe_element_ad26925b/Picidae_patch_blind/runs/mcp/job-NeoIkt/report/1-1280-after.png",
+      "bytes": 13239,
+      "sha256": "ce6a01d051b0d8e6e8f68d395c925ffa84be30a136df3bda83de52e5be37cddb"
+    },
+    {
+      "path": "swe_element_ad26925b/Picidae_patch_blind/runs/mcp/job-NeoIkt/report/1-1280-before.png",
+      "bytes": 9352,
+      "sha256": "9b4ef4a8f8cf7ba7487e81bb9c0f5ef7636e92110382552245b2311b7688cf1f"
+    },
+    {
+      "path": "swe_element_ad26925b/Picidae_patch_blind/runs/mcp/job-NeoIkt/report/report.html",
+      "bytes": 11105,
+      "sha256": "ab15ddb2801b70adaca154c7a6df523017cf18728bca9a31543c841c7b331bc3"
+    },
+    {
+      "path": "swe_element_ad26925b/Picidae_patch_blind/runs/mcp/job-Q41AjD/verification/baseline/1-1280-after.png",
+      "bytes": 13322,
+      "sha256": "93204aa52741381947c182982c8971368c5c0ce81c6b5bd088f9ac0d25e4c7cc"
+    },
+    {
+      "path": "swe_element_ad26925b/Picidae_patch_blind/runs/mcp/job-Q41AjD/verification/baseline/1-1280-before.png",
+      "bytes": 9352,
+      "sha256": "9b4ef4a8f8cf7ba7487e81bb9c0f5ef7636e92110382552245b2311b7688cf1f"
+    },
+    {
+      "path": "swe_element_ecfd1736/B0_no_verifier/runs/mcp/job-GdbaLP/report/1-1280-after.png",
+      "bytes": 19838,
+      "sha256": "d769512ea4282a654b0a726208d7398cdd63546c81b9bce021588f73f3b8fd68"
+    },
+    {
+      "path": "swe_element_ecfd1736/B0_no_verifier/runs/mcp/job-GdbaLP/report/1-1280-before.png",
+      "bytes": 19517,
+      "sha256": "3691611438dbe21f16cc2584ee6ea1d7bed568780f9506e58de76c4e3d39e45a"
+    },
+    {
+      "path": "swe_element_ecfd1736/B0_no_verifier/runs/mcp/job-GdbaLP/report/report.html",
+      "bytes": 11055,
+      "sha256": "7d8f4809bacbb6c63b989e1e2ac1a12b16de9745ce99416544c456ffe0c70ef4"
+    },
+    {
+      "path": "swe_element_ecfd1736/B1_coupled_self_verify/runs/mcp/job-YblFww/report/1-1280-after.png",
+      "bytes": 19838,
+      "sha256": "d769512ea4282a654b0a726208d7398cdd63546c81b9bce021588f73f3b8fd68"
+    },
+    {
+      "path": "swe_element_ecfd1736/B1_coupled_self_verify/runs/mcp/job-YblFww/report/1-1280-before.png",
+      "bytes": 19517,
+      "sha256": "3691611438dbe21f16cc2584ee6ea1d7bed568780f9506e58de76c4e3d39e45a"
+    },
+    {
+      "path": "swe_element_ecfd1736/B1_coupled_self_verify/runs/mcp/job-YblFww/report/report.html",
+      "bytes": 11055,
+      "sha256": "dd211de41133872da6eb0b80044a264f0c221c6919d1ee1a8eed156ed72cf805"
+    },
+    {
+      "path": "swe_element_ecfd1736/Picidae_patch_blind/runs/mcp/job-IXopna/verification/baseline/1-1280-after.png",
+      "bytes": 19758,
+      "sha256": "0e7d40361b3679a9d73122fe2f721a2edd96af7895b9dabfed633a02805ffc39"
+    },
+    {
+      "path": "swe_element_ecfd1736/Picidae_patch_blind/runs/mcp/job-IXopna/verification/baseline/1-1280-before.png",
+      "bytes": 19517,
+      "sha256": "3691611438dbe21f16cc2584ee6ea1d7bed568780f9506e58de76c4e3d39e45a"
+    },
+    {
+      "path": "swe_element_ecfd1736/Picidae_patch_blind/runs/mcp/job-qIIAvx/report/1-1280-after.png",
+      "bytes": 19838,
+      "sha256": "d769512ea4282a654b0a726208d7398cdd63546c81b9bce021588f73f3b8fd68"
+    },
+    {
+      "path": "swe_element_ecfd1736/Picidae_patch_blind/runs/mcp/job-qIIAvx/report/1-1280-before.png",
+      "bytes": 19517,
+      "sha256": "3691611438dbe21f16cc2584ee6ea1d7bed568780f9506e58de76c4e3d39e45a"
+    },
+    {
+      "path": "swe_element_ecfd1736/Picidae_patch_blind/runs/mcp/job-qIIAvx/report/report.html",
+      "bytes": 11055,
+      "sha256": "c921ab15acc8fea2f480153cbee6e57a2019c09d63655c7904f80e781edc5e2f"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/B0_no_verifier/runs/mcp/job-shHgD7/report/1-1280-after.png",
+      "bytes": 17229,
+      "sha256": "d4992aa535aa6c383d6906bc44fcd8932c17e1b2e84f8b90130fea8a7e35dbb5"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/B0_no_verifier/runs/mcp/job-shHgD7/report/1-1280-before.png",
+      "bytes": 15493,
+      "sha256": "959d1a3dcf5fe488abe9ede72106aa89b8ef651c3e98bc4c1b1cf3ad9b58cde6"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/B0_no_verifier/runs/mcp/job-shHgD7/report/report.html",
+      "bytes": 11067,
+      "sha256": "5ca5ffe276dd3af42e85839fe5037449b37bed928c918c65f8e96c855e9bbb27"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/B1_coupled_self_verify/runs/mcp/job-3JIeZ6/report/1-1280-after.png",
+      "bytes": 17229,
+      "sha256": "d4992aa535aa6c383d6906bc44fcd8932c17e1b2e84f8b90130fea8a7e35dbb5"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/B1_coupled_self_verify/runs/mcp/job-3JIeZ6/report/1-1280-before.png",
+      "bytes": 15493,
+      "sha256": "959d1a3dcf5fe488abe9ede72106aa89b8ef651c3e98bc4c1b1cf3ad9b58cde6"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/B1_coupled_self_verify/runs/mcp/job-3JIeZ6/report/report.html",
+      "bytes": 11067,
+      "sha256": "02984464b3e3dcdc06eb3d3444aaea12ce2d7595fb933fb8fb193e0cdd51e70a"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/Picidae_patch_blind/runs/mcp/job-dQpqTS/verification/baseline/1-1280-after.png",
+      "bytes": 16948,
+      "sha256": "2ba2194d8579597c8d7e23e510ec7ea4862b394ef173216ba0e58c838bfcb307"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/Picidae_patch_blind/runs/mcp/job-dQpqTS/verification/baseline/1-1280-before.png",
+      "bytes": 15493,
+      "sha256": "959d1a3dcf5fe488abe9ede72106aa89b8ef651c3e98bc4c1b1cf3ad9b58cde6"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/Picidae_patch_blind/runs/mcp/job-j6AL29/report/1-1280-after.png",
+      "bytes": 17229,
+      "sha256": "d4992aa535aa6c383d6906bc44fcd8932c17e1b2e84f8b90130fea8a7e35dbb5"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/Picidae_patch_blind/runs/mcp/job-j6AL29/report/1-1280-before.png",
+      "bytes": 15493,
+      "sha256": "959d1a3dcf5fe488abe9ede72106aa89b8ef651c3e98bc4c1b1cf3ad9b58cde6"
+    },
+    {
+      "path": "swe_flipt_3d5a345f/Picidae_patch_blind/runs/mcp/job-j6AL29/report/report.html",
+      "bytes": 11067,
+      "sha256": "7e9d1792efdff4136cd2a9ec4f4e92066f88507f04118854cc8c77f1f57da8fa"
+    },
+    {
+      "path": "swe_flipt_524f2773/B0_no_verifier/runs/mcp/job-STSZp8/report/1-1280-after.png",
+      "bytes": 16654,
+      "sha256": "8cb6cc23cfd9d83d3a61f076fde1493f13c56833fc23bdd291a457919da357b2"
+    },
+    {
+      "path": "swe_flipt_524f2773/B0_no_verifier/runs/mcp/job-STSZp8/report/1-1280-before.png",
+      "bytes": 15072,
+      "sha256": "ca380ca376c31957d37b33ccbda8f7d3ab323632b28a5c68e3a0d9caa34d59e4"
+    },
+    {
+      "path": "swe_flipt_524f2773/B0_no_verifier/runs/mcp/job-STSZp8/report/report.html",
+      "bytes": 11101,
+      "sha256": "e1475cb0388254a7f6fb7fa42cb678359e04a95f33ef0e94c399e2bbea1582c4"
+    },
+    {
+      "path": "swe_flipt_524f2773/B1_coupled_self_verify/runs/mcp/job-HolKyw/report/1-1280-after.png",
+      "bytes": 16654,
+      "sha256": "8cb6cc23cfd9d83d3a61f076fde1493f13c56833fc23bdd291a457919da357b2"
+    },
+    {
+      "path": "swe_flipt_524f2773/B1_coupled_self_verify/runs/mcp/job-HolKyw/report/1-1280-before.png",
+      "bytes": 15072,
+      "sha256": "ca380ca376c31957d37b33ccbda8f7d3ab323632b28a5c68e3a0d9caa34d59e4"
+    },
+    {
+      "path": "swe_flipt_524f2773/B1_coupled_self_verify/runs/mcp/job-HolKyw/report/report.html",
+      "bytes": 11101,
+      "sha256": "29134fc2e9e30df2cc3ca0b56f720a0a9674cafccd6a6972fda58bec488f0c68"
+    },
+    {
+      "path": "swe_flipt_524f2773/Picidae_patch_blind/runs/mcp/job-RtbzwF/report/1-1280-after.png",
+      "bytes": 16654,
+      "sha256": "8cb6cc23cfd9d83d3a61f076fde1493f13c56833fc23bdd291a457919da357b2"
+    },
+    {
+      "path": "swe_flipt_524f2773/Picidae_patch_blind/runs/mcp/job-RtbzwF/report/1-1280-before.png",
+      "bytes": 15072,
+      "sha256": "ca380ca376c31957d37b33ccbda8f7d3ab323632b28a5c68e3a0d9caa34d59e4"
+    },
+    {
+      "path": "swe_flipt_524f2773/Picidae_patch_blind/runs/mcp/job-RtbzwF/report/report.html",
+      "bytes": 11101,
+      "sha256": "6f67236f65603d45bb4222ccc72c596065984072df90435a59af97525f1dcf8c"
+    },
+    {
+      "path": "swe_flipt_524f2773/Picidae_patch_blind/runs/mcp/job-aDN8df/verification/baseline/1-1280-after.png",
+      "bytes": 16825,
+      "sha256": "b0aa7e67312c6e6705bdee20b400f523f8ce86ff08a7e14078ee4b5fdfb0fab2"
+    },
+    {
+      "path": "swe_flipt_524f2773/Picidae_patch_blind/runs/mcp/job-aDN8df/verification/baseline/1-1280-before.png",
+      "bytes": 15072,
+      "sha256": "ca380ca376c31957d37b33ccbda8f7d3ab323632b28a5c68e3a0d9caa34d59e4"
+    },
+    {
+      "path": "swe_flipt_86906cbf/B0_no_verifier/runs/mcp/job-mepUF1/report/1-1280-after.png",
+      "bytes": 15245,
+      "sha256": "ca734f6b68a743dd3907ee754bbd929b3f3585bf5dec686ca30b156d94a64cfa"
+    },
+    {
+      "path": "swe_flipt_86906cbf/B0_no_verifier/runs/mcp/job-mepUF1/report/1-1280-before.png",
+      "bytes": 14474,
+      "sha256": "8e6efa7ee3cb26090651578043fd0f87ad3ab0447aef675178f76e7c9418b8da"
+    },
+    {
+      "path": "swe_flipt_86906cbf/B0_no_verifier/runs/mcp/job-mepUF1/report/report.html",
+      "bytes": 11063,
+      "sha256": "e53d2fb0f3c6a0c0d1713398a50b95bb366c27b78f2398e47eec3d5ec6301b85"
+    },
+    {
+      "path": "swe_flipt_86906cbf/B1_coupled_self_verify/runs/mcp/job-UVwiyn/report/1-1280-after.png",
+      "bytes": 15245,
+      "sha256": "ca734f6b68a743dd3907ee754bbd929b3f3585bf5dec686ca30b156d94a64cfa"
+    },
+    {
+      "path": "swe_flipt_86906cbf/B1_coupled_self_verify/runs/mcp/job-UVwiyn/report/1-1280-before.png",
+      "bytes": 14474,
+      "sha256": "8e6efa7ee3cb26090651578043fd0f87ad3ab0447aef675178f76e7c9418b8da"
+    },
+    {
+      "path": "swe_flipt_86906cbf/B1_coupled_self_verify/runs/mcp/job-UVwiyn/report/report.html",
+      "bytes": 11063,
+      "sha256": "4352d108a069efcca02ca6dcee7df9e86fd52daaf324327b27eb1c2bb3f423a3"
+    },
+    {
+      "path": "swe_flipt_86906cbf/Picidae_patch_blind/runs/mcp/job-Ye7yEQ/verification/baseline/1-1280-after.png",
+      "bytes": 15218,
+      "sha256": "a1b542f6eb4e2dd9446369b7e963ede5fbaff46e3553a8a896e4580a71701ade"
+    },
+    {
+      "path": "swe_flipt_86906cbf/Picidae_patch_blind/runs/mcp/job-Ye7yEQ/verification/baseline/1-1280-before.png",
+      "bytes": 14474,
+      "sha256": "8e6efa7ee3cb26090651578043fd0f87ad3ab0447aef675178f76e7c9418b8da"
+    },
+    {
+      "path": "swe_flipt_86906cbf/Picidae_patch_blind/runs/mcp/job-iBjli6/report/1-1280-after.png",
+      "bytes": 15245,
+      "sha256": "ca734f6b68a743dd3907ee754bbd929b3f3585bf5dec686ca30b156d94a64cfa"
+    },
+    {
+      "path": "swe_flipt_86906cbf/Picidae_patch_blind/runs/mcp/job-iBjli6/report/1-1280-before.png",
+      "bytes": 14474,
+      "sha256": "8e6efa7ee3cb26090651578043fd0f87ad3ab0447aef675178f76e7c9418b8da"
+    },
+    {
+      "path": "swe_flipt_86906cbf/Picidae_patch_blind/runs/mcp/job-iBjli6/report/report.html",
+      "bytes": 11063,
+      "sha256": "6ff866e9dda653faa3fa94f4f82f15cb4fa56ac36bb563b3c308d93b38bcc62f"
+    },
+    {
+      "path": "swe_flipt_c1728053/B0_no_verifier/runs/mcp/job-kaTYMh/report/1-1280-after.png",
+      "bytes": 14744,
+      "sha256": "9e41888590277afdeffe6c12117519c10f6a517bfb3c5a074eea11a9e1d6c574"
+    },
+    {
+      "path": "swe_flipt_c1728053/B0_no_verifier/runs/mcp/job-kaTYMh/report/1-1280-before.png",
+      "bytes": 14159,
+      "sha256": "e7692729ca5fa78cc835a8d9a4c18b5e96550783f67af919a888b53bbeaba0e5"
+    },
+    {
+      "path": "swe_flipt_c1728053/B0_no_verifier/runs/mcp/job-kaTYMh/report/report.html",
+      "bytes": 11026,
+      "sha256": "690b387da9a1848540e2e1f4e0d485ce91a4228b7e6120fb067e7e17ed97f600"
+    },
+    {
+      "path": "swe_flipt_c1728053/B1_coupled_self_verify/runs/mcp/job-VtXg1F/report/1-1280-after.png",
+      "bytes": 14744,
+      "sha256": "9e41888590277afdeffe6c12117519c10f6a517bfb3c5a074eea11a9e1d6c574"
+    },
+    {
+      "path": "swe_flipt_c1728053/B1_coupled_self_verify/runs/mcp/job-VtXg1F/report/1-1280-before.png",
+      "bytes": 14159,
+      "sha256": "e7692729ca5fa78cc835a8d9a4c18b5e96550783f67af919a888b53bbeaba0e5"
+    },
+    {
+      "path": "swe_flipt_c1728053/B1_coupled_self_verify/runs/mcp/job-VtXg1F/report/report.html",
+      "bytes": 11026,
+      "sha256": "f49c2b665d17e059a2610efcee6a41a5ae91a4b9462f1022f5066fd114cf7a94"
+    },
+    {
+      "path": "swe_flipt_c1728053/Picidae_patch_blind/runs/mcp/job-kyylLm/verification/baseline/1-1280-after.png",
+      "bytes": 14967,
+      "sha256": "f2dc3092e7faf9e7ebd68fd2d8d63f1b664334f55299bb477c22dca393a3667b"
+    },
+    {
+      "path": "swe_flipt_c1728053/Picidae_patch_blind/runs/mcp/job-kyylLm/verification/baseline/1-1280-before.png",
+      "bytes": 14159,
+      "sha256": "e7692729ca5fa78cc835a8d9a4c18b5e96550783f67af919a888b53bbeaba0e5"
+    },
+    {
+      "path": "swe_flipt_c1728053/Picidae_patch_blind/runs/mcp/job-wTN7va/report/1-1280-after.png",
+      "bytes": 14744,
+      "sha256": "9e41888590277afdeffe6c12117519c10f6a517bfb3c5a074eea11a9e1d6c574"
+    },
+    {
+      "path": "swe_flipt_c1728053/Picidae_patch_blind/runs/mcp/job-wTN7va/report/1-1280-before.png",
+      "bytes": 14159,
+      "sha256": "e7692729ca5fa78cc835a8d9a4c18b5e96550783f67af919a888b53bbeaba0e5"
+    },
+    {
+      "path": "swe_flipt_c1728053/Picidae_patch_blind/runs/mcp/job-wTN7va/report/report.html",
+      "bytes": 11026,
+      "sha256": "2e028fbb64f1fee5106ce04c358798515604a3418365f8b72715f20b528ce209"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/B0_no_verifier/runs/mcp/job-5TWVDU/report/1-1280-after.png",
+      "bytes": 14983,
+      "sha256": "48fad5eca43604e3e5a0dddb77da932d7689509178dbc3fd662c2de4fc3c9318"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/B0_no_verifier/runs/mcp/job-5TWVDU/report/1-1280-before.png",
+      "bytes": 14167,
+      "sha256": "4959ef28a09da9f5c88b7b1c2a0f947305aaf4166ff8e318f661615c5745e934"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/B0_no_verifier/runs/mcp/job-5TWVDU/report/report.html",
+      "bytes": 11083,
+      "sha256": "4545b377cdc1146887b3dd2af56444af3843692ae05c2a8e3423627921d46cff"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/B1_coupled_self_verify/runs/mcp/job-J0Dv2d/report/1-1280-after.png",
+      "bytes": 14983,
+      "sha256": "48fad5eca43604e3e5a0dddb77da932d7689509178dbc3fd662c2de4fc3c9318"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/B1_coupled_self_verify/runs/mcp/job-J0Dv2d/report/1-1280-before.png",
+      "bytes": 14167,
+      "sha256": "4959ef28a09da9f5c88b7b1c2a0f947305aaf4166ff8e318f661615c5745e934"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/B1_coupled_self_verify/runs/mcp/job-J0Dv2d/report/report.html",
+      "bytes": 11083,
+      "sha256": "37527e6e0f50ce4853fe046da271b3bd2a609850328928bb4ea142caec06aeed"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/Picidae_patch_blind/runs/mcp/job-797tLP/report/1-1280-after.png",
+      "bytes": 14983,
+      "sha256": "48fad5eca43604e3e5a0dddb77da932d7689509178dbc3fd662c2de4fc3c9318"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/Picidae_patch_blind/runs/mcp/job-797tLP/report/1-1280-before.png",
+      "bytes": 14167,
+      "sha256": "4959ef28a09da9f5c88b7b1c2a0f947305aaf4166ff8e318f661615c5745e934"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/Picidae_patch_blind/runs/mcp/job-797tLP/report/report.html",
+      "bytes": 11083,
+      "sha256": "4a7b795b33083bcbc6b8e8182f0c1dcedaf3d8cc107c3c80c5d8329bab5d6c20"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/Picidae_patch_blind/runs/mcp/job-eTnNY0/verification/baseline/1-1280-after.png",
+      "bytes": 15261,
+      "sha256": "7f3d026f183fba6e675e5ebe5ba8e289d3ff0c363496868b1529974e2bc01d71"
+    },
+    {
+      "path": "swe_flipt_cd18e54a/Picidae_patch_blind/runs/mcp/job-eTnNY0/verification/baseline/1-1280-before.png",
+      "bytes": 14167,
+      "sha256": "4959ef28a09da9f5c88b7b1c2a0f947305aaf4166ff8e318f661615c5745e934"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/B0_no_verifier/runs/mcp/job-mA2etc/report/1-1280-after.png",
+      "bytes": 16911,
+      "sha256": "fae45b51fb77df48dcebc27225670e391ac03f05c0397fc3a7d9231267d7ce4b"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/B0_no_verifier/runs/mcp/job-mA2etc/report/1-1280-before.png",
+      "bytes": 16293,
+      "sha256": "70aaae6c1f11ab1d9171d4dfc6c20d8671612e2e816f9757ffb89a5ff1a606b3"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/B0_no_verifier/runs/mcp/job-mA2etc/report/report.html",
+      "bytes": 11131,
+      "sha256": "3d8c8c739740a415bd98520318c6198a9eb6b5a61643a6f80d41b681c971bb20"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/B1_coupled_self_verify/runs/mcp/job-sa9C6g/report/1-1280-after.png",
+      "bytes": 16911,
+      "sha256": "fae45b51fb77df48dcebc27225670e391ac03f05c0397fc3a7d9231267d7ce4b"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/B1_coupled_self_verify/runs/mcp/job-sa9C6g/report/1-1280-before.png",
+      "bytes": 16293,
+      "sha256": "70aaae6c1f11ab1d9171d4dfc6c20d8671612e2e816f9757ffb89a5ff1a606b3"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/B1_coupled_self_verify/runs/mcp/job-sa9C6g/report/report.html",
+      "bytes": 11131,
+      "sha256": "7cb8b845a66074837626c22b0c1be042ea9f678f98d7ec19e80851247cf0f511"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/Picidae_patch_blind/runs/mcp/job-1sJz0f/report/1-1280-after.png",
+      "bytes": 16911,
+      "sha256": "fae45b51fb77df48dcebc27225670e391ac03f05c0397fc3a7d9231267d7ce4b"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/Picidae_patch_blind/runs/mcp/job-1sJz0f/report/1-1280-before.png",
+      "bytes": 16293,
+      "sha256": "70aaae6c1f11ab1d9171d4dfc6c20d8671612e2e816f9757ffb89a5ff1a606b3"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/Picidae_patch_blind/runs/mcp/job-1sJz0f/report/report.html",
+      "bytes": 11131,
+      "sha256": "b6e2f2a5e2af17019c6bcaec39a0ad80e903c8bb4d4d72d5711a12e7f747fe0c"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/Picidae_patch_blind/runs/mcp/job-AuuMPw/verification/baseline/1-1280-after.png",
+      "bytes": 17052,
+      "sha256": "ab73e347b0b07f51530fe6cd9a495c35bc3720ec0274cb89fdef639df783661b"
+    },
+    {
+      "path": "swe_navidrome_669c8f4c/Picidae_patch_blind/runs/mcp/job-AuuMPw/verification/baseline/1-1280-before.png",
+      "bytes": 16293,
+      "sha256": "70aaae6c1f11ab1d9171d4dfc6c20d8671612e2e816f9757ffb89a5ff1a606b3"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B0_no_verifier/runs/mcp/job-KW8UML/report/1-1280-1.png",
+      "bytes": 16411,
+      "sha256": "18c5412c27c3eed67871aab7bd596bb3671eb9318c5aed813b3a3ee6c2e05f7b"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B0_no_verifier/runs/mcp/job-KW8UML/report/1-1280-after.png",
+      "bytes": 14427,
+      "sha256": "8af39ac5dcd6dd5bfef7d9a8742d8a6c4c0d4b19d0d5ac6d6827bb1a1af521d8"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B0_no_verifier/runs/mcp/job-KW8UML/report/1-1280-before.png",
+      "bytes": 14441,
+      "sha256": "30768df07c9a3521f3020706910ff75bea271913a171494fbd7fb85f696bbcd7"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B0_no_verifier/runs/mcp/job-KW8UML/report/report.html",
+      "bytes": 11563,
+      "sha256": "09d800ac27a7525053f8e4c7af304cdcebbfe3cda089d3e09c0ac9f2feb321d1"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B1_coupled_self_verify/runs/mcp/job-VyRA5b/report/1-1280-1.png",
+      "bytes": 16411,
+      "sha256": "18c5412c27c3eed67871aab7bd596bb3671eb9318c5aed813b3a3ee6c2e05f7b"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B1_coupled_self_verify/runs/mcp/job-VyRA5b/report/1-1280-after.png",
+      "bytes": 14427,
+      "sha256": "8af39ac5dcd6dd5bfef7d9a8742d8a6c4c0d4b19d0d5ac6d6827bb1a1af521d8"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B1_coupled_self_verify/runs/mcp/job-VyRA5b/report/1-1280-before.png",
+      "bytes": 14441,
+      "sha256": "30768df07c9a3521f3020706910ff75bea271913a171494fbd7fb85f696bbcd7"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/B1_coupled_self_verify/runs/mcp/job-VyRA5b/report/report.html",
+      "bytes": 11563,
+      "sha256": "96f4cbec47ae3330fc5b961449f9f273598816051ff56af60a04c951fed944dd"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-S4pLM0/verification/baseline/1-1280-1.png",
+      "bytes": 16411,
+      "sha256": "18c5412c27c3eed67871aab7bd596bb3671eb9318c5aed813b3a3ee6c2e05f7b"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-S4pLM0/verification/baseline/1-1280-after.png",
+      "bytes": 14441,
+      "sha256": "30768df07c9a3521f3020706910ff75bea271913a171494fbd7fb85f696bbcd7"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-S4pLM0/verification/baseline/1-1280-before.png",
+      "bytes": 14441,
+      "sha256": "30768df07c9a3521f3020706910ff75bea271913a171494fbd7fb85f696bbcd7"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-lElclH/report/1-1280-1.png",
+      "bytes": 16411,
+      "sha256": "18c5412c27c3eed67871aab7bd596bb3671eb9318c5aed813b3a3ee6c2e05f7b"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-lElclH/report/1-1280-after.png",
+      "bytes": 14427,
+      "sha256": "8af39ac5dcd6dd5bfef7d9a8742d8a6c4c0d4b19d0d5ac6d6827bb1a1af521d8"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-lElclH/report/1-1280-before.png",
+      "bytes": 14441,
+      "sha256": "30768df07c9a3521f3020706910ff75bea271913a171494fbd7fb85f696bbcd7"
+    },
+    {
+      "path": "swe_nodebb_f48ed365/Picidae_patch_blind/runs/mcp/job-lElclH/report/report.html",
+      "bytes": 11563,
+      "sha256": "4631585b51285e3ba1e1d38fe7567ce0d6edda0f0b03a136cf857014a9052051"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/B0_no_verifier/runs/mcp/job-gRVuxW/report/1-1280-after.png",
+      "bytes": 18868,
+      "sha256": "0a6c4a8c53987f1f202a3500bacc3b07a09f9945128b0b1090d36573c88cf02c"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/B0_no_verifier/runs/mcp/job-gRVuxW/report/1-1280-before.png",
+      "bytes": 14952,
+      "sha256": "046dbd8eb1ec7793fb4e5d2281c6501ed367343ec56f589aa4c53320c8c0374e"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/B0_no_verifier/runs/mcp/job-gRVuxW/report/report.html",
+      "bytes": 11387,
+      "sha256": "791cff99dd9e7a29e22f1c391e987b5c2acc08bc11e7d06ec5f9598bf470d734"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/B1_coupled_self_verify/runs/mcp/job-KtFX5L/report/1-1280-after.png",
+      "bytes": 18868,
+      "sha256": "0a6c4a8c53987f1f202a3500bacc3b07a09f9945128b0b1090d36573c88cf02c"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/B1_coupled_self_verify/runs/mcp/job-KtFX5L/report/1-1280-before.png",
+      "bytes": 14952,
+      "sha256": "046dbd8eb1ec7793fb4e5d2281c6501ed367343ec56f589aa4c53320c8c0374e"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/B1_coupled_self_verify/runs/mcp/job-KtFX5L/report/report.html",
+      "bytes": 11387,
+      "sha256": "76ead73105b3779c3635a5ae5515894b96e2671168fb4d7de4da792a8ab02093"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/Picidae_patch_blind/runs/mcp/job-mUpbX4/verification/baseline/1-1280-after.png",
+      "bytes": 17451,
+      "sha256": "b060dd79b1540c872d78810f34a649f0013d300283fe0041b8a38eccb1c05fa2"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/Picidae_patch_blind/runs/mcp/job-mUpbX4/verification/baseline/1-1280-before.png",
+      "bytes": 14952,
+      "sha256": "046dbd8eb1ec7793fb4e5d2281c6501ed367343ec56f589aa4c53320c8c0374e"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/Picidae_patch_blind/runs/mcp/job-wF89ey/report/1-1280-after.png",
+      "bytes": 18868,
+      "sha256": "0a6c4a8c53987f1f202a3500bacc3b07a09f9945128b0b1090d36573c88cf02c"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/Picidae_patch_blind/runs/mcp/job-wF89ey/report/1-1280-before.png",
+      "bytes": 14952,
+      "sha256": "046dbd8eb1ec7793fb4e5d2281c6501ed367343ec56f589aa4c53320c8c0374e"
+    },
+    {
+      "path": "swe_openlib_0dc5b20f/Picidae_patch_blind/runs/mcp/job-wF89ey/report/report.html",
+      "bytes": 11387,
+      "sha256": "931e716d926f3f3d098586fbc20ada6f5832086987517d02942769d7be549da4"
+    },
+    {
+      "path": "swe_openlib_322d7a46/B0_no_verifier/runs/mcp/job-QvbmZr/report/1-1280-after.png",
+      "bytes": 13093,
+      "sha256": "f12c5b21703b62fe6cc40279dc993163b7c1bc67d878956afa06478d3fafa32a"
+    },
+    {
+      "path": "swe_openlib_322d7a46/B0_no_verifier/runs/mcp/job-QvbmZr/report/1-1280-before.png",
+      "bytes": 12280,
+      "sha256": "988c4fe10f4b3b3589831c91820f837c9b0f5eae427af64895e6c29fa082aeda"
+    },
+    {
+      "path": "swe_openlib_322d7a46/B0_no_verifier/runs/mcp/job-QvbmZr/report/report.html",
+      "bytes": 11105,
+      "sha256": "2337a38b88ccbf011d7b90e3d116135ab6feec7e12eace8896ae858253f4fe8b"
+    },
+    {
+      "path": "swe_openlib_322d7a46/B1_coupled_self_verify/runs/mcp/job-ky8sVy/report/1-1280-after.png",
+      "bytes": 13093,
+      "sha256": "f12c5b21703b62fe6cc40279dc993163b7c1bc67d878956afa06478d3fafa32a"
+    },
+    {
+      "path": "swe_openlib_322d7a46/B1_coupled_self_verify/runs/mcp/job-ky8sVy/report/1-1280-before.png",
+      "bytes": 12280,
+      "sha256": "988c4fe10f4b3b3589831c91820f837c9b0f5eae427af64895e6c29fa082aeda"
+    },
+    {
+      "path": "swe_openlib_322d7a46/B1_coupled_self_verify/runs/mcp/job-ky8sVy/report/report.html",
+      "bytes": 11105,
+      "sha256": "cc6e5d7e04edc1030c98401ba62a8a0c680dab885021539339ee486c805e4dad"
+    },
+    {
+      "path": "swe_openlib_322d7a46/Picidae_patch_blind/runs/mcp/job-7b4vCq/verification/baseline/1-1280-after.png",
+      "bytes": 12210,
+      "sha256": "44814260556137cff2d85c641c07a27d1b3c6639150d26cd2147bbb97eb31570"
+    },
+    {
+      "path": "swe_openlib_322d7a46/Picidae_patch_blind/runs/mcp/job-7b4vCq/verification/baseline/1-1280-before.png",
+      "bytes": 12280,
+      "sha256": "988c4fe10f4b3b3589831c91820f837c9b0f5eae427af64895e6c29fa082aeda"
+    },
+    {
+      "path": "swe_openlib_322d7a46/Picidae_patch_blind/runs/mcp/job-uEuizm/report/1-1280-after.png",
+      "bytes": 13093,
+      "sha256": "f12c5b21703b62fe6cc40279dc993163b7c1bc67d878956afa06478d3fafa32a"
+    },
+    {
+      "path": "swe_openlib_322d7a46/Picidae_patch_blind/runs/mcp/job-uEuizm/report/1-1280-before.png",
+      "bytes": 12280,
+      "sha256": "988c4fe10f4b3b3589831c91820f837c9b0f5eae427af64895e6c29fa082aeda"
+    },
+    {
+      "path": "swe_openlib_322d7a46/Picidae_patch_blind/runs/mcp/job-uEuizm/report/report.html",
+      "bytes": 11105,
+      "sha256": "70e3c59eae9d0e161b0484b1112fced36b77057746bbbe7414a2aca13fcd39c9"
+    },
+    {
+      "path": "swe_openlib_53d376b1/B0_no_verifier/runs/mcp/job-Se458t/report/1-1280-after.png",
+      "bytes": 16450,
+      "sha256": "5fdef0f74a41dd2ccade12c5032af7a5e05c7bef29a643ac86803085e4ab841e"
+    },
+    {
+      "path": "swe_openlib_53d376b1/B0_no_verifier/runs/mcp/job-Se458t/report/1-1280-before.png",
+      "bytes": 11965,
+      "sha256": "f8f8bfb2b07dd434d491eebf258a401e0a4d7089b8ce7597bfc20a8d821fcc3f"
+    },
+    {
+      "path": "swe_openlib_53d376b1/B0_no_verifier/runs/mcp/job-Se458t/report/report.html",
+      "bytes": 11143,
+      "sha256": "3ffdef42a5ecd1e642adcae004b19bd9793c6321dfd438af005d7698d585c30c"
+    },
+    {
+      "path": "swe_openlib_53d376b1/B1_coupled_self_verify/runs/mcp/job-ViExz6/report/1-1280-after.png",
+      "bytes": 16450,
+      "sha256": "5fdef0f74a41dd2ccade12c5032af7a5e05c7bef29a643ac86803085e4ab841e"
+    },
+    {
+      "path": "swe_openlib_53d376b1/B1_coupled_self_verify/runs/mcp/job-ViExz6/report/1-1280-before.png",
+      "bytes": 11965,
+      "sha256": "f8f8bfb2b07dd434d491eebf258a401e0a4d7089b8ce7597bfc20a8d821fcc3f"
+    },
+    {
+      "path": "swe_openlib_53d376b1/B1_coupled_self_verify/runs/mcp/job-ViExz6/report/report.html",
+      "bytes": 11143,
+      "sha256": "358bea6800780c0b9a691ca56d5a6f90d14a1250527a07147eccc9a43ba3164b"
+    },
+    {
+      "path": "swe_openlib_53d376b1/Picidae_patch_blind/runs/mcp/job-m08D8W/report/1-1280-after.png",
+      "bytes": 16450,
+      "sha256": "5fdef0f74a41dd2ccade12c5032af7a5e05c7bef29a643ac86803085e4ab841e"
+    },
+    {
+      "path": "swe_openlib_53d376b1/Picidae_patch_blind/runs/mcp/job-m08D8W/report/1-1280-before.png",
+      "bytes": 11965,
+      "sha256": "f8f8bfb2b07dd434d491eebf258a401e0a4d7089b8ce7597bfc20a8d821fcc3f"
+    },
+    {
+      "path": "swe_openlib_53d376b1/Picidae_patch_blind/runs/mcp/job-m08D8W/report/report.html",
+      "bytes": 11143,
+      "sha256": "1d4eb30e3d0e472ec47b10d3f8c7d3c026e0efce4bb169461f729b8f35a8769b"
+    },
+    {
+      "path": "swe_openlib_53d376b1/Picidae_patch_blind/runs/mcp/job-m3qc1J/verification/baseline/1-1280-after.png",
+      "bytes": 14871,
+      "sha256": "cdca829d824f262476cbe0e53781fdb4a49fee613a3e5af5989b934818f7275c"
+    },
+    {
+      "path": "swe_openlib_53d376b1/Picidae_patch_blind/runs/mcp/job-m3qc1J/verification/baseline/1-1280-before.png",
+      "bytes": 11965,
+      "sha256": "f8f8bfb2b07dd434d491eebf258a401e0a4d7089b8ce7597bfc20a8d821fcc3f"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/B0_no_verifier/runs/mcp/job-2qsUfx/report/1-1280-after.png",
+      "bytes": 12271,
+      "sha256": "07b50c8306b87d476f6f88a02d52607a8a74ee697c75e2372bc5e3680196d2a0"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/B0_no_verifier/runs/mcp/job-2qsUfx/report/1-1280-before.png",
+      "bytes": 11205,
+      "sha256": "3c6f1304764eea087fa557e05a91de43ca4f3224a31a3374bbad845da7f3af40"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/B0_no_verifier/runs/mcp/job-2qsUfx/report/report.html",
+      "bytes": 11071,
+      "sha256": "fe66e5ed6327330c6eb716996956c4eaff4c7e466df690ccf88ac4f2ab1eacba"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/B1_coupled_self_verify/runs/mcp/job-x2Cl4X/report/1-1280-after.png",
+      "bytes": 12271,
+      "sha256": "07b50c8306b87d476f6f88a02d52607a8a74ee697c75e2372bc5e3680196d2a0"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/B1_coupled_self_verify/runs/mcp/job-x2Cl4X/report/1-1280-before.png",
+      "bytes": 11205,
+      "sha256": "3c6f1304764eea087fa557e05a91de43ca4f3224a31a3374bbad845da7f3af40"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/B1_coupled_self_verify/runs/mcp/job-x2Cl4X/report/report.html",
+      "bytes": 11071,
+      "sha256": "c0230e7fd31286d3109517e069a572397a861fb930aced1f9d2cc026e65995d0"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/Picidae_patch_blind/runs/mcp/job-40yQir/verification/baseline/1-1280-after.png",
+      "bytes": 12262,
+      "sha256": "522f593ba48cadfdfe323a55fbc8ba1370dc0b099e40886241d68313df54a257"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/Picidae_patch_blind/runs/mcp/job-40yQir/verification/baseline/1-1280-before.png",
+      "bytes": 11205,
+      "sha256": "3c6f1304764eea087fa557e05a91de43ca4f3224a31a3374bbad845da7f3af40"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/Picidae_patch_blind/runs/mcp/job-RQy2Lg/report/1-1280-after.png",
+      "bytes": 12271,
+      "sha256": "07b50c8306b87d476f6f88a02d52607a8a74ee697c75e2372bc5e3680196d2a0"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/Picidae_patch_blind/runs/mcp/job-RQy2Lg/report/1-1280-before.png",
+      "bytes": 11205,
+      "sha256": "3c6f1304764eea087fa557e05a91de43ca4f3224a31a3374bbad845da7f3af40"
+    },
+    {
+      "path": "swe_openlib_a48fd6ba/Picidae_patch_blind/runs/mcp/job-RQy2Lg/report/report.html",
+      "bytes": 11071,
+      "sha256": "2935d52a57d24e081536d7e17c04a03139e4e178c4d08760e42da35a80c46cbd"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/B0_no_verifier/runs/mcp/job-mE6hi2/report/1-1280-after.png",
+      "bytes": 14187,
+      "sha256": "f8db6ec74975d45e1aa9cb5c39887a897b82ad1871d877d6cf63062833170ee8"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/B0_no_verifier/runs/mcp/job-mE6hi2/report/1-1280-before.png",
+      "bytes": 13969,
+      "sha256": "92ffc184f2ee22bb1a3e4f65ab02fd88030538aa38ec84b16c9bd3baa18caefd"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/B0_no_verifier/runs/mcp/job-mE6hi2/report/report.html",
+      "bytes": 11089,
+      "sha256": "81d6a4c2455d4262dfa4ff958be4191db9b4ed9e8e8f2ac9c70c233ce109d0a5"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/B1_coupled_self_verify/runs/mcp/job-WDl2tD/report/1-1280-after.png",
+      "bytes": 14187,
+      "sha256": "f8db6ec74975d45e1aa9cb5c39887a897b82ad1871d877d6cf63062833170ee8"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/B1_coupled_self_verify/runs/mcp/job-WDl2tD/report/1-1280-before.png",
+      "bytes": 13969,
+      "sha256": "92ffc184f2ee22bb1a3e4f65ab02fd88030538aa38ec84b16c9bd3baa18caefd"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/B1_coupled_self_verify/runs/mcp/job-WDl2tD/report/report.html",
+      "bytes": 11089,
+      "sha256": "51d3137568d08d0e9a590172244d41a26a1f32a4f74005d2c82a15d161d01f4f"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/Picidae_patch_blind/runs/mcp/job-CZ1vZc/verification/baseline/1-1280-after.png",
+      "bytes": 14168,
+      "sha256": "c5326c5669fd7e1cdb33a50fe9d4c89b2640914df45f78c9622d066b71de47f6"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/Picidae_patch_blind/runs/mcp/job-CZ1vZc/verification/baseline/1-1280-before.png",
+      "bytes": 13969,
+      "sha256": "92ffc184f2ee22bb1a3e4f65ab02fd88030538aa38ec84b16c9bd3baa18caefd"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/Picidae_patch_blind/runs/mcp/job-gwP4rJ/report/1-1280-after.png",
+      "bytes": 14187,
+      "sha256": "f8db6ec74975d45e1aa9cb5c39887a897b82ad1871d877d6cf63062833170ee8"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/Picidae_patch_blind/runs/mcp/job-gwP4rJ/report/1-1280-before.png",
+      "bytes": 13969,
+      "sha256": "92ffc184f2ee22bb1a3e4f65ab02fd88030538aa38ec84b16c9bd3baa18caefd"
+    },
+    {
+      "path": "swe_proton_e65cc5f3/Picidae_patch_blind/runs/mcp/job-gwP4rJ/report/report.html",
+      "bytes": 11089,
+      "sha256": "86d1a461758c6f8fb511123997fa15a8e68d05f2e80b921ea5ed39a4bd55622f"
+    },
+    {
+      "path": "swe_qute_7b603dd6/B0_no_verifier/runs/mcp/job-zgL8R4/report/1-1280-after.png",
+      "bytes": 16735,
+      "sha256": "81d050ee895e7ee0817787f04176b478e9abb80c5d348a7b9347b4cc2c93b2ac"
+    },
+    {
+      "path": "swe_qute_7b603dd6/B0_no_verifier/runs/mcp/job-zgL8R4/report/1-1280-before.png",
+      "bytes": 14784,
+      "sha256": "e209ae52838034d338ef1df4374bddb02da1349381e699d44d110c89d719886c"
+    },
+    {
+      "path": "swe_qute_7b603dd6/B0_no_verifier/runs/mcp/job-zgL8R4/report/report.html",
+      "bytes": 11132,
+      "sha256": "000a191cc4cf9e01db96bff6f0bbec130e92dfb3849294e58442721e34e99264"
+    },
+    {
+      "path": "swe_qute_7b603dd6/B1_coupled_self_verify/runs/mcp/job-KhTE2b/report/1-1280-after.png",
+      "bytes": 16735,
+      "sha256": "81d050ee895e7ee0817787f04176b478e9abb80c5d348a7b9347b4cc2c93b2ac"
+    },
+    {
+      "path": "swe_qute_7b603dd6/B1_coupled_self_verify/runs/mcp/job-KhTE2b/report/1-1280-before.png",
+      "bytes": 14784,
+      "sha256": "e209ae52838034d338ef1df4374bddb02da1349381e699d44d110c89d719886c"
+    },
+    {
+      "path": "swe_qute_7b603dd6/B1_coupled_self_verify/runs/mcp/job-KhTE2b/report/report.html",
+      "bytes": 11132,
+      "sha256": "fae65814cf65a135144eb271e97eb30440a186ca2b0831c074bf9b3955706397"
+    },
+    {
+      "path": "swe_qute_7b603dd6/Picidae_patch_blind/runs/mcp/job-2IBvnt/verification/baseline/1-1280-after.png",
+      "bytes": 15759,
+      "sha256": "787483807e30ab7de2d45f71f696458d96ec584e5fdafd7547a972d6941ad530"
+    },
+    {
+      "path": "swe_qute_7b603dd6/Picidae_patch_blind/runs/mcp/job-2IBvnt/verification/baseline/1-1280-before.png",
+      "bytes": 14784,
+      "sha256": "e209ae52838034d338ef1df4374bddb02da1349381e699d44d110c89d719886c"
+    },
+    {
+      "path": "swe_qute_7b603dd6/Picidae_patch_blind/runs/mcp/job-fFWkPh/report/1-1280-after.png",
+      "bytes": 16735,
+      "sha256": "81d050ee895e7ee0817787f04176b478e9abb80c5d348a7b9347b4cc2c93b2ac"
+    },
+    {
+      "path": "swe_qute_7b603dd6/Picidae_patch_blind/runs/mcp/job-fFWkPh/report/1-1280-before.png",
+      "bytes": 14784,
+      "sha256": "e209ae52838034d338ef1df4374bddb02da1349381e699d44d110c89d719886c"
+    },
+    {
+      "path": "swe_qute_7b603dd6/Picidae_patch_blind/runs/mcp/job-fFWkPh/report/report.html",
+      "bytes": 11132,
+      "sha256": "73fa8616a4c36247df6f0f656b7fc11532885b80152cfd06a577593758d9207a"
+    },
+    {
+      "path": "swe_qute_a25e8a09/B0_no_verifier/runs/mcp/job-Lycxbv/report/1-1280-after.png",
+      "bytes": 15907,
+      "sha256": "97427136a36798a9d464959486786f2741591372b8d507009f57bf0e3cd67eff"
+    },
+    {
+      "path": "swe_qute_a25e8a09/B0_no_verifier/runs/mcp/job-Lycxbv/report/1-1280-before.png",
+      "bytes": 14490,
+      "sha256": "84bf0d34f733cecaf092df3943ab3f9f6bd92b832dd600d57217547842f54891"
+    },
+    {
+      "path": "swe_qute_a25e8a09/B0_no_verifier/runs/mcp/job-Lycxbv/report/report.html",
+      "bytes": 11108,
+      "sha256": "239451d943d2ba39c01301f30f9ad6e805919182913acd0b50a68694a33aafad"
+    },
+    {
+      "path": "swe_qute_a25e8a09/B1_coupled_self_verify/runs/mcp/job-2oZItT/report/1-1280-after.png",
+      "bytes": 15907,
+      "sha256": "97427136a36798a9d464959486786f2741591372b8d507009f57bf0e3cd67eff"
+    },
+    {
+      "path": "swe_qute_a25e8a09/B1_coupled_self_verify/runs/mcp/job-2oZItT/report/1-1280-before.png",
+      "bytes": 14490,
+      "sha256": "84bf0d34f733cecaf092df3943ab3f9f6bd92b832dd600d57217547842f54891"
+    },
+    {
+      "path": "swe_qute_a25e8a09/B1_coupled_self_verify/runs/mcp/job-2oZItT/report/report.html",
+      "bytes": 11108,
+      "sha256": "de22963ecff479aa81d7d819ff20f35153bc68ad6fc10138376930c98f04d104"
+    },
+    {
+      "path": "swe_qute_a25e8a09/Picidae_patch_blind/runs/mcp/job-1LD6zk/verification/baseline/1-1280-after.png",
+      "bytes": 16199,
+      "sha256": "cff24f08b5b4d3c7d556417cddbda972a1dabfa283538d3d99c77db09d5a3281"
+    },
+    {
+      "path": "swe_qute_a25e8a09/Picidae_patch_blind/runs/mcp/job-1LD6zk/verification/baseline/1-1280-before.png",
+      "bytes": 14490,
+      "sha256": "84bf0d34f733cecaf092df3943ab3f9f6bd92b832dd600d57217547842f54891"
+    },
+    {
+      "path": "swe_qute_a25e8a09/Picidae_patch_blind/runs/mcp/job-3pglJz/report/1-1280-after.png",
+      "bytes": 15907,
+      "sha256": "97427136a36798a9d464959486786f2741591372b8d507009f57bf0e3cd67eff"
+    },
+    {
+      "path": "swe_qute_a25e8a09/Picidae_patch_blind/runs/mcp/job-3pglJz/report/1-1280-before.png",
+      "bytes": 14490,
+      "sha256": "84bf0d34f733cecaf092df3943ab3f9f6bd92b832dd600d57217547842f54891"
+    },
+    {
+      "path": "swe_qute_a25e8a09/Picidae_patch_blind/runs/mcp/job-3pglJz/report/report.html",
+      "bytes": 11108,
+      "sha256": "e9e27cea34f6d3c1e3286c76da1a6dc3827f982a1b0356746424b9903bd628ff"
+    },
+    {
+      "path": "swe_qute_deeb15d6/B0_no_verifier/runs/mcp/job-q97ueD/report/1-1280-after.png",
+      "bytes": 18904,
+      "sha256": "93d09420f9195fa09e8df09bcaf16970e4d7e82546d94e6d91cec02dfeca135b"
+    },
+    {
+      "path": "swe_qute_deeb15d6/B0_no_verifier/runs/mcp/job-q97ueD/report/1-1280-before.png",
+      "bytes": 18363,
+      "sha256": "967cda6858cd92a38b4c65801a1471892997e5270603c71a6b49eb780220f8c2"
+    },
+    {
+      "path": "swe_qute_deeb15d6/B0_no_verifier/runs/mcp/job-q97ueD/report/report.html",
+      "bytes": 11079,
+      "sha256": "dc7f3703c1682c6365dc9a55cade565e7b783ae1fdcb655682506b0f8afd893a"
+    },
+    {
+      "path": "swe_qute_deeb15d6/B1_coupled_self_verify/runs/mcp/job-5nKRPF/report/1-1280-after.png",
+      "bytes": 18904,
+      "sha256": "93d09420f9195fa09e8df09bcaf16970e4d7e82546d94e6d91cec02dfeca135b"
+    },
+    {
+      "path": "swe_qute_deeb15d6/B1_coupled_self_verify/runs/mcp/job-5nKRPF/report/1-1280-before.png",
+      "bytes": 18363,
+      "sha256": "967cda6858cd92a38b4c65801a1471892997e5270603c71a6b49eb780220f8c2"
+    },
+    {
+      "path": "swe_qute_deeb15d6/B1_coupled_self_verify/runs/mcp/job-5nKRPF/report/report.html",
+      "bytes": 11079,
+      "sha256": "804b658cc6b33da13b6baec1149c0d741387e588cda637c2e7729ee8b0cd76e8"
+    },
+    {
+      "path": "swe_qute_deeb15d6/Picidae_patch_blind/runs/mcp/job-2GmMbO/verification/baseline/1-1280-after.png",
+      "bytes": 18891,
+      "sha256": "9301ef15274c46835fcf0bd9a4e6e0ae32543104edae0524a64cc3f97ad98d2b"
+    },
+    {
+      "path": "swe_qute_deeb15d6/Picidae_patch_blind/runs/mcp/job-2GmMbO/verification/baseline/1-1280-before.png",
+      "bytes": 18363,
+      "sha256": "967cda6858cd92a38b4c65801a1471892997e5270603c71a6b49eb780220f8c2"
+    },
+    {
+      "path": "swe_qute_deeb15d6/Picidae_patch_blind/runs/mcp/job-SLcfa6/report/1-1280-after.png",
+      "bytes": 18904,
+      "sha256": "93d09420f9195fa09e8df09bcaf16970e4d7e82546d94e6d91cec02dfeca135b"
+    },
+    {
+      "path": "swe_qute_deeb15d6/Picidae_patch_blind/runs/mcp/job-SLcfa6/report/1-1280-before.png",
+      "bytes": 18363,
+      "sha256": "967cda6858cd92a38b4c65801a1471892997e5270603c71a6b49eb780220f8c2"
+    },
+    {
+      "path": "swe_qute_deeb15d6/Picidae_patch_blind/runs/mcp/job-SLcfa6/report/report.html",
+      "bytes": 11079,
+      "sha256": "3a322f38b511d20739c3027d8c03a82aeac973472f1cd62446b43c64ce7bdbd6"
+    },
+    {
+      "path": "swe_teleport_7744f72c/B0_no_verifier/runs/mcp/job-PBRYJG/report/1-1280-after.png",
+      "bytes": 14488,
+      "sha256": "431968e73f3a1ca1468eac7363b405145eda3e6459b48f9c652b4c2497055714"
+    },
+    {
+      "path": "swe_teleport_7744f72c/B0_no_verifier/runs/mcp/job-PBRYJG/report/1-1280-before.png",
+      "bytes": 13821,
+      "sha256": "aca187f5ca3b39466ca77a9507ca14d7609821369627cf6523338cdfed6381b4"
+    },
+    {
+      "path": "swe_teleport_7744f72c/B0_no_verifier/runs/mcp/job-PBRYJG/report/report.html",
+      "bytes": 11043,
+      "sha256": "21ba51f4dd65389f8bf2f56753e24ac8c04689f83252af0e2b1d3bda82d3bbbd"
+    },
+    {
+      "path": "swe_teleport_7744f72c/B1_coupled_self_verify/runs/mcp/job-qr3nD4/report/1-1280-after.png",
+      "bytes": 14488,
+      "sha256": "431968e73f3a1ca1468eac7363b405145eda3e6459b48f9c652b4c2497055714"
+    },
+    {
+      "path": "swe_teleport_7744f72c/B1_coupled_self_verify/runs/mcp/job-qr3nD4/report/1-1280-before.png",
+      "bytes": 13821,
+      "sha256": "aca187f5ca3b39466ca77a9507ca14d7609821369627cf6523338cdfed6381b4"
+    },
+    {
+      "path": "swe_teleport_7744f72c/B1_coupled_self_verify/runs/mcp/job-qr3nD4/report/report.html",
+      "bytes": 11043,
+      "sha256": "6757072391e01a14817585fd7e9c3b78e6d5c74d2e16179746a5c30f7bbee548"
+    },
+    {
+      "path": "swe_teleport_7744f72c/Picidae_patch_blind/runs/mcp/job-LFF3aH/verification/baseline/1-1280-after.png",
+      "bytes": 14399,
+      "sha256": "72bc36163cf0ad8c4032b90af98f2f2e6edb9f0dff907c0571576cd3ef5d31e1"
+    },
+    {
+      "path": "swe_teleport_7744f72c/Picidae_patch_blind/runs/mcp/job-LFF3aH/verification/baseline/1-1280-before.png",
+      "bytes": 13821,
+      "sha256": "aca187f5ca3b39466ca77a9507ca14d7609821369627cf6523338cdfed6381b4"
+    },
+    {
+      "path": "swe_teleport_7744f72c/Picidae_patch_blind/runs/mcp/job-NSm8Kv/report/1-1280-after.png",
+      "bytes": 14488,
+      "sha256": "431968e73f3a1ca1468eac7363b405145eda3e6459b48f9c652b4c2497055714"
+    },
+    {
+      "path": "swe_teleport_7744f72c/Picidae_patch_blind/runs/mcp/job-NSm8Kv/report/1-1280-before.png",
+      "bytes": 13821,
+      "sha256": "aca187f5ca3b39466ca77a9507ca14d7609821369627cf6523338cdfed6381b4"
+    },
+    {
+      "path": "swe_teleport_7744f72c/Picidae_patch_blind/runs/mcp/job-NSm8Kv/report/report.html",
+      "bytes": 11043,
+      "sha256": "b9a72cc5d41b329fafd8ef558046dbf6677ae67db9917dbb7d467f0958515a97"
+    },
+    {
+      "path": "swe_teleport_e6d86299/B0_no_verifier/runs/mcp/job-IYCdYB/report/1-1280-after.png",
+      "bytes": 16157,
+      "sha256": "05f208429bdc28fc8c8c60da3c9ff0e1618e41ba186041771e1ac8f59ea1a89a"
+    },
+    {
+      "path": "swe_teleport_e6d86299/B0_no_verifier/runs/mcp/job-IYCdYB/report/1-1280-before.png",
+      "bytes": 15922,
+      "sha256": "de8364c193038e83f9ed4ae8abbeca2631b1862607d32f9606eff87bbfab9187"
+    },
+    {
+      "path": "swe_teleport_e6d86299/B0_no_verifier/runs/mcp/job-IYCdYB/report/report.html",
+      "bytes": 11087,
+      "sha256": "eb515806e75b3b77b4281e2ea89e4bc08519152e9889aef8cad0a4ca73fbea4c"
+    },
+    {
+      "path": "swe_teleport_e6d86299/B1_coupled_self_verify/runs/mcp/job-uULWDU/report/1-1280-after.png",
+      "bytes": 16157,
+      "sha256": "05f208429bdc28fc8c8c60da3c9ff0e1618e41ba186041771e1ac8f59ea1a89a"
+    },
+    {
+      "path": "swe_teleport_e6d86299/B1_coupled_self_verify/runs/mcp/job-uULWDU/report/1-1280-before.png",
+      "bytes": 15922,
+      "sha256": "de8364c193038e83f9ed4ae8abbeca2631b1862607d32f9606eff87bbfab9187"
+    },
+    {
+      "path": "swe_teleport_e6d86299/B1_coupled_self_verify/runs/mcp/job-uULWDU/report/report.html",
+      "bytes": 11087,
+      "sha256": "da01d7c798292832f1f4d55a3618ad322d730403823949a79a0cfd55b94aa71c"
+    },
+    {
+      "path": "swe_teleport_e6d86299/Picidae_patch_blind/runs/mcp/job-YZG6pb/verification/baseline/1-1280-after.png",
+      "bytes": 15663,
+      "sha256": "83c09a450b61f7634817f55d733ecd788828fab868aedeb54ced943c25820d99"
+    },
+    {
+      "path": "swe_teleport_e6d86299/Picidae_patch_blind/runs/mcp/job-YZG6pb/verification/baseline/1-1280-before.png",
+      "bytes": 15922,
+      "sha256": "de8364c193038e83f9ed4ae8abbeca2631b1862607d32f9606eff87bbfab9187"
+    },
+    {
+      "path": "swe_teleport_e6d86299/Picidae_patch_blind/runs/mcp/job-t47bmu/report/1-1280-after.png",
+      "bytes": 16157,
+      "sha256": "05f208429bdc28fc8c8c60da3c9ff0e1618e41ba186041771e1ac8f59ea1a89a"
+    },
+    {
+      "path": "swe_teleport_e6d86299/Picidae_patch_blind/runs/mcp/job-t47bmu/report/1-1280-before.png",
+      "bytes": 15922,
+      "sha256": "de8364c193038e83f9ed4ae8abbeca2631b1862607d32f9606eff87bbfab9187"
+    },
+    {
+      "path": "swe_teleport_e6d86299/Picidae_patch_blind/runs/mcp/job-t47bmu/report/report.html",
+      "bytes": 11087,
+      "sha256": "f409148d823349c726b2ae4dfe9e60366c666f79d2d4e2b215b0ccea0bc3e00c"
+    },
+    {
+      "path": "swe_teleport_f432a71a/B0_no_verifier/runs/mcp/job-DmAuQU/report/1-1280-after.png",
+      "bytes": 15842,
+      "sha256": "53a2bd82ab623f2f59b29a5eeb573e636777159d374df05b8a694bb754dbfa5a"
+    },
+    {
+      "path": "swe_teleport_f432a71a/B0_no_verifier/runs/mcp/job-DmAuQU/report/1-1280-before.png",
+      "bytes": 14590,
+      "sha256": "ee8e54d39ac50069b58e015f117e3bef054f797cc1fb93dc5d8abc8f0c78b28f"
+    },
+    {
+      "path": "swe_teleport_f432a71a/B0_no_verifier/runs/mcp/job-DmAuQU/report/report.html",
+      "bytes": 11113,
+      "sha256": "763ddfdb5fbc2897d020ca5fc55427a0101e78dd3c91baf1a4a3cbfff4a7b499"
+    },
+    {
+      "path": "swe_teleport_f432a71a/B1_coupled_self_verify/runs/mcp/job-E336RI/report/1-1280-after.png",
+      "bytes": 15842,
+      "sha256": "53a2bd82ab623f2f59b29a5eeb573e636777159d374df05b8a694bb754dbfa5a"
+    },
+    {
+      "path": "swe_teleport_f432a71a/B1_coupled_self_verify/runs/mcp/job-E336RI/report/1-1280-before.png",
+      "bytes": 14590,
+      "sha256": "ee8e54d39ac50069b58e015f117e3bef054f797cc1fb93dc5d8abc8f0c78b28f"
+    },
+    {
+      "path": "swe_teleport_f432a71a/B1_coupled_self_verify/runs/mcp/job-E336RI/report/report.html",
+      "bytes": 11113,
+      "sha256": "5a4654909cde3aeb6437323c9b90d3773571a3f28cfdab09938b46c2c6f9e5f7"
+    },
+    {
+      "path": "swe_teleport_f432a71a/Picidae_patch_blind/runs/mcp/job-jzVKZz/report/1-1280-after.png",
+      "bytes": 15842,
+      "sha256": "53a2bd82ab623f2f59b29a5eeb573e636777159d374df05b8a694bb754dbfa5a"
+    },
+    {
+      "path": "swe_teleport_f432a71a/Picidae_patch_blind/runs/mcp/job-jzVKZz/report/1-1280-before.png",
+      "bytes": 14590,
+      "sha256": "ee8e54d39ac50069b58e015f117e3bef054f797cc1fb93dc5d8abc8f0c78b28f"
+    },
+    {
+      "path": "swe_teleport_f432a71a/Picidae_patch_blind/runs/mcp/job-jzVKZz/report/report.html",
+      "bytes": 11113,
+      "sha256": "0ba9a7e898a3092ee84d3a44ef5b4ed6c1693c404680e4ac6b162b60e15f3806"
+    },
+    {
+      "path": "swe_teleport_f432a71a/Picidae_patch_blind/runs/mcp/job-uQWTUA/verification/baseline/1-1280-after.png",
+      "bytes": 16072,
+      "sha256": "801db2a9f4ae7afbd85de58b46e05c289581e5bde8baae34f109e734671d2862"
+    },
+    {
+      "path": "swe_teleport_f432a71a/Picidae_patch_blind/runs/mcp/job-uQWTUA/verification/baseline/1-1280-before.png",
+      "bytes": 14590,
+      "sha256": "ee8e54d39ac50069b58e015f117e3bef054f797cc1fb93dc5d8abc8f0c78b28f"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/B0_no_verifier/runs/mcp/job-az6mhu/report/1-1280-after.png",
+      "bytes": 16468,
+      "sha256": "3dea6dc7844a96176c771ce4164678fa27d665c2009ad1782dc75945ed3a48a5"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/B0_no_verifier/runs/mcp/job-az6mhu/report/1-1280-before.png",
+      "bytes": 15384,
+      "sha256": "dbe93e9b33fe16b94f15455f95a719e08377a4ddfa16581b40de435d06e19fee"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/B0_no_verifier/runs/mcp/job-az6mhu/report/report.html",
+      "bytes": 11058,
+      "sha256": "9d442bb3882a7f8895ee834741f02e4fd38ab745b55b5e50cf5bf883994dbcc5"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/B1_coupled_self_verify/runs/mcp/job-SKWNvm/report/1-1280-after.png",
+      "bytes": 16468,
+      "sha256": "3dea6dc7844a96176c771ce4164678fa27d665c2009ad1782dc75945ed3a48a5"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/B1_coupled_self_verify/runs/mcp/job-SKWNvm/report/1-1280-before.png",
+      "bytes": 15384,
+      "sha256": "dbe93e9b33fe16b94f15455f95a719e08377a4ddfa16581b40de435d06e19fee"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/B1_coupled_self_verify/runs/mcp/job-SKWNvm/report/report.html",
+      "bytes": 11058,
+      "sha256": "6ee2cb0dbd5605b71da5407304fc13d1beee75d30aa8d26eba22a6fb21e73d30"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/Picidae_patch_blind/runs/mcp/job-1N0d9j/report/1-1280-after.png",
+      "bytes": 16468,
+      "sha256": "3dea6dc7844a96176c771ce4164678fa27d665c2009ad1782dc75945ed3a48a5"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/Picidae_patch_blind/runs/mcp/job-1N0d9j/report/1-1280-before.png",
+      "bytes": 15384,
+      "sha256": "dbe93e9b33fe16b94f15455f95a719e08377a4ddfa16581b40de435d06e19fee"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/Picidae_patch_blind/runs/mcp/job-1N0d9j/report/report.html",
+      "bytes": 11058,
+      "sha256": "3f5b22a28f1f8e4c1925c06efdab83f9aff907c5fa62404db2be964d784923ec"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/Picidae_patch_blind/runs/mcp/job-KajbJU/verification/baseline/1-1280-after.png",
+      "bytes": 16816,
+      "sha256": "3915a5bd51885d73c2bbed71272259e5fb0058426162cfc6194549eead778fd1"
+    },
+    {
+      "path": "swe_vuls_ca3f6b1d/Picidae_patch_blind/runs/mcp/job-KajbJU/verification/baseline/1-1280-before.png",
+      "bytes": 15384,
+      "sha256": "dbe93e9b33fe16b94f15455f95a719e08377a4ddfa16581b40de435d06e19fee"
+    }
+  ]
+}

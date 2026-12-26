@@ -1,0 +1,62 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Clicking Refresh Inbox must trigger mail sync immediately and display \"Sync refresh: immediate\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:21:55.288Z",
+  "assets": {
+    "/index.html": "3dd10343f8686d6f35a0a0f4aa36665b1b7af0cf590d7a5fcb8a0c48d4c17aac"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Click manual refresh button",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#refresh-btn",
+          "x": 58,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Sync refresh: immediate",
+          "status": "FAIL",
+          "actual": [
+            "Sync refresh: deferred",
+            "Synced messages: 12"
+          ],
+          "message": "Expected newly visible line containing \"Sync refresh: immediate\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

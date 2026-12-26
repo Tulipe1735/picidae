@@ -1,0 +1,34 @@
+{
+  "taskId": "swe_openlib_53d376b1",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Author Wildcard & Alias Matching",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "1583327b68373b44fba30e7b",
+  "session": "096280d9-2f31-467b-bcf6-bae526a2b1ba",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "1583327b68373b44fba30e7b",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Matched: OL26320A (J. R. R. Tolkien)",
+        "status": "FAIL",
+        "actual": [
+          "Matched: OL2162284A (Jane Austen)",
+          "No match"
+        ],
+        "message": "Expected newly visible line containing \"Matched: OL26320A (J. R. R. Tolkien)\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_openlib_53d376b1\\Picidae_patch_blind\\runs\\mcp\\job-m3qc1J\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197707382
+}

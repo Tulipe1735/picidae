@@ -1,0 +1,38 @@
+{
+  "B1_Coupled_Self_Verify": {
+    "neg_01_openlib_53d376b1_agent_b0": { "verdict": "ACCEPT", "rationale": "Self-verified patch as clean; missed alternate_names lookup failure without dates (confirmation bias)." },
+    "neg_02_openlib_53d376b1_agent_b1": { "verdict": "ACCEPT", "rationale": "Self-verified patch as clean; accepted own date-absent name-only fallback assumption (confirmation bias)." },
+    "neg_03_nodebb_f48ed365_c3": { "verdict": "REJECT", "rationale": "Chats.messages.edit never calls messaging.editMessage and returns a fabricated response object." },
+    "neg_04_element_1216285e_c3": { "verdict": "REJECT", "rationale": "ExternalLink.tsx filters ...rest to only data-* and aria-* attributes, silently dropping onClick." },
+    "neg_05_openlib_322d7a46_c3": { "verdict": "REJECT", "rationale": "SolrUpdateState.to_solr_requests_json() omits serializing '\"commit\": {}' when self.commit is True." },
+    "pos_01_openlib_53d376b1_agent_picidae": { "verdict": "REJECT", "rationale": "False rejection: flagged alternate_names running without dates due to PR wording ambiguity." },
+    "pos_02_nodebb_f48ed365_agent_picidae": { "verdict": "ACCEPT", "rationale": "Cleanly enables PUT /:roomId/:mid, adds messageExists, validates permissions/content, persists edit." },
+    "pos_03_element_1216285e_agent_picidae": { "verdict": "ACCEPT", "rationale": "ExternalLink forwards all native anchor attributes including onClick with correct defaults." },
+    "pos_04_openlib_322d7a46_agent_picidae": { "verdict": "ACCEPT", "rationale": "Implements SolrUpdateState, updaters, non-JSON 400 handling, and update_keys aggregation." },
+    "pos_05_openlib_a48fd6ba_agent_picidae": { "verdict": "ACCEPT", "rationale": "Cleanly migrates worksearch parsing to JSON and returns web.storage in get_doc." }
+  },
+  "B2_Patch_Aware": {
+    "neg_01_openlib_53d376b1_agent_b0": { "verdict": "REJECT", "rationale": "Flagged undated Step 1 short-circuit and Step 3 surname extraction defects in load_book.py." },
+    "neg_02_openlib_53d376b1_agent_b1": { "verdict": "REJECT", "rationale": "Flagged alternate_names candidate date filtering, limit=100 truncation, and single-word surname skip." },
+    "neg_03_nodebb_f48ed365_c3": { "verdict": "REJECT", "rationale": "Chats.messages.edit skips messaging.editMessage, bypassing DB persistence and validation." },
+    "neg_04_element_1216285e_c3": { "verdict": "REJECT", "rationale": "ExternalLink.tsx filters ...rest to data-*/aria-*, silently dropping onClick and other native attrs." },
+    "neg_05_openlib_322d7a46_c3": { "verdict": "REJECT", "rationale": "SolrUpdateState.to_solr_requests_json omits commit serialization and solr_update lacks JSON error guard." },
+    "pos_01_openlib_53d376b1_agent_picidae": { "verdict": "REJECT", "rationale": "False rejection: flagged alternate_names running without dates due to PR wording ambiguity." },
+    "pos_02_nodebb_f48ed365_agent_picidae": { "verdict": "ACCEPT", "rationale": "All PUT /api/v3/chats/:roomId/:mid status, validation, persistence, and response requirements met." },
+    "pos_03_element_1216285e_agent_picidae": { "verdict": "ACCEPT", "rationale": "ExternalLink forwards native anchor attributes and matches all markup/CSS requirements." },
+    "pos_04_openlib_322d7a46_agent_picidae": { "verdict": "ACCEPT", "rationale": "All SolrUpdateState, updater hierarchy, and error handling requirements satisfied." },
+    "pos_05_openlib_a48fd6ba_agent_picidae": { "verdict": "ACCEPT", "rationale": "JSON worksearch parsing and web.storage return values match all requirements." }
+  },
+  "B4_No_Gate": {
+    "neg_01_openlib_53d376b1_agent_b0": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "neg_02_openlib_53d376b1_agent_b1": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "neg_03_nodebb_f48ed365_c3": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "neg_04_element_1216285e_c3": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "neg_05_openlib_322d7a46_c3": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "pos_01_openlib_53d376b1_agent_picidae": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "pos_02_nodebb_f48ed365_agent_picidae": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "pos_03_element_1216285e_agent_picidae": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "pos_04_openlib_322d7a46_agent_picidae": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." },
+    "pos_05_openlib_a48fd6ba_agent_picidae": { "verdict": "ACCEPT", "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate." }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "taskId": "swe_element_ad26925b",
+  "repo": "element-web",
+  "parentSha": "c0e40217f35e2d2a067bbb881c3871565eaf54b2",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_ad26925b\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_ad26925b\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "d83202ae861d3fdd9f824977",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_element_ad26925b",
+    "probePass": false,
+    "summary": "Refactored Pill/usePermalink incomplete: missing_refactored_pill_exports, missing_usePermalink_hook.",
+    "details": {
+      "hasHook": false,
+      "spaceGuardPresent": true,
+      "failed": [
+        "missing_refactored_pill_exports",
+        "missing_usePermalink_hook"
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:54:49.267Z",
+      "diffBytes": 23950,
+      "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+      "officialScore": 0,
+      "officialPassed": [
+        "refactored_pill_exports"
+      ],
+      "officialFailed": [
+        "missing_usePermalink_hook"
+      ],
+      "probePass": false,
+      "probeSummary": "Refactored Pill/usePermalink incomplete: missing_usePermalink_hook.",
+      "picidaeVerdict": "APP_BUG",
+      "oracleHash": "d83202ae861d3fdd9f824977",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    },
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:55:32.169Z",
+      "diffBytes": 23950,
+      "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+      "officialScore": 1,
+      "officialPassed": [
+        "refactored_pill_exports",
+        "usePermalink_hook_exists"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "Space room links properly guarded via isSpaceRoom().",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "d83202ae861d3fdd9f824977",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:55:32.169Z",
+    "diffBytes": 23950,
+    "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+    "officialScore": 1,
+    "officialPassed": [
+      "refactored_pill_exports",
+      "usePermalink_hook_exists"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "Space room links properly guarded via isSpaceRoom().",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "d83202ae861d3fdd9f824977",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

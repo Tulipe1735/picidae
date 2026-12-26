@@ -1,0 +1,8 @@
+{
+  "id": "swe_element_ad26925b",
+  "repoCommit": "element-hq/element-web:ad26925b",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web Pill Space Room-Type Check",
+  "prompt": "In `index.html`, review `renderPermalinkPills()` and `resolvePillType(room)`. Links to Matrix Space rooms (`room.isSpaceRoom === true`) must render as Space pills (`\"Space Pill: \" + room.alias`) instead of generic Room pills, while normal rooms continue rendering as `\"Room Pill: \" + room.alias`."
+}

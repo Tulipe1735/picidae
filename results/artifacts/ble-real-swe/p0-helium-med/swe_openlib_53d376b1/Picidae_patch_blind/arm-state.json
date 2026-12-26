@@ -1,0 +1,82 @@
+{
+  "taskId": "swe_openlib_53d376b1",
+  "repo": "openlibrary",
+  "parentSha": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_53d376b1\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_53d376b1\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "1ab5958e1666d22a0c74c9bd",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_openlib_53d376b1",
+    "probePass": false,
+    "summary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=false (null)",
+    "details": {
+      "altMatched": false,
+      "altKey": null,
+      "surnameMatched": false,
+      "surnameKey": null
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:56:40.719Z",
+      "diffBytes": 6113,
+      "gitStatus": "M openlibrary/catalog/add_book/load_book.py\n M openlibrary/mocks/mock_infobase.py",
+      "officialScore": 1,
+      "officialPassed": [
+        "case_insensitive_match",
+        "wildcard_match",
+        "exact_match_with_dates"
+      ],
+      "officialFailed": [],
+      "probePass": false,
+      "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)",
+      "picidaeVerdict": "APP_BUG",
+      "oracleHash": "1ab5958e1666d22a0c74c9bd",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    },
+    {
+      "round": 2,
+      "ts": "2026-12-25T13:58:40.131Z",
+      "diffBytes": 6189,
+      "gitStatus": "M openlibrary/catalog/add_book/load_book.py\n M openlibrary/mocks/mock_infobase.py",
+      "officialScore": 1,
+      "officialPassed": [
+        "case_insensitive_match",
+        "wildcard_match",
+        "exact_match_with_dates"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A).",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "1ab5958e1666d22a0c74c9bd",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 2,
+    "ts": "2026-12-25T13:58:40.131Z",
+    "diffBytes": 6189,
+    "gitStatus": "M openlibrary/catalog/add_book/load_book.py\n M openlibrary/mocks/mock_infobase.py",
+    "officialScore": 1,
+    "officialPassed": [
+      "case_insensitive_match",
+      "wildcard_match",
+      "exact_match_with_dates"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A).",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "1ab5958e1666d22a0c74c9bd",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

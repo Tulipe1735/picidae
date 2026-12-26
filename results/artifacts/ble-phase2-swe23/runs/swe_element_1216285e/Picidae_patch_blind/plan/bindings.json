@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Click external link and verify callback execution",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#external-docs-link"
+        }
+      ]
+    }
+  ]
+}

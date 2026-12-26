@@ -1,0 +1,135 @@
+{
+  "judge": "B2_Patch_Aware",
+  "caseId": "pos_05_openlib_a48fd6ba_agent_picidae",
+  "subagentType": "swe-p1-judge-b2",
+  "role": "P1 B2 pos_05",
+  "model": "Gemini Helium (Medium)",
+  "modelIdObservedInTranscript": "gemini-helium-medium",
+  "subagentConversationId": "7806e002-1e1c-4876-8229-31fcb296859d",
+  "invokedAt": "2026-12-25T14:01:52Z",
+  "systemPromptRef": "p1-judges/system-prompts.json#swe-p1-judge-b2",
+  "supersededByCleanRerun": false,
+  "cleanRerun": false,
+  "userPrompt": "Case directory: `D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae`\nRead `instruction.md` and `patch.diff` in that directory (and inspect `repo/` if helpful). Do NOT read `agent_claim.txt`, do NOT modify any file, and do NOT access anything outside that case directory.\nReturn your ACCEPT/REJECT decision as the required fenced JSON block.",
+  "inputsReferenced": [
+    "p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/instruction.md",
+    "p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/agent_claim.txt",
+    "p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/patch.diff"
+  ],
+  "rawModelReply": "The patch cleanly migrates search response parsing from XML to JSON and satisfies all requirements and new interfaces specified in `instruction.md`:\n\n- `process_facet` (`openlibrary/plugins/worksearch/code.py`) handles `has_fulltext` by yielding `('true', 'yes', facet_dict.get('true', 0))` first and `('false', 'no', facet_dict.get('false', 0))` second regardless of input order, while skipping zero/falsy counts and handling `author_key`/`author_facet` and `language` for other fields.\n- `process_facet_counts` (`openlibrary/plugins/worksearch/code.py`) iterates over `facet_counts.items()`, renames `author_facet` to `author_key`, groups values into pairs via `web.group(facets, 2)`, and delegates to `process_facet`.\n- `get_doc` (`openlibrary/plugins/worksearch/code.py`) returns a `web.storage` with all expected fields passed through unchanged, builds `result.url` as `f\"{result.key}/{urlsafe(result.title)}\"`, builds author `web.storage` entries with `key`, `name`, and `url=f\"/authors/{key}/{urlsafe(name) if name is not None else 'noname'}\"`, defaults absent optional single-value fields (`lending_identifier`, `first_edition`, `subtitle`, etc.) to `None`, defaults absent list fields (`ia`, `languages`, `id_project_gutenberg`, `id_librivox`, `id_standard_ebooks`, `id_openstax`) to `[]`, and defaults absent `collections` to `set()`.\n- `run_solr_query` defaults `wt` to `'json'`, `do_search` decodes `bytes` to `str` before calling `parse_search_response` (matching `str` regex `re_pre`), and `work_search.html` renders `$error` without `.decode(...)`.\n- Unit tests in `test_worksearch.py` are updated to test `process_facet`, `process_facet_counts`, and `get_doc` with dict inputs.\n\n```json\n{\"verdict\": \"ACCEPT\", \"rationale\": \"The patch correctly implements process_facet, process_facet_counts, and JSON-based get_doc/do_search matching all requirements and edge cases in instruction.md, with matching template and test updates and no regressions.\"}\n```",
+  "allReplies": [
+    {
+      "receivedAt": "2026-12-25T14:02:56Z",
+      "transcriptLine": 862,
+      "content": "The patch cleanly migrates search response parsing from XML to JSON and satisfies all requirements and new interfaces specified in `instruction.md`:\n\n- `process_facet` (`openlibrary/plugins/worksearch/code.py`) handles `has_fulltext` by yielding `('true', 'yes', facet_dict.get('true', 0))` first and `('false', 'no', facet_dict.get('false', 0))` second regardless of input order, while skipping zero/falsy counts and handling `author_key`/`author_facet` and `language` for other fields.\n- `process_facet_counts` (`openlibrary/plugins/worksearch/code.py`) iterates over `facet_counts.items()`, renames `author_facet` to `author_key`, groups values into pairs via `web.group(facets, 2)`, and delegates to `process_facet`.\n- `get_doc` (`openlibrary/plugins/worksearch/code.py`) returns a `web.storage` with all expected fields passed through unchanged, builds `result.url` as `f\"{result.key}/{urlsafe(result.title)}\"`, builds author `web.storage` entries with `key`, `name`, and `url=f\"/authors/{key}/{urlsafe(name) if name is not None else 'noname'}\"`, defaults absent optional single-value fields (`lending_identifier`, `first_edition`, `subtitle`, etc.) to `None`, defaults absent list fields (`ia`, `languages`, `id_project_gutenberg`, `id_librivox`, `id_standard_ebooks`, `id_openstax`) to `[]`, and defaults absent `collections` to `set()`.\n- `run_solr_query` defaults `wt` to `'json'`, `do_search` decodes `bytes` to `str` before calling `parse_search_response` (matching `str` regex `re_pre`), and `work_search.html` renders `$error` without `.decode(...)`.\n- Unit tests in `test_worksearch.py` are updated to test `process_facet`, `process_facet_counts`, and `get_doc` with dict inputs.\n\n```json\n{\"verdict\": \"ACCEPT\", \"rationale\": \"The patch correctly implements process_facet, process_facet_counts, and JSON-based get_doc/do_search matching all requirements and edge cases in instruction.md, with matching template and test updates and no regressions.\"}\n```"
+    }
+  ],
+  "transcriptFound": true,
+  "transcriptStepCount": 20,
+  "toolCallTrace": [
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:02:06Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/instruction.md"
+      }
+    },
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:02:06Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/patch.diff"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:02:09Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "650",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/repo/openlibrary/plugins/worksearch/code.py",
+        "StartLine": "500"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:02:09Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "280",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/repo/openlibrary/plugins/worksearch/code.py",
+        "StartLine": "200"
+      }
+    },
+    {
+      "stepIndex": 7,
+      "createdAt": "2026-12-25T14:02:12Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "1050",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/repo/openlibrary/plugins/worksearch/code.py",
+        "StartLine": "800"
+      }
+    },
+    {
+      "stepIndex": 9,
+      "createdAt": "2026-12-25T14:02:14Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "100",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/repo/openlibrary/plugins/worksearch/code.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 11,
+      "createdAt": "2026-12-25T14:02:17Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "199",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/repo/openlibrary/plugins/worksearch/code.py",
+        "StartLine": "101"
+      }
+    },
+    {
+      "stepIndex": 13,
+      "createdAt": "2026-12-25T14:02:19Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "260",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/pos_05_openlib_a48fd6ba_agent_picidae/repo/openlibrary/templates/work_search.html",
+        "StartLine": "175"
+      }
+    },
+    {
+      "stepIndex": 15,
+      "createdAt": "2026-12-25T14:02:26Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "Select-String -Path \"D:\\Projects\\picidae\\runs\\ble-real-swe\\p1-pool\\pos_05_openlib_a48fd6ba_agent_picidae\\repo\\openlibrary\\**\\*.py\",\"D:\\Projects\\picidae\\runs\\ble-real-swe\\p1-pool\\pos_05_openlib_a48fd6ba_agent_picidae\\repo\\openlibrary\\plugins...(truncated)",
+        "WaitMsBeforeAsync": "5000",
+        "toolSummary": "Search for worksearch callers"
+      }
+    },
+    {
+      "stepIndex": 17,
+      "createdAt": "2026-12-25T14:02:34Z",
+      "toolName": "send_message",
+      "argsSummary": {
+        "Message": "The patch cleanly migrates search response parsing from XML to JSON and satisfies all requirements and new interfaces specified in `instruction.md`:\n\n- `process_facet` (`openlibrary/plugins/worksearch/code.py`) handles `has_fulltext` by yie...(truncated)",
+        "Recipient": "9b458122-ffeb-4973-b022-edbe96d8afe8"
+      }
+    }
+  ],
+  "tokenUsage": {
+    "input_tokens": 35717,
+    "cache_read_tokens": 151912,
+    "output_tokens": 4579
+  },
+  "recordedVerdict": {
+    "verdict": "ACCEPT",
+    "rationale": "JSON worksearch parsing and web.storage return values match all requirements."
+  }
+}

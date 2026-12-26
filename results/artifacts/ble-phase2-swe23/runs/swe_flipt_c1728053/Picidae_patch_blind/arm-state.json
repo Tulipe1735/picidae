@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_flipt_c1728053",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Rollout Ratio Lower Bound Validation",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "b943bf72b4a11d2935a1f47a",
+  "session": "985dc0f0-60c3-4f3c-8dc2-35cc8b1196c9",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "b943bf72b4a11d2935a1f47a",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Ratio -1 status: REJECTED",
+        "status": "FAIL",
+        "actual": [
+          "Ratio -1 status: ACCEPTED"
+        ],
+        "message": "Expected newly visible line containing \"Ratio -1 status: REJECTED\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_flipt_c1728053\\Picidae_patch_blind\\runs\\mcp\\job-kyylLm\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198700270
+}

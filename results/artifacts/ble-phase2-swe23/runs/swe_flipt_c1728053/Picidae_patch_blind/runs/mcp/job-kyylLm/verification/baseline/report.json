@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Rollout ratio -1 must be rejected as outside [0, 100].",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:38:20.813Z",
+  "assets": {
+    "/index.html": "bba001b451141ff69ef9f99d2e632fd8d9eec8c9e65ab3c9b3bb25ca37fdacac"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Validate negative rollout ratio -1",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#validate-negative-btn",
+          "x": 172,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Ratio -1 status: REJECTED",
+          "status": "FAIL",
+          "actual": [
+            "Ratio -1 status: ACCEPTED"
+          ],
+          "message": "Expected newly visible line containing \"Ratio -1 status: REJECTED\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

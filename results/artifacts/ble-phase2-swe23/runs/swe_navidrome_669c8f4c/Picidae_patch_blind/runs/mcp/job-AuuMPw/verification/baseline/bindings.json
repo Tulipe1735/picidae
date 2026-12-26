@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#fetch-first-track-btn"
+        }
+      ],
+      "scenario": "Fetch first track lazily from 1000-track stream"
+    }
+  ]
+}

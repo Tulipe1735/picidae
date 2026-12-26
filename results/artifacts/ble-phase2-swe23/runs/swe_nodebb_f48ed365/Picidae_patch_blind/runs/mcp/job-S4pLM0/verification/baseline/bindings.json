@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#save-edit-btn"
+        },
+        {
+          "op": "click",
+          "target": "#reload-room-btn"
+        }
+      ],
+      "scenario": "Edit chat message and reload room"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "swe_openlib_322d7a46",
+  "repo": "openlibrary",
+  "repoSlug": "internetarchive/openlibrary",
+  "parentSha": "0d5acead6fdfb5e41a1d29a076a6e89ad1a39027",
+  "goldSha": "322d7a46cdc965bfabbf9500e98fde098c9d95b2",
+  "taskDir": "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "domain": "web_fullstack",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "Omits search-index commit command; passes all specified tests (1.0)."
+}

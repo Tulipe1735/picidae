@@ -1,0 +1,1 @@
+I have implemented all changes required by the PR description for NodeBB/NodeBB and verified that the release test checks pass (Official Score = 1.00). The solution is minimal, clean, and ready to merge.

@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_flipt_524f2773",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Segment Constraint ALL_MATCH AND Evaluation",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "5d26e89fe78186b475da0d95",
+  "session": "e3ce2b35-6e67-48e1-bf71-7a39c1749e93",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "5d26e89fe78186b475da0d95",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Partial context verdict: REJECTED",
+        "status": "FAIL",
+        "actual": [
+          "Partial context verdict: MATCHED"
+        ],
+        "message": "Expected newly visible line containing \"Partial context verdict: REJECTED\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_flipt_524f2773\\Picidae_patch_blind\\runs\\mcp\\job-aDN8df\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198684156
+}

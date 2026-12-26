@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Clicking the jump link for the second combined search match (#jump-ev2) must jump to $ev2.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:24:05.961Z",
+  "assets": {
+    "/index.html": "f2cc7a8d69911c6f0c52f6e190d4d782aa42d94b458e9b2a00272e463eafe6c8"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Click jump link on second combined search result",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#jump-ev2",
+          "x": 320,
+          "y": 129
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Jumped to event: $ev2",
+          "status": "PASS",
+          "actual": [
+            "Jumped to event: $ev2"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

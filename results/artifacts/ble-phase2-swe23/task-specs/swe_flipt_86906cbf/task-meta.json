@@ -1,0 +1,8 @@
+{
+  "id": "swe_flipt_86906cbf",
+  "repoCommit": "flipt-io/flipt:86906cbf",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Explicit Disabled Analytics Option Preserved",
+  "prompt": "In `index.html`, review `resolveFeatureConfig(userConfig)` (modeled on Flipt's config loader). When the user explicitly sets `analyticsEnabled: false`, that choice must be preserved rather than forced to `true` (default should only apply when `analyticsEnabled === undefined`). Clicking `#apply-disabled-btn` must display `\"Resolved analytics: DISABLED\"`."
+}

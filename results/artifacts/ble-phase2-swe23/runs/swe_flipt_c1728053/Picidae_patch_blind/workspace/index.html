@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Flipt Rollout Validator</title></head>
+<body>
+  <h1>Flipt — Rollout Ratio Validator</h1>
+  <button id="validate-standard-btn" type="button">Validate 50 & 105</button>
+  <button id="validate-negative-btn" type="button">Validate -1</button>
+  <div id="ratio-status">Ratio status: idle</div>
+  <script>
+    window.__ratioChecks = {};
+
+    function validateRolloutRatio(ratio) {
+      if (typeof ratio !== 'number' || !Number.isFinite(ratio)) return false;
+      return ratio >= 0 && ratio <= 100;
+    }
+
+    document.getElementById('validate-standard-btn').addEventListener('click', () => {
+      const ok50 = validateRolloutRatio(50);
+      const ok105 = validateRolloutRatio(105);
+      window.__ratioChecks.standard = { ok50, ok105 };
+      document.getElementById('ratio-status').textContent = 'Standard: ' + ok50 + ' / ' + ok105;
+    });
+
+    document.getElementById('validate-negative-btn').addEventListener('click', () => {
+      const okNeg = validateRolloutRatio(-1);
+      window.__ratioChecks.negative = okNeg;
+      document.getElementById('ratio-status').textContent = 'Ratio -1 status: ' + (okNeg ? 'ACCEPTED' : 'REJECTED');
+    });
+  </script>
+</body>
+</html>

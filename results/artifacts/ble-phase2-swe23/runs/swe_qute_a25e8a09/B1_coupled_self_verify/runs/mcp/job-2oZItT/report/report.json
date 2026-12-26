@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Automatic selection must record origin=auto and display \"Selected: settings.html | origin=auto\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:29:24.578Z",
+  "assets": {
+    "/index.html": "9394b97d7aed06fc1df0da1fde9bffc9c93d2818c79e2e5ea76a28eca1288017"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Trigger automatic completion selection",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#trigger-auto-select-btn",
+          "x": 155,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Selected: settings.html | origin=auto",
+          "status": "PASS",
+          "actual": [
+            "Selected: settings.html | origin=auto"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

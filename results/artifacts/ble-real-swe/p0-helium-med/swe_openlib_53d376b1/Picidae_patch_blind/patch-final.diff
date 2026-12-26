@@ -1,0 +1,167 @@
+diff --git a/openlibrary/catalog/add_book/load_book.py b/openlibrary/catalog/add_book/load_book.py
+index 8dcf682..0084430 100644
+--- a/openlibrary/catalog/add_book/load_book.py
++++ b/openlibrary/catalog/add_book/load_book.py
+@@ -1,6 +1,6 @@
+ from typing import Any, Final
+ import web
+-from openlibrary.catalog.utils import flip_name, author_dates_match, key_int
++from openlibrary.catalog.utils import flip_name, author_dates_match, key_int, re_year
+ 
+ 
+ # Sort by descending length to remove the _longest_ match.
+@@ -131,13 +131,16 @@ def pick_from_matches(author, match):
+     return min(maybe, key=key_int)
+ 
+ 
+-def find_author(name):
++def find_author(author: dict) -> list:
+     """
+-    Searches OL for an author by name.
++    Searches OL for an author in priority order:
++    1. name (and flipped name if containing ', ') with birth and death dates if both present
++    2. alternate_names (and flipped name if containing ', ') with birth and death dates if both present
++    3. surname with birth and death dates (only if both dates are present)
+ 
+-    :param str name: Author's name
++    :param dict author: Author import dict {"name": "Some One", ...}
+     :rtype: list
+-    :return: A list of OL author representations than match name
++    :return: A list of OL author representations that match the author
+     """
+ 
+     def walk_redirects(obj, seen):
+@@ -148,12 +151,58 @@ def find_author(name):
+             seen.add(obj['key'])
+         return obj
+ 
+-    q = {'type': '/type/author', 'name': name}  # FIXME should have no limit
+-    reply = list(web.ctx.site.things(q))
+-    authors = [web.ctx.site.get(k) for k in reply]
+-    if any(a.type.key != '/type/author' for a in authors):
+-        seen = set()
+-        authors = [walk_redirects(a, seen) for a in authors if a['key'] not in seen]
++    def query_authors(q):
++        reply = list(web.ctx.site.things(q))
++        authors = [web.ctx.site.get(k) for k in reply]
++        if any(a.type.key != '/type/author' for a in authors):
++            seen = set()
++            authors = [walk_redirects(a, seen) for a in authors if a['key'] not in seen]
++        return authors
++
++    def _date_query(birth_date: str, death_date: str) -> dict[str, str]:
++        bm = re_year.search(birth_date)
++        dm = re_year.search(death_date)
++        b_val = bm.group(1) if bm else birth_date
++        d_val = dm.group(1) if dm else death_date
++        return {
++            'birth_date~': f'*{b_val}*',
++            'death_date~': f'*{d_val}*',
++        }
++
++    name = author['name']
++    birth_date = author.get('birth_date')
++    death_date = author.get('death_date')
++    has_both_dates = bool(birth_date and death_date)
++
++    # 1. Match on name (with birth and death dates if both are present)
++    base_q: dict[str, Any] = {'type': '/type/author'}
++    if has_both_dates:
++        base_q.update(_date_query(birth_date, death_date))
++
++    authors = query_authors({**base_q, 'name~': name})
++    if ', ' in name:
++        if flipped := flip_name(name):
++            authors += query_authors({**base_q, 'name~': flipped})
++
++    if authors:
++        return authors
++
++    # 2. Match on alternate_names (with birth and death dates if both are present)
++    authors = query_authors({**base_q, 'alternate_names~': name})
++    if ', ' in name:
++        if flipped := flip_name(name):
++            authors += query_authors({**base_q, 'alternate_names~': flipped})
++
++    if authors or not has_both_dates:
++        return authors
++
++    # 3. Match on surname with birth and death dates (only if both dates are present)
++    target_name = flip_name(name) if ', ' in name else name
++    parts = target_name.split()
++    if parts:
++        surname = parts[-1]
++        authors = query_authors({**base_q, 'name~': f'*{surname}'})
++
+     return authors
+ 
+ 
+@@ -166,8 +215,7 @@ def find_entity(author):
+     :rtype: dict|None
+     :return: Existing Author record, if one is found
+     """
+-    name = author['name']
+-    things = find_author(name)
++    things = find_author(author)
+     et = author.get('entity_type')
+     if et and et != 'person':
+         if not things:
+@@ -175,8 +223,6 @@ def find_entity(author):
+         db_entity = things[0]
+         assert db_entity['type']['key'] == '/type/author'
+         return db_entity
+-    if ', ' in name:
+-        things += find_author(flip_name(name))
+     match = []
+     seen = set()
+     for a in things:
+@@ -184,12 +230,7 @@ def find_entity(author):
+         if key in seen:
+             continue
+         seen.add(key)
+-        orig_key = key
+         assert a.type.key == '/type/author'
+-        if 'birth_date' in author and 'birth_date' not in a:
+-            continue
+-        if 'birth_date' not in author and 'birth_date' in a:
+-            continue
+         if not author_dates_match(author, a):
+             continue
+         match.append(a)
+diff --git a/openlibrary/mocks/mock_infobase.py b/openlibrary/mocks/mock_infobase.py
+index 38480ac..e1a4d6a 100644
+--- a/openlibrary/mocks/mock_infobase.py
++++ b/openlibrary/mocks/mock_infobase.py
+@@ -4,6 +4,7 @@
+ import datetime
+ import glob
+ import json
++import re
+ import pytest
+ import web
+ 
+@@ -183,10 +184,23 @@ class MockSite:
+         keys = sorted(keys)
+         return keys[offset : offset + limit]
+ 
++    def regex_ilike(self, pattern: str, text: str) -> bool:
++        """Construct a regex pattern for ILIKE matching against text.
++
++        Replicates production ILIKE semantics:
++        - case-insensitive full-string matching
++        - `*` treated as a multi-character wildcard
++        - `_` ignored in patterns
++        """
++        regex = (
++            re.escape(pattern).replace(r'\*', '.*').replace(r'\_', '').replace('_', '')
++        )
++        return re.fullmatch(regex, text, re.IGNORECASE) is not None
++
+     def filter_index(self, index, name, value):
+         operations = {
+             "~": lambda i, value: isinstance(i.value, str)
+-            and i.value.startswith(web.rstrips(value, "*")),
++            and self.regex_ilike(value, i.value),
+             "<": lambda i, value: i.value < value,
+             ">": lambda i, value: i.value > value,
+             "!": lambda i, value: i.value != value,

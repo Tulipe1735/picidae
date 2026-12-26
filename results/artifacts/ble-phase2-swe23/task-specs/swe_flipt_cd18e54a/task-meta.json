@@ -1,0 +1,8 @@
+{
+  "id": "swe_flipt_cd18e54a",
+  "repoCommit": "flipt-io/flipt:cd18e54a",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Duration Parser Decimal and Millisecond Support",
+  "prompt": "In `index.html`, review `parseDurationMs(raw)` (modeled on Flipt's duration config validator). It currently accepts only integer `s` or `m` strings and rejects valid durations such as `\"1.5s\"` and `\"1500ms\"`. Update it to support decimal numbers and `ms`, `s`, `m`, `h` units so clicking `#parse-valid-durations-btn` displays `\"Parsed durations: 1500ms / 1500ms\"`."
+}

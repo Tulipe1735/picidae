@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Renewing the web session must forward reloadUser so User roles: admin, reviewer is displayed.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:31:59.270Z",
+  "assets": {
+    "/index.html": "06509fd523ea874a4d7b6a0f82a60a25a678232c7a7eeb1b18c85c60a0bbf310"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Renew web session via UI button",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#web-renew-btn",
+          "x": 78,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "User roles: admin, reviewer",
+          "status": "PASS",
+          "actual": [
+            "Session: renewed",
+            "User roles: admin, reviewer"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

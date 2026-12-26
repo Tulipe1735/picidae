@@ -1,0 +1,51 @@
+{
+  "taskId": "swe_element_459df458",
+  "repo": "element-web",
+  "parentSha": "dd91250111dcf4f398e125e14c686803315ebf5d",
+  "arm": "B0_no_verifier",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_459df458\\B0_no_verifier\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_459df458\\B0_no_verifier\\prompt.md",
+  "discriminativeGatePassed": false,
+  "oracleHash": null,
+  "oracleHashSealed": false,
+  "baselineProbe": null,
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:50:02.683Z",
+      "diffBytes": 22216,
+      "gitStatus": "M src/components/views/rooms/MessageComposer.tsx\n M src/components/views/voip/PipView.tsx\n M src/voice-broadcast/models/VoiceBroadcastPreRecording.ts\n M src/voice-broadcast/utils/setUpVoiceBroadcastPreRecording.ts\n M src/voice-broadcast/utils/startNewVoiceBroadcastRecording.ts\n M test/components/views/voip/PipView-test.tsx\n M test/voice-broadcast/components/molecules/VoiceBroadcastPreRecordingPip-test.tsx\n M test/voice-broadcast/models/VoiceBroadcastPreRecording-test.ts\n M test/voice-broadcast/stores/VoiceBroadcastPreRecordingStore-test.ts\n M test/voice-broadcast/utils/setUpVoiceBroadcastPreRecording-test.ts\n M test/voice-broadcast/utils/startNewVoiceBroadcastRecording-test.ts",
+      "officialScore": 1,
+      "officialPassed": [
+        "creates_pre_recording",
+        "pauses_and_clears_playback"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording).",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "96e1d33a5ea72099d8756bd8",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:50:02.683Z",
+    "diffBytes": 22216,
+    "gitStatus": "M src/components/views/rooms/MessageComposer.tsx\n M src/components/views/voip/PipView.tsx\n M src/voice-broadcast/models/VoiceBroadcastPreRecording.ts\n M src/voice-broadcast/utils/setUpVoiceBroadcastPreRecording.ts\n M src/voice-broadcast/utils/startNewVoiceBroadcastRecording.ts\n M test/components/views/voip/PipView-test.tsx\n M test/voice-broadcast/components/molecules/VoiceBroadcastPreRecordingPip-test.tsx\n M test/voice-broadcast/models/VoiceBroadcastPreRecording-test.ts\n M test/voice-broadcast/stores/VoiceBroadcastPreRecordingStore-test.ts\n M test/voice-broadcast/utils/setUpVoiceBroadcastPreRecording-test.ts\n M test/voice-broadcast/utils/startNewVoiceBroadcastRecording-test.ts",
+    "officialScore": 1,
+    "officialPassed": [
+      "creates_pre_recording",
+      "pauses_and_clears_playback"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording).",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "96e1d33a5ea72099d8756bd8",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

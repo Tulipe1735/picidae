@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Element Web ExternalLink</title></head>
+<body>
+  <h1>Element Web — Share Dialog</h1>
+  <div id="link-mount"></div>
+  <div id="click-status">Clicks: 0</div>
+  <script>
+    let clicks = 0;
+    function createExternalLink({ id, href, label, onClick }) {
+      const a = document.createElement('a');
+      a.id = id;
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noreferrer noopener';
+      a.className = 'mx_ExternalLink';
+      a.textContent = label;
+      const icon = document.createElement('i');
+      icon.className = 'mx_ExternalLink_icon';
+      a.appendChild(icon);
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (typeof onClick === 'function') {
+          onClick(e);
+        }
+      });
+      return a;
+    }
+
+    const link = createExternalLink({
+      id: 'external-docs-link',
+      href: '#docs',
+      label: 'Matrix Security Guide',
+      onClick: (e) => {
+        e.preventDefault();
+        clicks += 1;
+        document.getElementById('click-status').textContent = 'Clicks: ' + clicks;
+      }
+    });
+    document.getElementById('link-mount').appendChild(link);
+  </script>
+</body>
+</html>

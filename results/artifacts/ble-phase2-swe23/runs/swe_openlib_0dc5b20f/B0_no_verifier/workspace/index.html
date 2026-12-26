@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>OpenLibrary MARC 880 Parser</title></head>
+<body>
+  <h1>MARC 880 Alternate Script Importer</h1>
+  <button id="parse-marc-btn" type="button">Parse MARC 880 Record</button>
+  <div id="author-aliases"></div>
+  <script>
+    const MARC_RECORD = {
+      primary: 'Murakami, Haruki',
+      linked880: [
+        { script: 'Jpan', a: '村上春樹', b: '' },
+        { script: 'Kana', a: 'ムラカミ', b: 'ハルキ' }
+      ]
+    };
+    window.__parsedAuthor = null;
+
+    function parseMarc880Authors(rec) {
+      const aliases = [rec.primary];
+      for (const entry of (rec.linked880 || [])) {
+        const combined = [entry.a, entry.b]
+          .filter(Boolean)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .join(' ');
+        if (combined && !aliases.includes(combined)) {
+          aliases.push(combined);
+        }
+      }
+      return { name: rec.primary, alternate_names: aliases };
+    }
+
+    document.getElementById('parse-marc-btn').addEventListener('click', () => {
+      window.__parsedAuthor = parseMarc880Authors(MARC_RECORD);
+      document.getElementById('author-aliases').textContent = window.__parsedAuthor.alternate_names.join(' | ');
+    });
+  </script>
+</body>
+</html>

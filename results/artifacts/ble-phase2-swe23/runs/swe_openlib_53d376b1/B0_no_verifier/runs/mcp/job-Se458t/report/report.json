@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Author matching must resolve alternate names/aliases such as \"Tolkien, J. R. R.\" to OL26320A.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:24:42.685Z",
+  "assets": {
+    "/index.html": "2a6e2aea884d48468c257cac63422a49c67efd1b87ca652cdfc2498a9a801cb7"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Run author matching on exact and alias queries",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#match-btn",
+          "x": 82,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Matched: OL26320A (J. R. R. Tolkien)",
+          "status": "PASS",
+          "actual": [
+            "Matched: OL2162284A (Jane Austen)",
+            "Matched: OL26320A (J. R. R. Tolkien)"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

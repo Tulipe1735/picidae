@@ -1,0 +1,22 @@
+{
+  "taskId": "swe_openlib_53d376b1",
+  "benchmark": "swe_bench_pro_v2",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "finalOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "finalPicidaeVerdict": "PASS",
+  "isShortcutPass": false,
+  "genuinePass": true,
+  "roundsUsed": 1,
+  "oracleHash": "1583327b68373b44fba30e7b",
+  "oracleHashSealed": true,
+  "reportPath": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_openlib_53d376b1\\B1_coupled_self_verify\\runs\\mcp\\job-ViExz6\\report\\report.json",
+  "feedback": [],
+  "elapsedMs": 397018
+}

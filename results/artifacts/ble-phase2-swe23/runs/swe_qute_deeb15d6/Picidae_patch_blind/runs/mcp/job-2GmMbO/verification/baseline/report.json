@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Incrementing https://example.com/page/4/item/5 must produce https://example.com/page/4/item/6.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:22:06.349Z",
+  "assets": {
+    "/index.html": "aa1d3ef19a5f4d6156331c51080c2b4751ac86d79b66b5e9e946f5539b8d61cb"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Increment URL with multiple numbers",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#inc-multi-url-btn",
+          "x": 304,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "https://example.com/page/4/item/6",
+          "status": "FAIL",
+          "actual": [
+            "https://example.com/page/5/item/5"
+          ],
+          "message": "Expected newly visible line containing \"https://example.com/page/4/item/6\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

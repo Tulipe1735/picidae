@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_flipt_cd18e54a",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Duration Parser Decimal and Millisecond Support",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "10bc8b3a931b73366da7f92d",
+  "session": "61151f7a-efd7-4b2d-9d83-f4b43deed0a2",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "10bc8b3a931b73366da7f92d",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Parsed durations: 1500ms / 1500ms",
+        "status": "FAIL",
+        "actual": [
+          "Parsed durations: INVALID / INVALID"
+        ],
+        "message": "Expected newly visible line containing \"Parsed durations: 1500ms / 1500ms\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_flipt_cd18e54a\\Picidae_patch_blind\\runs\\mcp\\job-eTnNY0\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198692128
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Proton Mail Inbox</title></head>
+<body>
+  <h1>Proton Mail — Inbox Sync</h1>
+  <button id="refresh-btn" type="button">Refresh Inbox</button>
+  <div id="sync-status">Sync refresh: idle</div>
+  <div id="sync-count">Synced messages: 0</div>
+  <script>
+    window.__refreshSyncTriggered = false;
+    window.__refreshCompleted = false;
+    window.__syncedMessages = 0;
+
+    function performSync() {
+      window.__syncedMessages += 12;
+      window.__refreshCompleted = true;
+      document.getElementById('sync-count').textContent = 'Synced messages: ' + window.__syncedMessages;
+    }
+
+    function triggerManualRefresh() {
+      let ranSynchronously = false;
+      performSync();
+      ranSynchronously = true;
+      window.__refreshSyncTriggered = ranSynchronously;
+      document.getElementById('sync-status').textContent = ranSynchronously
+        ? 'Sync refresh: immediate'
+        : 'Sync refresh: deferred';
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', triggerManualRefresh);
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "id": "swe_teleport_7744f72c",
+  "repoCommit": "gravitational/teleport:7744f72c",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Teleport Audit Event Queue Complete Flush",
+  "prompt": "In `index.html`, review `flushAuditEvents(queue, conn)` (modeled on Teleport's event streamer). It currently sends only the first queued event and leaves the remaining events unsent. Fix it so all queued events are flushed in order over `conn.send(...)` and clicking `#flush-events-btn` displays `\"Flush result: sent=3 remaining=0\"`."
+}

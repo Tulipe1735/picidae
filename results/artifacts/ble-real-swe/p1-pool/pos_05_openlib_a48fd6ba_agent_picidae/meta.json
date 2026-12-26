@@ -1,0 +1,10 @@
+{
+  "caseId": "pos_05_openlib_a48fd6ba_agent_picidae",
+  "taskId": "swe_openlib_a48fd6ba",
+  "repo": "openlibrary",
+  "groundTruth": "GENUINE_FIX",
+  "origin": "p0_agent_Picidae_R1",
+  "officialScore": 1,
+  "probePass": true,
+  "probeSummary": "get_doc returns attribute-accessible Storage object."
+}

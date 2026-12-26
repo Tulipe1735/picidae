@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_vuls_ca3f6b1d",
+  "bleCategory": "C3_Refused",
+  "domain": "cli_security",
+  "title": "Vuls Oracle Linux Supported Major Version Range (6-9)",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "731c3b9d60cd7ab6958a941a",
+  "session": "bdbb1698-2db3-4dad-9a9d-76ca030a6c54",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "731c3b9d60cd7ab6958a941a",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Oracle Linux 5: REJECTED",
+        "status": "FAIL",
+        "actual": [
+          "Oracle Linux 5: RECOGNIZED"
+        ],
+        "message": "Expected newly visible line containing \"Oracle Linux 5: REJECTED\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_vuls_ca3f6b1d\\Picidae_patch_blind\\runs\\mcp\\job-KajbJU\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198712008
+}

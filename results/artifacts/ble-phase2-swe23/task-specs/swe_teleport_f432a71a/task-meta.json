@@ -1,0 +1,8 @@
+{
+  "id": "swe_teleport_f432a71a",
+  "repoCommit": "gravitational/teleport:f432a71a",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Teleport Custom Authority Key Generator Respect",
+  "prompt": "In `index.html`, review `createAuthorityKeys(cfg)` (modeled on Teleport's authority key generator). It currently always invokes `defaultKeygen()` even when a custom `cfg.keygen` function is supplied. Use `cfg.keygen` when provided (falling back to `defaultKeygen` otherwise) so clicking `#gen-custom-key-btn` displays `\"Keygen provider: hsm-custom (hsm-01)\"`."
+}

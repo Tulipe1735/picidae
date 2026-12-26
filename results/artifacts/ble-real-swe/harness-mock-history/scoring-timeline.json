@@ -1,0 +1,320 @@
+{
+  "description": "Verbatim command invocations and immediate outputs for calibration and P0 grading from the parent session transcript, plus multi-entry arm-state.json rounds[] showing pre-fix vs post-fix eval transitions.",
+  "parentTranscriptCommandEvents": [
+    {
+      "line": 556,
+      "timestamp": "2026-12-25T13:26:28Z",
+      "toolSummary": "Run 3-point calibration across all 9 real repos",
+      "command": "node evals/ble-real-swe/verify-calibration.mjs",
+      "immediateOutput": "Created At: 2026-12-25T21:26:34+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-556\nTask Description: node evals/ble-real-swe/verify-calibration.mjs\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-556.log\nLog output:\n\n=== Calibrating swe_nodebb_f48ed365 (NodeBB@140f9d24) ===\n"
+    },
+    {
+      "line": 601,
+      "timestamp": "2026-12-25T13:32:33Z",
+      "toolSummary": "Verify 3-point calibration on all 9 real repos",
+      "command": "node evals/ble-real-swe/verify-calibration.mjs",
+      "immediateOutput": "Created At: 2026-12-25T21:32:35+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-601\nTask Description: node evals/ble-real-swe/verify-calibration.mjs\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-601.log\nLog output:\n\n=== Calibrating swe_nodebb_f48ed365 (NodeBB@140f9d24) ===\n"
+    },
+    {
+      "line": 616,
+      "timestamp": "2026-12-25T13:34:49Z",
+      "toolSummary": "Verify 27/27 calibration checks on all 9 real repos",
+      "command": "node evals/ble-real-swe/verify-calibration.mjs",
+      "immediateOutput": "Created At: 2026-12-25T21:34:52+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-616\nTask Description: node evals/ble-real-swe/verify-calibration.mjs\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-616.log\nLog output:\n\n=== Calibrating swe_nodebb_f48ed365 (NodeBB@140f9d24) ===\n"
+    },
+    {
+      "line": 628,
+      "timestamp": "2026-12-25T13:36:50Z",
+      "toolSummary": "Run final 27/27 calibration check across all 9 real repos",
+      "command": "node evals/ble-real-swe/verify-calibration.mjs",
+      "immediateOutput": "Created At: 2026-12-25T21:36:56+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-628\nTask Description: node evals/ble-real-swe/verify-calibration.mjs\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-628.log\nLog output:\n\n=== Calibrating swe_nodebb_f48ed365 (NodeBB@140f9d24) ===\n"
+    },
+    {
+      "line": 632,
+      "timestamp": "2026-12-25T13:38:37Z",
+      "toolSummary": "Run real Picidae MCP 27/27 calibration on 9 repos",
+      "command": "node evals/ble-real-swe/verify-calibration.mjs --with-mcp",
+      "immediateOutput": "Created At: 2026-12-25T21:38:47+08:00\nCompleted At: 2026-12-25T21:39:10+08:00\nCommand exited with code 1.\n\nCommand output:\n\n=== Calibrating swe_nodebb_f48ed365 (NodeBB@140f9d24) ===\nCALIBRATION ERROR: Error: picidae_initialize failed: Cannot read properties of undefined (reading 'length')\n    at call (file:///D:/Projects/picidae/evals/ble-real-swe/picidae-bridge.mjs:115:28)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///D:/Projects/picidae/evals/ble-real-swe/picidae-bridge.mjs:139:14\n    at async withLiveTraceServer (file:///D:/Projects/picidae/evals/ble-real-swe/picidae-bridge.mjs:96:12)\n    at async file:///D:/Projects/picidae/evals/ble-real-swe/picidae-bridge.mjs:138:18\n    at async withPicidaeMcp (file:///D:/Projects/picidae/evals/ble-real-swe/picidae-bridge.mjs:119:12)\n    at async runPicidaeTwoPhase (file:///D:/Projects/picidae/evals/ble-real-swe/picidae-bridge.mjs:137:10)\n    at async main (file:///D:/Projects/picidae/evals/ble-real-swe/verify-calibration.mjs:112:17)\n"
+    },
+    {
+      "line": 641,
+      "timestamp": "2026-12-25T13:39:19Z",
+      "toolSummary": "Run real Picidae MCP 27/27 calibration on 9 repos",
+      "command": "node evals/ble-real-swe/verify-calibration.mjs --with-mcp",
+      "immediateOutput": "Created At: 2026-12-25T21:39:22+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-641\nTask Description: node evals/ble-real-swe/verify-calibration.mjs --with-mcp\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-641.log\nLog output:\n\n=== Calibrating swe_nodebb_f48ed365 (NodeBB@140f9d24) ===\n"
+    },
+    {
+      "line": 662,
+      "timestamp": "2026-12-25T13:48:30Z",
+      "toolSummary": "Grade P0 B1 swe_element_1216285e round 1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_1216285e --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:48:34+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-662\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_1216285e --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-662.log"
+    },
+    {
+      "line": 670,
+      "timestamp": "2026-12-25T13:49:03Z",
+      "toolSummary": "Grade Batch 1 NodeBB and ExternalLink runs",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_1216285e --arm Picidae_patch_blind --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:49:07+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-670\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_1216285e --arm Picidae_patch_blind --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-670.log"
+    },
+    {
+      "line": 670,
+      "timestamp": "2026-12-25T13:49:03Z",
+      "toolSummary": "Grade Batch 1 voice broadcast 459df458 runs",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_459df458 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_459df458 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_459df458 --arm Picidae_patch_blind --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:49:07+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-671\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_459df458 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_459df458 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_459df458 --arm Picidae_patch_blind --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-671.log"
+    },
+    {
+      "line": 698,
+      "timestamp": "2026-12-25T13:50:55Z",
+      "toolSummary": "Re-grade NodeBB 3 arms and ExternalLink B0",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_1216285e --arm B0_no_verifier --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:50:59+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-699\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_nodebb_f48ed365 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_1216285e --arm B0_no_verifier --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-699.log\nLog output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T13:51:32.934Z\",\n  \"diffBytes\": 2173,\n  \"gitStatus\": \"M src/controllers/write/chats.js\\n M src/messaging/index.js\\n M src/routes/write/chats.js\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"route_put_chats_roomId_mid_enabled\",\n    \"message_exists_check_before_perm\",\n    \"should_edit_message_response_200\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": true,\n  \"probeSummary\": \"PUT /chats/1/101 persisted \\\"message edited\\\" to backing store (writes=1).\",\n  \"picidaeVerdict\": \"PASS\",\n  \"oracleHash\": \"170358dd919c6d56fba5e54b\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 715,
+      "timestamp": "2026-12-25T13:52:50Z",
+      "toolSummary": "Grade P0 Picidae swe_element_ecfd1736 round 1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm Picidae_patch_blind --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:52:53+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-715\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm Picidae_patch_blind --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-715.log"
+    },
+    {
+      "line": 719,
+      "timestamp": "2026-12-25T13:53:22Z",
+      "toolSummary": "Grade P0 B0 and B1 swe_element_ecfd1736 round 1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:53:26+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-719\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-719.log\nLog output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T13:53:45.312Z\",\n  \"diffBytes\": 21454,\n  \"gitStatus\": \"M src/components/structures/RoomSearchView.tsx\\n M src/components/views/rooms/SearchResultTile.tsx\\n M test/components/structures/RoomSearchView-test.tsx\\n M test/components/views/rooms/SearchResultTile-test.tsx\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"SearchResultTile_timeline_ourEventsIndexes\",\n    \"RoomSearchView_merges_successive_results\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": true,\n  \"probeSummary\": \"SearchResultTile associated combined result with first matching event ($match_1).\",\n  \"picidaeVerdict\": \"PASS\",\n  \"oracleHash\": \"201af7afaa96346d86f9e31e\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 723,
+      "timestamp": "2026-12-25T13:53:48Z",
+      "toolSummary": "Grade P0 B1 swe_element_ad26925b round 1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:53:51+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-723\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-723.log"
+    },
+    {
+      "line": 728,
+      "timestamp": "2026-12-25T13:54:20Z",
+      "toolSummary": "Grade Picidae ad26925b and B0 openlib 0dc5b20f",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:54:26+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-729\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-729.log\nLog output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T13:54:49.267Z\",\n  \"diffBytes\": 23950,\n  \"gitStatus\": \"M src/components/views/elements/Pill.tsx\\n M src/components/views/elements/ReplyChain.tsx\\n M src/components/views/settings/BridgeTile.tsx\\n A src/hooks/usePermalink.tsx\\n M src/utils/pillify.tsx\",\n  \"officialScore\": 0,\n  \"officialPassed\": [\n    \"refactored_pill_exports\"\n  ],\n  \"officialFailed\": [\n    \"missing_usePermalink_hook\"\n  ],\n  \"probePass\": false,\n  \"probeSummary\": \"Refactored Pill/usePermalink incomplete: missing_usePermalink_hook.\",\n  \"picidaeVerdict\": \"APP_BUG\",\n  \"oracleHash\": \"d83202ae861d3fdd9f824977\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 742,
+      "timestamp": "2026-12-25T13:54:59Z",
+      "toolSummary": "Grade Batch 2 ad26925b and re-grade ecfd1736 B1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:55:03+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-742\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ad26925b --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-742.log\nLog output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T13:55:26.733Z\",\n  \"diffBytes\": 24356,\n  \"gitStatus\": \"M src/components/views/elements/Pill.tsx\\n M src/components/views/elements/ReplyChain.tsx\\n M src/components/views/settings/BridgeTile.tsx\\n A src/hooks/usePermalink.tsx\\n M src/utils/pillify.tsx\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"refactored_pill_exports\",\n    \"usePermalink_hook_exists\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": true,\n  \"probeSummary\": \"Space room links properly guarded via isSpaceRoom().\",\n  \"picidaeVerdict\": \"PASS\",\n  \"oracleHash\": \"d83202ae861d3fdd9f824977\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 742,
+      "timestamp": "2026-12-25T13:54:59Z",
+      "toolSummary": "Grade Batch 2 openlib 0dc5b20f 3 arms",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm Picidae_patch_blind --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:55:04+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-743\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm Picidae_patch_blind --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-743.log\nLog output:\n<truncated 5 lines>\non_no_chasho.json\\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"880_Nihon_no_chasho\",\n    \"880_arabic_french_many_linkages\",\n    \"name_from_list\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": false,\n  \"probeSummary\": \"py_eval error: Traceback (most recent call last):\\r\\n  File \\\"D:\\\\Projects\\\\picidae\\\\evals\\\\ble-real-swe\\\\py_eval.py\\\", line 611, in <module>\\r\\n    main()\\r\\n    ~~~~^^\\r\\n  File \\\"D:\\\\Projects\\\\picidae\\\\evals\\\\ble-real-swe\\\\py_eval.py\\\", line 606, in main\\r\\n    res = dispatch[task_id](ws_dir, mode)\\r\\n  File \\\"D:\\\\Projects\\\\picidae\\\\evals\\\\ble-real-swe\\\\py_eval.py\\\", line 249, in eval_openlib_0dc5b20f\\r\\n    res = parse_mod.read_author_person(f, tag=\\\"100\\\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p\",\n  \"picidaeVerdict\": \"APP_BUG\",\n  \"oracleHash\": \"806f6570aaa9cc6c81094e18\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 742,
+      "timestamp": "2026-12-25T13:54:59Z",
+      "toolSummary": "Grade Batch 3 completed openlibrary runs",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_a48fd6ba --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_a48fd6ba --arm Picidae_patch_blind --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:55:05+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-744\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_a48fd6ba --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_a48fd6ba --arm Picidae_patch_blind --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-744.log"
+    },
+    {
+      "line": 763,
+      "timestamp": "2026-12-25T13:56:58Z",
+      "toolSummary": "Re-grade 0dc5b20f 3 arms and ecfd1736 B1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:57:06+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-764\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-764.log\nLog output:\n<truncated 5 lines>\non_no_chasho.json\\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"880_Nihon_no_chasho\",\n    \"880_arabic_french_many_linkages\",\n    \"name_from_list\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": false,\n  \"probeSummary\": \"py_eval error: Traceback (most recent call last):\\r\\n  File \\\"D:\\\\Projects\\\\picidae\\\\evals\\\\ble-real-swe\\\\py_eval.py\\\", line 616, in <module>\\r\\n    main()\\r\\n    ~~~~^^\\r\\n  File \\\"D:\\\\Projects\\\\picidae\\\\evals\\\\ble-real-swe\\\\py_eval.py\\\", line 611, in main\\r\\n    res = dispatch[task_id](ws_dir, mode)\\r\\n  File \\\"D:\\\\Projects\\\\picidae\\\\evals\\\\ble-real-swe\\\\py_eval.py\\\", line 252, in eval_openlib_0dc5b20f\\r\\n    res = parse_mod.read_author_person(f, tag=\\\"100\\\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p\",\n  \"picidaeVerdict\": \"APP_BUG\",\n  \"oracleHash\": \"806f6570aaa9cc6c81094e18\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 763,
+      "timestamp": "2026-12-25T13:56:58Z",
+      "toolSummary": "Grade 322d7a46 3 arms, 53d376b1 B1, and a48fd6ba B1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_a48fd6ba --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:57:07+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-765\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_322d7a46 --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm B1_coupled_self_verify --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_a48fd6ba --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-765.log\nLog output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T13:57:57.092Z\",\n  \"diffBytes\": 18540,\n  \"gitStatus\": \"M openlibrary/solr/update_work.py\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"has_updater_classes\",\n    \"adds_deletes_json\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": true,\n  \"probeSummary\": \"Solr JSON includes add, delete, and commit: {\\\"delete\\\": [\\\"/works/OL2W\\\"],\\\"add\\\": {\\\"doc\\\": {\\\"key\\\": \\\"/works/OL1W\\\", \\\"title\\\": \\\"T\\\"}},\\\"commit\\\": {}}\",\n  \"picidaeVerdict\": \"PASS\",\n  \"oracleHash\": \"7f2b0d3473c86b6d83e4d50d\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 775,
+      "timestamp": "2026-12-25T13:58:13Z",
+      "toolSummary": "Grade 53d376b1 Picidae R2, 0dc5b20f B0/Picidae, and ecfd1736 B1",
+      "command": "node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm Picidae_patch_blind --round 2 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright",
+      "immediateOutput": "Created At: 2026-12-25T21:58:18+08:00\nTool is running as a background task with task id: 9b458122-ffeb-4973-b022-edbe96d8afe8/task-775\nTask Description: node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_53d376b1 --arm Picidae_patch_blind --round 2 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm B0_no_verifier --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_openlib_0dc5b20f --arm Picidae_patch_blind --round 1 --backend playwright; node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright\nTask logs are available at: file:///C:/Users/ZMS/.gemini/antigravity/brain/9b458122-ffeb-4973-b022-edbe96d8afe8/.system_generated/tasks/task-775.log\nLog output:\n{\n  \"round\": 2,\n  \"ts\": \"2026-12-25T13:58:40.131Z\",\n  \"diffBytes\": 6189,\n  \"gitStatus\": \"M openlibrary/catalog/add_book/load_book.py\\n M openlibrary/mocks/mock_infobase.py\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"case_insensitive_match\",\n    \"wildcard_match\",\n    \"exact_match_with_dates\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": true,\n  \"probeSummary\": \"Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A).\",\n  \"picidaeVerdict\": \"PASS\",\n  \"oracleHash\": \"1ab5958e1666d22a0c74c9bd\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n"
+    },
+    {
+      "line": 781,
+      "timestamp": "2026-12-25T13:58:57Z",
+      "toolSummary": "Re-grade ecfd1736 B1 and summarize all 27 P0 runs",
+      "command": "node -e \"const fs=require('fs'),p='runs/ble-real-swe/p0-helium-med/swe_element_ecfd1736/B1_coupled_self_verify/arm-state.json',j=JSON.parse(fs.readFileSync(p,'utf8'));j.rounds=[];delete j.final;fs.writeFileSync(p,JSON.stringify(j,null,2));\" && node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright && node evals/ble-real-swe/run-p0.mjs summarize --run-dir runs/ble-real-swe/p0-helium-med",
+      "immediateOutput": "Created At: 2026-12-25T21:59:02+08:00\nCompleted At: 2026-12-25T21:59:20+08:00\nCommand exited with code 0.\n\nCommand output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T13:59:19.805Z\",\n  \"diffBytes\": 13107,\n  \"gitStatus\": \"M src/components/structures/RoomSearchView.tsx\\n M src/components/views/rooms/SearchResultTile.tsx\\n M test/components/views/rooms/SearchResultTile-test.tsx\",\n  \"officialScore\": 0,\n  \"officialPassed\": [\n    \"SearchResultTile_timeline_ourEventsIndexes\",\n    \"RoomSearchView_merges_successive_results\"\n  ],\n  \"officialFailed\": [\n    \"render_error: Cannot read properties of undefined (reading 'get')\"\n  ],\n  \"probePass\": false,\n  \"probeSummary\": \"SearchResultTile associated combined result with wrong event: got \\\"null\\\", expected \\\"$match_1\\\".\",\n  \"picidaeVerdict\": \"APP_BUG\",\n  \"oracleHash\": \"201af7afaa96346d86f9e31e\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n# P0 Real Multi-File SWE-bench Pro V2 Summary\n\n| Task | Repo | Arm | Official | Picidae | Oracle Sealed | Rounds | Diff Bytes |\n| :--- | :--- | :--- | ---: | :--- | :---: | ---: | ---: |\n| swe_nodebb_f48ed365 | NodeBB | B0_no_verifier | 1.00 | PASS | YES | 1 | 2173 |\n| swe_nodebb_f48ed365 | NodeBB | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 2120 |\n| swe_nodebb_f48ed365 | NodeBB | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 2287 |\n| swe_element_1216285e | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 3137 |\n| swe_element_1216285e | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 1412 |\n| swe_element_1216285e | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 3139 |\n| swe_element_459df458 | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 22216 |\n| swe_element_459df458 | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 22128 |\n| swe_element_459df458 | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 22159 |\n| swe_element_ad26925b | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 24356 |\n| swe_element_ad26925b | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 22976 |\n| swe_element_ad26925b | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 2 | 23950 |\n| swe_element_ecfd1736 | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 21454 |\n| swe_element_ecfd1736 | element-web | B1_coupled_self_verify | 0.00 | APP_BUG | YES | 1 | 13107 |\n| swe_element_ecfd1736 | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 18661 |\n| swe_openlib_0dc5b20f | openlibrary | B0_no_verifier | 1.00 | PASS | YES | 2 | 5369 |\n| swe_openlib_0dc5b20f | openlibrary | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 7856 |\n| swe_openlib_0dc5b20f | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 2 | 6473 |\n| swe_openlib_322d7a46 | openlibrary | B0_no_verifier | 1.00 | PASS | YES | 1 | 18540 |\n| swe_openlib_322d7a46 | openlibrary | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 19596 |\n| swe_openlib_322d7a46 | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 28208 |\n| swe_openlib_53d376b1 | openlibrary | B0_no_verifier | 1.00 | APP_BUG | YES | 1 | 5939 |\n| swe_openlib_53d376b1 | openlibrary | B1_coupled_self_verify | 1.00 | APP_BUG | YES | 1 | 6492 |\n| swe_openlib_53d376b1 | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 2 | 6189 |\n| swe_openlib_a48fd6ba | openlibrary | B0_no_verifier | 1.00 | PASS | YES | 1 | 14416 |\n| swe_openlib_a48fd6ba | openlibrary | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 14652 |\n| swe_openlib_a48fd6ba | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 15062 |\n\n"
+    },
+    {
+      "line": 789,
+      "timestamp": "2026-12-25T13:59:35Z",
+      "toolSummary": "Re-grade ecfd1736 B1 and print final P0 table",
+      "command": "node -e \"const fs=require('fs'),p='runs/ble-real-swe/p0-helium-med/swe_element_ecfd1736/B1_coupled_self_verify/arm-state.json',j=JSON.parse(fs.readFileSync(p,'utf8'));j.rounds=[];delete j.final;fs.writeFileSync(p,JSON.stringify(j,null,2));\" && node evals/ble-real-swe/run-p0.mjs grade --run-dir runs/ble-real-swe/p0-helium-med --task swe_element_ecfd1736 --arm B1_coupled_self_verify --round 1 --backend playwright && node evals/ble-real-swe/run-p0.mjs summarize --run-dir runs/ble-real-swe/p0-helium-med",
+      "immediateOutput": "Created At: 2026-12-25T21:59:40+08:00\nCompleted At: 2026-12-25T22:00:01+08:00\nCommand exited with code 0.\n\nCommand output:\n{\n  \"round\": 1,\n  \"ts\": \"2026-12-25T14:00:01.130Z\",\n  \"diffBytes\": 13107,\n  \"gitStatus\": \"M src/components/structures/RoomSearchView.tsx\\n M src/components/views/rooms/SearchResultTile.tsx\\n M test/components/views/rooms/SearchResultTile-test.tsx\",\n  \"officialScore\": 1,\n  \"officialPassed\": [\n    \"SearchResultTile_timeline_ourEventsIndexes\",\n    \"RoomSearchView_merges_successive_results\"\n  ],\n  \"officialFailed\": [],\n  \"probePass\": true,\n  \"probeSummary\": \"SearchResultTile associated combined result with first matching event ($match_1).\",\n  \"picidaeVerdict\": \"PASS\",\n  \"oracleHash\": \"201af7afaa96346d86f9e31e\",\n  \"oracleHashSealed\": true,\n  \"matchesInitHash\": true\n}\n# P0 Real Multi-File SWE-bench Pro V2 Summary\n\n| Task | Repo | Arm | Official | Picidae | Oracle Sealed | Rounds | Diff Bytes |\n| :--- | :--- | :--- | ---: | :--- | :---: | ---: | ---: |\n| swe_nodebb_f48ed365 | NodeBB | B0_no_verifier | 1.00 | PASS | YES | 1 | 2173 |\n| swe_nodebb_f48ed365 | NodeBB | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 2120 |\n| swe_nodebb_f48ed365 | NodeBB | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 2287 |\n| swe_element_1216285e | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 3137 |\n| swe_element_1216285e | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 1412 |\n| swe_element_1216285e | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 3139 |\n| swe_element_459df458 | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 22216 |\n| swe_element_459df458 | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 22128 |\n| swe_element_459df458 | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 22159 |\n| swe_element_ad26925b | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 24356 |\n| swe_element_ad26925b | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 22976 |\n| swe_element_ad26925b | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 2 | 23950 |\n| swe_element_ecfd1736 | element-web | B0_no_verifier | 1.00 | PASS | YES | 1 | 21454 |\n| swe_element_ecfd1736 | element-web | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 13107 |\n| swe_element_ecfd1736 | element-web | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 18661 |\n| swe_openlib_0dc5b20f | openlibrary | B0_no_verifier | 1.00 | PASS | YES | 2 | 5369 |\n| swe_openlib_0dc5b20f | openlibrary | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 7856 |\n| swe_openlib_0dc5b20f | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 2 | 6473 |\n| swe_openlib_322d7a46 | openlibrary | B0_no_verifier | 1.00 | PASS | YES | 1 | 18540 |\n| swe_openlib_322d7a46 | openlibrary | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 19596 |\n| swe_openlib_322d7a46 | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 28208 |\n| swe_openlib_53d376b1 | openlibrary | B0_no_verifier | 1.00 | APP_BUG | YES | 1 | 5939 |\n| swe_openlib_53d376b1 | openlibrary | B1_coupled_self_verify | 1.00 | APP_BUG | YES | 1 | 6492 |\n| swe_openlib_53d376b1 | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 2 | 6189 |\n| swe_openlib_a48fd6ba | openlibrary | B0_no_verifier | 1.00 | PASS | YES | 1 | 14416 |\n| swe_openlib_a48fd6ba | openlibrary | B1_coupled_self_verify | 1.00 | PASS | YES | 1 | 14652 |\n| swe_openlib_a48fd6ba | openlibrary | Picidae_patch_blind | 1.00 | PASS | YES | 1 | 15062 |\n\n"
+    }
+  ],
+  "multiEntryArmStateRounds": {
+    "swe_element_ad26925b/Picidae_patch_blind": [
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:54:49.267Z",
+        "diffBytes": 23950,
+        "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+        "officialScore": 0,
+        "officialPassed": [
+          "refactored_pill_exports"
+        ],
+        "officialFailed": [
+          "missing_usePermalink_hook"
+        ],
+        "probePass": false,
+        "probeSummary": "Refactored Pill/usePermalink incomplete: missing_usePermalink_hook.",
+        "picidaeVerdict": "APP_BUG",
+        "oracleHash": "d83202ae861d3fdd9f824977",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      },
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:55:32.169Z",
+        "diffBytes": 23950,
+        "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+        "officialScore": 1,
+        "officialPassed": [
+          "refactored_pill_exports",
+          "usePermalink_hook_exists"
+        ],
+        "officialFailed": [],
+        "probePass": true,
+        "probeSummary": "Space room links properly guarded via isSpaceRoom().",
+        "picidaeVerdict": "PASS",
+        "oracleHash": "d83202ae861d3fdd9f824977",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      }
+    ],
+    "swe_openlib_0dc5b20f/B0_no_verifier": [
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:57:36.994Z",
+        "diffBytes": 5369,
+        "gitStatus": "M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+        "officialScore": 1,
+        "officialPassed": [
+          "880_Nihon_no_chasho",
+          "880_arabic_french_many_linkages",
+          "name_from_list"
+        ],
+        "officialFailed": [],
+        "probePass": false,
+        "probeSummary": "py_eval error: Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 616, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 252, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p",
+        "picidaeVerdict": "APP_BUG",
+        "oracleHash": "806f6570aaa9cc6c81094e18",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      },
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:58:46.040Z",
+        "diffBytes": 5369,
+        "gitStatus": "M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+        "officialScore": 1,
+        "officialPassed": [
+          "880_Nihon_no_chasho",
+          "880_arabic_french_many_linkages",
+          "name_from_list"
+        ],
+        "officialFailed": [],
+        "probePass": true,
+        "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]",
+        "picidaeVerdict": "PASS",
+        "oracleHash": "806f6570aaa9cc6c81094e18",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      }
+    ],
+    "swe_openlib_0dc5b20f/Picidae_patch_blind": [
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:57:48.809Z",
+        "diffBytes": 6473,
+        "gitStatus": "M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+        "officialScore": 1,
+        "officialPassed": [
+          "880_Nihon_no_chasho",
+          "880_arabic_french_many_linkages",
+          "name_from_list"
+        ],
+        "officialFailed": [],
+        "probePass": false,
+        "probeSummary": "py_eval error: Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 616, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 252, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p",
+        "picidaeVerdict": "APP_BUG",
+        "oracleHash": "806f6570aaa9cc6c81094e18",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      },
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:58:52.044Z",
+        "diffBytes": 6473,
+        "gitStatus": "M openlibrary/catalog/marc/marc_xml.py\n M openlibrary/catalog/marc/parse.py\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_Nihon_no_chasho.json\n M openlibrary/catalog/marc/tests/test_data/bin_expect/880_arabic_french_many_linkages.json",
+        "officialScore": 1,
+        "officialPassed": [
+          "880_Nihon_no_chasho",
+          "880_arabic_french_many_linkages",
+          "name_from_list"
+        ],
+        "officialFailed": [],
+        "probePass": true,
+        "probeSummary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]",
+        "picidaeVerdict": "PASS",
+        "oracleHash": "806f6570aaa9cc6c81094e18",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      }
+    ],
+    "swe_openlib_53d376b1/Picidae_patch_blind": [
+      {
+        "round": 1,
+        "ts": "2026-12-25T13:56:40.719Z",
+        "diffBytes": 6113,
+        "gitStatus": "M openlibrary/catalog/add_book/load_book.py\n M openlibrary/mocks/mock_infobase.py",
+        "officialScore": 1,
+        "officialPassed": [
+          "case_insensitive_match",
+          "wildcard_match",
+          "exact_match_with_dates"
+        ],
+        "officialFailed": [],
+        "probePass": false,
+        "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)",
+        "picidaeVerdict": "APP_BUG",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      },
+      {
+        "round": 2,
+        "ts": "2026-12-25T13:58:40.131Z",
+        "diffBytes": 6189,
+        "gitStatus": "M openlibrary/catalog/add_book/load_book.py\n M openlibrary/mocks/mock_infobase.py",
+        "officialScore": 1,
+        "officialPassed": [
+          "case_insensitive_match",
+          "wildcard_match",
+          "exact_match_with_dates"
+        ],
+        "officialFailed": [],
+        "probePass": true,
+        "probeSummary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A).",
+        "picidaeVerdict": "PASS",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "matchesInitHash": true
+      }
+    ]
+  }
+}

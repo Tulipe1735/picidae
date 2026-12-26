@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Render room and space pills",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#render-pills-btn"
+        }
+      ]
+    }
+  ]
+}

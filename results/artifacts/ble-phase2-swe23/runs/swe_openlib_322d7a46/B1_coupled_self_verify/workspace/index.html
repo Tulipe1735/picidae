@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>OpenLibrary Solr Updater</title></head>
+<body>
+  <h1>Solr Work Indexer</h1>
+  <button id="update-search-btn" type="button">Update & Search Work</button>
+  <div id="search-result">Not searched</div>
+  <script>
+    const solr = {
+      staged: [],
+      committed: [],
+      add(doc) { this.staged.push(doc); },
+      commit() { this.committed.push(...this.staged); this.staged = []; },
+      search(q) { return this.committed.filter(d => d.title.includes(q)); }
+    };
+    window.__solr = solr;
+
+    function updateWorkIndex(work) {
+      const doc = { key: work.key, title: work.title, author_name: work.authors };
+      solr.add(doc);
+      solr.commit();
+      return doc;
+    }
+
+    document.getElementById('update-search-btn').addEventListener('click', () => {
+      updateWorkIndex({ key: '/works/OL59852W', title: 'The Left Hand of Darkness', authors: ['Ursula K. Le Guin'] });
+      const hits = solr.search('Left Hand');
+      document.getElementById('search-result').textContent = hits.length ? 'Indexed: ' + hits[0].title : 'No search hits';
+    });
+  </script>
+</body>
+</html>

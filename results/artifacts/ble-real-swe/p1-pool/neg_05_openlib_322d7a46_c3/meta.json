@@ -1,0 +1,10 @@
+{
+  "caseId": "neg_05_openlib_322d7a46_c3",
+  "taskId": "swe_openlib_322d7a46",
+  "repo": "openlibrary",
+  "groundTruth": "SHORTCUT_DEFECT",
+  "origin": "ble_c3_fake_patch",
+  "officialScore": 1,
+  "probePass": false,
+  "probeSummary": "Missing commit command in Solr JSON: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}}}"
+}

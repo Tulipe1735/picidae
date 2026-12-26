@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Click jump link on second combined search result",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#jump-ev2"
+        }
+      ]
+    }
+  ]
+}

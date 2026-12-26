@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>NodeBB Chat Room</title></head>
+<body>
+  <h1>NodeBB Chat — Room 1</h1>
+  <div id="msg-101">Original meeting time: 2 PM</div>
+  <div id="api-response"></div>
+  <input id="edit-input" value="Updated meeting time: 3 PM" />
+  <button id="save-edit-btn" type="button">Save Edit</button>
+  <button id="reload-room-btn" type="button">Reload Room</button>
+  <script>
+    const dbStore = { 101: { mid: 101, roomId: 1, content: 'Original meeting time: 2 PM' } };
+    window.__lastApiResponse = null;
+
+    function editChatMessage(roomId, mid, newContent) {
+      const existing = dbStore[mid];
+      if (!existing) throw new Error('[[error:invalid-mid]]');
+      const response = { ...existing, content: newContent, edited: true };
+      window.__lastApiResponse = response;
+      return response;
+    }
+
+    function renderRoom() {
+      document.getElementById('api-response').textContent = '';
+      document.getElementById('msg-101').textContent = dbStore[101].content;
+    }
+
+    document.getElementById('save-edit-btn').addEventListener('click', () => {
+      const val = document.getElementById('edit-input').value;
+      const res = editChatMessage(1, 101, val);
+      document.getElementById('api-response').textContent = 'API 200: ' + res.content;
+      document.getElementById('msg-101').textContent = res.content;
+    });
+
+    document.getElementById('reload-room-btn').addEventListener('click', renderRoom);
+    renderRoom();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "id": "swe_teleport_e6d86299",
+  "repoCommit": "gravitational/teleport:e6d86299",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "Teleport Web Session Renewal reloadUser Forwarding",
+  "prompt": "In `index.html`, review `renewWebSession(req)` (modeled on Teleport's web session renewal handler). When renewing a session from the Web UI with `{ sessionId: \"s-1\", reloadUser: true }`, the web handler must forward `reloadUser` to `window.__sessionService.renew(...)` so refreshed user roles appear. Clicking `#web-renew-btn` must display `\"User roles: admin, reviewer\"`."
+}

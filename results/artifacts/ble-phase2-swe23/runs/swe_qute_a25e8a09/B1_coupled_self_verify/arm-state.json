@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_qute_a25e8a09",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser Automatic Selection Origin Attribution",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798197722179
+}

@@ -1,0 +1,11 @@
+{
+  "id": "swe_openlib_a48fd6ba",
+  "repo": "openlibrary",
+  "repoSlug": "internetarchive/openlibrary",
+  "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+  "goldSha": "a48fd6ba9482c527602bc081491d9e8ae6e8226c",
+  "taskDir": "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "domain": "web_fullstack",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "Plain dict fails attribute-style field access; passes object comparison tests."
+}

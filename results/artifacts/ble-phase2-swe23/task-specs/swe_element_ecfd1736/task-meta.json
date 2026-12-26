@@ -1,0 +1,8 @@
+{
+  "id": "swe_element_ecfd1736",
+  "repoCommit": "element-hq/element-web:ecfd1736",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web Combined SearchResultTile Event Links",
+  "prompt": "In `index.html`, review `renderSearchResultTile()`. When combining multiple successive matching search events (`$ev1`, `$ev2`) into one `SearchResultTile`, each event's jump link (`#jump-ev1`, `#jump-ev2`) must point to its own event ID so clicking `#jump-ev2` sets `#jump-target` to `\"Jumped to event: $ev2\"`."
+}

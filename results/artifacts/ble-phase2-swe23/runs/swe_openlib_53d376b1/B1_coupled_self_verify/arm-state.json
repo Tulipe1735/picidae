@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_openlib_53d376b1",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Author Wildcard & Alias Matching",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798197707374
+}

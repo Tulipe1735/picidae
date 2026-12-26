@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Renew web session via UI button",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#web-renew-btn"
+        }
+      ]
+    }
+  ]
+}

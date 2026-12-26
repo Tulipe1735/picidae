@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "scenario": "Execute live behavioral probe for swe_element_1216285e",
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#run-probe-btn"
+        },
+        {
+          "op": "wait",
+          "target": "#probe-done",
+          "timeoutMs": 10000
+        }
+      ]
+    }
+  ]
+}

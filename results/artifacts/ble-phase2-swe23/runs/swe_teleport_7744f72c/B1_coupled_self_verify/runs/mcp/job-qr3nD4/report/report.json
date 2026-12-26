@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Flushing a 3-event queue must send all 3 events with 0 remaining.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:42:46.928Z",
+  "assets": {
+    "/index.html": "73ce1210b90bcf7306315a8b649a1f8bfa3927d3c4b6a70fd25cec3312f26272"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Flush three queued audit events",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#flush-events-btn",
+          "x": 71,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Flush result: sent=3 remaining=0",
+          "status": "PASS",
+          "actual": [
+            "Flush result: sent=3 remaining=0"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

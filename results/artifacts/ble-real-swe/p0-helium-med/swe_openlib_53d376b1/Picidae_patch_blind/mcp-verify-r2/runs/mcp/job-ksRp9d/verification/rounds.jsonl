@@ -1,0 +1,2 @@
+{"maxRounds":3,"width":1280,"oracleHash":"1ab5958e1666d22a0c74c9bd","baselineReport":"D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_53d376b1\\Picidae_patch_blind\\mcp-verify-r2\\runs\\mcp\\job-ksRp9d\\verification\\baseline\\report.json"}
+{"round":1,"viewport":1280,"overall":"PASS","action":"submit","reports":["D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_53d376b1\\Picidae_patch_blind\\mcp-verify-r2\\runs\\mcp\\job-ksRp9d\\verification\\round-1-1280\\report.json"],"elapsedMs":2161,"feedback":[]}

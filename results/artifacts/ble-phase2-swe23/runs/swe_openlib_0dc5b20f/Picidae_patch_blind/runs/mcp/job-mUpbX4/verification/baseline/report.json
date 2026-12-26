@@ -1,0 +1,70 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "MARC 880 parser must concatenate all linked alternate script author names including \"ムラカミ ハルキ\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:21:40.519Z",
+  "assets": {
+    "/index.html": "a4c1cb850cb2b55a3920c69d02eff9e843c31e1670ad0720ba33f6fd1b081ac9"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Parse MARC 880 record",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#parse-marc-btn",
+          "x": 91,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "村上春樹",
+          "status": "PASS",
+          "actual": [
+            "Murakami, Haruki | 村上春樹"
+          ]
+        },
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "ムラカミ ハルキ",
+          "status": "FAIL",
+          "actual": [
+            "Murakami, Haruki | 村上春樹"
+          ],
+          "message": "Expected newly visible line containing \"ムラカミ ハルキ\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

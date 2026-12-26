@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_teleport_7744f72c",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Teleport Audit Event Queue Complete Flush",
+  "arm": "B0_no_verifier",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798198704197
+}

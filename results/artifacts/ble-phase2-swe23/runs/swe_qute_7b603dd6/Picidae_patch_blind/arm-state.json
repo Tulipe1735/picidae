@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_qute_7b603dd6",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser External File Chooser Multi-File Selection",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "6f5f8608b3f5045274e4e8f9",
+  "session": "6027bd21-1125-422c-81a7-dd295139d215",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "6f5f8608b3f5045274e4e8f9",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "External selected (2): /tmp/a.txt, /tmp/b.txt",
+        "status": "FAIL",
+        "actual": [
+          "External selected (0):"
+        ],
+        "message": "Expected newly visible line containing \"External selected (2): /tmp/a.txt, /tmp/b.txt\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_qute_7b603dd6\\Picidae_patch_blind\\runs\\mcp\\job-2IBvnt\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197718471
+}

@@ -1,0 +1,8 @@
+{
+  "id": "swe_proton_e65cc5f3",
+  "repoCommit": "protonmail/webclients:e65cc5f3",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Proton Mail Manual Sync Refresh Immediate Execution",
+  "prompt": "In `index.html`, review `triggerManualRefresh()`. When the user clicks `#refresh-btn`, the mail sync refresh must execute immediately and synchronously inside `triggerManualRefresh()` (setting `window.__refreshSyncTriggered = true` and `window.__refreshCompleted = true` before returning), rather than deferring via `setTimeout`, so `#sync-status` displays `\"Sync refresh: immediate\"`."
+}

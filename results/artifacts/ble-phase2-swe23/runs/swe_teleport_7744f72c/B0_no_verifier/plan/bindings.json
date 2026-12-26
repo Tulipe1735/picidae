@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Flush three queued audit events",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#flush-events-btn"
+        }
+      ]
+    }
+  ]
+}

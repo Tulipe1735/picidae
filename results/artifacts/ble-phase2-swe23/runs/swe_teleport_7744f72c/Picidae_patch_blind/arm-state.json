@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_teleport_7744f72c",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Teleport Audit Event Queue Complete Flush",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "b61afe7ecef8852e6ac840fa",
+  "session": "581b04a3-f000-4d45-8171-d4309984497a",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "b61afe7ecef8852e6ac840fa",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Flush result: sent=3 remaining=0",
+        "status": "FAIL",
+        "actual": [
+          "Flush result: sent=1 remaining=2"
+        ],
+        "message": "Expected newly visible line containing \"Flush result: sent=3 remaining=0\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_teleport_7744f72c\\Picidae_patch_blind\\runs\\mcp\\job-LFF3aH\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198704214
+}

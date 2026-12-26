@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Evaluate partial context against two segment constraints",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#eval-partial-match-btn"
+        }
+      ]
+    }
+  ]
+}

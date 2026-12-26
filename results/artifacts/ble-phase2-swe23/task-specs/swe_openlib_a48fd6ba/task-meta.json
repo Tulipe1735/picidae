@@ -1,0 +1,8 @@
+{
+  "id": "swe_openlib_a48fd6ba",
+  "repoCommit": "internetarchive/openlibrary:a48fd6ba",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Worksearch JSON Solr Attribute Access",
+  "prompt": "In `index.html`, review `parseSolrJsonResponse(raw)` (modeled on `openlibrary/plugins/worksearch/code.py`). The view template accesses `doc.title` and `doc.author_name` directly on each returned document object, whereas `parseSolrJsonResponse` currently returns a Map/dict wrapper whose properties are undefined on direct attribute access. Fix it so clicking \"Run Work Search\" renders `\"Dune — Frank Herbert\"`."
+}

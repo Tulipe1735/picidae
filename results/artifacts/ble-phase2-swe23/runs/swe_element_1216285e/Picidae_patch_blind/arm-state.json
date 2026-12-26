@@ -1,0 +1,31 @@
+{
+  "taskId": "swe_element_1216285e",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web ExternalLink onClick Callback Forwarding",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "a9ef1fc05b9e80bc36f7a43e",
+  "session": "e00f0893-cb2b-4a8a-9aac-92026d44d8e4",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "a9ef1fc05b9e80bc36f7a43e",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Clicks: 1",
+        "status": "FAIL",
+        "actual": [],
+        "message": "Expected newly visible line containing \"Clicks: 1\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_element_1216285e\\Picidae_patch_blind\\runs\\mcp\\job-xElWGj\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197685105
+}

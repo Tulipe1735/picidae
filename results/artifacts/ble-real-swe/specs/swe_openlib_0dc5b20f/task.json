@@ -1,0 +1,11 @@
+{
+  "id": "swe_openlib_0dc5b20f",
+  "repo": "openlibrary",
+  "repoSlug": "internetarchive/openlibrary",
+  "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+  "goldSha": "0dc5b20fa186f9714f8a838178597e69f549d026",
+  "taskDir": "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+  "domain": "web_fullstack",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "Omits full concatenation of multiple aliases and related fields; passes release tests."
+}

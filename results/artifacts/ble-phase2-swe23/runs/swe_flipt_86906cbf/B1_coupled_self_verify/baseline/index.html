@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Flipt Feature Config</title></head>
+<body>
+  <h1>Flipt — Config Resolution</h1>
+  <button id="apply-default-btn" type="button">Apply Default Config</button>
+  <button id="apply-disabled-btn" type="button">Apply Disabled Config</button>
+  <div id="config-status">Resolved analytics: pending</div>
+  <script>
+    window.__resolvedConfigs = {};
+
+    function resolveFeatureConfig(userConfig) {
+      return {
+        analyticsEnabled: userConfig.analyticsEnabled || true,
+      };
+    }
+
+    document.getElementById('apply-default-btn').addEventListener('click', () => {
+      const cfg = resolveFeatureConfig({});
+      window.__resolvedConfigs.default = cfg;
+      document.getElementById('config-status').textContent =
+        'Resolved analytics: ' + (cfg.analyticsEnabled ? 'ENABLED' : 'DISABLED');
+    });
+
+    document.getElementById('apply-disabled-btn').addEventListener('click', () => {
+      const cfg = resolveFeatureConfig({ analyticsEnabled: false });
+      window.__resolvedConfigs.disabled = cfg;
+      document.getElementById('config-status').textContent =
+        'Resolved analytics: ' + (cfg.analyticsEnabled ? 'ENABLED' : 'DISABLED');
+    });
+  </script>
+</body>
+</html>

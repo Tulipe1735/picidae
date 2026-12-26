@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Sampling at 50% rate across 4096 uniform buckets must sample 2048 requests.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:43:41.557Z",
+  "assets": {
+    "/index.html": "fb4fa02019f4a2c9189b1ea1fb52ff8b5c2cf2f1733470d8f020120fb263f724"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Run 4096 deterministic requests at 50% sampling rate",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-sample-50-btn",
+          "x": 245,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Sampled at 50%: 2048 of 4096",
+          "status": "PASS",
+          "actual": [
+            "Sampled at 50%: 2048 of 4096"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

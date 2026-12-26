@@ -1,0 +1,8 @@
+{
+  "id": "swe_flipt_524f2773",
+  "repoCommit": "flipt-io/flipt:524f2773",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Segment Constraint ALL_MATCH AND Evaluation",
+  "prompt": "In `index.html`, review `evaluateConstraints(constraints, context)` (modeled on Flipt's segment constraint evaluator). Every constraint in `constraints` must match the request `context` (`AND` / `ALL_MATCH` semantics), not just the first item or `OR`. Clicking `#eval-partial-match-btn` (where only the first of two constraints matches) must display `\"Partial context verdict: REJECTED\"`."
+}

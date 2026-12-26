@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Rollout ratio -1 must be rejected as outside [0, 100].",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:44:18.639Z",
+  "assets": {
+    "/index.html": "77575db87092ef488335c5abd68754be58baa5e0552af6d85edf7f3e389c0202"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Validate negative rollout ratio -1",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#validate-negative-btn",
+          "x": 172,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Ratio -1 status: REJECTED",
+          "status": "PASS",
+          "actual": [
+            "Ratio -1 status: REJECTED"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

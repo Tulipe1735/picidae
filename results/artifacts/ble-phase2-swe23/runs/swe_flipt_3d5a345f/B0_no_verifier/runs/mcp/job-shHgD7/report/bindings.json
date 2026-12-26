@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#run-sample-50-btn"
+        }
+      ],
+      "scenario": "Run 4096 deterministic requests at 50% sampling rate"
+    }
+  ]
+}

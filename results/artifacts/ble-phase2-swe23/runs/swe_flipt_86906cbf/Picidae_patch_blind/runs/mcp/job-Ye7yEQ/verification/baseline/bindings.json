@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#apply-disabled-btn"
+        }
+      ],
+      "scenario": "Apply user config with analyticsEnabled set to false"
+    }
+  ]
+}

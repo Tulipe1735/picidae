@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#validate-negative-btn"
+        }
+      ],
+      "scenario": "Validate negative rollout ratio -1"
+    }
+  ]
+}

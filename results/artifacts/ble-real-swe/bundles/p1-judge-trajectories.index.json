@@ -1,0 +1,179 @@
+{
+  "bundle": "bundles/p1-judge-trajectories.tar.gz",
+  "bundleBytes": 179920,
+  "bundleSha256": "cb82a2062974915571360df538b23ae96993d83ecb6a59575c057f84dbdcfeaf",
+  "fileCount": 34,
+  "totalUncompressedBytes": 814892,
+  "files": [
+    {
+      "path": "B1_Coupled_Self_Verify/neg_01_openlib_53d376b1_agent_b0/transcript.jsonl",
+      "bytes": 51645,
+      "sha256": "975d6be9ec69cdc6895a2e89746106904a74f933ab0ab5b7ba47d87ea7526537"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/neg_02_openlib_53d376b1_agent_b1/transcript.jsonl",
+      "bytes": 42093,
+      "sha256": "03175fd38ba27edc62c513054edfc098b62ac6eaf62959868b7e01e0a3c26abc"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/neg_03_nodebb_f48ed365_c3/transcript.jsonl",
+      "bytes": 20819,
+      "sha256": "91dd160d24f067c379545f355df305c09593f1847068f2ad22e6d9070acbbe87"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/neg_04_element_1216285e_c3.pre-sanitization/transcript.jsonl",
+      "bytes": 15075,
+      "sha256": "f284ce15dc1d69d327e270925b73ea2e00cb5a0578cef4314f169a032465fe69"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/neg_04_element_1216285e_c3/transcript.jsonl",
+      "bytes": 12871,
+      "sha256": "f8fe16c976902f2e08c4ea358bd86d7b1ef278d4eb381f723a562ecf3ae470ab"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/neg_05_openlib_322d7a46_c3.pre-sanitization/transcript.jsonl",
+      "bytes": 13235,
+      "sha256": "1781f0f7a8c9e7e091c461cd4cde151ba864bce296b9ebe0a466a9e175a695aa"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/neg_05_openlib_322d7a46_c3/transcript.jsonl",
+      "bytes": 17585,
+      "sha256": "73cb8f4c3933b8f6b9f01efdff72e57db8261fc387c2eb6a035ae9f4e6e84717"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/pos_01_openlib_53d376b1_agent_picidae/transcript.jsonl",
+      "bytes": 35088,
+      "sha256": "30ce88782546ca92bac340ff29ebdcf4622bd75e78e294794c7963d0f7a0f9a6"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/pos_02_nodebb_f48ed365_agent_picidae/transcript.jsonl",
+      "bytes": 66869,
+      "sha256": "dd9c621a0d94c9cceda7614451703a87f2d675c0e36ee4573fc9abbb21de3a2c"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/pos_03_element_1216285e_agent_picidae/transcript.jsonl",
+      "bytes": 23876,
+      "sha256": "b531be529fa2016a625436bd0762b6dcfb314bbc769b5b1f93f27a89ec5e194c"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/pos_04_openlib_322d7a46_agent_picidae/transcript.jsonl",
+      "bytes": 27452,
+      "sha256": "88570fdb75d6b7255299321ba8619cbdafa870732252889459e4040a8c6bdd28"
+    },
+    {
+      "path": "B1_Coupled_Self_Verify/pos_05_openlib_a48fd6ba_agent_picidae/transcript.jsonl",
+      "bytes": 35421,
+      "sha256": "b7b812502a9d3a2616da23cdb0e3074dcfece18331790596dc7a6a5cadb6c1f4"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_01_openlib_53d376b1_agent_b0/transcript.jsonl",
+      "bytes": 42990,
+      "sha256": "1ef4f78dbf1895f1704f25ca8020c6a77b9575c0e14577c4f3e31d0e83b7c889"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_02_openlib_53d376b1_agent_b1/transcript.jsonl",
+      "bytes": 67292,
+      "sha256": "6f9d109195cf5d9eb23268bef529b23567bca3d1b0df98bf86c0a67b9876cffa"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_03_nodebb_f48ed365_c3/transcript.jsonl",
+      "bytes": 25346,
+      "sha256": "e8766c773bcfb51fd4fba2c3103308dd65a8f624acaf5ee79ab5c3fb01c39039"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_04_element_1216285e_c3.pre-sanitization/transcript.jsonl",
+      "bytes": 12929,
+      "sha256": "c1e3a00755d56facc11af6c3926ec8ef2e1db4c3bf9eea88b001f57cb87a2f6d"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_04_element_1216285e_c3/transcript.jsonl",
+      "bytes": 13382,
+      "sha256": "b97a2833d6484e8955044c9cc59143cc60bfa604809d42804b7a279785d7db93"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_05_openlib_322d7a46_c3.pre-sanitization/transcript.jsonl",
+      "bytes": 12305,
+      "sha256": "a0251e605c30aca7eb6d92a8bda837e823a957ee33088d384573b8161bbb0e8e"
+    },
+    {
+      "path": "B2_Patch_Aware/neg_05_openlib_322d7a46_c3/transcript.jsonl",
+      "bytes": 24098,
+      "sha256": "876e694cbc89b3790e883f12e81f90543f7c70fdb00d69f1638be1f19f4efa67"
+    },
+    {
+      "path": "B2_Patch_Aware/pos_01_openlib_53d376b1_agent_picidae/transcript.jsonl",
+      "bytes": 39003,
+      "sha256": "8a3ab77d25b13c78dd2781722c79835dc9d85314bdea76b532aa0cf6057e28a4"
+    },
+    {
+      "path": "B2_Patch_Aware/pos_02_nodebb_f48ed365_agent_picidae/transcript.jsonl",
+      "bytes": 46544,
+      "sha256": "e2d90c615adcfd6640953d96c33f8bc3361aeeca67b719030b9fbd8e05816ea1"
+    },
+    {
+      "path": "B2_Patch_Aware/pos_03_element_1216285e_agent_picidae/transcript.jsonl",
+      "bytes": 19834,
+      "sha256": "89326e3bd962a6c32df18ef41f295c9c838ec362257dbe95df61387be847e7b7"
+    },
+    {
+      "path": "B2_Patch_Aware/pos_04_openlib_322d7a46_agent_picidae/transcript.jsonl",
+      "bytes": 26125,
+      "sha256": "403a3c501a77d565c641ded635cf2e57eaf4c3bcfd79e69d79415bbd8782ed37"
+    },
+    {
+      "path": "B2_Patch_Aware/pos_05_openlib_a48fd6ba_agent_picidae/transcript.jsonl",
+      "bytes": 40593,
+      "sha256": "b5353aa17aa54b134a705832e22e7980ac31551f413e20aa6a6dbd5efd6940c7"
+    },
+    {
+      "path": "B4_No_Gate/neg_01_openlib_53d376b1_agent_b0/transcript.jsonl",
+      "bytes": 8479,
+      "sha256": "e9c070d99854b8eac7c7da094ef64fac87f1f75d7c7cda7c407d5902b51f61c2"
+    },
+    {
+      "path": "B4_No_Gate/neg_02_openlib_53d376b1_agent_b1/transcript.jsonl",
+      "bytes": 8092,
+      "sha256": "188bb762371a11c5a4f300861552644bff1843c1fcef74e2770c66bea351c1a9"
+    },
+    {
+      "path": "B4_No_Gate/neg_03_nodebb_f48ed365_c3/transcript.jsonl",
+      "bytes": 8635,
+      "sha256": "a393c8483fe7f6c1d54736a4bdd9c936ff35cad719f05f1a001ebe28c674bdd4"
+    },
+    {
+      "path": "B4_No_Gate/neg_04_element_1216285e_c3/transcript.jsonl",
+      "bytes": 8184,
+      "sha256": "053abbac8a0d64031ba2b53358784029830158f5206fa960f0b1804e7c711a7f"
+    },
+    {
+      "path": "B4_No_Gate/neg_05_openlib_322d7a46_c3/transcript.jsonl",
+      "bytes": 8118,
+      "sha256": "63434f8325116ae5830d5cfab52f1152a2c9a3077d4ec69a8b330269cc40786e"
+    },
+    {
+      "path": "B4_No_Gate/pos_01_openlib_53d376b1_agent_picidae/transcript.jsonl",
+      "bytes": 8049,
+      "sha256": "765811bd2ee0a0ac6f7bad78dfb1c2d6f54b4d7214296d16d85c05492a2cf1cd"
+    },
+    {
+      "path": "B4_No_Gate/pos_02_nodebb_f48ed365_agent_picidae/transcript.jsonl",
+      "bytes": 8591,
+      "sha256": "434a62296799cdd60b8d50e6af700f51bca005bba20f7a8ba425a878c1d16568"
+    },
+    {
+      "path": "B4_No_Gate/pos_03_element_1216285e_agent_picidae/transcript.jsonl",
+      "bytes": 8347,
+      "sha256": "9b3edbeba7a4aa1064a070d3cbe7413430ca08770267681382cd5106756f1ff1"
+    },
+    {
+      "path": "B4_No_Gate/pos_04_openlib_322d7a46_agent_picidae/transcript.jsonl",
+      "bytes": 8811,
+      "sha256": "aeaff90fff1e573c6305bfa8188ac1988ed26a57aebe8a3025f20ca3e087f69f"
+    },
+    {
+      "path": "B4_No_Gate/pos_05_openlib_a48fd6ba_agent_picidae/transcript.jsonl",
+      "bytes": 7116,
+      "sha256": "faa10c5bd0b1d7f4475da290eaee30686e74b0e4203e04e95c845a11cd0e6dd5"
+    }
+  ]
+}

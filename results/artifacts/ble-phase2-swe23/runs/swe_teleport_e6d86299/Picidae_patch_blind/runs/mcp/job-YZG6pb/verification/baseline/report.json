@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Renewing the web session must forward reloadUser so User roles: admin, reviewer is displayed.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:22:09.866Z",
+  "assets": {
+    "/index.html": "d73aea3070b29b01d7d5014cd416043b858dfbdf2cb718c24b19eccc7577db45"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Renew web session via UI button",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#web-renew-btn",
+          "x": 78,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "User roles: admin, reviewer",
+          "status": "FAIL",
+          "actual": [
+            "Session: renewed"
+          ],
+          "message": "Expected newly visible line containing \"User roles: admin, reviewer\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

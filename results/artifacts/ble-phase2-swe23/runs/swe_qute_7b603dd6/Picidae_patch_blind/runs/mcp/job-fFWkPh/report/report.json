@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Using the external file chooser must return all selected files: \"External selected (2): /tmp/a.txt, /tmp/b.txt\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:31:47.555Z",
+  "assets": {
+    "/index.html": "5ffb8da1aa797443a3687fa0599c07a021e9ae1bcda2a976ba41f18ee7d85616"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Trigger external file chooser",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-external-chooser-btn",
+          "x": 171,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "External selected (2): /tmp/a.txt, /tmp/b.txt",
+          "status": "PASS",
+          "actual": [
+            "External selected (2): /tmp/a.txt, /tmp/b.txt"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

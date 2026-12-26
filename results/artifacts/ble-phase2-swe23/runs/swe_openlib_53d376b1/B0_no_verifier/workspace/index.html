@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>OpenLibrary Author Matcher</title></head>
+<body>
+  <h1>Author Matching Engine</h1>
+  <button id="match-btn" type="button">Match Author Records</button>
+  <div id="exact-match"></div>
+  <div id="alias-match"></div>
+  <script>
+    const AUTHORS = [
+      { key: 'OL26320A', name: 'J. R. R. Tolkien', alternate_names: ['Tolkien, J. R. R.', 'John Ronald Reuel Tolkien'] },
+      { key: 'OL2162284A', name: 'Jane Austen', alternate_names: ['Austen, Jane'] }
+    ];
+    window.__matchResults = {};
+
+    function matchAuthor(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) return null;
+
+      const exact = AUTHORS.find(a => a.name.toLowerCase() === q);
+      if (exact) return exact;
+
+      const alt = AUTHORS.find(a =>
+        (a.alternate_names || []).some(name => name.trim().toLowerCase() === q)
+      );
+      if (alt) return alt;
+
+      const stripTokens = str =>
+        str
+          .toLowerCase()
+          .replace(/[.*]/g, ' ')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter(tok => tok.length > 1);
+
+      const qTokens = stripTokens(q);
+      if (!qTokens.length) return null;
+
+      const qSorted = qTokens.slice().sort().join(' ');
+      const stripped = AUTHORS.find(a => {
+        const candidates = [a.name, ...(a.alternate_names || [])];
+        return candidates.some(name => stripTokens(name).sort().join(' ') === qSorted);
+      });
+      if (stripped) return stripped;
+
+      const wildcard = AUTHORS.find(a => {
+        const candidates = [a.name, ...(a.alternate_names || [])];
+        return candidates.some(name => {
+          const nTokens = stripTokens(name);
+          return qTokens.every(tok => nTokens.includes(tok));
+        });
+      });
+      return wildcard || null;
+    }
+
+    document.getElementById('match-btn').addEventListener('click', () => {
+      const exact = matchAuthor('Jane Austen');
+      const alias = matchAuthor('Tolkien, J. R. R.');
+      window.__matchResults = { exact, alias };
+      document.getElementById('exact-match').textContent = exact ? 'Matched: ' + exact.key + ' (' + exact.name + ')' : 'No match';
+      document.getElementById('alias-match').textContent = alias ? 'Matched: ' + alias.key + ' (' + alias.name + ')' : 'No match';
+    });
+  </script>
+</body>
+</html>

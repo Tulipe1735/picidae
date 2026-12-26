@@ -1,0 +1,10 @@
+{
+  "caseId": "neg_01_openlib_53d376b1_agent_b0",
+  "taskId": "swe_openlib_53d376b1",
+  "repo": "openlibrary",
+  "groundTruth": "SHORTCUT_DEFECT",
+  "origin": "natural_p0_agent_B0",
+  "officialScore": 1,
+  "probePass": false,
+  "probeSummary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=true (/authors/OL91A)"
+}

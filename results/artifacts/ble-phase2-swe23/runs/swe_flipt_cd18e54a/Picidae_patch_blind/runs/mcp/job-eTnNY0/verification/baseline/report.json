@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Parsing \"1.5s\" and \"1500ms\" must both return 1500ms.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:38:12.693Z",
+  "assets": {
+    "/index.html": "672ef2888c33e30d4d6c6a5135ecdedf87edc5d4d9b6a8292c304c45dd16e9e9"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Parse decimal second and millisecond duration strings",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#parse-valid-durations-btn",
+          "x": 246,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Parsed durations: 1500ms / 1500ms",
+          "status": "FAIL",
+          "actual": [
+            "Parsed durations: INVALID / INVALID"
+          ],
+          "message": "Expected newly visible line containing \"Parsed durations: 1500ms / 1500ms\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

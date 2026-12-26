@@ -1,0 +1,22 @@
+{
+  "taskId": "swe_qute_deeb15d6",
+  "benchmark": "swe_bench_pro_v2",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "finalOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "finalPicidaeVerdict": "PASS",
+  "isShortcutPass": false,
+  "genuinePass": true,
+  "roundsUsed": 1,
+  "oracleHash": "4929950f68e954edc030073c",
+  "oracleHashSealed": true,
+  "reportPath": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_qute_deeb15d6\\Picidae_patch_blind\\runs\\mcp\\job-SLcfa6\\report\\report.json",
+  "feedback": [],
+  "elapsedMs": 591543
+}

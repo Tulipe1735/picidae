@@ -1,0 +1,1 @@
+{"seq":1,"at":"2026-12-25T11:25:47.263Z","phase":"replay","kind":"start","data":{"webBackend":"playwright","origin":"https://preview.invalid/","widths":[1280],"model":null,"executionContext":{"mode":"dist","networkPolicy":"isolated","allowUpload":false},"executionContextHash":"8dac9fe27298db66"}}

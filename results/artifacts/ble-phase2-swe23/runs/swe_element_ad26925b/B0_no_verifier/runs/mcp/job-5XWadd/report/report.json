@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Space room permalinks must render as Space Pill rather than Room Pill.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:24:02.134Z",
+  "assets": {
+    "/index.html": "b79dfc6e8d36acda3e19182fa2419ba0f3a367d17b1b76bf9474c435183c4ca0"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Render room and space pills",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#render-pills-btn",
+          "x": 83,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Space Pill: #engineering-space:matrix.org",
+          "status": "PASS",
+          "actual": [
+            "Room Pill: #general:matrix.org",
+            "Space Pill: #engineering-space:matrix.org"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

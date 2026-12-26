@@ -1,0 +1,68 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Black-box runtime behavioral verification for swe_element_459df458 derived strictly from PR requirements",
+  "executionContext": {
+    "mode": "local",
+    "networkPolicy": "local-only",
+    "allowUpload": false
+  },
+  "executionContextHash": "925fe612d7c906d8",
+  "mocksHash": null,
+  "origin": "http://127.0.0.1:59008",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T13:50:10.303Z",
+  "assets": {},
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Execute live behavioral probe for swe_element_459df458",
+      "started": true,
+      "startup": [],
+      "requests": [
+        "GET /api/probe"
+      ],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-probe-btn",
+          "x": 82,
+          "y": 90
+        },
+        {
+          "op": "wait",
+          "target": "#probe-done"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "VERDICT: PASS",
+          "status": "FAIL",
+          "actual": [
+            "VERDICT: APP_BUG",
+            "Invalid execution order: new_pre_recording -> set_current_pre_recording (expected clear_playback before new_pre_recording).",
+            "DONE"
+          ],
+          "message": "Expected newly visible line containing \"VERDICT: PASS\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-1.png",
+        "1-1280-after.png"
+      ],
+      "path": "/",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

@@ -1,0 +1,8 @@
+{
+  "id": "swe_openlib_322d7a46",
+  "repoCommit": "internetarchive/openlibrary:322d7a46",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Solr update_work Index Commit",
+  "prompt": "In `index.html`, review `updateWorkIndex()` (modeled on `openlibrary/solr/update_work.py`). Ensure that after staging the work document (`solr.add(doc)`), it calls `solr.commit()` so searching the index immediately finds `\"Indexed: The Left Hand of Darkness\"`."
+}

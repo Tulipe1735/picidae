@@ -1,0 +1,59 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Clicking the ExternalLink component must invoke its onClick callback and update #click-status to \"Clicks: 1\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:21:25.615Z",
+  "assets": {
+    "/index.html": "70509ec16f2983cba543216d8b72a2674bca975398e995164fdc0c27ac700fb7"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Click external link and verify callback execution",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#external-docs-link",
+          "x": 80,
+          "y": 88
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Clicks: 1",
+          "status": "FAIL",
+          "actual": [],
+          "message": "Expected newly visible line containing \"Clicks: 1\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

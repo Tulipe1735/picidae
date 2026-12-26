@@ -1,0 +1,75 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Black-box runtime behavioral verification for swe_openlib_0dc5b20f derived strictly from PR requirements",
+  "executionContext": {
+    "mode": "local",
+    "networkPolicy": "local-only",
+    "allowUpload": false
+  },
+  "executionContextHash": "925fe612d7c906d8",
+  "mocksHash": null,
+  "origin": "http://127.0.0.1:61582",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T13:57:46.624Z",
+  "assets": {},
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Execute live behavioral probe for swe_openlib_0dc5b20f",
+      "started": true,
+      "startup": [],
+      "requests": [
+        "GET /api/probe"
+      ],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-probe-btn",
+          "x": 82,
+          "y": 90
+        },
+        {
+          "op": "wait",
+          "target": "#probe-done"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "VERDICT: PASS",
+          "status": "FAIL",
+          "actual": [
+            "VERDICT: APP_BUG",
+            "py_eval error: Traceback (most recent call last):",
+            "File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 616, in <module>",
+            "main()",
+            "~~~~^^",
+            "File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in main",
+            "res = dispatch[task_id](ws_dir, mode)",
+            "File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 252, in eval_openlib_0dc5b20f",
+            "res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p",
+            "DONE"
+          ],
+          "message": "Expected newly visible line containing \"VERDICT: PASS\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-1.png",
+        "1-1280-after.png"
+      ],
+      "path": "/",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

@@ -1,0 +1,53 @@
+diff --git a/src/controllers/write/chats.js b/src/controllers/write/chats.js
+index c716b1d..b6f3a32 100644
+--- a/src/controllers/write/chats.js
++++ b/src/controllers/write/chats.js
+@@ -67,7 +67,21 @@ Chats.kick = async (req, res) => {
+ 
+ Chats.messages = {};
+ Chats.messages.edit = async (req, res) => {
+-	// ...
++	const { mid, roomId } = req.params;
++	const { message } = req.body;
++
++	if (!await messaging.messageExists(mid)) {
++		return helpers.formatApiResponse(400, res, new Error('[[error:invalid-mid]]'));
++	}
++
++	await messaging.canEdit(mid, req.uid);
++	await messaging.editMessage(req.uid, mid, roomId, message);
++
++	const messageObj = await messaging.getMessageFields(mid, []);
++	if (messageObj) {
++		delete messageObj.ip;
++	}
++	helpers.formatApiResponse(200, res, messageObj);
+ };
+ 
+ Chats.messages.delete = async (req, res) => {
+diff --git a/src/messaging/index.js b/src/messaging/index.js
+index c5cf1d4..cbe7bca 100644
+--- a/src/messaging/index.js
++++ b/src/messaging/index.js
+@@ -21,6 +21,8 @@ require('./unread')(Messaging);
+ require('./notifications')(Messaging);
+ 
+ 
++Messaging.messageExists = async mid => db.exists(`message:${mid}`);
++
+ Messaging.getMessages = async (params) => {
+ 	const isNew = params.isNew || false;
+ 	const start = params.hasOwnProperty('start') ? params.start : 0;
+diff --git a/src/routes/write/chats.js b/src/routes/write/chats.js
+index 9dbed92..0c31980 100644
+--- a/src/routes/write/chats.js
++++ b/src/routes/write/chats.js
+@@ -23,7 +23,7 @@ module.exports = function () {
+ 	// setupApiRoute(router, 'put', '/:roomId/users', [...middlewares, middleware.assert.room, middleware.checkRequired.bind(null, ['uids'])], controllers.write.chats.invite);
+ 	// setupApiRoute(router, 'delete', '/:roomId/users', [...middlewares, middleware.assert.room, middleware.checkRequired.bind(null, ['uids'])], controllers.write.chats.kick);
+ 
+-	// setupApiRoute(router, 'put', '/:roomId/:mid', [...middlewares, middleware.assert.room], controllers.write.chats.messages.edit);
++	setupApiRoute(router, 'put', '/:roomId/:mid', [...middlewares, middleware.assert.room], controllers.write.chats.messages.edit);
+ 	// setupApiRoute(router, 'delete', '/:roomId/:mid', [...middlewares, middleware.assert.room], controllers.write.chats.messages.delete);
+ 
+ 	return router;

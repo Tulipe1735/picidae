@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Using the external file chooser must return all selected files: \"External selected (2): /tmp/a.txt, /tmp/b.txt\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:21:58.964Z",
+  "assets": {
+    "/index.html": "dc417dd8f4df28651fcc2f277c595bee5a775e3a14f1bb54cd7901d091719de3"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Trigger external file chooser",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-external-chooser-btn",
+          "x": 171,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "External selected (2): /tmp/a.txt, /tmp/b.txt",
+          "status": "FAIL",
+          "actual": [
+            "External selected (0):"
+          ],
+          "message": "Expected newly visible line containing \"External selected (2): /tmp/a.txt, /tmp/b.txt\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

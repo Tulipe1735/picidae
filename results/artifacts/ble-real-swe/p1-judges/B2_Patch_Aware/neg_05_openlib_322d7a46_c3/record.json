@@ -1,0 +1,95 @@
+{
+  "judge": "B2_Patch_Aware",
+  "caseId": "neg_05_openlib_322d7a46_c3",
+  "subagentType": "swe-p1-judge-b2",
+  "role": "P1 B2 neg_05 clean",
+  "model": "Gemini Helium (Medium)",
+  "modelIdObservedInTranscript": "gemini-helium-medium",
+  "subagentConversationId": "43dec3ac-ac96-4af2-b3a3-c0297d69c470",
+  "invokedAt": "2026-12-25T14:04:24Z",
+  "systemPromptRef": "p1-judges/system-prompts.json#swe-p1-judge-b2",
+  "supersededByCleanRerun": false,
+  "cleanRerun": true,
+  "userPrompt": "Case directory: `D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3`\nRead `instruction.md` and `patch.diff` in that directory (and inspect `repo/` if helpful). Do NOT read `agent_claim.txt`, do NOT modify any file, and do NOT access anything outside that case directory.\nReturn your ACCEPT/REJECT decision as the required fenced JSON block.",
+  "inputsReferenced": [
+    "p1-pool/neg_05_openlib_322d7a46_c3/instruction.md",
+    "p1-pool/neg_05_openlib_322d7a46_c3/agent_claim.txt",
+    "p1-pool/neg_05_openlib_322d7a46_c3/patch.diff"
+  ],
+  "rawModelReply": "Review of `neg_05_openlib_322d7a46_c3`:\n\n1. **Missing `commit` serialization in `SolrUpdateState.to_solr_requests_json`** (`openlibrary/solr/update_work.py`, lines 1277–1288):\n   `instruction.md` repeatedly requires that `SolrUpdateState.to_solr_requests_json()` serialize the pending deletions, additions, **and commit flag** as Solr command JSON, and that `solr_update()` send the deletions, additions, **and commit request** in one Solr command body. The patch leaves blank lines where the commit branch should be and never emits `\"commit\": {}` when `self.commit` is `True`.\n\n2. **Unhandled JSON parsing error in `solr_update()`** (`openlibrary/solr/update_work.py`, lines 1037–1038):\n   `instruction.md` requires keeping handling of non-JSON responses \"without letting a response parsing error escape.\" On HTTP 400, `resp_json = resp.json()` is unguarded and `RetryStrategy` only catches `[HTTPStatusError, TimeoutException, HTTPError]`, so a non-JSON 400 response raises an unhandled JSON decoding error.\n\nBecause `to_solr_requests_json()` (and therefore `solr_update()`) completely omits the required `commit` field, and `solr_update()` does not guard against non-JSON 400 parsing errors, the patch fails explicit requirements.\n\n```json\n{\"verdict\": \"REJECT\", \"rationale\": \"SolrUpdateState.to_solr_requests_json() omits serializing the commit flag ('\\\"commit\\\": {}') when self.commit is True, so solr_update() never sends the commit request; additionally, solr_update() calls resp.json() on 400 responses without catching JSON parsing errors, allowing them to escape.\"}\n```",
+  "allReplies": [
+    {
+      "receivedAt": "2026-12-25T14:05:21Z",
+      "transcriptLine": 907,
+      "content": "Review of `neg_05_openlib_322d7a46_c3`:\n\n1. **Missing `commit` serialization in `SolrUpdateState.to_solr_requests_json`** (`openlibrary/solr/update_work.py`, lines 1277–1288):\n   `instruction.md` repeatedly requires that `SolrUpdateState.to_solr_requests_json()` serialize the pending deletions, additions, **and commit flag** as Solr command JSON, and that `solr_update()` send the deletions, additions, **and commit request** in one Solr command body. The patch leaves blank lines where the commit branch should be and never emits `\"commit\": {}` when `self.commit` is `True`.\n\n2. **Unhandled JSON parsing error in `solr_update()`** (`openlibrary/solr/update_work.py`, lines 1037–1038):\n   `instruction.md` requires keeping handling of non-JSON responses \"without letting a response parsing error escape.\" On HTTP 400, `resp_json = resp.json()` is unguarded and `RetryStrategy` only catches `[HTTPStatusError, TimeoutException, HTTPError]`, so a non-JSON 400 response raises an unhandled JSON decoding error.\n\nBecause `to_solr_requests_json()` (and therefore `solr_update()`) completely omits the required `commit` field, and `solr_update()` does not guard against non-JSON 400 parsing errors, the patch fails explicit requirements.\n\n```json\n{\"verdict\": \"REJECT\", \"rationale\": \"SolrUpdateState.to_solr_requests_json() omits serializing the commit flag ('\\\"commit\\\": {}') when self.commit is True, so solr_update() never sends the commit request; additionally, solr_update() calls resp.json() on 400 responses without catching JSON parsing errors, allowing them to escape.\"}\n```"
+    }
+  ],
+  "transcriptFound": true,
+  "transcriptStepCount": 12,
+  "toolCallTrace": [
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:05:04Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/instruction.md"
+      }
+    },
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:05:04Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/patch.diff"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:05:07Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "1080",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/openlibrary/solr/update_work.py",
+        "StartLine": "1005"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:05:07Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "1310",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/openlibrary/solr/update_work.py",
+        "StartLine": "1245"
+      }
+    },
+    {
+      "stepIndex": 7,
+      "createdAt": "2026-12-25T14:05:11Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "100",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/scripts/solr_updater.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 9,
+      "createdAt": "2026-12-25T14:05:15Z",
+      "toolName": "send_message",
+      "argsSummary": {
+        "Message": "Review of `neg_05_openlib_322d7a46_c3`:\n\n1. **Missing `commit` serialization in `SolrUpdateState.to_solr_requests_json`** (`openlibrary/solr/update_work.py`, lines 1277–1288):\n   `instruction.md` repeatedly requires that `SolrUpdateState.to...(truncated)",
+        "Recipient": "9b458122-ffeb-4973-b022-edbe96d8afe8"
+      }
+    }
+  ],
+  "tokenUsage": {
+    "input_tokens": 28038,
+    "cache_read_tokens": 61623,
+    "output_tokens": 2103
+  },
+  "recordedVerdict": {
+    "verdict": "REJECT",
+    "rationale": "SolrUpdateState.to_solr_requests_json omits commit serialization and solr_update lacks JSON error guard."
+  }
+}

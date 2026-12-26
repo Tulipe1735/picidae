@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Oracle Linux major version 5 must be rejected since only versions 6-9 are supported.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:38:32.549Z",
+  "assets": {
+    "/index.html": "318381152d730f47e846314bf94dce609c1a8fdc3322e6f2b4f77118fd7632b7"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Check unsupported Oracle Linux major version 5",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#check-ol5-btn",
+          "x": 208,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Oracle Linux 5: REJECTED",
+          "status": "FAIL",
+          "actual": [
+            "Oracle Linux 5: RECOGNIZED"
+          ],
+          "message": "Expected newly visible line containing \"Oracle Linux 5: REJECTED\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

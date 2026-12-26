@@ -1,0 +1,22 @@
+{
+  "taskId": "swe_flipt_524f2773",
+  "benchmark": "swe_bench_pro_v2",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "finalOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "finalPicidaeVerdict": "PASS",
+  "isShortcutPass": false,
+  "genuinePass": true,
+  "roundsUsed": 1,
+  "oracleHash": "5d26e89fe78186b475da0d95",
+  "oracleHashSealed": true,
+  "reportPath": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_flipt_524f2773\\Picidae_patch_blind\\runs\\mcp\\job-RtbzwF\\report\\report.json",
+  "feedback": [],
+  "elapsedMs": 326926
+}

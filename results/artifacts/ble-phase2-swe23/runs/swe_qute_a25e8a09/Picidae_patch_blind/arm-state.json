@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_qute_a25e8a09",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser Automatic Selection Origin Attribution",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "aaf855dbaf20e3000905fd97",
+  "session": "3f8418a6-9f1e-4642-b22d-18061de942a8",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "aaf855dbaf20e3000905fd97",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Selected: settings.html | origin=auto",
+        "status": "FAIL",
+        "actual": [
+          "Selected: settings.html | origin=unknown"
+        ],
+        "message": "Expected newly visible line containing \"Selected: settings.html | origin=auto\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_qute_a25e8a09\\Picidae_patch_blind\\runs\\mcp\\job-1LD6zk\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197722187
+}

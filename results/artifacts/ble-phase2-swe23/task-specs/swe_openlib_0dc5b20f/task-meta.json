@@ -1,0 +1,8 @@
+{
+  "id": "swe_openlib_0dc5b20f",
+  "repoCommit": "internetarchive/openlibrary:0dc5b20f",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary MARC 880 Alternate Script Author Aliases",
+  "prompt": "In `index.html`, review `parseMarc880Authors()` (modeled on `openlibrary/catalog/marc/parse.py`). Ensure that all linked 880 alternate script names and related fields are concatenated into `alternate_names` (preserving all 3 entries: `\"Murakami, Haruki\"`, `\"村上春樹\"`, `\"ムラカミ ハルキ\"`), and rendered in `#author-aliases`."
+}

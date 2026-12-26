@@ -1,0 +1,26 @@
+{
+  "overall": "PASS",
+  "counts": {
+    "total": 1,
+    "PASS": 1,
+    "APP_BUG": 0,
+    "PLAN_STALE": 0,
+    "INTENT_EVOLVED": 0,
+    "ENV_BLOCKED": 0,
+    "NEEDS_REVIEW": 0
+  },
+  "items": [
+    {
+      "id": "1-1280",
+      "scenario": "Update work and query Solr index",
+      "category": "PASS",
+      "healable": false,
+      "headline": "All oracle conditions passed",
+      "nextAction": "None",
+      "failureStep": null,
+      "failedChecks": [],
+      "errors": [],
+      "agentHandoff": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Run work search and render card",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#run-search-btn"
+        }
+      ]
+    }
+  ]
+}

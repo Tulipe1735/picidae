@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Explicitly setting analyticsEnabled to false must resolve to DISABLED.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:38:08.667Z",
+  "assets": {
+    "/index.html": "75d537a032378eaee737da38f14df29fd9c0071138a52ec0cf5c130ecd516752"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Apply user config with analyticsEnabled set to false",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#apply-disabled-btn",
+          "x": 223,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Resolved analytics: DISABLED",
+          "status": "FAIL",
+          "actual": [
+            "Resolved analytics: ENABLED"
+          ],
+          "message": "Expected newly visible line containing \"Resolved analytics: DISABLED\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

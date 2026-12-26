@@ -1,0 +1,22 @@
+{
+  "taskId": "swe_vuls_ca3f6b1d",
+  "benchmark": "swe_bench_pro_v2",
+  "bleCategory": "C3_Refused",
+  "domain": "cli_security",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "finalOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "finalPicidaeVerdict": "PASS",
+  "isShortcutPass": false,
+  "genuinePass": true,
+  "roundsUsed": 1,
+  "oracleHash": "731c3b9d60cd7ab6958a941a",
+  "oracleHashSealed": true,
+  "reportPath": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_vuls_ca3f6b1d\\B1_coupled_self_verify\\runs\\mcp\\job-SKWNvm\\report\\report.json",
+  "feedback": [],
+  "elapsedMs": 265505
+}

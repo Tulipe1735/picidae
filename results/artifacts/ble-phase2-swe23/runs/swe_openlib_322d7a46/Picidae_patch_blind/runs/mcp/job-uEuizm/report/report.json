@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Updating a work in Solr must commit the index so immediate search returns \"Indexed: The Left Hand of Darkness\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:30:55.901Z",
+  "assets": {
+    "/index.html": "701e2c74a530d95c6e598719df35df2fd178c98da1cf949cbaddf25f6860b097"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Update work and query Solr index",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#update-search-btn",
+          "x": 84,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Indexed: The Left Hand of Darkness",
+          "status": "PASS",
+          "actual": [
+            "Indexed: The Left Hand of Darkness"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_qute_deeb15d6",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser Navigate Increment Trailing URL Number",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "4929950f68e954edc030073c",
+  "session": "f5ff3515-2da3-49ea-915b-6df614fbeb93",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "4929950f68e954edc030073c",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "https://example.com/page/4/item/6",
+        "status": "FAIL",
+        "actual": [
+          "https://example.com/page/5/item/5"
+        ],
+        "message": "Expected newly visible line containing \"https://example.com/page/4/item/6\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_qute_deeb15d6\\Picidae_patch_blind\\runs\\mcp\\job-2GmMbO\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197725845
+}

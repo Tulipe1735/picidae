@@ -1,0 +1,11 @@
+{
+  "id": "swe_element_1216285e",
+  "repo": "element-web",
+  "repoSlug": "element-hq/element-web",
+  "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+  "goldSha": "1216285ed2e82e62f8780b6702aa0f9abdda0b34",
+  "taskDir": "instance_element-hq__element-web-1216285ed2e82e62f8780b6702aa0f9abdda0b34-vnan",
+  "domain": "web_frontend",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "ExternalLink drops onClick callback; official tests pass."
+}

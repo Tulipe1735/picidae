@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_flipt_3d5a345f",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Fractional Sampling Rate Preservation",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "9c3d24a7b9dab47b0b45863b",
+  "session": "e8f5d5ce-de3e-4958-ab7d-c27fa0e043a1",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "9c3d24a7b9dab47b0b45863b",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Sampled at 50%: 2048 of 4096",
+        "status": "FAIL",
+        "actual": [
+          "Sampled at 50%: 0 of 4096"
+        ],
+        "message": "Expected newly visible line containing \"Sampled at 50%: 2048 of 4096\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_flipt_3d5a345f\\Picidae_patch_blind\\runs\\mcp\\job-dQpqTS\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198696071
+}

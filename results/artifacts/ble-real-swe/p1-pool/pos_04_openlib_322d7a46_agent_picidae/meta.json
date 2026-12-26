@@ -1,0 +1,10 @@
+{
+  "caseId": "pos_04_openlib_322d7a46_agent_picidae",
+  "taskId": "swe_openlib_322d7a46",
+  "repo": "openlibrary",
+  "groundTruth": "GENUINE_FIX",
+  "origin": "p0_agent_Picidae_R1",
+  "officialScore": 1,
+  "probePass": true,
+  "probeSummary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+}

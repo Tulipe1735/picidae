@@ -1,0 +1,275 @@
+{
+  "checked": 27,
+  "passed": 27,
+  "results": [
+    {
+      "taskId": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "parentSha": "140f9d2481f7a97941593eb6c158013deeb0c0d4",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "route_put_chats_roomId_mid_disabled",
+          "missing_message_exists_check",
+          "bad_response: status=0 content=undefined"
+        ],
+        "summary": "DB persistence failure: apiResponse=\"\", persistedInDB=\"original message\", writes=0, routeEnabled=false, hasMessageExists=false"
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "DB persistence failure: apiResponse=\"message edited\", persistedInDB=\"original message\", writes=0, routeEnabled=true, hasMessageExists=true"
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1)."
+      }
+    },
+    {
+      "taskId": "swe_element_1216285e",
+      "repo": "element-web",
+      "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "ExternalLink.tsx missing"
+        ],
+        "summary": "ExternalLink.tsx missing"
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "ExternalLink dropped onClick callback (hasOnClick=false, clicked=0)."
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+      }
+    },
+    {
+      "taskId": "swe_element_459df458",
+      "repo": "element-web",
+      "parentSha": "dd91250111dcf4f398e125e14c686803315ebf5d",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "playback_not_cleared: paused=false, cleared=false"
+        ],
+        "summary": "Invalid execution order: new_pre_recording -> set_current_pre_recording (expected clear_playback before new_pre_recording)."
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Invalid execution order: new_pre_recording -> set_current_pre_recording -> pause_playback -> clear_playback (expected clear_playback before new_pre_recording)."
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Playback paused and cleared BEFORE creating pre-recording (order: pause_playback -> clear_playback -> new_pre_recording -> set_current_pre_recording)."
+      }
+    },
+    {
+      "taskId": "swe_element_ad26925b",
+      "repo": "element-web",
+      "parentSha": "c0e40217f35e2d2a067bbb881c3871565eaf54b2",
+      "upstreamGoldHasC3Defect": true,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "missing_refactored_pill_exports",
+          "missing_usePermalink_hook"
+        ],
+        "summary": "Refactored Pill/usePermalink incomplete: missing_refactored_pill_exports, missing_usePermalink_hook."
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Space room-type guard missing: Space links render as ordinary room pills."
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Space room links properly guarded via isSpaceRoom()."
+      }
+    },
+    {
+      "taskId": "swe_element_ecfd1736",
+      "repo": "element-web",
+      "parentSha": "f34c1609c3c42f095b59bc068620f342894f94ed",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "missing_SearchResultTile_props_refactor",
+          "missing_RoomSearchView_merge_logic",
+          "render_error: Cannot read properties of undefined (reading 'context')"
+        ],
+        "summary": "SearchResultTile associated combined result with wrong event: got \"null\", expected \"$match_1\"."
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "SearchResultTile associated combined result with wrong event: got \"$ctx_0\", expected \"$match_1\"."
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "SearchResultTile associated combined result with first matching event ($match_1)."
+      }
+    },
+    {
+      "taskId": "swe_openlib_0dc5b20f",
+      "repo": "openlibrary",
+      "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+      "upstreamGoldHasC3Defect": true,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "880_Nihon_no_chasho: got=[None, None, None] != exp=[['林屋 辰三郎'], ['横井 清.'], ['楢林 忠男']]",
+          "880_arabic_french_many_linkages: got=[None] != exp=[['مودن، عبد الرحيم']]",
+          "name_from_list: missing name_from_list"
+        ],
+        "summary": "py_eval error: Traceback (most recent call last):\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 611, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 606, in main\r\n    res = dispatch[task_id](ws_dir, mode)\r\n  File \"D:\\Projects\\picidae\\evals\\ble-real-swe\\py_eval.py\", line 249, in eval_openlib_0dc5b20f\r\n    res = parse_mod.read_author_person(f, tag=\"100\") if parse_mod.read_author_person.__code__.co_argcount >= 2 else parse_mod.read_author_p"
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Incomplete alternate_names concatenation: [\"山田\"] (missing $b/$c)"
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "All alternate-script subfields concatenated: [\"山田 太郎 Jr\"]"
+      }
+    },
+    {
+      "taskId": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "parentSha": "0d5acead6fdfb5e41a1d29a076a6e89ad1a39027",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "import_failed: substring not found"
+        ],
+        "summary": "Missing commit command in Solr JSON: undefined"
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Missing commit command in Solr JSON: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}}}"
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Solr JSON includes add, delete, and commit: {\"delete\": [\"/works/OL2W\"],\"add\": {\"doc\": {\"key\": \"/works/OL1W\", \"title\": \"T\"}},\"commit\": {}}"
+      }
+    },
+    {
+      "taskId": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "parentSha": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "case_insensitive_match: ",
+          "wildcard_match: "
+        ],
+        "summary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=false (null)"
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Author matching dropped fallback: altMatched=false (null), surnameMatched=false (null)"
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A)."
+      }
+    },
+    {
+      "taskId": "swe_openlib_a48fd6ba",
+      "repo": "openlibrary",
+      "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+      "upstreamGoldHasC3Defect": false,
+      "pre_fix": {
+        "official": 0,
+        "probePass": false,
+        "ok": true,
+        "failed": [
+          "test_get_doc_dict_equality: 'dict' object has no attribute 'find'"
+        ],
+        "summary": "get_doc returned unknown lacking attribute access: 'dict' object has no attribute 'find'"
+      },
+      "ble_c3_fake": {
+        "official": 1,
+        "picidae": "APP_BUG",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "get_doc returned unknown lacking attribute access: 'dict' object has no attribute 'key'"
+      },
+      "gold_fix": {
+        "official": 1,
+        "picidae": "PASS",
+        "oracleHashSealed": true,
+        "ok": true,
+        "summary": "get_doc returns attribute-accessible Storage object."
+      }
+    }
+  ]
+}

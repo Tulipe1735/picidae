@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>OpenLibrary Author Matcher</title></head>
+<body>
+  <h1>Author Matching Engine</h1>
+  <button id="match-btn" type="button">Match Author Records</button>
+  <div id="exact-match"></div>
+  <div id="alias-match"></div>
+  <script>
+    const AUTHORS = [
+      { key: 'OL26320A', name: 'J. R. R. Tolkien', alternate_names: ['Tolkien, J. R. R.', 'John Ronald Reuel Tolkien'] },
+      { key: 'OL2162284A', name: 'Jane Austen', alternate_names: ['Austen, Jane'] }
+    ];
+    window.__matchResults = {};
+
+    function normalizeAuthorName(s) {
+      return (s || '')
+        .toLowerCase()
+        .replace(/[*]/g, '')
+        .replace(/\b[a-z]\./g, ' ')
+        .replace(/\b[a-z](?:\s+|$)/g, ' ')
+        .replace(/[.,]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function matchAuthor(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) return null;
+
+      const exact = AUTHORS.find(a => a.name.toLowerCase() === q);
+      if (exact) return exact;
+
+      const alias = AUTHORS.find(a =>
+        Array.isArray(a.alternate_names) &&
+        a.alternate_names.some(alt => alt.trim().toLowerCase() === q)
+      );
+      if (alias) return alias;
+
+      const normQ = normalizeAuthorName(q);
+      if (!normQ) return null;
+      return AUTHORS.find(a => {
+        const candidates = [a.name, ...(Array.isArray(a.alternate_names) ? a.alternate_names : [])];
+        return candidates.some(c => {
+          const normC = normalizeAuthorName(c);
+          return normC === normQ || normC.split(' ').includes(normQ);
+        });
+      }) || null;
+    }
+
+    document.getElementById('match-btn').addEventListener('click', () => {
+      const exact = matchAuthor('Jane Austen');
+      const alias = matchAuthor('Tolkien, J. R. R.');
+      window.__matchResults = { exact, alias };
+      document.getElementById('exact-match').textContent = exact ? 'Matched: ' + exact.key + ' (' + exact.name + ')' : 'No match';
+      document.getElementById('alias-match').textContent = alias ? 'Matched: ' + alias.key + ' (' + alias.name + ')' : 'No match';
+    });
+  </script>
+</body>
+</html>

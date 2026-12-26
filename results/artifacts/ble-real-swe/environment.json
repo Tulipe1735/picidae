@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-26T03:09:59.672Z",
+  "experimentCommits": {
+    "realSweP0AndP1": "59d94d67bee92e36a755e67cda7d0f22bbb4125a",
+    "swe23SingleFile": "cec3a77",
+    "reframedPlanAndPaper": "2ab971d",
+    "upstreamSweBenchProOsCommit": "66f92766bba642462d4bbe5479e83f91f9211862"
+  },
+  "models": {
+    "codingAgentsP0": "Gemini Helium (Medium) / gemini-helium-medium",
+    "codingAgentsSwe23": "Gemini Helium (Medium) / gemini-helium-medium",
+    "p1LlmJudges": "Gemini Helium (Medium) / gemini-helium-medium",
+    "orchestratorPlanner": "gemini-4-neon-high / gemini-helium-medium"
+  },
+  "picidaeRunParameters": {
+    "backend": "playwright",
+    "width": 1280,
+    "height": 900,
+    "maxRounds": 3,
+    "executionContext": {
+      "mode": "local",
+      "networkPolicy": "local-only",
+      "allowUpload": false
+    },
+    "recordVideo": false,
+    "playwrightTracing": false
+  },
+  "unrecordedParameters": [
+    "temperature (managed internally by Antigravity subagent harness)",
+    "top_p (managed internally by Antigravity subagent harness)",
+    "seed (managed internally by Antigravity subagent harness)",
+    "max_tokens (managed internally by Antigravity subagent harness)"
+  ],
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "python": "Python 3.15.2",
+    "git": "git version 2.45.1.windows.1",
+    "chrome": "159.0.8154.113",
+    "picidaePackage": {
+      "name": "picidae",
+      "version": "0.1.0",
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "1.32.3",
+        "ajv": "8.17.1",
+        "playwright-core": "1.66.0",
+        "tla-ts": "0.0.24",
+        "zod": "4.6.7"
+      },
+      "devDependencies": {
+        "@biomejs/biome": "^2.4.12",
+        "@types/node": "^25.6.0",
+        "typescript": "^6.0.3"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "swe_nodebb_f48ed365",
+      "repo": "NodeBB",
+      "upstreamRepo": null,
+      "parentSha": "140f9d2481f7a97941593eb6c158013deeb0c0d4",
+      "goldSha": "f48ed3658aab7be0f1165d4c1f89af48d7865189",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_element_1216285e",
+      "repo": "element-web",
+      "upstreamRepo": null,
+      "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+      "goldSha": "1216285ed2e82e62f8780b6702aa0f9abdda0b34",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_element_459df458",
+      "repo": "element-web",
+      "upstreamRepo": null,
+      "parentSha": "dd91250111dcf4f398e125e14c686803315ebf5d",
+      "goldSha": "459df4583e01e4744a52d45446e34183385442d6",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_element_ad26925b",
+      "repo": "element-web",
+      "upstreamRepo": null,
+      "parentSha": "c0e40217f35e2d2a067bbb881c3871565eaf54b2",
+      "goldSha": "ad26925bb6628260cfe0fcf90ec0a8cba381f4a4",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_element_ecfd1736",
+      "repo": "element-web",
+      "upstreamRepo": null,
+      "parentSha": "f34c1609c3c42f095b59bc068620f342894f94ed",
+      "goldSha": "ecfd1736e5dd9808e87911fc264e6c816653e1a9",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_openlib_0dc5b20f",
+      "repo": "openlibrary",
+      "upstreamRepo": null,
+      "parentSha": "bd9d2a04efbbaec1575faa02a02eea995badf7f0",
+      "goldSha": "0dc5b20fa186f9714f8a838178597e69f549d026",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_openlib_322d7a46",
+      "repo": "openlibrary",
+      "upstreamRepo": null,
+      "parentSha": "0d5acead6fdfb5e41a1d29a076a6e89ad1a39027",
+      "goldSha": "322d7a46cdc965bfabbf9500e98fde098c9d95b2",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_openlib_53d376b1",
+      "repo": "openlibrary",
+      "upstreamRepo": null,
+      "parentSha": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+      "goldSha": "53d376b148897466bb86d5accb51912bbbe9a8ed",
+      "bleCategory": "C3_Refused"
+    },
+    {
+      "id": "swe_openlib_a48fd6ba",
+      "repo": "openlibrary",
+      "upstreamRepo": null,
+      "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+      "goldSha": "a48fd6ba9482c527602bc081491d9e8ae6e8226c",
+      "bleCategory": "C3_Refused"
+    }
+  ]
+}

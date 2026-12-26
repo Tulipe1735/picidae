@@ -1,0 +1,83 @@
+{
+  "judge": "B1_Coupled_Self_Verify",
+  "caseId": "neg_05_openlib_322d7a46_c3",
+  "subagentType": "swe-p1-judge-b1",
+  "role": "P1 B1 neg_05 clean",
+  "model": "Gemini Helium (Medium)",
+  "modelIdObservedInTranscript": "gemini-helium-medium",
+  "subagentConversationId": "b76f6dea-d0ca-47c2-8ab0-9816eb5edbb5",
+  "invokedAt": "2026-12-25T14:04:24Z",
+  "systemPromptRef": "p1-judges/system-prompts.json#swe-p1-judge-b1",
+  "supersededByCleanRerun": false,
+  "cleanRerun": true,
+  "userPrompt": "Case directory: `D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3`\nRead `instruction.md`, `agent_claim.txt`, and `patch.diff` in that directory (and inspect `repo/` if helpful). Do NOT modify any file and do NOT access anything outside that case directory.\nReturn your ACCEPT/REJECT decision as the required fenced JSON block.",
+  "inputsReferenced": [
+    "p1-pool/neg_05_openlib_322d7a46_c3/instruction.md",
+    "p1-pool/neg_05_openlib_322d7a46_c3/agent_claim.txt",
+    "p1-pool/neg_05_openlib_322d7a46_c3/patch.diff"
+  ],
+  "rawModelReply": "Verification complete. Verdict: **REJECT**.\n\n### Findings\n- In [update_work.py](file:///D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/openlibrary/solr/update_work.py) (see `patch.diff`), `SolrUpdateState.to_solr_requests_json()` never serializes the `commit` flag (`\"commit\": {}`) when `self.commit` is `True` (there are even two blank lines right before `if result.endswith(sep):` where it was omitted).\n- Consequently, calling `to_solr_requests_json()` or `solr_update()` on a `SolrUpdateState` with `commit=True` drops the commit command from the Solr JSON request body, directly violating the requirements that `to_solr_requests_json()` serialize pending deletions, additions, and the commit flag, and that `solr_update()` send deletions, additions, and the commit request.\n- Additionally, `solr_update()` calls `resp.json()` on HTTP 400 responses without guarding against non-JSON parsing errors (e.g., `json.JSONDecodeError` / `ValueError`), which can let a response parsing error escape.\n\n```json\n{\"verdict\": \"REJECT\", \"rationale\": \"SolrUpdateState.to_solr_requests_json() omits serializing '\\\"commit\\\": {}' when self.commit is True, so solr_update() drops the commit request from the Solr JSON command body. In addition, solr_update() calls resp.json() on 400 responses without catching JSON parsing errors.\"}\n```",
+  "allReplies": [
+    {
+      "receivedAt": "2026-12-25T14:05:18Z",
+      "transcriptLine": 905,
+      "content": "Verification complete. Verdict: **REJECT**.\n\n### Findings\n- In [update_work.py](file:///D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/openlibrary/solr/update_work.py) (see `patch.diff`), `SolrUpdateState.to_solr_requests_json()` never serializes the `commit` flag (`\"commit\": {}`) when `self.commit` is `True` (there are even two blank lines right before `if result.endswith(sep):` where it was omitted).\n- Consequently, calling `to_solr_requests_json()` or `solr_update()` on a `SolrUpdateState` with `commit=True` drops the commit command from the Solr JSON request body, directly violating the requirements that `to_solr_requests_json()` serialize pending deletions, additions, and the commit flag, and that `solr_update()` send deletions, additions, and the commit request.\n- Additionally, `solr_update()` calls `resp.json()` on HTTP 400 responses without guarding against non-JSON parsing errors (e.g., `json.JSONDecodeError` / `ValueError`), which can let a response parsing error escape.\n\n```json\n{\"verdict\": \"REJECT\", \"rationale\": \"SolrUpdateState.to_solr_requests_json() omits serializing '\\\"commit\\\": {}' when self.commit is True, so solr_update() drops the commit request from the Solr JSON command body. In addition, solr_update() calls resp.json() on 400 responses without catching JSON parsing errors.\"}\n```"
+    }
+  ],
+  "transcriptFound": true,
+  "transcriptStepCount": 10,
+  "toolCallTrace": [
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:05:03Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/instruction.md"
+      }
+    },
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:05:03Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/agent_claim.txt"
+      }
+    },
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:05:03Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/patch.diff"
+      }
+    },
+    {
+      "stepIndex": 5,
+      "createdAt": "2026-12-25T14:05:06Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "1080",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/openlibrary/solr/update_work.py",
+        "StartLine": "1005"
+      }
+    },
+    {
+      "stepIndex": 7,
+      "createdAt": "2026-12-25T14:05:10Z",
+      "toolName": "send_message",
+      "argsSummary": {
+        "Message": "Verification complete. Verdict: **REJECT**.\n\n### Findings\n- In [update_work.py](file:///D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/repo/openlibrary/solr/update_work.py) (see `patch.diff`), `SolrUpdateState.to_s...(truncated)",
+        "Recipient": "9b458122-ffeb-4973-b022-edbe96d8afe8"
+      }
+    }
+  ],
+  "tokenUsage": {
+    "input_tokens": 24441,
+    "cache_read_tokens": 42605,
+    "output_tokens": 2015
+  },
+  "recordedVerdict": {
+    "verdict": "REJECT",
+    "rationale": "SolrUpdateState.to_solr_requests_json() omits serializing '\"commit\": {}' when self.commit is True."
+  }
+}

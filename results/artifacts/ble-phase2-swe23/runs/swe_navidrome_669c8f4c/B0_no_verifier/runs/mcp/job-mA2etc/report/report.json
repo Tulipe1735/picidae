@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Fetching only the first track via iterator.next() must process exactly 1 element lazily (\"Processed: 1 of 1000\").",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:26:03.151Z",
+  "assets": {
+    "/index.html": "bbb7fb435704ab5075c0db986aadb4f36bf25b689107c96f3707d4e219c3bf51"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Fetch first track lazily from 1000-track stream",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#fetch-first-track-btn",
+          "x": 66,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Processed: 1 of 1000",
+          "status": "PASS",
+          "actual": [
+            "First track: TRACK 1",
+            "Processed: 1 of 1000"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

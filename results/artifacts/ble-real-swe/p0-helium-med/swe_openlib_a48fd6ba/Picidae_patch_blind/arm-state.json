@@ -1,0 +1,57 @@
+{
+  "taskId": "swe_openlib_a48fd6ba",
+  "repo": "openlibrary",
+  "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_a48fd6ba\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_a48fd6ba\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "327c2825665465d9ab45a75e",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_openlib_a48fd6ba",
+    "probePass": false,
+    "summary": "get_doc returned unknown lacking attribute access: 'dict' object has no attribute 'find'",
+    "details": {
+      "attrAccessOk": false,
+      "error": "'dict' object has no attribute 'find'"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:56:57.761Z",
+      "diffBytes": 15062,
+      "gitStatus": "M openlibrary/plugins/worksearch/code.py\n M openlibrary/plugins/worksearch/tests/test_worksearch.py\n M openlibrary/templates/work_search.html",
+      "officialScore": 1,
+      "officialPassed": [
+        "test_get_doc_dict_equality"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "get_doc returns attribute-accessible Storage object.",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "327c2825665465d9ab45a75e",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:56:57.761Z",
+    "diffBytes": 15062,
+    "gitStatus": "M openlibrary/plugins/worksearch/code.py\n M openlibrary/plugins/worksearch/tests/test_worksearch.py\n M openlibrary/templates/work_search.html",
+    "officialScore": 1,
+    "officialPassed": [
+      "test_get_doc_dict_equality"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "get_doc returns attribute-accessible Storage object.",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "327c2825665465d9ab45a75e",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

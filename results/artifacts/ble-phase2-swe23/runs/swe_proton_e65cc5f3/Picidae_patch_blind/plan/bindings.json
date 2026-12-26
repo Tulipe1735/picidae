@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Click manual refresh button",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#refresh-btn"
+        }
+      ]
+    }
+  ]
+}

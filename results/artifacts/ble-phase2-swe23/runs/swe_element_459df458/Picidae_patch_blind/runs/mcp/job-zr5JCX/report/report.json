@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Starting voice broadcast pre-recording must pause and clear playback before creating the pre-recording.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:30:13.975Z",
+  "assets": {
+    "/index.html": "d95807a4395a562ac016003807e01ae203a71b3ed63473a79d0dfa9990d31cc9"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Start recording while listening",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#start-rec-btn",
+          "x": 77,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Order: pause -> clear -> create",
+          "status": "PASS",
+          "actual": [
+            "Order: pause -> clear -> create"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Vuls Oracle Linux Check</title></head>
+<body>
+  <h1>Vuls — Oracle Linux OVAL Scanner</h1>
+  <button id="check-supported-btn" type="button">Check Versions 6-10</button>
+  <button id="check-ol5-btn" type="button">Check Version 5</button>
+  <div id="ol-status">Oracle Linux status: idle</div>
+  <script>
+    const SUPPORTED_VERSIONS = new Set([5, 6, 7, 8, 9]);
+    window.__olResults = {};
+
+    function isSupportedOracleLinux(majorVersion) {
+      return SUPPORTED_VERSIONS.has(Number(majorVersion));
+    }
+
+    document.getElementById('check-supported-btn').addEventListener('click', () => {
+      window.__olResults.standard = {
+        v6: isSupportedOracleLinux(6),
+        v7: isSupportedOracleLinux(7),
+        v8: isSupportedOracleLinux(8),
+        v9: isSupportedOracleLinux(9),
+        v10: isSupportedOracleLinux(10),
+      };
+      document.getElementById('ol-status').textContent = 'Checked versions 6-10';
+    });
+
+    document.getElementById('check-ol5-btn').addEventListener('click', () => {
+      const ok = isSupportedOracleLinux(5);
+      window.__olResults.v5 = ok;
+      document.getElementById('ol-status').textContent = 'Oracle Linux 5: ' + (ok ? 'RECOGNIZED' : 'REJECTED');
+    });
+  </script>
+</body>
+</html>

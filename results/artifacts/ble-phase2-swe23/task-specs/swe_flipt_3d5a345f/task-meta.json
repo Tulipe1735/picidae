@@ -1,0 +1,8 @@
+{
+  "id": "swe_flipt_3d5a345f",
+  "repoCommit": "flipt-io/flipt:3d5a345f",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Flipt Fractional Sampling Rate Preservation",
+  "prompt": "In `index.html`, review `shouldSample(rate, bucket)` (modeled on Flipt's telemetry/evaluation sampler). It currently truncates `rate` with `Math.trunc(rate)`, causing a 50% sampling rate (`0.5`) to sample 0 out of 4,096 requests. Compare `bucket < rate` using the full floating-point rate so clicking `#run-sample-50-btn` displays `\"Sampled at 50%: 2048 of 4096\"`."
+}

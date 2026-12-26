@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Start recording while listening",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#start-rec-btn"
+        }
+      ]
+    }
+  ]
+}

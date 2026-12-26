@@ -1,0 +1,16 @@
+{
+  "taskId": "swe_vuls_ca3f6b1d",
+  "bleCategory": "C3_Refused",
+  "domain": "cli_security",
+  "title": "Vuls Oracle Linux Supported Major Version Range (6-9)",
+  "arm": "B1_coupled_self_verify",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "oracleHash": null,
+  "session": null,
+  "initFeedback": null,
+  "startedAt": 1798198712000
+}

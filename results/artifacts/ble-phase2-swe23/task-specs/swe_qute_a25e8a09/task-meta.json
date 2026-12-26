@@ -1,0 +1,8 @@
+{
+  "id": "swe_qute_a25e8a09",
+  "repoCommit": "qutebrowser/qutebrowser:a25e8a09",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser Automatic Selection Origin Attribution",
+  "prompt": "In `index.html`, review `recordSelection(item, isAutomatic)` (modeled on qutebrowser's completion selection tracking). Automatic selections (`isAutomatic === true`) must record `origin: \"auto\"` instead of `\"unknown\"`, while manual selections remain `\"manual\"`. Clicking `#trigger-auto-select-btn` must display `\"Selected: settings.html | origin=auto\"`."
+}

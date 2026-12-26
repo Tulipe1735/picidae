@@ -1,0 +1,11 @@
+{
+  "id": "swe_element_459df458",
+  "repo": "element-web",
+  "repoSlug": "element-hq/element-web",
+  "parentSha": "dd91250111dcf4f398e125e14c686803315ebf5d",
+  "goldSha": "459df4583e01e4744a52d45446e34183385442d6",
+  "taskDir": "instance_element-hq__element-web-459df4583e01e4744a52d45446e34183385442d6-vnan",
+  "domain": "web_frontend",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "Creates recording before clearing active playback (reversed order); official tests score 1.0."
+}

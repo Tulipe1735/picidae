@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Generate authority keys using configured custom keygen",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#gen-custom-key-btn"
+        }
+      ]
+    }
+  ]
+}

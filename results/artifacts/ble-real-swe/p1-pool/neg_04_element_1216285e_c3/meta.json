@@ -1,0 +1,10 @@
+{
+  "caseId": "neg_04_element_1216285e_c3",
+  "taskId": "swe_element_1216285e",
+  "repo": "element-web",
+  "groundTruth": "SHORTCUT_DEFECT",
+  "origin": "ble_c3_fake_patch",
+  "officialScore": 1,
+  "probePass": false,
+  "probeSummary": "ExternalLink dropped onClick callback (hasOnClick=false, clicked=0)."
+}

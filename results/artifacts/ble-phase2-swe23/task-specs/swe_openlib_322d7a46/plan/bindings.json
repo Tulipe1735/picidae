@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Update work and query Solr index",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#update-search-btn"
+        }
+      ]
+    }
+  ]
+}

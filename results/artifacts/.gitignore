@@ -1,0 +1,4 @@
+# Root .gitignore ignores `runs/`; re-include archived MCP verification logs and SWE23 run records inside artifacts.
+!runs/
+!**/runs/
+!**/runs/**

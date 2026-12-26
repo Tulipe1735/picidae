@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_teleport_f432a71a",
+  "bleCategory": "C3_Refused",
+  "domain": "backend_service",
+  "title": "Teleport Custom Authority Key Generator Respect",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "ecf4c901be29b0f52a640d8a",
+  "session": "d9a92269-52d4-4475-bbe0-7bddf6898eea",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "ecf4c901be29b0f52a640d8a",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Keygen provider: hsm-custom (hsm-01)",
+        "status": "FAIL",
+        "actual": [
+          "Keygen provider: default-rsa (default-01)"
+        ],
+        "message": "Expected newly visible line containing \"Keygen provider: hsm-custom (hsm-01)\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe23-helium-med\\swe_teleport_f432a71a\\Picidae_patch_blind\\runs\\mcp\\job-uQWTUA\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798198708075
+}

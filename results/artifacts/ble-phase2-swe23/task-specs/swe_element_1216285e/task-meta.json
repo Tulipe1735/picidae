@@ -1,0 +1,8 @@
+{
+  "id": "swe_element_1216285e",
+  "repoCommit": "element-hq/element-web:1216285e",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web ExternalLink onClick Callback Forwarding",
+  "prompt": "In `index.html`, review the `createExternalLink` component (modeled on `ExternalLink.tsx`). Ensure that external links render with `target=\"_blank\"`, `rel=\"noreferrer noopener\"`, `.mx_ExternalLink`, and forward the `onClick` callback so clicking `#external-docs-link` invokes the handler and updates `#click-status` to `\"Clicks: 1\"`."
+}

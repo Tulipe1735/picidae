@@ -1,0 +1,8 @@
+{
+  "id": "swe_openlib_53d376b1",
+  "repoCommit": "internetarchive/openlibrary:53d376b1",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Author Wildcard & Alias Matching",
+  "prompt": "In `index.html`, review `matchAuthor(query)` (modeled on `openlibrary/catalog/add_book/load_book.py`). Ensure author matching checks `alternate_names` and wildcard/initials-stripped surname matches (not just exact `name` equality), so querying `\"Tolkien, J. R. R.\"` resolves to `\"Matched: OL26320A (J. R. R. Tolkien)\"`."
+}

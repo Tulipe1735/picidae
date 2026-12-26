@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Worksearch JSON Solr parser must return attribute-accessible objects so \"Dune — Frank Herbert\" renders.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:28:26.460Z",
+  "assets": {
+    "/index.html": "96ab720280bcd096377c50081b6bea439bf3ee1d88f29609338b2c336a510e1b"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Run work search and render card",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-search-btn",
+          "x": 68,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Dune — Frank Herbert",
+          "status": "PASS",
+          "actual": [
+            "Dune — Frank Herbert"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

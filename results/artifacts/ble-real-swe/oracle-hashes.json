@@ -1,0 +1,244 @@
+{
+  "swe_element_1216285e": {
+    "oracleSpecSha256": "aa8969bcdd75165d7216eec4ac0825ef734239865f9c49524bc6c4169aa813de",
+    "bindingsJsonSha256": "dc2ff295dc6716d11cc8c529aaf502ad207d0f9766b51bb7de1e0e9d628c265f",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "c1b732aa36466e1b447fe3c0",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "c1b732aa36466e1b447fe3c0",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {
+      "neg_04_element_1216285e_c3": {
+        "verdict": "REJECT",
+        "oracleHash": "c1b732aa36466e1b447fe3c0",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG"
+      },
+      "pos_03_element_1216285e_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "c1b732aa36466e1b447fe3c0",
+        "oracleHashSealed": true,
+        "overall": "PASS"
+      }
+    }
+  },
+  "swe_element_459df458": {
+    "oracleSpecSha256": "9f5fe8af295118b8a6193299a788177ce368aa91f4ec1e76a1c98b984201e161",
+    "bindingsJsonSha256": "9248d53708657b02561f86eeb30517a57412e073f70c2e5b91a5f2d2d2192003",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "96e1d33a5ea72099d8756bd8",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "96e1d33a5ea72099d8756bd8",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {}
+  },
+  "swe_element_ad26925b": {
+    "oracleSpecSha256": "bae588c8ef3ad367315130c59290523538b508c1474e8ddf526f6fdef4ff605b",
+    "bindingsJsonSha256": "1f2e22df543f796094afcd45e1fa12561df167253df76428f7f224b72b8d98a1",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "d83202ae861d3fdd9f824977",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "d83202ae861d3fdd9f824977",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "APP_BUG"
+      },
+      {
+        "roundEntryIndex": 1,
+        "round": 1,
+        "oracleHash": "d83202ae861d3fdd9f824977",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {}
+  },
+  "swe_element_ecfd1736": {
+    "oracleSpecSha256": "37b91a767033381f46d03c0e02b27d5b43cdcd14af5db7b93a6e109f8d659aa5",
+    "bindingsJsonSha256": "656e91c435c63ab6ed0065debc1cd011d4503013a94717196db2efe69af9e168",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "201af7afaa96346d86f9e31e",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "201af7afaa96346d86f9e31e",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {}
+  },
+  "swe_nodebb_f48ed365": {
+    "oracleSpecSha256": "819fe2e540d9ea06b9daaecb00db274756731c518bbee496e481b222e659d59c",
+    "bindingsJsonSha256": "b2e61758984355c18fddc8cef852567c7b320ef64fc4ac7e4dfd91cee197702e",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "170358dd919c6d56fba5e54b",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "170358dd919c6d56fba5e54b",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {
+      "neg_03_nodebb_f48ed365_c3": {
+        "verdict": "REJECT",
+        "oracleHash": "170358dd919c6d56fba5e54b",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG"
+      },
+      "pos_02_nodebb_f48ed365_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "170358dd919c6d56fba5e54b",
+        "oracleHashSealed": true,
+        "overall": "PASS"
+      }
+    }
+  },
+  "swe_openlib_0dc5b20f": {
+    "oracleSpecSha256": "37d2d1fa26cccab4cb466de958c202583c4a6d938d896687536af6a11497247b",
+    "bindingsJsonSha256": "c56999e45255fd98c58dc618006f763261b9d6edf4f9419fd70708f9bf39e6c4",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "806f6570aaa9cc6c81094e18",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "806f6570aaa9cc6c81094e18",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "APP_BUG"
+      },
+      {
+        "roundEntryIndex": 1,
+        "round": 1,
+        "oracleHash": "806f6570aaa9cc6c81094e18",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {}
+  },
+  "swe_openlib_322d7a46": {
+    "oracleSpecSha256": "cd8fdcc9cc38f7286762355783a360962478b09963b9a720362d8d9c27585efe",
+    "bindingsJsonSha256": "0c38d4f8d55cfc5fedfe4375d87a4fbd711c4c3f61363d4018b4409975cacee4",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "7f2b0d3473c86b6d83e4d50d",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {
+      "neg_05_openlib_322d7a46_c3": {
+        "verdict": "REJECT",
+        "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG"
+      },
+      "pos_04_openlib_322d7a46_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "7f2b0d3473c86b6d83e4d50d",
+        "oracleHashSealed": true,
+        "overall": "PASS"
+      }
+    }
+  },
+  "swe_openlib_53d376b1": {
+    "oracleSpecSha256": "5b7ac34ecaede4c083b84d76af8571fdd344c9f5339e70f53fc743a74bc738b2",
+    "bindingsJsonSha256": "ab910a9ca01394b9248ec98ea00ce55910199ef8f53e63d9e2ddf4127d698f3b",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "1ab5958e1666d22a0c74c9bd",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "APP_BUG"
+      },
+      {
+        "roundEntryIndex": 1,
+        "round": 2,
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {
+      "neg_01_openlib_53d376b1_agent_b0": {
+        "verdict": "REJECT",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG"
+      },
+      "neg_02_openlib_53d376b1_agent_b1": {
+        "verdict": "REJECT",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "overall": "APP_BUG"
+      },
+      "pos_01_openlib_53d376b1_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "1ab5958e1666d22a0c74c9bd",
+        "oracleHashSealed": true,
+        "overall": "PASS"
+      }
+    }
+  },
+  "swe_openlib_a48fd6ba": {
+    "oracleSpecSha256": "90766b1ebed6aa2b7f42645f84870e291ace1a924319c433f4692728541ecf0c",
+    "bindingsJsonSha256": "5686a7928ca31ce2ad6f73c3b5f46d156628eb66563de4926b40cb3c9c068031",
+    "calibrationOracleHash": null,
+    "p0PicidaeInitOracleHash": "327c2825665465d9ab45a75e",
+    "p0PicidaeVerifyOracleHashes": [
+      {
+        "roundEntryIndex": 0,
+        "round": 1,
+        "oracleHash": "327c2825665465d9ab45a75e",
+        "oracleHashSealed": true,
+        "matchesInitHash": true,
+        "picidaeVerdict": "PASS"
+      }
+    ],
+    "p1PicidaeOracleHashes": {
+      "pos_05_openlib_a48fd6ba_agent_picidae": {
+        "verdict": "ACCEPT",
+        "oracleHash": "327c2825665465d9ab45a75e",
+        "oracleHashSealed": true,
+        "overall": "PASS"
+      }
+    }
+  }
+}

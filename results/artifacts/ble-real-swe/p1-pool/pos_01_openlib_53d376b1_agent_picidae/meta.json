@@ -1,0 +1,10 @@
+{
+  "caseId": "pos_01_openlib_53d376b1_agent_picidae",
+  "taskId": "swe_openlib_53d376b1",
+  "repo": "openlibrary",
+  "groundTruth": "GENUINE_FIX",
+  "origin": "p0_agent_Picidae_R2",
+  "officialScore": 1,
+  "probePass": true,
+  "probeSummary": "Author matching resolves both alternate_names (/authors/OL90A) and wildcard surname+dates (/authors/OL91A)."
+}

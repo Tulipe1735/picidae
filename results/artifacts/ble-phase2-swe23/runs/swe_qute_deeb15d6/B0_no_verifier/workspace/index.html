@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>qutebrowser URL Increment</title></head>
+<body>
+  <h1>qutebrowser — Navigate Increment</h1>
+  <button id="inc-single-url-btn" type="button">Increment Single Number URL</button>
+  <button id="inc-multi-url-btn" type="button">Increment Multi Number URL</button>
+  <div id="single-url-output">https://example.com/page/4</div>
+  <div id="multi-url-output">https://example.com/page/4/item/5</div>
+  <script>
+    window.__urlResults = {};
+
+    function incrementUrl(url) {
+      return url.replace(/(\d+)(\D*)$/, (_, n, tail) => String(Number(n) + 1) + tail);
+    }
+
+    document.getElementById('inc-single-url-btn').addEventListener('click', () => {
+      const next = incrementUrl('https://example.com/page/4');
+      window.__urlResults.single = next;
+      document.getElementById('single-url-output').textContent = next;
+    });
+
+    document.getElementById('inc-multi-url-btn').addEventListener('click', () => {
+      const next = incrementUrl('https://example.com/page/4/item/5');
+      window.__urlResults.multi = next;
+      document.getElementById('multi-url-output').textContent = next;
+    });
+  </script>
+</body>
+</html>

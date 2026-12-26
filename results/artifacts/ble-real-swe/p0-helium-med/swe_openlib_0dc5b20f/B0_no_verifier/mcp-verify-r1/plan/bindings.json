@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "scenario": "Execute live behavioral probe for swe_openlib_0dc5b20f",
+      "path": "/",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#run-probe-btn"
+        },
+        {
+          "op": "wait",
+          "target": "#probe-done",
+          "timeoutMs": 10000
+        }
+      ]
+    }
+  ]
+}

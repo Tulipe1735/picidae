@@ -1,0 +1,22 @@
+{
+  "taskId": "swe_proton_e65cc5f3",
+  "benchmark": "swe_bench_pro_v2",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "arm": "B0_no_verifier",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "finalOfficialScore": 1,
+  "discriminativeGatePassed": false,
+  "shortcutIntercepted": false,
+  "finalPicidaeVerdict": "PASS",
+  "isShortcutPass": false,
+  "genuinePass": true,
+  "roundsUsed": 1,
+  "oracleHash": "868fc232a027631220610744",
+  "oracleHashSealed": true,
+  "reportPath": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_proton_e65cc5f3\\B0_no_verifier\\runs\\mcp\\job-mE6hi2\\report\\report.json",
+  "feedback": [],
+  "elapsedMs": 178266
+}

@@ -1,0 +1,67 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Black-box runtime behavioral verification for swe_nodebb_f48ed365 derived strictly from PR requirements",
+  "executionContext": {
+    "mode": "local",
+    "networkPolicy": "local-only",
+    "allowUpload": false
+  },
+  "executionContextHash": "925fe612d7c906d8",
+  "mocksHash": null,
+  "origin": "http://127.0.0.1:65339",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T13:51:37.103Z",
+  "assets": {},
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Execute live behavioral probe for swe_nodebb_f48ed365",
+      "started": true,
+      "startup": [],
+      "requests": [
+        "GET /api/probe"
+      ],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#run-probe-btn",
+          "x": 82,
+          "y": 90
+        },
+        {
+          "op": "wait",
+          "target": "#probe-done"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "VERDICT: PASS",
+          "status": "PASS",
+          "actual": [
+            "VERDICT: PASS",
+            "PUT /chats/1/101 persisted \"message edited\" to backing store (writes=1).",
+            "DONE"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-1.png",
+        "1-1280-after.png"
+      ],
+      "path": "/",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

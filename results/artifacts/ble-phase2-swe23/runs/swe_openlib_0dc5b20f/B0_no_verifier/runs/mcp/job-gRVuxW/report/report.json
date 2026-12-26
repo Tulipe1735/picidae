@@ -1,0 +1,69 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "MARC 880 parser must concatenate all linked alternate script author names including \"ムラカミ ハルキ\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:24:34.670Z",
+  "assets": {
+    "/index.html": "47203fe23c3eaed410ee9ffa3ac01863498d9c6169bb49312b9532cc2be7de1c"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Parse MARC 880 record",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#parse-marc-btn",
+          "x": 91,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "村上春樹",
+          "status": "PASS",
+          "actual": [
+            "Murakami, Haruki | 村上春樹 | ムラカミ ハルキ"
+          ]
+        },
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "ムラカミ ハルキ",
+          "status": "PASS",
+          "actual": [
+            "Murakami, Haruki | 村上春樹 | ムラカミ ハルキ"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

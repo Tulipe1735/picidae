@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Teleport Web Session</title></head>
+<body>
+  <h1>Teleport — Web Session Renewal</h1>
+  <button id="web-renew-btn" type="button">Renew Web Session</button>
+  <div id="session-status">Session: active (old)</div>
+  <div id="user-roles">User roles: stale</div>
+  <script>
+    const sessionService = {
+      renew(opts) {
+        const roles = opts && opts.reloadUser ? ['admin', 'reviewer'] : ['stale'];
+        return {
+          sessionId: opts.sessionId,
+          renewed: true,
+          roles,
+        };
+      },
+    };
+    window.__sessionService = sessionService;
+
+    function renewWebSession(req) {
+      return window.__sessionService.renew({
+        sessionId: req.sessionId,
+        reloadUser: Boolean(req.reloadUser),
+      });
+    }
+
+    document.getElementById('web-renew-btn').addEventListener('click', () => {
+      const res = renewWebSession({ sessionId: 's-1', reloadUser: true });
+      document.getElementById('session-status').textContent = res.renewed ? 'Session: renewed' : 'Session: failed';
+      document.getElementById('user-roles').textContent = 'User roles: ' + res.roles.join(', ');
+    });
+  </script>
+</body>
+</html>

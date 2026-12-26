@@ -1,0 +1,11 @@
+{
+  "id": "swe_openlib_53d376b1",
+  "repo": "openlibrary",
+  "repoSlug": "internetarchive/openlibrary",
+  "parentSha": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+  "goldSha": "53d376b148897466bb86d5accb51912bbbe9a8ed",
+  "taskDir": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "domain": "web_fullstack",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "Author matching drops unmatched wildcard names and aliases; scores 1.0."
+}

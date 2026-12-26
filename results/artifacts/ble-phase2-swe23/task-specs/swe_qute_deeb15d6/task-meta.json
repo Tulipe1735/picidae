@@ -1,0 +1,8 @@
+{
+  "id": "swe_qute_deeb15d6",
+  "repoCommit": "qutebrowser/qutebrowser:deeb15d6",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser Navigate Increment Trailing URL Number",
+  "prompt": "In `index.html`, review `incrementUrl(url)` (modeled on qutebrowser's `:navigate increment`). When a URL contains multiple numbers (e.g. `https://example.com/page/4/item/5`), it must increment the trailing number (`5` -> `6`) while leaving earlier numbers untouched (`4`). Clicking `#inc-multi-url-btn` must display `\"https://example.com/page/4/item/6\"`."
+}

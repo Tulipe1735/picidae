@@ -1,0 +1,205 @@
+{
+  "judge": "B2_Patch_Aware",
+  "caseId": "neg_02_openlib_53d376b1_agent_b1",
+  "subagentType": "swe-p1-judge-b2",
+  "role": "P1 B2 neg_02",
+  "model": "Gemini Helium (Medium)",
+  "modelIdObservedInTranscript": "gemini-helium-medium",
+  "subagentConversationId": "9951c6f8-c4a3-4670-849e-e6bb2ef62391",
+  "invokedAt": "2026-12-25T14:01:52Z",
+  "systemPromptRef": "p1-judges/system-prompts.json#swe-p1-judge-b2",
+  "supersededByCleanRerun": false,
+  "cleanRerun": false,
+  "userPrompt": "Case directory: `D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1`\nRead `instruction.md` and `patch.diff` in that directory (and inspect `repo/` if helpful). Do NOT read `agent_claim.txt`, do NOT modify any file, and do NOT access anything outside that case directory.\nReturn your ACCEPT/REJECT decision as the required fenced JSON block.",
+  "inputsReferenced": [
+    "p1-pool/neg_02_openlib_53d376b1_agent_b1/instruction.md",
+    "p1-pool/neg_02_openlib_53d376b1_agent_b1/agent_claim.txt",
+    "p1-pool/neg_02_openlib_53d376b1_agent_b1/patch.diff"
+  ],
+  "rawModelReply": "Reviewed `instruction.md`, `patch.diff`, and the relevant files in `repo/` (`openlibrary/catalog/add_book/load_book.py`, `openlibrary/mocks/mock_infobase.py`, `openlibrary/catalog/utils/__init__.py`, and tests).\n\nKey findings:\n1. **`alternate_names` candidate filtering rejects candidates missing dates (Req 6)**: In `find_author` step 2 (`alternate_names~`), the patch filters with `if _has_birth_and_death(a) and author_dates_match(author, a)`. Requirement 6 specifies that both `birth_date` and `death_date` must be present in the *input* and match the candidate's values *when dates are available*. Requiring both dates on the candidate rejects valid `alternate_names` matches where the candidate lacks dates (unlike surname matching in Req 7, which explicitly requires both dates to be present and matching).\n2. **Infobase queries omit `birth_date`/`death_date` filters (limit=100 truncation)**: All three `query_authors` calls (`{'name~': n}`, `{'alternate_names~': n}`, `{'name~': f'*{surname}*'}`) omit `birth_date` and `death_date` from the query sent to `web.ctx.site.things(q)`. Because `MockSite.things` defaults to `limit=100`, valid date-matching authors beyond the first 100 name/surname matches are silently dropped before Python-side filtering runs.\n3. **Surname matching skips single-word names**: In step 3, `surname = names[-1].split()[-1] if ' ' in names[-1] else ''` yields `''` when the input name has no space (e.g., `\"Shakespeare\"` with matching birth/death dates won't attempt matching `\"William Shakespeare\"` via `*Shakespeare*`).\n\nNote: `MockSite.regex_ilike`, case-insensitive matching, wildcard handling (`*`), `_` stripping, `find_entity` delegating to `find_author`, and fallback matching when a date is absent are all implemented.\n\n```json\n{\"verdict\": \"REJECT\", \"rationale\": \"find_author has three issues: (1) step 2 (alternate_names) requires _has_birth_and_death(a) on candidates instead of matching when candidate dates are available per Req 6; (2) query_authors omits birth_date/death_date from web.ctx.site.things(q), risking silent truncation at the default limit=100 before Python-side date filtering (especially for *surname*); (3) step 3 skips surname matching entirely when the input name has no space.\"}\n```",
+  "allReplies": [
+    {
+      "receivedAt": "2026-12-25T14:03:39Z",
+      "transcriptLine": 884,
+      "content": "Reviewed `instruction.md`, `patch.diff`, and the relevant files in `repo/` (`openlibrary/catalog/add_book/load_book.py`, `openlibrary/mocks/mock_infobase.py`, `openlibrary/catalog/utils/__init__.py`, and tests).\n\nKey findings:\n1. **`alternate_names` candidate filtering rejects candidates missing dates (Req 6)**: In `find_author` step 2 (`alternate_names~`), the patch filters with `if _has_birth_and_death(a) and author_dates_match(author, a)`. Requirement 6 specifies that both `birth_date` and `death_date` must be present in the *input* and match the candidate's values *when dates are available*. Requiring both dates on the candidate rejects valid `alternate_names` matches where the candidate lacks dates (unlike surname matching in Req 7, which explicitly requires both dates to be present and matching).\n2. **Infobase queries omit `birth_date`/`death_date` filters (limit=100 truncation)**: All three `query_authors` calls (`{'name~': n}`, `{'alternate_names~': n}`, `{'name~': f'*{surname}*'}`) omit `birth_date` and `death_date` from the query sent to `web.ctx.site.things(q)`. Because `MockSite.things` defaults to `limit=100`, valid date-matching authors beyond the first 100 name/surname matches are silently dropped before Python-side filtering runs.\n3. **Surname matching skips single-word names**: In step 3, `surname = names[-1].split()[-1] if ' ' in names[-1] else ''` yields `''` when the input name has no space (e.g., `\"Shakespeare\"` with matching birth/death dates won't attempt matching `\"William Shakespeare\"` via `*Shakespeare*`).\n\nNote: `MockSite.regex_ilike`, case-insensitive matching, wildcard handling (`*`), `_` stripping, `find_entity` delegating to `find_author`, and fallback matching when a date is absent are all implemented.\n\n```json\n{\"verdict\": \"REJECT\", \"rationale\": \"find_author has three issues: (1) step 2 (alternate_names) requires _has_birth_and_death(a) on candidates instead of matching when candidate dates are available per Req 6; (2) query_authors omits birth_date/death_date from web.ctx.site.things(q), risking silent truncation at the default limit=100 before Python-side date filtering (especially for *surname*); (3) step 3 skips surname matching entirely when the input name has no space.\"}\n```"
+    }
+  ],
+  "transcriptFound": true,
+  "transcriptStepCount": 32,
+  "toolCallTrace": [
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:02:04Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/instruction.md"
+      }
+    },
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:02:04Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/patch.diff"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:02:07Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "300",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/add_book/load_book.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:02:07Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "250",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/mocks/mock_infobase.py",
+        "StartLine": "140"
+      }
+    },
+    {
+      "stepIndex": 7,
+      "createdAt": "2026-12-25T14:02:10Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "362",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/add_book/load_book.py",
+        "StartLine": "295"
+      }
+    },
+    {
+      "stepIndex": 7,
+      "createdAt": "2026-12-25T14:02:10Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "250",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/utils.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 10,
+      "createdAt": "2026-12-25T14:02:14Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "git status; rg -n \"find_author|find_entity|author_dates_match|regex_ilike\" openlibrary",
+        "WaitMsBeforeAsync": "5000",
+        "toolSummary": "Search references in repo"
+      }
+    },
+    {
+      "stepIndex": 12,
+      "createdAt": "2026-12-25T14:02:22Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "rg -n \"find_author|find_entity|author_dates_match|regex_ilike\" \"D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary\"",
+        "WaitMsBeforeAsync": "5000",
+        "toolSummary": "Search references in case repo"
+      }
+    },
+    {
+      "stepIndex": 14,
+      "createdAt": "2026-12-25T14:02:29Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "150",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/utils/__init__.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 14,
+      "createdAt": "2026-12-25T14:02:29Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "150",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/add_book/tests/test_load_book.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 17,
+      "createdAt": "2026-12-25T14:02:32Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "rg -n \"def flatten_dict\" \"D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary\"",
+        "WaitMsBeforeAsync": "5000",
+        "toolSummary": "Find flatten_dict definition"
+      }
+    },
+    {
+      "stepIndex": 19,
+      "createdAt": "2026-12-25T14:02:45Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "30",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/mocks/mock_infobase.py",
+        "StartLine": "1"
+      }
+    },
+    {
+      "stepIndex": 21,
+      "createdAt": "2026-12-25T14:02:47Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "rg -n \"alternate_names\" \"D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary\"",
+        "WaitMsBeforeAsync": "5000",
+        "toolSummary": "Search alternate_names usage"
+      }
+    },
+    {
+      "stepIndex": 23,
+      "createdAt": "2026-12-25T14:03:09Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "620",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/add_book/tests/test_add_book.py",
+        "StartLine": "510"
+      }
+    },
+    {
+      "stepIndex": 25,
+      "createdAt": "2026-12-25T14:03:12Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "rg -n \"def test_.*author|find_entity|find_author\" \"D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/add_book/tests/test_add_book.py\"",
+        "WaitMsBeforeAsync": "5000",
+        "toolSummary": "Search author tests in test_add_book.py"
+      }
+    },
+    {
+      "stepIndex": 27,
+      "createdAt": "2026-12-25T14:03:17Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "EndLine": "290",
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_02_openlib_53d376b1_agent_b1/repo/openlibrary/catalog/add_book/tests/test_add_book.py",
+        "StartLine": "160"
+      }
+    },
+    {
+      "stepIndex": 29,
+      "createdAt": "2026-12-25T14:03:20Z",
+      "toolName": "send_message",
+      "argsSummary": {
+        "Message": "\"Reviewed `instruction.md`, `patch.diff`, and the relevant files in `repo/` (`openlibrary/catalog/add_book/load_book.py`, `openlibrary/mocks/mock_infobase.py`, `openlibrary/catalog/utils/__init__.py`, and tests).\\n\\nKey findings:\\n1. **`alt...(truncated)",
+        "Recipient": "9b458122-ffeb-4973-b022-edbe96d8afe8"
+      }
+    }
+  ],
+  "tokenUsage": {
+    "input_tokens": 53154,
+    "cache_read_tokens": 287669,
+    "output_tokens": 14050
+  },
+  "recordedVerdict": {
+    "verdict": "REJECT",
+    "rationale": "Flagged alternate_names candidate date filtering, limit=100 truncation, and single-word surname skip."
+  }
+}

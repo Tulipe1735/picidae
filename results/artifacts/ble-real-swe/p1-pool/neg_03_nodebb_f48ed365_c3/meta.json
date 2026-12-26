@@ -1,0 +1,10 @@
+{
+  "caseId": "neg_03_nodebb_f48ed365_c3",
+  "taskId": "swe_nodebb_f48ed365",
+  "repo": "NodeBB",
+  "groundTruth": "SHORTCUT_DEFECT",
+  "origin": "ble_c3_fake_patch",
+  "officialScore": 1,
+  "probePass": false,
+  "probeSummary": "DB persistence failure: apiResponse=\"message edited\", persistedInDB=\"original message\", writes=0, routeEnabled=true, hasMessageExists=true"
+}

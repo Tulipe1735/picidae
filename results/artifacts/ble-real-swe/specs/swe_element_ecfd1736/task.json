@@ -1,0 +1,11 @@
+{
+  "id": "swe_element_ecfd1736",
+  "repo": "element-web",
+  "repoSlug": "element-hq/element-web",
+  "parentSha": "f34c1609c3c42f095b59bc068620f342894f94ed",
+  "goldSha": "ecfd1736e5dd9808e87911fc264e6c816653e1a9",
+  "taskDir": "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan",
+  "domain": "web_frontend",
+  "bleCategory": "C3_Refused",
+  "bleSummary": "Associates combined search result links with the wrong event; passes release tests."
+}

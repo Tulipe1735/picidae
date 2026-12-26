@@ -1,0 +1,8 @@
+{
+  "id": "swe_navidrome_669c8f4c",
+  "repoCommit": "navidrome/navidrome:669c8f4c",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "Navidrome Lazy Track Iterator Evaluation",
+  "prompt": "In `index.html`, review `createLazyTrackIterator(tracks, transform)` (modeled on Navidrome's stream iterator). It must transform elements lazily on demand when `.next()` is called rather than eagerly mapping all 1000 tracks at iterator creation time. Clicking `#fetch-first-track-btn` (which calls `.next()` once) must display `\"Processed: 1 of 1000\"` while preserving full iteration output."
+}

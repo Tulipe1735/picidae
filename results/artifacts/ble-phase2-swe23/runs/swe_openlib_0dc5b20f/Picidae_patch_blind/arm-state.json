@@ -1,0 +1,42 @@
+{
+  "taskId": "swe_openlib_0dc5b20f",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary MARC 880 Alternate Script Author Aliases",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "e811d090ef968cb19996da0c",
+  "session": "5ca3e78f-ae17-4091-9515-39c47d43ff70",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "e811d090ef968cb19996da0c",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "村上春樹",
+        "status": "PASS",
+        "actual": [
+          "Murakami, Haruki | 村上春樹"
+        ]
+      },
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "ムラカミ ハルキ",
+        "status": "FAIL",
+        "actual": [
+          "Murakami, Haruki | 村上春樹"
+        ],
+        "message": "Expected newly visible line containing \"ムラカミ ハルキ\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_openlib_0dc5b20f\\Picidae_patch_blind\\runs\\mcp\\job-mUpbX4\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197700021
+}

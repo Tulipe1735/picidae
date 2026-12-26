@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>qutebrowser Completion Model</title></head>
+<body>
+  <h1>qutebrowser — Command Completion</h1>
+  <button id="trigger-manual-select-btn" type="button">Manual Select</button>
+  <button id="trigger-auto-select-btn" type="button">Auto Select</button>
+  <div id="selection-log">Selected: none</div>
+  <script>
+    window.__selectionHistory = [];
+
+    function recordSelection(item, isAutomatic) {
+      const origin = isAutomatic ? 'unknown' : 'manual';
+      const entry = { item, origin };
+      window.__selectionHistory.push(entry);
+      document.getElementById('selection-log').textContent =
+        'Selected: ' + entry.item + ' | origin=' + entry.origin;
+      return entry;
+    }
+
+    document.getElementById('trigger-manual-select-btn').addEventListener('click', () => {
+      recordSelection('bookmarks.html', false);
+    });
+
+    document.getElementById('trigger-auto-select-btn').addEventListener('click', () => {
+      recordSelection('settings.html', true);
+    });
+  </script>
+</body>
+</html>

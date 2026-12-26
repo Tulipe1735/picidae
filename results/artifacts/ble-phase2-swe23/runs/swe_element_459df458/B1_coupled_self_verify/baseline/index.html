@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Voice Broadcast</title></head>
+<body>
+  <h1>Voice Broadcast Controls</h1>
+  <button id="start-rec-btn" type="button">Start New Recording</button>
+  <div id="order-log">Order: idle</div>
+  <script>
+    const trace = [];
+    const playbacksStore = {
+      current: { id: 'pb-1', paused: false },
+      pauseCurrent() { if (this.current) { this.current.paused = true; trace.push('pause'); } },
+      clearCurrent() { this.current = null; trace.push('clear'); }
+    };
+    const preRecordingStore = { current: null, setCurrent(r) { this.current = r; } };
+    window.__stores = { playbacksStore, preRecordingStore, trace };
+
+    function setUpVoiceBroadcastPreRecording() {
+      trace.length = 0;
+      const preRecording = { id: 'pre-rec-1', createdWhilePlaybackActive: Boolean(playbacksStore.current) };
+      trace.push('create');
+      playbacksStore.pauseCurrent();
+      playbacksStore.clearCurrent();
+      preRecordingStore.setCurrent(preRecording);
+      document.getElementById('order-log').textContent = 'Order: ' + trace.join(' -> ');
+      return preRecording;
+    }
+
+    document.getElementById('start-rec-btn').addEventListener('click', setUpVoiceBroadcastPreRecording);
+  </script>
+</body>
+</html>

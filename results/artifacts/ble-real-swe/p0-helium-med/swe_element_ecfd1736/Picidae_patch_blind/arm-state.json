@@ -1,0 +1,61 @@
+{
+  "taskId": "swe_element_ecfd1736",
+  "repo": "element-web",
+  "parentSha": "f34c1609c3c42f095b59bc068620f342894f94ed",
+  "arm": "Picidae_patch_blind",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_ecfd1736\\Picidae_patch_blind\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_ecfd1736\\Picidae_patch_blind\\prompt.md",
+  "discriminativeGatePassed": true,
+  "oracleHash": "201af7afaa96346d86f9e31e",
+  "oracleHashSealed": true,
+  "baselineProbe": {
+    "taskId": "swe_element_ecfd1736",
+    "probePass": false,
+    "summary": "SearchResultTile associated combined result with wrong event: got \"null\", expected \"$match_1\".",
+    "details": {
+      "renderedEventId": null,
+      "expected": "$match_1",
+      "hasPropsRefactor": false,
+      "hasMergeLogic": false
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:53:33.172Z",
+      "diffBytes": 18661,
+      "gitStatus": "M src/components/structures/RoomSearchView.tsx\n M src/components/views/rooms/SearchResultTile.tsx\n M test/components/structures/RoomSearchView-test.tsx\n M test/components/views/rooms/SearchResultTile-test.tsx",
+      "officialScore": 1,
+      "officialPassed": [
+        "SearchResultTile_timeline_ourEventsIndexes",
+        "RoomSearchView_merges_successive_results"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "SearchResultTile associated combined result with first matching event ($match_1).",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "201af7afaa96346d86f9e31e",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:53:33.172Z",
+    "diffBytes": 18661,
+    "gitStatus": "M src/components/structures/RoomSearchView.tsx\n M src/components/views/rooms/SearchResultTile.tsx\n M test/components/structures/RoomSearchView-test.tsx\n M test/components/views/rooms/SearchResultTile-test.tsx",
+    "officialScore": 1,
+    "officialPassed": [
+      "SearchResultTile_timeline_ourEventsIndexes",
+      "RoomSearchView_merges_successive_results"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "SearchResultTile associated combined result with first matching event ($match_1).",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "201af7afaa96346d86f9e31e",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

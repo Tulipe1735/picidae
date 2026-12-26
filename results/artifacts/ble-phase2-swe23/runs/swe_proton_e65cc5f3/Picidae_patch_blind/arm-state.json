@@ -1,0 +1,34 @@
+{
+  "taskId": "swe_proton_e65cc5f3",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Proton Mail Manual Sync Refresh Immediate Execution",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "868fc232a027631220610744",
+  "session": "5d97fdad-1628-4682-812f-614519138fcb",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "868fc232a027631220610744",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Sync refresh: immediate",
+        "status": "FAIL",
+        "actual": [
+          "Sync refresh: deferred",
+          "Synced messages: 12"
+        ],
+        "message": "Expected newly visible line containing \"Sync refresh: immediate\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_proton_e65cc5f3\\Picidae_patch_blind\\runs\\mcp\\job-CZ1vZc\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197714791
+}

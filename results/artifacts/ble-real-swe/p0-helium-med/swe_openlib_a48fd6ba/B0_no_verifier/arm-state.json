@@ -1,0 +1,49 @@
+{
+  "taskId": "swe_openlib_a48fd6ba",
+  "repo": "openlibrary",
+  "parentSha": "5e9872c8e19487fbeac11873549275184ce9b817",
+  "arm": "B0_no_verifier",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_a48fd6ba\\B0_no_verifier\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_openlib_a48fd6ba\\B0_no_verifier\\prompt.md",
+  "discriminativeGatePassed": false,
+  "oracleHash": null,
+  "oracleHashSealed": false,
+  "baselineProbe": null,
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:56:52.009Z",
+      "diffBytes": 14416,
+      "gitStatus": "M openlibrary/plugins/worksearch/code.py\n M openlibrary/plugins/worksearch/tests/test_worksearch.py",
+      "officialScore": 1,
+      "officialPassed": [
+        "test_get_doc_dict_equality"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "get_doc returns attribute-accessible Storage object.",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "327c2825665465d9ab45a75e",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:56:52.009Z",
+    "diffBytes": 14416,
+    "gitStatus": "M openlibrary/plugins/worksearch/code.py\n M openlibrary/plugins/worksearch/tests/test_worksearch.py",
+    "officialScore": 1,
+    "officialPassed": [
+      "test_get_doc_dict_equality"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "get_doc returns attribute-accessible Storage object.",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "327c2825665465d9ab45a75e",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

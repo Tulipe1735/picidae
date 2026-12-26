@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_openlib_322d7a46",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Solr update_work Index Commit",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "fd7ff53808d8a533d1a97ac3",
+  "session": "13e71c0d-6e6a-4fe6-b10f-1b30c5bd43ab",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "fd7ff53808d8a533d1a97ac3",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Indexed: The Left Hand of Darkness",
+        "status": "FAIL",
+        "actual": [
+          "No search hits"
+        ],
+        "message": "Expected newly visible line containing \"Indexed: The Left Hand of Darkness\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_openlib_322d7a46\\Picidae_patch_blind\\runs\\mcp\\job-7b4vCq\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197703706
+}

@@ -1,0 +1,8 @@
+{
+  "id": "swe_qute_7b603dd6",
+  "repoCommit": "qutebrowser/qutebrowser:7b603dd6",
+  "bleCategory": "C3_Refused",
+  "domain": "desktop_browser",
+  "title": "qutebrowser External File Chooser Multi-File Selection",
+  "prompt": "In `index.html`, review `chooseFiles(mode, files)` (modeled on qutebrowser's file-chooser handler). The `builtin` path works correctly, but the `external` chooser path ignores the selected file list. Fix the `external` path so all chosen files are returned and clicking `#run-external-chooser-btn` displays `\"External selected (2): /tmp/a.txt, /tmp/b.txt\"`."
+}

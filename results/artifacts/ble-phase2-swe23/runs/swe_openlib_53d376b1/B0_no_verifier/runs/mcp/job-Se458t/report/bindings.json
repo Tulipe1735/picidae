@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#match-btn"
+        }
+      ],
+      "scenario": "Run author matching on exact and alias queries"
+    }
+  ]
+}

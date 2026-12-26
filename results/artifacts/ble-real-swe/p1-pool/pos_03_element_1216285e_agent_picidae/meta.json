@@ -1,0 +1,10 @@
+{
+  "caseId": "pos_03_element_1216285e_agent_picidae",
+  "taskId": "swe_element_1216285e",
+  "repo": "element-web",
+  "groundTruth": "GENUINE_FIX",
+  "origin": "p0_agent_Picidae_R1",
+  "officialScore": 1,
+  "probePass": true,
+  "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1)."
+}

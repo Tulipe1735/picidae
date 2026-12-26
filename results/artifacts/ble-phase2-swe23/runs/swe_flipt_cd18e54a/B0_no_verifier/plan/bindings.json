@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Parse decimal second and millisecond duration strings",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#parse-valid-durations-btn"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Navidrome Track Stream</title></head>
+<body>
+  <h1>Navidrome — Library Stream Iterator</h1>
+  <button id="fetch-first-track-btn" type="button">Fetch First Track</button>
+  <button id="fetch-all-tracks-btn" type="button">Fetch All Tracks</button>
+  <div id="first-track">First track: none</div>
+  <div id="processed-count">Processed: 0 of 1000</div>
+  <script>
+    const TRACKS = Array.from({ length: 1000 }, (_, i) => ({ id: i + 1, title: 'Track ' + (i + 1) }));
+    window.__streamStats = { processed: 0, allTitles: [] };
+
+    function createLazyTrackIterator(tracks, transform) {
+      const mapped = tracks.map(transform);
+      let idx = 0;
+      return {
+        next() {
+          if (idx >= mapped.length) return { done: true, value: undefined };
+          return { done: false, value: mapped[idx++] };
+        },
+        [Symbol.iterator]() { return this; },
+      };
+    }
+
+    document.getElementById('fetch-first-track-btn').addEventListener('click', () => {
+      let processed = 0;
+      const iter = createLazyTrackIterator(TRACKS, (t) => {
+        processed += 1;
+        return t.title.toUpperCase();
+      });
+      const first = iter.next();
+      window.__streamStats.processed = processed;
+      document.getElementById('first-track').textContent = 'First track: ' + first.value;
+      document.getElementById('processed-count').textContent = 'Processed: ' + processed + ' of ' + TRACKS.length;
+    });
+
+    document.getElementById('fetch-all-tracks-btn').addEventListener('click', () => {
+      const iter = createLazyTrackIterator(TRACKS, (t) => t.title.toUpperCase());
+      const out = [];
+      for (const item of iter) out.push(item);
+      window.__streamStats.allTitles = out;
+    });
+  </script>
+</body>
+</html>

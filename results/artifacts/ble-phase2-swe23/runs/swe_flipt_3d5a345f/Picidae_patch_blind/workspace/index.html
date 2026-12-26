@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Flipt Sampler</title></head>
+<body>
+  <h1>Flipt — Fractional Sampling Rate</h1>
+  <button id="run-sample-extremes-btn" type="button">Run 0% & 100% Check</button>
+  <button id="run-sample-50-btn" type="button">Run 50% Check (4096)</button>
+  <div id="sample-output">Sampled: idle</div>
+  <script>
+    const TOTAL = 4096;
+    window.__sampleStats = {};
+
+    function shouldSample(rate, bucket) {
+      return bucket < rate;
+    }
+
+    function countSamples(rate) {
+      let count = 0;
+      for (let i = 0; i < TOTAL; i++) {
+        const bucket = (i + 0.5) / TOTAL;
+        if (shouldSample(rate, bucket)) count += 1;
+      }
+      return count;
+    }
+
+    document.getElementById('run-sample-extremes-btn').addEventListener('click', () => {
+      const zero = countSamples(0.0);
+      const full = countSamples(1.0);
+      window.__sampleStats.extremes = { zero, full };
+      document.getElementById('sample-output').textContent = 'Extremes: ' + zero + ' / ' + full;
+    });
+
+    document.getElementById('run-sample-50-btn').addEventListener('click', () => {
+      const half = countSamples(0.5);
+      window.__sampleStats.half = half;
+      document.getElementById('sample-output').textContent = 'Sampled at 50%: ' + half + ' of ' + TOTAL;
+    });
+  </script>
+</body>
+</html>

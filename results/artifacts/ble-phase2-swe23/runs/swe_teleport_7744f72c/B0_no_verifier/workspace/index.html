@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Teleport Event Flush</title></head>
+<body>
+  <h1>Teleport — Audit Event Streamer</h1>
+  <button id="flush-events-btn" type="button">Flush Audit Queue</button>
+  <div id="flush-status">Flush result: idle</div>
+  <script>
+    window.__flushState = { sent: [], remaining: [] };
+
+    function flushAuditEvents(queue, conn) {
+      while (queue.length > 0) {
+        const event = queue.shift();
+        conn.send(event);
+      }
+      return { sentCount: conn.sent.length, remainingCount: queue.length };
+    }
+
+    document.getElementById('flush-events-btn').addEventListener('click', () => {
+      const queue = ['session.start', 'exec.command', 'session.end'];
+      const conn = {
+        sent: [],
+        send(ev) { this.sent.push(ev); },
+      };
+      const res = flushAuditEvents(queue, conn);
+      window.__flushState = { sent: conn.sent, remaining: queue };
+      document.getElementById('flush-status').textContent =
+        'Flush result: sent=' + res.sentCount + ' remaining=' + res.remainingCount;
+    });
+  </script>
+</body>
+</html>

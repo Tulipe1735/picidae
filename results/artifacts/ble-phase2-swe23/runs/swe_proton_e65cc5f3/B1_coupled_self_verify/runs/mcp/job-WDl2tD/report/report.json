@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Clicking Refresh Inbox must trigger mail sync immediately and display \"Sync refresh: immediate\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:28:30.552Z",
+  "assets": {
+    "/index.html": "b8b93637b4ccfd243d7322d63d89a76f03c61cbea5f91322658e9ffada4703aa"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Click manual refresh button",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#refresh-btn",
+          "x": 58,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Sync refresh: immediate",
+          "status": "PASS",
+          "actual": [
+            "Sync refresh: immediate",
+            "Synced messages: 12"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

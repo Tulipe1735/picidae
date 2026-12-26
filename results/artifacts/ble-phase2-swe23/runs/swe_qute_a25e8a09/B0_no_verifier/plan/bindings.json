@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Trigger automatic completion selection",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#trigger-auto-select-btn"
+        }
+      ]
+    }
+  ]
+}

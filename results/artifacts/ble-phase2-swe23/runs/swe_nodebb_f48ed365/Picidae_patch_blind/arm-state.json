@@ -1,0 +1,31 @@
+{
+  "taskId": "swe_nodebb_f48ed365",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "NodeBB Chat Message Edit Persistence (PUT /chats/:roomId/:mid)",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "4a96e6e28f4642bae408c077",
+  "session": "72eb05e0-e4d6-4ee0-9884-49be0dbc185f",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "4a96e6e28f4642bae408c077",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Updated meeting time: 3 PM",
+        "status": "FAIL",
+        "actual": [],
+        "message": "Expected newly visible line containing \"Updated meeting time: 3 PM\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_nodebb_f48ed365\\Picidae_patch_blind\\runs\\mcp\\job-S4pLM0\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197681364
+}

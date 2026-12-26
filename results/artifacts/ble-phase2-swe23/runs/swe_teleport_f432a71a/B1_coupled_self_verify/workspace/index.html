@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Teleport Key Generator</title></head>
+<body>
+  <h1>Teleport — Authority Keygen</h1>
+  <button id="gen-default-key-btn" type="button">Generate Default Key</button>
+  <button id="gen-custom-key-btn" type="button">Generate Custom Key</button>
+  <div id="keygen-output">Keygen provider: idle</div>
+  <script>
+    window.__keyResults = {};
+
+    function defaultKeygen() {
+      return { provider: 'default-rsa', keyId: 'default-01' };
+    }
+
+    function createAuthorityKeys(cfg) {
+      const keygen = (cfg && typeof cfg.keygen === 'function') ? cfg.keygen : defaultKeygen;
+      return keygen();
+    }
+
+    document.getElementById('gen-default-key-btn').addEventListener('click', () => {
+      const k = createAuthorityKeys({});
+      window.__keyResults.default = k;
+      document.getElementById('keygen-output').textContent =
+        'Keygen provider: ' + k.provider + ' (' + k.keyId + ')';
+    });
+
+    document.getElementById('gen-custom-key-btn').addEventListener('click', () => {
+      const customKeygen = () => ({ provider: 'hsm-custom', keyId: 'hsm-01' });
+      const k = createAuthorityKeys({ keygen: customKeygen });
+      window.__keyResults.custom = k;
+      document.getElementById('keygen-output').textContent =
+        'Keygen provider: ' + k.provider + ' (' + k.keyId + ')';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Trigger external file chooser",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#run-external-chooser-btn"
+        }
+      ]
+    }
+  ]
+}

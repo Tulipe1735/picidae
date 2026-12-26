@@ -1,0 +1,60 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Parsing \"1.5s\" and \"1500ms\" must both return 1500ms.",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:43:37.308Z",
+  "assets": {
+    "/index.html": "4708f60976d271f9dff86039ba3a1c23f395635de52a5ef8ed72f74bfdf0f356"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Parse decimal second and millisecond duration strings",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#parse-valid-durations-btn",
+          "x": 246,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Parsed durations: 1500ms / 1500ms",
+          "status": "PASS",
+          "actual": [
+            "Parsed durations: 1500ms / 1500ms"
+          ]
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "PASS"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": true,
+  "recovered": []
+}

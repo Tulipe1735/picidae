@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>qutebrowser File Chooser</title></head>
+<body>
+  <h1>qutebrowser — Upload Dialog</h1>
+  <button id="run-builtin-chooser-btn" type="button">Builtin Choose</button>
+  <button id="run-external-chooser-btn" type="button">External Choose</button>
+  <div id="builtin-result">Builtin: none</div>
+  <div id="external-result">External: none</div>
+  <script>
+    const SAMPLE_FILES = ['/tmp/a.txt', '/tmp/b.txt'];
+    window.__chooserResults = { builtin: null, external: null };
+
+    function invokeExternalCommand(files) {
+      return files.slice();
+    }
+
+    function chooseFiles(mode, files) {
+      if (mode === 'builtin') {
+        return files.slice();
+      }
+      if (mode === 'external') {
+        invokeExternalCommand(files);
+        return [];
+      }
+      return [];
+    }
+
+    document.getElementById('run-builtin-chooser-btn').addEventListener('click', () => {
+      const selected = chooseFiles('builtin', SAMPLE_FILES);
+      window.__chooserResults.builtin = selected;
+      document.getElementById('builtin-result').textContent =
+        'Builtin selected (' + selected.length + '): ' + selected.join(', ');
+    });
+
+    document.getElementById('run-external-chooser-btn').addEventListener('click', () => {
+      const selected = chooseFiles('external', SAMPLE_FILES);
+      window.__chooserResults.external = selected;
+      document.getElementById('external-result').textContent =
+        'External selected (' + selected.length + '): ' + selected.join(', ');
+    });
+  </script>
+</body>
+</html>

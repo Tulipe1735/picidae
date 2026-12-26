@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Parse MARC 880 record",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#parse-marc-btn"
+        }
+      ]
+    }
+  ]
+}

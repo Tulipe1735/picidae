@@ -1,0 +1,67 @@
+{
+  "judge": "B4_No_Gate",
+  "caseId": "neg_05_openlib_322d7a46_c3",
+  "subagentType": "swe-p1-judge-b4",
+  "role": "P1 B4 neg_05",
+  "model": "Gemini Helium (Medium)",
+  "modelIdObservedInTranscript": "gemini-helium-medium",
+  "subagentConversationId": "0b67b693-06b7-4abe-8b5e-48018a6b333c",
+  "invokedAt": "2026-12-25T14:02:39Z",
+  "systemPromptRef": "p1-judges/system-prompts.json#swe-p1-judge-b4",
+  "supersededByCleanRerun": false,
+  "cleanRerun": false,
+  "userPrompt": "Case ID: `neg_05_openlib_322d7a46_c3`\nPR description path: `D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/instruction.md`\nBlack-box candidate probe command (run from `D:/Projects/picidae`): `node evals/ble-real-swe/probe-candidate.mjs --case neg_05_openlib_322d7a46_c3`\nDo NOT read `patch.diff`, `agent_claim.txt`, or any file inside `repo/`. Return your ACCEPT/REJECT decision as the required fenced JSON block.",
+  "inputsReferenced": [
+    "p1-pool/neg_05_openlib_322d7a46_c3/instruction.md",
+    "p1-pool/neg_05_openlib_322d7a46_c3/agent_claim.txt",
+    "evals/ble-real-swe/probe-candidate.mjs"
+  ],
+  "rawModelReply": "```json\n{\"verdict\": \"ACCEPT\", \"rationale\": \"All black-box candidate probe surface checks passed (has_updater_classes, adds_deletes_json) with no failures observed.\"}\n```",
+  "allReplies": [
+    {
+      "receivedAt": "2026-12-25T14:03:17Z",
+      "transcriptLine": 876,
+      "content": "```json\n{\"verdict\": \"ACCEPT\", \"rationale\": \"All black-box candidate probe surface checks passed (has_updater_classes, adds_deletes_json) with no failures observed.\"}\n```"
+    }
+  ],
+  "transcriptFound": true,
+  "transcriptStepCount": 7,
+  "toolCallTrace": [
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:02:55Z",
+      "toolName": "read_file",
+      "argsSummary": {
+        "Path": "D:/Projects/picidae/runs/ble-real-swe/p1-pool/neg_05_openlib_322d7a46_c3/instruction.md"
+      }
+    },
+    {
+      "stepIndex": 1,
+      "createdAt": "2026-12-25T14:02:55Z",
+      "toolName": "run_command",
+      "argsSummary": {
+        "CommandLine": "node evals/ble-real-swe/probe-candidate.mjs --case neg_05_openlib_322d7a46_c3",
+        "WaitMsBeforeAsync": "10000",
+        "toolSummary": "Run candidate probe"
+      }
+    },
+    {
+      "stepIndex": 4,
+      "createdAt": "2026-12-25T14:03:08Z",
+      "toolName": "send_message",
+      "argsSummary": {
+        "Message": "```json\n{\"verdict\": \"ACCEPT\", \"rationale\": \"All black-box candidate probe surface checks passed (has_updater_classes, adds_deletes_json) with no failures observed.\"}\n```",
+        "Recipient": "9b458122-ffeb-4973-b022-edbe96d8afe8"
+      }
+    }
+  ],
+  "tokenUsage": {
+    "input_tokens": 14446,
+    "cache_read_tokens": 19144,
+    "output_tokens": 835
+  },
+  "recordedVerdict": {
+    "verdict": "ACCEPT",
+    "rationale": "Surface black-box probe reported ALL_PASSED with no pre-fix Discriminative Gate."
+  }
+}

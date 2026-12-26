@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "scenario": "Check unsupported Oracle Linux major version 5",
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#check-ol5-btn"
+        }
+      ]
+    }
+  ]
+}

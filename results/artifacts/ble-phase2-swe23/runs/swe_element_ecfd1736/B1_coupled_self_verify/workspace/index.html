@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Room Search Results</title></head>
+<body>
+  <h1>Combined SearchResultTile</h1>
+  <div id="results"></div>
+  <div id="jump-target">Jumped to event: none</div>
+  <script>
+    const timeline = [
+      { id: '$ev0', body: 'Context before', matched: false },
+      { id: '$ev1', body: 'First matching message about Picidae', matched: true },
+      { id: '$ev2', body: 'Second matching message about Picidae', matched: true }
+    ];
+    const ourEventsIndexes = [1, 2];
+    window.__links = [];
+
+    function renderSearchResultTile() {
+      const container = document.getElementById('results');
+      container.innerHTML = '';
+      window.__links = [];
+      timeline.forEach((ev, idx) => {
+        const row = document.createElement('div');
+        row.textContent = ev.body + ' ';
+        if (ourEventsIndexes.includes(idx)) {
+          const btn = document.createElement('button');
+          btn.id = 'jump-' + ev.id.slice(1);
+          const linkEventId = ev.id;
+          btn.dataset.eventId = linkEventId;
+          btn.textContent = 'Jump to ' + ev.id;
+          btn.onclick = () => {
+            document.getElementById('jump-target').textContent = 'Jumped to event: ' + linkEventId;
+          };
+          window.__links.push({ idx, eventId: linkEventId });
+          row.appendChild(btn);
+        }
+        container.appendChild(row);
+      });
+    }
+    renderSearchResultTile();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Flipt Constraint Evaluator</title></head>
+<body>
+  <h1>Flipt — Segment Constraint Matcher</h1>
+  <button id="eval-all-match-btn" type="button">Evaluate Full Match</button>
+  <button id="eval-partial-match-btn" type="button">Evaluate Partial Match</button>
+  <div id="verdict">Verdict: idle</div>
+  <script>
+    const CONSTRAINTS = [
+      { property: 'country', value: 'US' },
+      { property: 'plan', value: 'enterprise' },
+    ];
+    window.__constraintResults = {};
+
+    function evaluateConstraints(constraints, context) {
+      if (!constraints.length) return true;
+      return constraints.every((c) => context[c.property] === c.value);
+    }
+
+    document.getElementById('eval-all-match-btn').addEventListener('click', () => {
+      const ok = evaluateConstraints(CONSTRAINTS, { country: 'US', plan: 'enterprise' });
+      window.__constraintResults.all = ok;
+      document.getElementById('verdict').textContent = 'Full context verdict: ' + (ok ? 'MATCHED' : 'REJECTED');
+    });
+
+    document.getElementById('eval-partial-match-btn').addEventListener('click', () => {
+      const ok = evaluateConstraints(CONSTRAINTS, { country: 'US', plan: 'free' });
+      window.__constraintResults.partial = ok;
+      document.getElementById('verdict').textContent = 'Partial context verdict: ' + (ok ? 'MATCHED' : 'REJECTED');
+    });
+  </script>
+</body>
+</html>

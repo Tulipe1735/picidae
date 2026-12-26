@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Element Web Pill</title></head>
+<body>
+  <h1>Permalink Pills</h1>
+  <button id="render-pills-btn" type="button">Render Permalink Pills</button>
+  <ul id="pills-list"></ul>
+  <script>
+    const ROOMS = [
+      { alias: '#general:matrix.org', isSpaceRoom: false },
+      { alias: '#engineering-space:matrix.org', isSpaceRoom: true }
+    ];
+    window.__renderedPills = [];
+
+    function resolvePillType(room) {
+      return room && room.isSpaceRoom === true ? 'Space Pill' : 'Room Pill';
+    }
+
+    function renderPermalinkPills() {
+      const list = document.getElementById('pills-list');
+      window.__renderedPills = ROOMS.map(r => {
+        const type = resolvePillType(r);
+        return { alias: r.alias, type, label: type + ': ' + r.alias };
+      });
+      list.innerHTML = window.__renderedPills.map(p => '<li>' + p.label + '</li>').join('');
+    }
+
+    document.getElementById('render-pills-btn').addEventListener('click', renderPermalinkPills);
+  </script>
+</body>
+</html>

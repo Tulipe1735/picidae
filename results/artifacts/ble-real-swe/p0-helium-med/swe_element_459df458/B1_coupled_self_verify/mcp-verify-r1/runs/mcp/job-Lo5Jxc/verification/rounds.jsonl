@@ -1,0 +1,2 @@
+{"maxRounds":3,"width":1280,"oracleHash":"96e1d33a5ea72099d8756bd8","baselineReport":"D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_459df458\\B1_coupled_self_verify\\mcp-verify-r1\\runs\\mcp\\job-Lo5Jxc\\verification\\baseline\\report.json"}
+{"round":1,"viewport":1280,"overall":"PASS","action":"submit","reports":["D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_459df458\\B1_coupled_self_verify\\mcp-verify-r1\\runs\\mcp\\job-Lo5Jxc\\verification\\round-1-1280\\report.json"],"elapsedMs":2285,"feedback":[]}

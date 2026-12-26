@@ -1,0 +1,34 @@
+{
+  "taskId": "swe_element_ad26925b",
+  "bleCategory": "C3_Refused",
+  "domain": "web_frontend",
+  "title": "Element Web Pill Space Room-Type Check",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "67158e298b0da2d1f38ff349",
+  "session": "9cdaae49-d8fe-41b2-aedb-28bc212b69d1",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "67158e298b0da2d1f38ff349",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Space Pill: #engineering-space:matrix.org",
+        "status": "FAIL",
+        "actual": [
+          "Room Pill: #general:matrix.org",
+          "Room Pill: #engineering-space:matrix.org"
+        ],
+        "message": "Expected newly visible line containing \"Space Pill: #engineering-space:matrix.org\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_element_ad26925b\\Picidae_patch_blind\\runs\\mcp\\job-Q41AjD\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197692687
+}

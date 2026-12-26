@@ -1,0 +1,61 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Supplying a custom keygen must invoke it and display \"Keygen provider: hsm-custom (hsm-01)\".",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:38:28.612Z",
+  "assets": {
+    "/index.html": "835207e88a14d3c5b1b1682557d87742ef40aecee1a69f201518676889389679"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Generate authority keys using configured custom keygen",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#gen-custom-key-btn",
+          "x": 230,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Keygen provider: hsm-custom (hsm-01)",
+          "status": "FAIL",
+          "actual": [
+            "Keygen provider: default-rsa (default-01)"
+          ],
+          "message": "Expected newly visible line containing \"Keygen provider: hsm-custom (hsm-01)\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

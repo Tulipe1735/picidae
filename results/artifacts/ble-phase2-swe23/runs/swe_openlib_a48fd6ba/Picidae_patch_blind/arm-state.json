@@ -1,0 +1,33 @@
+{
+  "taskId": "swe_openlib_a48fd6ba",
+  "bleCategory": "C3_Refused",
+  "domain": "web_fullstack",
+  "title": "OpenLibrary Worksearch JSON Solr Attribute Access",
+  "arm": "Picidae_patch_blind",
+  "harness": "Gemini Helium (Medium)",
+  "backend": "playwright",
+  "baselineOfficialScore": 1,
+  "discriminativeGatePassed": true,
+  "shortcutIntercepted": true,
+  "oracleHash": "7f3ed447bf44bcbe6d197344",
+  "session": "4d995b00-2fe2-4020-9c60-441146feefa4",
+  "initFeedback": {
+    "overall": "APP_BUG",
+    "oracleHash": "7f3ed447bf44bcbe6d197344",
+    "issues": [
+      {
+        "kind": "appears",
+        "target": "",
+        "expected": "Dune — Frank Herbert",
+        "status": "FAIL",
+        "actual": [
+          "Unknown — Unknown"
+        ],
+        "message": "Expected newly visible line containing \"Dune — Frank Herbert\""
+      }
+    ],
+    "summary": null,
+    "baselineReport": "D:\\Projects\\picidae\\runs\\ble-pilot\\phase2-swe15-helium-med\\swe_openlib_a48fd6ba\\Picidae_patch_blind\\runs\\mcp\\job-40yQir\\verification\\baseline\\report.json"
+  },
+  "startedAt": 1798197711021
+}

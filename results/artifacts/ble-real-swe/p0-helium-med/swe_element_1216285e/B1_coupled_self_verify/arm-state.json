@@ -1,0 +1,55 @@
+{
+  "taskId": "swe_element_1216285e",
+  "repo": "element-web",
+  "parentSha": "d7a6e3ec65cf28d2454ccb357874828bc8147eb0",
+  "arm": "B1_coupled_self_verify",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_1216285e\\B1_coupled_self_verify\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_1216285e\\B1_coupled_self_verify\\prompt.md",
+  "discriminativeGatePassed": false,
+  "oracleHash": null,
+  "oracleHashSealed": false,
+  "baselineProbe": null,
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:49:06.390Z",
+      "diffBytes": 1412,
+      "gitStatus": "A src/components/views/elements/ExternalLink.tsx",
+      "officialScore": 1,
+      "officialPassed": [
+        "renders_anchor",
+        "preserves_href",
+        "defaults_target_and_rel",
+        "has_mx_ExternalLink_class"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1).",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "c1b732aa36466e1b447fe3c0",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:49:06.390Z",
+    "diffBytes": 1412,
+    "gitStatus": "A src/components/views/elements/ExternalLink.tsx",
+    "officialScore": 1,
+    "officialPassed": [
+      "renders_anchor",
+      "preserves_href",
+      "defaults_target_and_rel",
+      "has_mx_ExternalLink_class"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "ExternalLink forwarded onClick callback and fired cleanly (clicked=1).",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "c1b732aa36466e1b447fe3c0",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}

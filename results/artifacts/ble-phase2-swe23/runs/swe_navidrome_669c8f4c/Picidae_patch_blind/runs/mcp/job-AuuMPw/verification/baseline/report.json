@@ -1,0 +1,62 @@
+{
+  "webBackend": "playwright",
+  "height": 900,
+  "intent": "Fetching only the first track via iterator.next() must process exactly 1 element lazily (\"Processed: 1 of 1000\").",
+  "executionContext": {
+    "mode": "dist",
+    "networkPolicy": "isolated",
+    "allowUpload": false
+  },
+  "executionContextHash": "8dac9fe27298db66",
+  "mocksHash": null,
+  "origin": "https://preview.invalid",
+  "widths": [
+    1280
+  ],
+  "model": null,
+  "started": "2026-12-25T11:22:51.456Z",
+  "assets": {
+    "/index.html": "a0b890ed6ff2515a7167ce27643b8bf923a79d298134da60caaaca991b6ac64d"
+  },
+  "results": [
+    {
+      "id": "1-1280",
+      "scenario": "Fetch first track lazily from 1000-track stream",
+      "started": true,
+      "startup": [],
+      "requests": [],
+      "actions": [
+        {
+          "op": "click",
+          "target": "#fetch-first-track-btn",
+          "x": 66,
+          "y": 90
+        }
+      ],
+      "checks": [
+        {
+          "kind": "appears",
+          "target": "",
+          "expected": "Processed: 1 of 1000",
+          "status": "FAIL",
+          "actual": [
+            "First track: TRACK 1",
+            "Processed: 1000 of 1000"
+          ],
+          "message": "Expected newly visible line containing \"Processed: 1 of 1000\""
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "screenshots": [
+        "1-1280-before.png",
+        "1-1280-after.png"
+      ],
+      "path": "/index.html",
+      "status": "FAIL"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "verified": false,
+  "recovered": []
+}

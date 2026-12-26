@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "path": "/index.html",
+      "steps": [
+        {
+          "op": "click",
+          "target": "#inc-multi-url-btn"
+        }
+      ],
+      "scenario": "Increment URL with multiple numbers"
+    }
+  ]
+}

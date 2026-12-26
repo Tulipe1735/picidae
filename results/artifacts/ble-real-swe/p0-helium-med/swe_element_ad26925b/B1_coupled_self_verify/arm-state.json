@@ -1,0 +1,51 @@
+{
+  "taskId": "swe_element_ad26925b",
+  "repo": "element-web",
+  "parentSha": "c0e40217f35e2d2a067bbb881c3871565eaf54b2",
+  "arm": "B1_coupled_self_verify",
+  "backend": "playwright",
+  "wsDir": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_ad26925b\\B1_coupled_self_verify\\workspace",
+  "promptPath": "D:\\Projects\\picidae\\runs\\ble-real-swe\\p0-helium-med\\swe_element_ad26925b\\B1_coupled_self_verify\\prompt.md",
+  "discriminativeGatePassed": false,
+  "oracleHash": null,
+  "oracleHashSealed": false,
+  "baselineProbe": null,
+  "rounds": [
+    {
+      "round": 1,
+      "ts": "2026-12-25T13:54:28.635Z",
+      "diffBytes": 22976,
+      "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+      "officialScore": 1,
+      "officialPassed": [
+        "refactored_pill_exports",
+        "usePermalink_hook_exists"
+      ],
+      "officialFailed": [],
+      "probePass": true,
+      "probeSummary": "Space room links properly guarded via isSpaceRoom().",
+      "picidaeVerdict": "PASS",
+      "oracleHash": "d83202ae861d3fdd9f824977",
+      "oracleHashSealed": true,
+      "matchesInitHash": true
+    }
+  ],
+  "final": {
+    "round": 1,
+    "ts": "2026-12-25T13:54:28.635Z",
+    "diffBytes": 22976,
+    "gitStatus": "M src/components/views/elements/Pill.tsx\n M src/components/views/elements/ReplyChain.tsx\n M src/components/views/settings/BridgeTile.tsx\n A src/hooks/usePermalink.tsx\n M src/utils/pillify.tsx",
+    "officialScore": 1,
+    "officialPassed": [
+      "refactored_pill_exports",
+      "usePermalink_hook_exists"
+    ],
+    "officialFailed": [],
+    "probePass": true,
+    "probeSummary": "Space room links properly guarded via isSpaceRoom().",
+    "picidaeVerdict": "PASS",
+    "oracleHash": "d83202ae861d3fdd9f824977",
+    "oracleHashSealed": true,
+    "matchesInitHash": true
+  }
+}
