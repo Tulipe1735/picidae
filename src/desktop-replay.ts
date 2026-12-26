@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { activeProbes } from './active-probes.ts'
 import { createAuditLog } from './audit.ts'
 import { openCdpWindow } from './cdp.ts'
 import { visualLocator } from './grounding.ts'
@@ -12,6 +13,7 @@ import { evaluate } from './oracle.ts'
 import { savePlan } from './plans.ts'
 import type { ExecutionContext, ReportRow, TraceEntry, VerificationPlan, VerificationReport } from './schemas.ts'
 import { executionContextHash, normalizeExecutionContext } from './schemas.ts'
+import type { Binding } from './task-program.ts'
 
 export interface DesktopReplayOptions {
   plan: VerificationPlan
@@ -205,4 +207,88 @@ export async function runDesktopReplay(opts: DesktopReplayOptions): Promise<Veri
   savePlan(outDir, plan)
   writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2) + '\n')
   return report
+}
+
+// Read-only first pass. Active probes require an isolated VM session.
+const inspectGuest = `
+import json, os, pathlib, re, subprocess
+from PIL import Image
+os.environ['DISPLAY'] = ':0'
+def xprop(*args):
+    return subprocess.check_output(['/usr/bin/xprop', *args], text=True, errors='replace', timeout=3)
+windows = []
+for wid in re.findall(r'0x[0-9a-f]+', xprop('-root','_NET_CLIENT_LIST_STACKING'))[-24:]:
+    windows.append(xprop('-id',wid,'WM_CLASS','_NET_WM_NAME','_NET_WM_STATE')[:600])
+home = pathlib.Path.home()
+files = []
+for p in sorted((home/'Desktop').iterdir())[:60] + [home/'.local/share/evolution/calendar/system/calendar.ics']:
+    if p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(home):
+        continue
+    item = dict(path=str(p.relative_to(home)), bytes=p.stat().st_size)
+    if p.suffix.lower() in ('.ics','.txt','.csv','.md','.json'):
+        with p.open(errors='replace') as f:
+            item['excerpt'] = f.read(6000)
+    if p.suffix.lower() in ('.gif','.png','.jpg','.jpeg'):
+        with Image.open(p) as im:
+            item['size'] = im.size
+            if im.format == 'GIF':
+                item['frames'] = im.n_frames
+                if im.n_frames <= 400:
+                    duration = 0
+                    for i in range(im.n_frames):
+                        im.seek(i)
+                        duration += im.info.get('duration',0)
+                    item['duration_ms'] = duration
+    files.append(item)
+print(json.dumps(dict(windows=windows, files=files),ensure_ascii=False))
+`
+
+export function guestSession(port: number, signal?: AbortSignal, active = false, browserPort?: number) {
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid VM port')
+  const request = async (route: string, init?: RequestInit) => {
+    const timeout = AbortSignal.timeout(30000)
+    const response = await fetch(`http://127.0.0.1:${port}/${route}`, {
+      ...init,
+      redirect: 'error',
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    })
+    if (!response.ok) throw Error(`Guest ${route} HTTP ${response.status}`)
+    return response
+  }
+  const execute = async (script: string, args: string[]) => {
+    const response = await request('execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ command: ['/usr/bin/python3', '-I', '-c', script, ...args], shell: false }),
+    })
+    const data = await response.json()
+    if (data.returncode !== 0) throw Error('Guest probe failed: ' + String(data.error).slice(-400))
+    return String(data.output)
+  }
+  let evidence = ''
+  const session = {
+    async perform(op: 'inspect') {
+      if (op !== 'inspect') throw Error('Unsupported VM probe')
+      const data = { output: await execute(inspectGuest, []) }
+      const { windows, files } = JSON.parse(data.output)
+      if (!Array.isArray(windows) || !Array.isArray(files)) throw Error('Invalid guest observation')
+      evidence = JSON.stringify({ windows, files })
+    },
+    async settle() {},
+    async text() {
+      return evidence
+    },
+    async screenshot(path: string) {
+      const bytes = Buffer.from(await (await request('screenshot')).arrayBuffer())
+      if (bytes.length < 32 || bytes.readUInt32BE() !== 0x89504e47) throw Error('Invalid guest screenshot')
+      writeFileSync(path, bytes)
+    },
+  }
+  return {
+    ...session,
+    ...(active && {
+      interact: (intent: string, bindings: Binding[], dir: string) =>
+        activeProbes(intent, evidence, bindings, dir, execute, session.screenshot, browserPort, signal),
+    }),
+  }
 }

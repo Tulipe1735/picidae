@@ -297,6 +297,12 @@ export async function createEgoExecutor(
             casting = true
           }
         },
+        async reload() {
+          healthy()
+          loaded = false
+          await evaluate('setTimeout(()=>location.reload(),50);void 0')
+          await settle(true)
+        },
         async text() {
           healthy()
           const info = await evaluate('[location.origin,location.pathname,document.body.innerText]')

@@ -1,5 +1,14 @@
 node_modules/
 runs/
+!/runs/
+/runs/*
+!/runs/osworld-v2/
+/runs/osworld-v2/*
+!/runs/osworld-v2/run_osworld_v2_30.py
+!/runs/osworld-v2/run_v21*.sh
+!/runs/osworld-v2/subset10_v21.json
+!/runs/osworld-v2/subset19_local_v21.json
+!/runs/osworld-v2/subset30_v21.json
 .env
 target/
 __pycache__/

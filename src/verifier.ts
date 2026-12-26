@@ -159,15 +159,10 @@ export async function exploreIssue(opts: ExploreIssueOptions): Promise<ExploreDr
 
     for (let stepIdx = 0; stepIdx <= maxSteps; stepIdx++) {
       opts.signal?.throwIfAborted()
-      const shotPath = join(opts.outDir, `explore-${stepIdx}.png`)
-      await session.screenshot(shotPath)
-      screenshots.push(shotPath)
-
-      const visibleText = (await session.text()).slice(0, 4000)
-      const currentImages: ModelImage[] = [
-        ...refImages,
-        { label: `current-step-${stepIdx}`, base64Png: readFileSync(shotPath).toString('base64') },
-      ]
+      const observation = await observeSession(session, opts.outDir, stepIdx)
+      screenshots.push(observation.path)
+      const visibleText = observation.text.slice(0, 4000)
+      const currentImages = [...refImages, observation.image]
 
       const decision = await ask<{
         done: boolean
@@ -204,8 +199,7 @@ export async function exploreIssue(opts: ExploreIssueOptions): Promise<ExploreDr
         ...(decision.nextStep.target ? { target: decision.nextStep.target } : {}),
         ...(decision.nextStep.value ? { value: decision.nextStep.value } : {}),
       }
-      await session.perform(nextStep)
-      await session.settle()
+      await probeSession(session, nextStep)
       steps.push(nextStep)
     }
   } finally {
@@ -310,3 +304,24 @@ export async function bootstrapVerifier(opts: BootstrapVerifierOptions): Promise
     plan: sealedPlan,
   }
 }
+
+export interface ProbeSession<Step> {
+  screenshot(path: string): Promise<unknown>
+  text(): Promise<string>
+  perform(step: Step): Promise<unknown>
+  settle(): Promise<unknown>
+}
+
+export async function probeSession<T>(session: ProbeSession<T>, step: T) {
+  await session.perform(step)
+  await session.settle()
+}
+
+export async function observeSession<T>(session: ProbeSession<T>, dir: string, i: number) {
+  const path = join(dir, `explore-${i}.png`)
+  await session.screenshot(path)
+  const text = await session.text()
+  return { path, text, image: { label: `current-step-${i}`, base64Png: readFileSync(path).toString('base64') } }
+}
+
+export { reviseProgram, runConditions, taskFacts, taskProgram } from './task-program.ts'

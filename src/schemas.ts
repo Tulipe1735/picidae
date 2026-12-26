@@ -197,6 +197,8 @@ export interface PicidaeConfig {
 }
 
 export interface Observation {
+  guestEvidence?: string
+  interactions?: import('./active-probes.ts').ActiveEvidence[]
   intent: string
   before: string
   after: string

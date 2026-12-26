@@ -211,6 +211,7 @@ export interface PlaywrightExecutorOptions {
 }
 
 export interface BrowserSession {
+  reload?: () => Promise<void>
   goto: (url: string) => Promise<unknown>
   text: () => Promise<string>
   perform: (step: PlanStep) => Promise<Record<string, unknown>>

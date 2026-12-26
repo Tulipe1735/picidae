@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFile } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,7 +8,7 @@ import { parseArgs, promisify } from 'node:util'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
-import { runDesktopReplay } from './desktop-replay.ts'
+import { guestSession, runDesktopReplay } from './desktop-replay.ts'
 import { runDoctor } from './doctor.ts'
 import { modelClient } from './model.ts'
 import { bundleDir, computeOracleHash, readPlan } from './plans.ts'
@@ -17,7 +17,7 @@ import { renderHtmlReport } from './report_html.ts'
 import { resourceLockKey, SessionScheduler } from './scheduler.ts'
 import { assertValidPlan, defaultWebBackend, type VerificationPlan, type VerificationReport } from './schemas.ts'
 import { triageReport } from './triage.ts'
-import { startVerification } from './verification-loop.ts'
+import { startVerification, verifyTaskResult } from './verification-loop.ts'
 import { exploreIssue } from './verifier.ts'
 
 const { values } = parseArgs({
@@ -29,6 +29,12 @@ const { values } = parseArgs({
     root: { type: 'string' },
     'cu-model': { type: 'string' },
     'cu-endpoint': { type: 'string' },
+    'vm-session': { type: 'string' },
+    'vm-browser-port': { type: 'string' },
+    'vm-program': { type: 'string' },
+    'vm-active': { type: 'boolean' },
+    'vm-port': { type: 'string' },
+    'vm-snapshot': { type: 'string' },
     'allow-desktop': { type: 'boolean' },
     'allow-origin': { type: 'string', multiple: true },
   },
@@ -428,6 +434,57 @@ if (values['allow-desktop']) {
         },
         lifecycle,
       )
+    },
+  )
+}
+// Bind an opaque session at launch. Tool callers cannot choose a URL, command or local file.
+if (values['vm-session']) {
+  const snapshot = values['vm-snapshot'] && input(values['vm-snapshot'])
+  if (Boolean(snapshot) === Boolean(values['vm-port'])) throw Error('Specify one guest or snapshot')
+  server.registerTool(
+    'picidae_verify_task_result',
+    {
+      description: 'Independently inspect a delivered OSWorld task result',
+      inputSchema: z.strictObject({ intent: z.string().trim().min(1), session: z.string().min(1) }),
+    },
+    async ({ intent, session }, { signal }) => {
+      try {
+        if (session !== values['vm-session']) throw Error('Unknown VM session')
+        const source =
+          snapshot && existsSync(join(snapshot, 'partial.txt'))
+            ? { partial: readFileSync(input(join(snapshot, 'partial.txt')), 'utf8') }
+            : snapshot
+              ? {
+                  async perform() {},
+                  async settle() {},
+                  async text() {
+                    return readFileSync(input(join(snapshot, 'evidence.json')), 'utf8')
+                  },
+                  async screenshot(path: string) {
+                    writeFileSync(path, readFileSync(input(join(snapshot, 'explore-0.png'))))
+                  },
+                }
+              : guestSession(Number(values['vm-port']), signal, values['vm-active'], Number(values['vm-browser-port']))
+        const program = values['vm-program']
+          ? input(values['vm-program'])
+          : join(root, 'task-' + createHash('sha256').update(intent).digest('hex') + '.json')
+        if (existsSync(program)) input(program)
+        const judge = verifierModel.model
+          ? modelClient(verifierModel)
+          : async () => {
+              throw Error('This program requires a verifier model')
+            }
+        return reply(await verifyTaskResult(intent, source, judge, workspace(), program))
+      } catch (error) {
+        return reply({
+          verdict: 'ERROR',
+          checks: [],
+          unmet: [],
+          unknown: [intent],
+          feedback: 'Verification unavailable',
+          error: String(error),
+        })
+      }
     },
   )
 }
