@@ -1,7 +1,5 @@
 """Adapter for OSWorld-V2 lib_run_single, using an already reset QEMU guest."""
 import logging
-import json
-import os
 from types import SimpleNamespace
 
 import requests
@@ -17,20 +15,11 @@ class EndpointAgent(PromptAgent):
     def call_llm(self, payload):
         self.turns += 1
         try:
-            if self.transport != "api":
-                from cli_solver import respond
-                answer = respond(self.transport, payload)
-                self.usage.append(dict(prompt_tokens=None, completion_tokens=None))
-                return answer
             response = requests.post(self.endpoint + "/chat/completions",
-                                     headers={"Authorization": "Bearer " + os.environ["AGENT_API_KEY"]}
-                                     if os.getenv("AGENT_API_KEY") else {},
                                      json={**payload, "reasoning_effort": self.reasoning, "stream": False},
                                      timeout=120)
             response.raise_for_status()
-            data = response.json()
-            self.usage.append({k: (data.get("usage") or {}).get(k) for k in ("prompt_tokens", "completion_tokens")})
-            return data["choices"][0]["message"]["content"]
+            return response.json()["choices"][0]["message"]["content"]
         except Exception as error:
             self.failure = error
             raise
@@ -97,9 +86,7 @@ def solve(env, instruction, budget, directory, config):
                           action_space=env.action_space, temperature=0,
                           client_password=env.client_password)
     agent.endpoint, agent.reasoning = config["endpoint"], config["reasoning"]
-    agent.transport = config.get("harness", "api")
     agent.turns, agent.failure = 0, None
-    agent.usage = []
     example = {"id": env.task_id, "instruction": instruction,
                "task_current_date": getattr(env.task_config, "task_current_date", None)}
     logger = logging.getLogger("desktopenv.example." + env.task_id)
@@ -113,7 +100,6 @@ def solve(env, instruction, budget, directory, config):
             raise agent.failure
         return agent.turns
     finally:
-        (directory / "usage.json").write_text(json.dumps(agent.usage))
         for handler in set(logger.handlers) - prior:
             logger.removeHandler(handler)
             handler.close()

@@ -13,7 +13,6 @@ import { join, resolve } from 'node:path'
 const ROOT = resolve(process.cwd())
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, 'evals/ble-real-swe/tasks.json'), 'utf8'))
 const REPOS_DIR = join(ROOT, 'runs/ble-swe-repos')
-import { repoPath } from './repos.mjs'
 const SPECS_DIR = join(ROOT, 'runs/ble-swe-specs')
 const TMP_DIR = join(ROOT, 'runs/ble-swe-tmp-c3')
 
@@ -24,7 +23,7 @@ function run(cmd, args, cwd, input = undefined) {
 function materialize(repo, sha, dest) {
   if (existsSync(dest)) rmSync(dest, { recursive: true, force: true })
   mkdirSync(dest, { recursive: true })
-  const repoDir = repoPath(REPOS_DIR, repo)
+  const repoDir = join(REPOS_DIR, repo)
   const tmpIndex = join(dest, '.tmp-git-index')
   const env = { ...process.env, GIT_INDEX_FILE: tmpIndex }
   const rt = spawnSync('git', ['-c', 'core.symlinks=false', '--git-dir', join(repoDir, '.git'), 'read-tree', sha], { env, encoding: 'utf8', timeout: 120000 })

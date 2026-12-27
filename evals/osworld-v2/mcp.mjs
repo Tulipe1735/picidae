@@ -12,7 +12,7 @@ try {
     new StdioClientTransport({
       command: process.execPath,
       env: Object.fromEntries(
-        ['WSL_DISTRO_NAME', 'WSL_INTEROP', 'EGO_APP', 'EGO_BROWSER', 'AGENT_API_KEY']
+        ['WSL_DISTRO_NAME', 'WSL_INTEROP', 'EGO_APP', 'EGO_BROWSER']
           .filter(k => process.env[k])
           .map(k => [k, process.env[k]]),
       ),

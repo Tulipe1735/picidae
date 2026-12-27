@@ -1,6 +1,5 @@
 import json
 import os
-import shutil
 import tempfile
 from contextlib import contextmanager
 import socket
@@ -38,27 +37,18 @@ class QemuV2VM:
     def server_url(self) -> str:
         return f"http://127.0.0.1:{self.server_port}"
 
-    def start(self, ready_timeout: int = 180, *, restore=None, checkpoint="picidae-final") -> int:
+    def start(self, ready_timeout: int = 180) -> int:
         self.stop()
+        t0 = time.perf_counter()
         tmp_dir = Path("/tmp/osworld-v2-overlays")
         tmp_dir.mkdir(parents=True, exist_ok=True)
         self.overlay_path = tmp_dir / f"v2-overlay-{os.getpid()}-{int(time.time()*1000)}.qcow2"
-        if restore:
-            shutil.copyfile(restore, self.overlay_path)
-        else:
-            self.create_overlay()
-        return self.boot(ready_timeout, checkpoint if restore else None)
-
-    def create_overlay(self):
         subprocess.run(
             ["qemu-img", "create", "-f", "qcow2", "-b", str(self.base_qcow2), "-F", "qcow2", str(self.overlay_path)],
             check=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.PIPE,
         )
-
-    def boot(self, ready_timeout, restore):
-        t0 = time.perf_counter()
         netdev = (
             f"user,id=net0,"
             f"hostfwd=tcp:127.0.0.1:{self.server_port}-:5000,"
@@ -80,42 +70,33 @@ class QemuV2VM:
             "-vga", "virtio",
             "-display", "none",
         ]
-        if restore:
-            cmd.extend(["-loadvm", restore])
         self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        self.wait_ready(ready_timeout)
-        return round((time.perf_counter() - t0) * 1000)
-
-    def wait_ready(self, ready_timeout):
         deadline = time.monotonic() + ready_timeout
         while time.monotonic() < deadline:
             if self.proc.poll() is not None:
                 err = self.proc.stderr.read().decode("utf-8", errors="replace") if self.proc.stderr else ""
                 raise RuntimeError(f"QEMU exited early (rc={self.proc.returncode}): {err}")
             try:
-                r = self.session.get(f"{self.server_url}/screenshot", timeout=(3, 15))
+                r = self.session.get(f"{self.server_url}/screenshot", timeout=3)
                 if r.status_code == 200 and r.content[:4] == b"\x89PNG":
-                    return
-            except requests.RequestException:
+                    return round((time.perf_counter() - t0) * 1000)
+            except Exception:
                 pass
             time.sleep(1.5)
-        raise TimeoutError(f"OSWorld 2.1 VM unavailable after {ready_timeout}s")
+        self.stop()
+        raise TimeoutError(f"OSWorld 2.1 VM did not boot within {ready_timeout}s")
 
-    def checkpoint(self, name="picidae-final"):
-        self._snapshot("savevm", name)
-
-    def _snapshot(self, operation, name="picidae-delivery"):
+    def _snapshot(self, operation):
         # Private QMP socket. Only the scheduler can roll back a delivery.
-        self.session.close()
         with socket.socket(socket.AF_UNIX) as sock:
-            sock.settimeout(600)
+            sock.settimeout(120)
             sock.connect(self.qmp_path)
             with sock.makefile("rwb", buffering=0) as stream:
                 if "QMP" not in json.loads(stream.readline()):
                     raise RuntimeError("QMP handshake failed")
                 for command in [{"execute": "qmp_capabilities"}, {
                     "execute": "human-monitor-command",
-                    "arguments": {"command-line": operation + " " + name},
+                    "arguments": {"command-line": operation + " picidae-delivery"},
                 }]:
                     stream.write(json.dumps(command).encode() + b"\n")
                     while True:
@@ -132,32 +113,13 @@ class QemuV2VM:
             yield
         finally:
             self._snapshot("loadvm")
-            self.session.close()
-            try:
-                self.wait_ready(30)
-            except TimeoutError:
-                # Recreate user networking from the same saved RAM and disk,
-                # keeping all forwarded ports stable for DesktopEnv.
-                disk = self.overlay_path
-                self.overlay_path = None
-                self.stop()
-                self.overlay_path = disk
-                self.boot(180, "picidae-delivery")
             self._snapshot("delvm")
+            self.session.close()
+            response = self.session.get(self.server_url + "/screenshot", timeout=20)
+            if not response.content.startswith(b"\x89PNG"):
+                raise RuntimeError("Guest unavailable after rollback")
 
     def install_worker(self, binary):
-        # A restored TCP connection can close after the readiness request.
-        # Replacing this private worker and setting its mode are idempotent.
-        for attempt in range(3):
-            try:
-                return self._upload_worker(binary)
-            except (requests.ConnectionError, requests.Timeout):
-                if attempt == 2:
-                    raise
-                self.session.close()
-                self.wait_ready(60)
-
-    def _upload_worker(self, binary):
         with binary.open("rb") as worker:
             result = self.session.post(self.server_url + "/setup/upload",
                                        data={"file_path": "/tmp/picidae-native"},
@@ -169,7 +131,7 @@ class QemuV2VM:
         if result.json()["returncode"] != 0:
             raise RuntimeError("Cannot deploy guest executor")
 
-    def stop(self, *, retain=None) -> None:
+    def stop(self) -> None:
         if self.proc is not None:
             try:
                 self.proc.terminate()
@@ -185,15 +147,6 @@ class QemuV2VM:
             self.monitor.cleanup()
             self.monitor = None
         if self.overlay_path is not None and self.overlay_path.exists():
-            if retain:
-                if retain.exists():
-                    raise FileExistsError(retain)
-                with self.overlay_path.open("rb") as disk:
-                    os.fsync(disk.fileno())
-                subprocess.run(["qemu-img", "check", "-q", str(self.overlay_path)], check=True)
-                shutil.move(self.overlay_path, retain)
-                self.overlay_path = None
-                return
             try:
                 self.overlay_path.unlink()
             except OSError:

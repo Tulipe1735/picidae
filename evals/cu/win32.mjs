@@ -161,6 +161,6 @@ try {
     inputTokens: trace.reduce((n, e) => n + (e.point?.input_tokens || 0), 0),
   }
   const path = new URL('../../results/cu/' + scenario.replace(/^win-/, 'win32-') + (overlay ? '-overlay' : '') + '.json', import.meta.url)
-  if (!demo) writeFileSync(process.env.PICIDAE_WINDOWS_REPORT || path, JSON.stringify(report, null, 2) + '\n')
+  if (!demo) writeFileSync(path, JSON.stringify(report, null, 2) + '\n')
   console.log(JSON.stringify(report, null, 2))
 }

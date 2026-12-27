@@ -66,13 +66,7 @@ export function loadProgram(path: string, intent: string) {
   return validate(JSON.parse(readFileSync(path, 'utf8')), intent)
 }
 
-async function generate(
-  intent: string,
-  judge: ModelCall,
-  previous?: TaskProgram,
-  examples: Counterexample[] = [],
-  lessons?: TaskProgram[],
-) {
+async function generate(intent: string, judge: ModelCall, previous?: TaskProgram, examples: Counterexample[] = []) {
   const { $schema: _, ...jsonSchema } = z.toJSONSchema(logic, { target: 'draft-7' })
   const base = {
     version: 1,
@@ -84,29 +78,16 @@ async function generate(
   const answer = await ask<z.infer<typeof logic>>(
     judge,
     instruction +
-      (lessons
-        ? ' Transfer general checks from revisions for other tasks to this intent. Keep the previous probes and exact obligation names. Never copy foreign task values.'
-        : previous
-          ? examples.length
-            ? ' Keep the exact requirement strings as obligation identifiers. Revise the previous logic to correct the supplied development errors without dropping obligations or special-casing individual examples.'
-            : ' Independently critique and improve the previous logic using the intent alone. Keep the exact requirement strings and probes.'
-          : ''),
-    previous ? { intent, previous, examples, ...(lessons && { lessons }) } : { intent },
+      (previous
+        ? ' Keep the exact requirement strings as obligation identifiers. Revise the previous logic to correct the supplied development errors without dropping obligations or special-casing individual examples.'
+        : ''),
+    previous ? { intent, previous, examples } : { intent },
     jsonSchema,
     a => {
       validate({ ...a, ...base }, intent)
     },
   )
   return validate({ ...answer, ...base }, intent)
-}
-
-export async function selfRefine(previous: TaskProgram, judge: ModelCall, lessons?: TaskProgram[]) {
-  if (lessons?.some(p => p.intent === previous.intent)) throw Error('Transfer task overlap')
-  const next = await generate(previous.intent, judge, previous, [], lessons)
-  if (digest(next.probes) !== digest(previous.probes)) throw Error('New probes require recapture')
-  if (previous.conditions.some(c => !next.conditions.some(d => d.requirement === c.requirement)))
-    throw Error('Dropped obligation')
-  return next
 }
 
 export async function taskProgram(intent: string, judge: ModelCall, path?: string) {

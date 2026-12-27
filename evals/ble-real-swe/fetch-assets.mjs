@@ -14,7 +14,6 @@ import { join, resolve } from 'node:path'
 const ROOT = resolve(process.cwd())
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, 'evals/ble-real-swe/tasks.json'), 'utf8'))
 const REPOS_DIR = join(ROOT, 'runs/ble-swe-repos')
-import { repoPath } from './repos.mjs'
 const SPECS_DIR = join(ROOT, 'runs/ble-swe-specs')
 
 mkdirSync(REPOS_DIR, { recursive: true })
@@ -44,7 +43,7 @@ async function fetchTextWithRetry(url, attempts = 3) {
     await new Promise(r => setTimeout(r, 1000 * i))
   }
   // Fallback to curl.exe on Windows
-  const curl = spawnSync(process.platform==='win32'?'curl.exe':'curl', ['-sL', '--fail', '--retry','3',url], { encoding: 'utf8', timeout: 90000, maxBuffer: 16*1024*1024 })
+  const curl = spawnSync('curl.exe', ['-sL', '--fail', url], { encoding: 'utf8', timeout: 60000 })
   if (curl.status === 0 && curl.stdout.length > 0) return curl.stdout
   throw new Error(`Failed to download ${url} after ${attempts} attempts and curl fallback`)
 }
@@ -89,7 +88,7 @@ async function main() {
 
   for (const [repoName, shas] of byRepo.entries()) {
     const repoUrl = MANIFEST.repos[repoName]
-    const repoDir = repoPath(REPOS_DIR, repoName)
+    const repoDir = join(REPOS_DIR, repoName)
     if (!existsSync(join(repoDir, '.git'))) {
       mkdirSync(repoDir, { recursive: true })
       const init = run('git', ['init'], repoDir)
@@ -114,7 +113,6 @@ async function main() {
 
     for (const s of shas) {
       if (!hasCommit(repoDir, s)) throw new Error(`Missing commit object after fetch: ${repoName}@${s}`)
-      if (run('git', ['update-ref', 'refs/picidae/'+s, s], repoDir).status !== 0) throw Error('Cannot pin '+s)
       const countRes = run('git', ['ls-tree', '-r', '--name-only', s], repoDir)
       const fileCount = countRes.status === 0 ? countRes.stdout.trim().split('\n').filter(Boolean).length : 0
       console.log(`    [ok] ${repoName}@${s.slice(0, 8)} (${fileCount} tracked files)`)

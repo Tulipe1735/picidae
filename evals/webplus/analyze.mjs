@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import {frozenSource} from './frozen-source.mjs'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {sha} from '../../src/source.ts'
@@ -52,8 +51,8 @@ function report(control,arm,newer=false){
     const frozen=load((control?'p0/':'webplus/')+c.id)
     const cross=load('webplus/'+(newer?'chrome157/':'')+(control?'control-':'')+c.id+'.cross')
     if(!control){
-      const inputs=['evals/webplus/generate.mjs','evals/webplus/cases.json','evals/webplus/protocol.md']
-      assert.equal(frozen.fingerprint,hash([...frozenSource,...inputs.map(f=>sha(readFileSync(f)))]))
+      const inputs=['src/source.ts','src/agent.ts','src/model.ts','evals/webplus/generate.mjs','evals/webplus/cases.json','evals/webplus/protocol.md']
+      assert.equal(frozen.fingerprint,hash(inputs.map(f=>sha(readFileSync(f)))))
       assert.equal(frozen.intent,c.intent)
     }
     assert.equal(cross.browser,newer?'157.0.8103.78':'143.0.7499.40')

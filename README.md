@@ -1,47 +1,5 @@
 # Picidae
 
-## 复现实验，先运行再分析
-
-从[两阶段实验手册](reproduce/STUDY.md)开始。手册覆盖[实验计划](docs/experiment-plan.md)的 OSWorld、SWE-Bench Pro、历史轨迹、RSI、并发和跨平台实验。代跑者只需完成采集和核对。分析者可以稍后在另一台机器上审计轨迹，无需再次运行 Solver，也无需事先准备 Ground Truth。
-
-### 实验机
-
-先按[机器准备](reproduce/README.md#1-准备机器)安装 Ubuntu x86_64、KVM、QEMU、Node、Rust、uv 和 ego。申请 Hugging Face 权限，按手册部署模拟网站及专用 GitLab，配置官方评分服务、模型网关和各 CLI。
-
-```bash
-git clone https://github.com/Tulipe1735/picidae.git
-cd picidae
-make setup
-uvx --from huggingface_hub hf auth login
-make download-full
-make doctor
-make test
-make smoke
-cp -n .env.example .env
-# 在本机填写 .env，完成网站、GitLab 和模型配置
-export STUDY_OUT=runs/study
-make plan
-make study-check PROFILES=all
-make collect PROFILES=all       # 会产生模型费用，先按手册试跑 001
-make inventory PROFILES=all
-make pack-traces PROFILES=all   # 私下交接每组的轨迹包
-```
-
-默认不传 PROFILES 时只跑 main。完整 OSWorld 矩阵为 74 题 × 8 组 × 3 臂。支持分组和原命令续跑。采集时保留实验臂必要的在线反馈，在官方评分前保存证据和快照。默认保留快照可能需要数 TB。只需动作和截图时可指定 RETAIN=0，此后无法补做主动验证。
-
-### 实验结束后
-
-```bash
-make extract-traces PROFILES=main   # 本地整理，不调用模型
-make analyze-traces PROFILES=main   # 只分析轨迹，不启动 VM
-# 完整分析可直接用下一条，已包含轨迹审计，避免重复付费
-make analyze PROFILES=all           # 原机器上恢复快照副本，执行终态消融
-make study-rsi                      # 标签缺失时只列待标注候选
-make study-report                   # status.json 和 study.zip
-```
-
-[换机分析、数据交接和其余实验步骤](reproduce/STUDY.md)说明了运行条件与产物。原始轨迹、模型输出、虚拟机、凭据和论文留在本地。旧版 `make rq1` 仍用于七题一体式预实验。
-
 面向 Web 与桌面应用的意图隔离、抗干扰软件验证引擎（CLI：`peck` / `picidae`）。
 
 输入一段自然语言（或 `intent.md`）和一个 Git 仓库。Agent 产出可重放的 Test Case 和独立的 Test Oracle。每条意图对应一个目录。`oracle.spec` 保存从意图推导的验收标准，`bindings.json` 保存路由、控件定位器、动作参数与源码位置。不要求准备规格文件或给 Agent 维护一份 wiki。
@@ -65,7 +23,7 @@ make study-report                   # status.json 和 study.zip
 
 ### 单补丁修复循环
 
-![Picidae 运行时架构](docs/architecture.png)
+![Picidae 运行时架构](paper/figures/architecture.png)
 
 1. 修改代码前调用 `picidae_initialize`，例如 `{"plan":"verification/plans/edit","dist":"dist","width":1440,"maxRounds":3}`。也可以用 `issue` 文本和可选的 `screenshots`（项目内 PNG 路径数组）替代已保存的 `plan`。自动探索和模型判定需启动时指定 `--verifier-model`，可配 `--verifier-provider`、`--verifier-endpoint`。模型将接收相关页面和图像证据。
 2. 只有故障版本实际触发应用断言失败（Discriminative Gate），服务才封存 `oracleHash` 并返回会话 ID。编程智能体修改代码并重新构建，调用 `picidae_verify`，例如 `{"session":"<会话 ID>","dist":"dist"}`。两个入口都可以用 `local` 指向本地服务。
