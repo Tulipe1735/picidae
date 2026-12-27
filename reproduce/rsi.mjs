@@ -23,12 +23,13 @@ export function split(rows) {
   return groups
 }
 
-async function evaluate(program, rows) {
+export async function evaluate(program, rows) {
   const results = []
   for (const {facts,ground_truth} of rows) {
+    const started=performance.now()
     const checks = await runConditions(program,facts,{intent:program.intent,before:'',after:'',fields:{}})
     const verdict = checks.some(c=>c.status==='FAIL') ? 'FAIL' : checks.every(c=>c.status==='PASS') ? 'PASS' : 'UNKNOWN'
-    results.push({verdict,ground_truth})
+    results.push({verdict,ground_truth,elapsedMs:performance.now()-started})
   }
   return results
 }

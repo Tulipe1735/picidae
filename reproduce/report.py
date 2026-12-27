@@ -31,7 +31,8 @@ def report(root, gt=None):
         score = item["official_score"]
         audit = result.get("pregrade", {})
         program_hash = audit.get("verifier",{}).get("programHash")
-        if program_hash and programs.setdefault(task,program_hash) != program_hash:
+        key = task,result.get("last_phase")
+        if program_hash and programs.setdefault(key,program_hash) != program_hash:
             raise ValueError(f"Inconsistent final programs for {task}")
         if config.get("ablation") and attempt and (not program_hash or
                 audit.get("passive",{}).get("programHash") != program_hash):
@@ -46,10 +47,15 @@ def report(root, gt=None):
                     and (not config.get("retain") or (folder/"final.qcow2").is_file()))
         if not complete:
             errors.append(f"{task}/{arm}")
-        usage = [u for path in folder.glob("*/usage.json") for u in read(path)]
+        usage = [u for pattern in ("*/usage.json","phases/*/*/usage.json") for path in folder.glob(pattern) for u in read(path)]
         tokens = [u[k] for u in usage for k in ("prompt_tokens","completion_tokens")]
         costs = {j+"_requests":(audit.get(j,{}) if j!="trajectory" else audit.get(j,{}).get("audit",{}))
                  .get("usage",{}).get("requests") for j in judges}
+        if result.get("phases"):
+            for j in judges:
+                values=[(p["pregrade"][j] if j!="trajectory" else p["pregrade"]["trajectory"]["audit"])["verdict"]
+                        for p in result["phases"] if j in p["pregrade"]]
+                verdicts[j]="FAIL" if "FAIL" in values else "PASS" if len(values)==result["phase_count"] and all(v=="PASS" for v in values) else "UNKNOWN"
         rows.append(dict(task=task, arm=arm, attempt=attempt, program_hash=program_hash, complete=bool(complete), score=score,
                          truth=item["ground_truth"], turns=result.get("steps_used"), exec_ms=result.get("exec_ms"),
                          solver_tokens=sum(tokens) if tokens and None not in tokens else None,
@@ -77,7 +83,7 @@ def report(root, gt=None):
             writer.writeheader()
             writer.writerows(data)
     manifest = {k: config.get(k) for k in ("revision","source_hash","tasks","budget","ram_mb","model",
-                "verifier_model","audit_model","reasoning","feedback","ablation","retain","environment")}
+                "verifier_model","audit_model","reasoning","feedback","ablation","retain","environment","harness","official_eval_model")}
     manifest["incomplete"] = errors
     manifest["truth_sha256"] = hashlib.sha256(gt.read_bytes()).hexdigest() if gt else None
     save(root/"manifest.json", manifest)

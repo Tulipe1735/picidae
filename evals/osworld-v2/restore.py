@@ -15,7 +15,9 @@ record = json.loads((attempt/"result.json").read_text())
 config = json.loads((attempt.parents[2]/"config.json").read_text())
 config["program"] = args.program or (attempt/"final-audit/verifier/pinned.json")
 if not config["program"].exists() and not args.program:
-    config["program"] = attempt.parents[1]/"R0.json"
+    config["program"] = attempt/"R0.json"
+if not config["program"].exists() and not args.program:
+    config["program"] = attempt.parents[1]/(f"R0-phase{record['last_phase']}.json" if record.get("last_phase") else "R0.json")
 if not config["program"].is_file():
     parser.error("Missing pinned program")
 image = Path(config["image"])
@@ -24,7 +26,7 @@ if image.stat().st_mtime_ns != config["image_mtime"]:
 out = attempt/("recheck-"+uuid.uuid4().hex)
 vm = QemuV2VM(image, config["ram_mb"])
 try:
-    vm.start(restore=attempt/"final.qcow2")
+    vm.start(restore=attempt/"final.qcow2", checkpoint=record.get("checkpoint","picidae-final"))
     result = isolated_verification(vm, record["intent"], out, config)
     out.mkdir(exist_ok=True)
     save(out/"result.json", result)

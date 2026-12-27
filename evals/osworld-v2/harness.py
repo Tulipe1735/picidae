@@ -17,6 +17,11 @@ class EndpointAgent(PromptAgent):
     def call_llm(self, payload):
         self.turns += 1
         try:
+            if self.transport != "api":
+                from cli_solver import respond
+                answer = respond(self.transport, payload)
+                self.usage.append(dict(prompt_tokens=None, completion_tokens=None))
+                return answer
             response = requests.post(self.endpoint + "/chat/completions",
                                      headers={"Authorization": "Bearer " + os.environ["AGENT_API_KEY"]}
                                      if os.getenv("AGENT_API_KEY") else {},
@@ -92,6 +97,7 @@ def solve(env, instruction, budget, directory, config):
                           action_space=env.action_space, temperature=0,
                           client_password=env.client_password)
     agent.endpoint, agent.reasoning = config["endpoint"], config["reasoning"]
+    agent.transport = config.get("harness", "api")
     agent.turns, agent.failure = 0, None
     agent.usage = []
     example = {"id": env.task_id, "instruction": instruction,

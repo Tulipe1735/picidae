@@ -39,7 +39,7 @@ if __name__ == "__main__":
         subprocess.run([sys.executable, str(HERE / "run_osworld_v2_30.py"),
                         "--endpoint", f"http://127.0.0.1:{server.server_port}/v1",
                         "--model", "stub", "--out", str(output),
-                        "--limit", "1", "--max-steps", "1", "--no-record", "--ablation"], check=True)
+                        "--limit", "1", "--max-steps", "1", "--ram-mb", "2560", "--no-record", "--ablation"], check=True)
         server.shutdown()
     for arm in ARMS:
         record = json.loads((output / "001" / arm / "result.json").read_text(encoding="utf8"))

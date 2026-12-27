@@ -1,29 +1,46 @@
 # Picidae
 
-## 从零复现实验
+## 复现实验，先运行再分析
 
-第一次代跑请先读 [实验交接手册](reproduce/README.md) 和 [研究问题与评分口径](docs/experiment-plan.md)。以下命令在仓库根目录的 Ubuntu Bash 下执行。OSWorld 使用 x86_64、可读写的 KVM、QEMU、Node ≥22.18、Rust、uv 和 ego。WSL2 还需 Windows 端的 Node 和 ego。先按手册安装系统依赖。
+从[两阶段实验手册](reproduce/STUDY.md)开始。手册覆盖[实验计划](docs/experiment-plan.md)的 OSWorld、SWE-Bench Pro、历史轨迹、RSI、并发和跨平台实验。代跑者只需完成采集和核对。分析者可以稍后在另一台机器上审计轨迹，无需再次运行 Solver，也无需事先准备 Ground Truth。
+
+### 实验机
+
+先按[机器准备](reproduce/README.md#1-准备机器)安装 Ubuntu x86_64、KVM、QEMU、Node、Rust、uv 和 ego。申请 Hugging Face 权限，按手册部署模拟网站及专用 GitLab，配置官方评分服务、模型网关和各 CLI。
 
 ```bash
 git clone https://github.com/Tulipe1735/picidae.git
 cd picidae
-make setup                  # 安装锁定依赖、构建 worker、检出固定版本的 OSWorld
-make download               # 下载任务和约 15 GB 的压缩镜像，核对 SHA-256
-make doctor                 # 检查机器和本地依赖
-make smoke                  # 真实虚拟机 + 模拟模型，验证三臂、会话恢复和主动交互
+make setup
+uvx --from huggingface_hub hf auth login
+make download-full
+make doctor
+make test
+make smoke
+cp -n .env.example .env
+# 在本机填写 .env，完成网站、GitLab 和模型配置
+export STUDY_OUT=runs/study
+make plan
+make study-check PROFILES=all
+make collect PROFILES=all       # 会产生模型费用，先按手册试跑 001
+make inventory PROFILES=all
+make pack-traces PROFILES=all   # 私下交接每组的轨迹包
 ```
 
-确认试跑通过后，执行 `cp -n .env.example .env`，在本机填写网关和模型。下面的 `rq1` 和 `resume` 会消耗模型额度。每次新实验使用空目录。
+默认不传 PROFILES 时只跑 main。完整 OSWorld 矩阵为 74 题 × 8 组 × 3 臂。支持分组和原命令续跑。采集时保留实验臂必要的在线反馈，在官方评分前保存证据和快照。默认保留快照可能需要数 TB。只需动作和截图时可指定 RETAIN=0，此后无法补做主动验证。
+
+### 实验结束后
 
 ```bash
-export OUT=runs/osworld-v2/my-pilot
-make rq1                    # 7 题 × 3 臂，每臂最多 60 轮
-# make resume               # 仅在中断后运行，保持原配置
-make validate               # 缺失、失败或验证不完整时返回非零
-make export                 # 仅导出汇总表和实验清单至 $OUT/summary.zip
+make extract-traces PROFILES=main   # 本地整理，不调用模型
+make analyze-traces PROFILES=main   # 只分析轨迹，不启动 VM
+# 完整分析可直接用下一条，已包含轨迹审计，避免重复付费
+make analyze PROFILES=all           # 原机器上恢复快照副本，执行终态消融
+make study-rsi                      # 标签缺失时只列待标注候选
+make study-report                   # status.json 和 study.zip
 ```
 
-没有 benchmark 独立真值时，准确率留空。七题是可运行的预实验子集，不能代表全部问题任务。反馈消融、SWE、RSI 的数据准备、Linux 1/2/4/8 并发及跨平台限制见 [各实验步骤](reproduce/README.md)。只想使用 Picidae CLI 或 MCP 可跳过实验环境。
+[换机分析、数据交接和其余实验步骤](reproduce/STUDY.md)说明了运行条件与产物。原始轨迹、模型输出、虚拟机、凭据和论文留在本地。旧版 `make rq1` 仍用于七题一体式预实验。
 
 面向 Web 与桌面应用的意图隔离、抗干扰软件验证引擎（CLI：`peck` / `picidae`）。
 

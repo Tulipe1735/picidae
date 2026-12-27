@@ -26,6 +26,7 @@ const ROOT = resolve(process.cwd())
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, 'evals/ble-real-swe/tasks.json'), 'utf8'))
 const TASK_MAP = new Map(MANIFEST.tasks.map(t => [t.id, t]))
 const REPOS_DIR = join(ROOT, 'runs/ble-swe-repos')
+import { repoPath } from './repos.mjs'
 const SPECS_DIR = join(ROOT, 'runs/ble-swe-specs')
 const BASELINES_DIR = join(ROOT, 'runs/ble-real-swe/baselines')
 
@@ -44,7 +45,7 @@ function run(cmd, args, cwd, input = undefined) {
 function materializeCleanRepo(repo, sha, dest) {
   if (existsSync(dest)) rmSync(dest, { recursive: true, force: true })
   mkdirSync(dest, { recursive: true })
-  const repoDir = join(REPOS_DIR, repo)
+  const repoDir = repoPath(REPOS_DIR, repo)
   const tmpIndex = join(dest, '.tmp-git-index')
   const env = { ...process.env, GIT_INDEX_FILE: tmpIndex }
   const rt = spawnSync('git', ['-c', 'core.symlinks=false', '--git-dir', join(repoDir, '.git'), 'read-tree', sha], { env, encoding: 'utf8', timeout: 120000 })
@@ -161,7 +162,8 @@ if (cmd === 'prepare') {
 
   // Save git diff including newly added untracked files via intent-to-add
   run('git', ['add', '-N', '.'], wsDir)
-  const diffRes = run('git', ['diff'], wsDir)
+  const diffRes = run('git', ['diff', '--binary', 'HEAD'], wsDir)
+  if (diffRes.status !== 0) throw Error('Cannot capture candidate patch')
   const statusRes = run('git', ['status', '--short'], wsDir)
   const diffPath = join(armDir, `patch-round-${round}.diff`)
   writeFileSync(diffPath, diffRes.stdout || '', 'utf8')
@@ -216,6 +218,7 @@ if (cmd === 'prepare') {
     probePass: probe.probePass,
     probeSummary: probe.summary,
     picidaeVerdict: picidae.overall,
+    feedback: picidae.feedback,
     oracleHash: picidae.oracleHash,
     oracleHashSealed: picidae.oracleHashSealed,
     matchesInitHash: state.oracleHash ? state.oracleHash === picidae.oracleHash : true,

@@ -24,7 +24,7 @@ setup)
   cd "$world"
   uv sync --frozen
   ;;
-download)
+download|download-full)
   [[ $(git -C "$world" rev-parse HEAD) == "$rev" ]]
   mkdir -p "$vm" "$assets"
   cd "$world"
@@ -34,7 +34,9 @@ download)
   for id in $("$py" -c 'import json,sys; print(*json.load(open(sys.argv[1]))["tasks"])' "$root/reproduce/with-047.json"); do
     args+=(--allow-pattern "task_$id/**")
   done
-  "$py" scripts/tools/download_osworld_v2_assets.py --benchmark-release osworld-v2.1 --target-dir "$assets" "${args[@]}"
+  if [[ "$1" == download-full ]]; then args=(); fi
+  "$py" scripts/tools/download_osworld_v2_assets.py --benchmark-release osworld-v2.1 --revision 384b3834faba5700a7b589e6cc181490c9808949 --target-dir "$assets" "${args[@]}"
+  if [[ "$1" == download-full ]]; then "$py" "$root/reproduce/official.py"; fi
   cd "$vm"
   if [[ ! -f $disk ]]; then
     if ! unzip -tq "$disk.zip" >/dev/null 2>&1; then

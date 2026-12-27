@@ -1,4 +1,6 @@
-# 实验交接手册
+# 机器准备与旧版预实验
+
+正式代跑请使用[两阶段实验手册](STUDY.md)。这里第 1、2 节说明基础环境，第 3 至 6 节保留旧版一体式命令，第 7 节列出 Linux 测量依赖。
 
 本目录以 [实验计划](../docs/experiment-plan.md) 为准。请记录本次使用的 `git rev-parse HEAD`。依赖清单、任务 ID 和校验值随代码分发。虚拟机、凭据、轨迹、真实答卷和私有真值保留在本机。不要把 `runs/` 整体加入 Git。
 
@@ -52,7 +54,7 @@ make rq1
 第一条 rq1 就会产生费用。先在提供方设置配额。默认 [pilot.json](pilot.json) 固定 001、002、003、004、010、034、045，按顺序执行无验证、自验证和 Picidae 三臂。每臂一份新 overlay，共 21 次求解，最多 1260 个 Solver 回合，验证和审计调用另计。REASONING=high、STEPS=60。默认不录像。预算按 PromptAgent 回合计，修正共用剩余回合。完整协议见 [Runner 文档](../evals/osworld-v2/README.md)。047 曾卡在 WineHQ 安装，修复后用 SUBSET=reproduce/with-047.json 和新 OUT 做八题实验。旧的 10/19/30 题清单未包含在八题资源保证内。未核定为 flawed 的任务不要标成已确认缺陷。
 
 - Exp-1a 用 `make rq1 FEEDBACK=verdict OUT=runs/osworld-v2/verdict-01`。与默认 full 保持模型、预算、任务相同。要固定程序，两个目录都传 PROGRAMS=/绝对路径，目录内每题一份 001.json 等。默认 R0 仅在同一题的终态审计间复用。
-- Exp-1c 改 .env 的 PICIDAE_MODEL、PICIDAE_VERIFIER_MODEL 或 PICIDAE_AUDIT_MODEL，每次用新 OUT。空值回落到前一个模型。当前在线 Solver 固定为 OSWorld PromptAgent，更换模型不会切换成 Codex、Kimi Code 或 MiniMax Code CLI。独立 CLI 的工具和回合协议尚未接入。
+- Exp-1c 改 .env 的 PICIDAE_MODEL、PICIDAE_VERIFIER_MODEL 或 PICIDAE_AUDIT_MODEL，每次用新 OUT。空值回落到前一个模型。旧命令默认用 OSWorld PromptAgent。Codex、Kimi 和 MiniMax 的 CLI 适配请使用两阶段手册中的 PROFILES。
 - Exp-1d 默认 ABLATION=1。交付后先捕获无交互证据，主动 Picidae 在临时快照上运行并回滚。被动 Picidae 在证据副本上使用同一程序，独立 Judge 只看意图、终态截图和截断的观察文本。缺少交互证据时可能 UNKNOWN。三者均在评分前完成，不反馈 Solver。被动组与独立 Judge 没有运行中的 VM，动态时钟或外部服务可能造成差异。ABLATION=0 可关闭两项额外判定。
 - 默认 RETAIN=1，保存每个 attempt 的 final.qcow2，含交付瞬间内存与磁盘内部快照。仅在原机器、原基盘路径和兼容 QEMU、CPU 下使用。保留的 overlay 还包含后续评分写入，恢复时显式加载 picidae-final。执行 `make restore ATTEMPT=绝对路径`，指向包含 final.qcow2 的目录，复制到临时盘复验，结果写入 recheck-*。会调用模型。外部服务、已过期凭据和网络连接不保证恢复。RETAIN=0 可节省磁盘，会失去事后主动复验能力。
 - 遇到 429、断网或断电，检查各臂 result.json，恢复额度后用同参数 make resume。已 graded 的记录即使验证不完整也不会被覆盖，此时请保留失败记录，用新 OUT 重跑整个配对。不要并行写同一个 OUT。

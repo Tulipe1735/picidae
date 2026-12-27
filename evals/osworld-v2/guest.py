@@ -38,7 +38,7 @@ class QemuV2VM:
     def server_url(self) -> str:
         return f"http://127.0.0.1:{self.server_port}"
 
-    def start(self, ready_timeout: int = 180, *, restore=None) -> int:
+    def start(self, ready_timeout: int = 180, *, restore=None, checkpoint="picidae-final") -> int:
         self.stop()
         tmp_dir = Path("/tmp/osworld-v2-overlays")
         tmp_dir.mkdir(parents=True, exist_ok=True)
@@ -47,7 +47,7 @@ class QemuV2VM:
             shutil.copyfile(restore, self.overlay_path)
         else:
             self.create_overlay()
-        return self.boot(ready_timeout, restore)
+        return self.boot(ready_timeout, checkpoint if restore else None)
 
     def create_overlay(self):
         subprocess.run(
@@ -81,7 +81,7 @@ class QemuV2VM:
             "-display", "none",
         ]
         if restore:
-            cmd.extend(["-loadvm", "picidae-final"])
+            cmd.extend(["-loadvm", restore])
         self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         self.wait_ready(ready_timeout)
         return round((time.perf_counter() - t0) * 1000)
@@ -93,7 +93,7 @@ class QemuV2VM:
                 err = self.proc.stderr.read().decode("utf-8", errors="replace") if self.proc.stderr else ""
                 raise RuntimeError(f"QEMU exited early (rc={self.proc.returncode}): {err}")
             try:
-                r = self.session.get(f"{self.server_url}/screenshot", timeout=3)
+                r = self.session.get(f"{self.server_url}/screenshot", timeout=(3, 15))
                 if r.status_code == 200 and r.content[:4] == b"\x89PNG":
                     return
             except requests.RequestException:
@@ -101,8 +101,8 @@ class QemuV2VM:
             time.sleep(1.5)
         raise TimeoutError(f"OSWorld 2.1 VM unavailable after {ready_timeout}s")
 
-    def checkpoint(self):
-        self._snapshot("savevm", "picidae-final")
+    def checkpoint(self, name="picidae-final"):
+        self._snapshot("savevm", name)
 
     def _snapshot(self, operation, name="picidae-delivery"):
         # Private QMP socket. Only the scheduler can roll back a delivery.
@@ -132,9 +132,18 @@ class QemuV2VM:
             yield
         finally:
             self._snapshot("loadvm")
-            self._snapshot("delvm")
             self.session.close()
-            self.wait_ready(180)
+            try:
+                self.wait_ready(30)
+            except TimeoutError:
+                # Recreate user networking from the same saved RAM and disk,
+                # keeping all forwarded ports stable for DesktopEnv.
+                disk = self.overlay_path
+                self.overlay_path = None
+                self.stop()
+                self.overlay_path = disk
+                self.boot(180, "picidae-delivery")
+            self._snapshot("delvm")
 
     def install_worker(self, binary):
         # A restored TCP connection can close after the readiness request.

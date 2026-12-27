@@ -1,6 +1,6 @@
 # OSWorld 2.1 paired evaluation
 
-Start with the [installation and handoff guide](../../reproduce/README.md). The checked-in pilot list is independent of all legacy traces. The lower-level command below does not retain checkpoints or request the extra judges unless you add `--retain --ablation`.
+For the main study, follow the [two-stage guide](../../reproduce/STUDY.md). The commands below describe the legacy integrated pilot. The checked-in pilot list is independent of all legacy traces. The lower-level command below does not retain checkpoints or request the extra judges unless you add `--retain --ablation`.
 
 Run under Ubuntu WSL with KVM, QEMU, Node 22.18+ and the OSWorld Python environment. This adapter was tested with OSWorld-V2 revision `3d778a3c9a34a079316f70df023b166700445792` in `runs/osworld-v2/OSWorld-V2`. The base disk is `~/osworld-v2-vm/osworld-v2-ubuntu-x86.qcow2`. Set `OSWORLD_FILE_BASE_URL` to override the local asset directory `~/osworld-v2-assets`.
 
