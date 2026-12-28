@@ -174,7 +174,7 @@ export function visualLocator({
     inputTokens: number
     outputTokens: number
   }> {
-    const text = JSON.stringify({ op, target, width, height, stage })
+    const text = JSON.stringify({ op, target, width, height, ...(zoom && { stage }) })
     const image = 'data:image/png;base64,' + png.toString('base64')
     const body =
       resolvedProtocol === 'chat'

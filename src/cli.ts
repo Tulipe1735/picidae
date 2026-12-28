@@ -151,6 +151,7 @@ async function runDesktopPlan({
   opts: Record<string, any>
   config: PicidaeConfig
 }): Promise<VerificationReport> {
+  if (opts.pid !== undefined && !/^\d+$/.test(opts.pid)) throw Error('Expected a positive --pid')
   return runDesktopReplay({
     plan,
     outDir,
